@@ -10,27 +10,29 @@
     "test": "vitest --coverage --project=storybook",
     "typecheck": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
-  "devDependencies": {
+  "dependencies": {
     "@first-commit/components": "workspace:*",
-    "@first-commit/design-tokens": "workspace:*",
+    "@first-commit/design-tokens": "workspace:*"
+  },
+  "devDependencies": {
     "@storybook/addon-a11y": "^10.6.9",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-svelte-csf": "latest",
     "@storybook/addon-vitest": "^10.6.9",
     "@storybook/svelte-vite": "^10.6.9",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/svelte": "^5.0.9",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@vitest/browser-playwright": "latest",
     "@vitest/coverage-v8": "latest",
-    "playwright": "latest",
+    "playwright": "^1.65.1",
     "storybook": "^10.6.9",
-    "svelte": "^5.59.1",
+    "svelte": "^5.59.2",
     "svelte-check": "^4.7.8",
     "tailwindcss": "^4.3.5",
-    "typescript": "~6.0.3",
+    "typescript": "6.0.3",
     "vite": "^8.4.0",
-    "vitest": "latest"
+    "vitest": "^5.1.2"
   }
 }

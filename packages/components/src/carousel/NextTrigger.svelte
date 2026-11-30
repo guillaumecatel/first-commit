@@ -1,0 +1,19 @@
+<script lang="ts">
+  import { Carousel } from '@ark-ui/svelte/carousel'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { useCarouselVariants } from './context'
+
+  interface Props extends Carousel.NextTriggerProps {}
+
+  let { children, class: className, ...props }: Props = $props()
+
+  const tw = useCarouselVariants()
+</script>
+
+<Carousel.NextTrigger
+  class={cx(tw.slots.nextTrigger(), className)}
+  {...props}
+>
+  {@render children?.()}
+</Carousel.NextTrigger>

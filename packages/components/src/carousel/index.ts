@@ -1,0 +1,8 @@
+export { default as Control } from './Control.svelte'
+export { default as Indicator } from './Indicator.svelte'
+export { default as IndicatorGroup } from './IndicatorGroup.svelte'
+export { default as Item } from './Item.svelte'
+export { default as ItemGroup } from './ItemGroup.svelte'
+export { default as NextTrigger } from './NextTrigger.svelte'
+export { default as PrevTrigger } from './PrevTrigger.svelte'
+export { default as Root } from './Root.svelte'
