@@ -4,7 +4,7 @@
 >
   import * as Collapsible from '@first-commit/components/collapsible'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { fn } from 'storybook/test'
+  import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Collapsible.Root>
@@ -24,37 +24,50 @@
       onOpenChange: fn(),
       onExitComplete: fn(),
     },
-    argTypes: {},
     render: template,
     tags: ['autodocs'],
   })
 </script>
 
-{#snippet template(args: Args)}
-  <Collapsible.Root {...args}>
-    <Collapsible.Trigger>
-      <span> Trigger </span>
-      <Collapsible.Indicator> Open </Collapsible.Indicator>
-    </Collapsible.Trigger>
-    <Collapsible.Content> Content </Collapsible.Content>
-  </Collapsible.Root>
+{#snippet content()}
+  <Collapsible.Trigger>
+    <span>Toggle details</span>
+    <Collapsible.Context>
+      {#snippet render(collapsible)}
+        <Collapsible.Indicator>
+          {collapsible().open ? '−' : '+'}
+        </Collapsible.Indicator>
+      {/snippet}
+    </Collapsible.Context>
+  </Collapsible.Trigger>
+  <Collapsible.Content>Content</Collapsible.Content>
 {/snippet}
 
-<Story name="Default" />
+{#snippet template(args: Args)}
+  <Collapsible.Root {...args}>{@render content()}</Collapsible.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ args, canvas, userEvent }) => {
+    // The indicator is hidden from assistive technologies, so the trigger
+    // name is its label alone.
+    const trigger = canvas.getByRole('button', { name: 'Toggle details' })
+
+    await userEvent.click(trigger)
+
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(args.onOpenChange).toHaveBeenCalledWith({ open: true })
+    // The indicator must be phrasing content inside the trigger <button>.
+    await expect(
+      trigger.querySelector('[data-part="indicator"]')?.tagName,
+    ).toBe('SPAN')
+  }}
+/>
 
 <Story
   name="Default open"
   args={{ defaultOpen: true }}
-/>
-
-<Story
-  name="Open"
-  args={{ open: true }}
-/>
-
-<Story
-  name="Closed"
-  args={{ open: false }}
 />
 
 <Story
@@ -63,11 +76,34 @@
 />
 
 <Story
+  name="Collapsed height"
+  args={{ collapsedHeight: '100px' }}
+/>
+
+<Story
   name="Collapsed width"
   args={{ collapsedWidth: '100px' }}
 />
 
 <Story
-  name="Collapsed height"
-  args={{ collapsedHeight: '100px' }}
-/>
+  name="Controlled"
+  play={async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Toggle details' }),
+    )
+
+    await expect(canvas.getByTestId('open')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template(args)}
+    {let open = $state(false)}
+
+    <Collapsible.Root
+      {...args}
+      bind:open
+    >
+      {@render content()}
+    </Collapsible.Root>
+    <output data-testid="open">{String(open)}</output>
+  {/snippet}
+</Story>
