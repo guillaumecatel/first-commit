@@ -194,7 +194,7 @@
                       src={previewUrl(entry.storyId, context.globals)}
                       loading="lazy"
                       tabindex="-1"
-                      class="pointer-events-none h-[calc(var(--ds-space-5xl)*2)] w-full border-b border-border bg-bg-canvas"
+                      class="h-[50vh] flex items-center justify-center w-full border-b border-border bg-bg-canvas"
                     ></iframe>
                   {/if}
                   <div class="flex flex-1 flex-col gap-xs p-md">
