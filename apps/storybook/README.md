@@ -1,47 +1,65 @@
-# Svelte + TS + Vite
+# storybook
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+Documentation and test bench of the `@first-commit/components` library, built
+with [Storybook](https://storybook.js.org) for Svelte and Vite.
 
-## Recommended IDE Setup
+This app is private and is not deployed: it consumes the components and the
+design tokens through the workspace protocol.
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+## Scripts
 
-## Need an official Svelte framework?
+Run them from this folder, or through Turborepo from the repository root.
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+| Script              | Description                                                   |
+| ------------------- | ------------------------------------------------------------- |
+| `bun run dev`       | Start Storybook on http://localhost:6006                      |
+| `bun run build`     | Build the static Storybook into `storybook-static/`           |
+| `bun run test`      | Run every story as a test in Chromium (Vitest, with coverage) |
+| `bun run typecheck` | Type-check the stories and the Storybook config               |
 
-## Technical considerations
+Stories import `@first-commit/components` from its `dist` folder: build the
+library first (`bun run build` from the root does it), or run `bun run dev`
+from the root to rebuild it on change.
 
-**Why use this over SvelteKit?**
+Tests need the Playwright Chromium browser:
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
-
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
-
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
-
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+```sh
+bunx playwright install chromium
 ```
+
+## Structure
+
+```
+src/
+├── stories/
+│   ├── Welcome.mdx
+│   ├── components/          # One <Component>.stories.svelte per component
+│   │   └── examples/        # Example components used by some stories
+│   └── utilities/           # Utility stories (Portal)
+└── styles/
+    └── preview.css          # Design tokens and Tailwind sources
+public/
+└── images/                  # Local images used by the stories
+```
+
+## Story conventions
+
+- Write stories with [Svelte CSF](https://github.com/storybookjs/addon-svelte-csf)
+  (`defineMeta` and `<Story>`), titled `Components/<Component>`, with the
+  `autodocs` tag and a description linking to the Ark UI documentation.
+- Spy on callbacks with `fn()` in the meta `args`, and expose the main props as
+  controls in `argTypes`.
+- Cover the default behavior with a `play` function, and add a `Controlled`
+  story demonstrating the `bind:` props.
+- Query elements by role and accessible name. Content rendered in a portal sits
+  outside the story canvas: query it with
+  `within(canvasElement.ownerDocument.body)`.
+- Accessibility violations fail the tests. Only disable an axe rule for an
+  upstream Ark UI issue, scoped to the affected stories, with a comment.
+- Use the images in `public/images`, never remote URLs.
+- When a story needs a hook that must run during component initialization
+  (`useTour`, `useListCollection`…), render an example component from
+  `src/stories/components/examples`.
+
+New components and their story skeleton are created with the
+`svelte-component` generator (`bun run gen` from the root).
