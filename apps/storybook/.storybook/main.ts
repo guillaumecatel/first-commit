@@ -1,6 +1,7 @@
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { StorybookConfig } from '@storybook/svelte-vite'
+import remarkGfm from 'remark-gfm'
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -16,7 +17,17 @@ const config: StorybookConfig = {
     getAbsolutePath('@storybook/addon-svelte-csf'),
     getAbsolutePath('@storybook/addon-vitest'),
     getAbsolutePath('@storybook/addon-a11y'),
-    getAbsolutePath('@storybook/addon-docs'),
+    {
+      name: getAbsolutePath('@storybook/addon-docs'),
+      options: {
+        // MDX 2+ no longer renders GitHub-flavored Markdown (tables, task
+        // lists…) by default.
+        // https://storybook.js.org/docs/writing-docs/mdx#markdown-tables-arent-rendering-correctly
+        mdxPluginOptions: {
+          mdxCompileOptions: { remarkPlugins: [remarkGfm] },
+        },
+      },
+    },
   ],
   framework: getAbsolutePath('@storybook/svelte-vite'),
   staticDirs: ['../public'],
