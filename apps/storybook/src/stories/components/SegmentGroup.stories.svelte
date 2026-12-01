@@ -1,0 +1,108 @@
+<script
+  lang="ts"
+  module
+>
+  import * as SegmentGroup from '@first-commit/components/segment-group'
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect, fn } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  type Args = ComponentProps<typeof SegmentGroup.Root>
+
+  const { Story } = defineMeta({
+    title: 'Components/SegmentGroup',
+    component: SegmentGroup.Root,
+    parameters: {
+      docs: {
+        description: {
+          component:
+            'Accessible segmented control for selecting a single option. Full documentation can be found at https://ark-ui.com/docs/components/segment-group',
+        },
+      },
+    },
+    args: {
+      onValueChange: fn(),
+    },
+    argTypes: {
+      orientation: {
+        control: { type: 'radio' },
+        options: ['horizontal', 'vertical'],
+      },
+      disabled: {
+        control: { type: 'boolean' },
+      },
+    },
+    render: template,
+    tags: ['autodocs'],
+  })
+</script>
+{#snippet group(args: Args)}
+  <SegmentGroup.Root {...args}>
+    <SegmentGroup.Label>Framework</SegmentGroup.Label>
+    <SegmentGroup.Indicator />
+    {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
+      <SegmentGroup.Item value={framework.toLowerCase()}>
+        <SegmentGroup.ItemText>{framework}</SegmentGroup.ItemText>
+        <SegmentGroup.ItemControl />
+        <SegmentGroup.ItemHiddenInput />
+      </SegmentGroup.Item>
+    {/each}
+  </SegmentGroup.Root>
+{/snippet}
+
+{#snippet template(args: Args)}
+  {@render group(args)}
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText('Svelte'))
+
+    await expect(canvas.getByRole('radio', { name: 'Svelte' })).toBeChecked()
+    await expect(args.onValueChange).toHaveBeenCalledWith({ value: 'svelte' })
+  }}
+/>
+
+<Story
+  name="Default value"
+  args={{ defaultValue: 'vue' }}
+/>
+
+<Story
+  name="Vertical"
+  args={{ orientation: 'vertical' }}
+/>
+
+<Story
+  name="Disabled"
+  args={{ disabled: true }}
+/>
+
+<Story
+  name="Controlled"
+  play={async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText('Vue'))
+
+    await expect(canvas.getByTestId('value')).toHaveTextContent('vue')
+  }}
+>
+  {#snippet template(args)}
+    {let value = $state<string | null>('react')}
+
+    <SegmentGroup.Root
+      {...args}
+      bind:value
+    >
+      <SegmentGroup.Label>Framework</SegmentGroup.Label>
+      {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
+        <SegmentGroup.Item value={framework.toLowerCase()}>
+          <SegmentGroup.ItemText>{framework}</SegmentGroup.ItemText>
+          <SegmentGroup.ItemControl />
+          <SegmentGroup.ItemHiddenInput />
+        </SegmentGroup.Item>
+      {/each}
+    </SegmentGroup.Root>
+    <output data-testid="value">{value}</output>
+  {/snippet}
+</Story>
