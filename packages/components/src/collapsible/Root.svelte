@@ -9,13 +9,9 @@
 
   let { children, class: className, ...props }: Props = $props()
 
-  const slots = $derived(styles({}))
+  const slots = styles()
 
-  setCollapsibleVariants({
-    get slots() {
-      return slots
-    },
-  })
+  setCollapsibleVariants({ slots })
 </script>
 
 <Collapsible.Root

@@ -9,13 +9,9 @@
 
   let { children, class: className, ...props }: Props = $props()
 
-  const slots = $derived(styles({}))
+  const slots = styles()
 
-  setDatePickerVariants({
-    get slots() {
-      return slots
-    },
-  })
+  setDatePickerVariants({ slots })
 </script>
 
 <DatePicker.Root

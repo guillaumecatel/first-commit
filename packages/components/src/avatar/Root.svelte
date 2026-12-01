@@ -9,13 +9,9 @@
 
   let { children, class: className, ...props }: Props = $props()
 
-  const slots = $derived(styles({}))
+  const slots = styles()
 
-  setAvatarVariants({
-    get slots() {
-      return slots
-    },
-  })
+  setAvatarVariants({ slots })
 </script>
 
 <Avatar.Root

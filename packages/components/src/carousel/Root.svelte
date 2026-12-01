@@ -9,13 +9,9 @@
 
   let { children, class: className, ...props }: Props = $props()
 
-  const slots = $derived(styles({}))
+  const slots = styles()
 
-  setCarouselVariants({
-    get slots() {
-      return slots
-    },
-  })
+  setCarouselVariants({ slots })
 </script>
 
 <Carousel.Root

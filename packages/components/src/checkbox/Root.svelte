@@ -9,13 +9,9 @@
 
   let { children, class: className, ...props }: Props = $props()
 
-  const slots = $derived(styles({}))
+  const slots = styles()
 
-  setCheckboxVariants({
-    get slots() {
-      return slots
-    },
-  })
+  setCheckboxVariants({ slots })
 </script>
 
 <Checkbox.Root
