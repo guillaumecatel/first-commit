@@ -6,12 +6,7 @@
 
   interface Props extends Editable.PreviewProps {}
 
-  let {
-    ref = $bindable(null),
-    children,
-    class: className,
-    ...props
-  }: Props = $props()
+  let { ref = $bindable(null), class: className, ...props }: Props = $props()
 
   const tw = useEditableVariants()
 </script>
@@ -20,6 +15,4 @@
   bind:ref
   class={cx(tw.slots.preview(), className)}
   {...props}
->
-  {@render children?.()}
-</Editable.Preview>
+/>

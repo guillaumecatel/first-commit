@@ -6,12 +6,7 @@
 
   interface Props extends Tour.ActionTriggerProps {}
 
-  let {
-    ref = $bindable(null),
-    children,
-    class: className,
-    ...props
-  }: Props = $props()
+  let { ref = $bindable(null), class: className, ...props }: Props = $props()
 
   const tw = useTourVariants()
 </script>
@@ -20,6 +15,4 @@
   bind:ref
   class={cx(tw.slots.actionTrigger(), className)}
   {...props}
->
-  {@render children?.()}
-</Tour.ActionTrigger>
+/>

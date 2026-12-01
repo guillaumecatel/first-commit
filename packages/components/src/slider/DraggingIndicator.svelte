@@ -6,12 +6,7 @@
 
   interface Props extends Slider.DraggingIndicatorProps {}
 
-  let {
-    ref = $bindable(null),
-    children,
-    class: className,
-    ...props
-  }: Props = $props()
+  let { ref = $bindable(null), class: className, ...props }: Props = $props()
 
   const tw = useSliderVariants()
 </script>
@@ -20,6 +15,4 @@
   bind:ref
   class={cx(tw.slots.draggingIndicator(), className)}
   {...props}
->
-  {@render children?.()}
-</Slider.DraggingIndicator>
+/>

@@ -52,6 +52,8 @@
     const progressbar = canvas.getByRole('progressbar', { name: '40%' })
 
     await expect(progressbar).toHaveAttribute('aria-valuenow', '40')
+    // Without children, the value text renders the formatted value.
+    await expect(canvas.getByText('40%')).toBeVisible()
   }}
 />
 

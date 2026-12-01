@@ -49,8 +49,8 @@
         <Tour.Arrow>
           <Tour.ArrowTip />
         </Tour.Arrow>
-        <Tour.Title>{tour().step?.title}</Tour.Title>
-        <Tour.Description>{tour().step?.description}</Tour.Description>
+        <Tour.Title />
+        <Tour.Description />
         <Tour.ProgressText />
         <Tour.CloseTrigger>&#10005;</Tour.CloseTrigger>
         <Tour.Control>

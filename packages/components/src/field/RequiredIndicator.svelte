@@ -6,12 +6,7 @@
 
   interface Props extends Field.RequiredIndicatorProps {}
 
-  let {
-    ref = $bindable(null),
-    children,
-    class: className,
-    ...props
-  }: Props = $props()
+  let { ref = $bindable(null), class: className, ...props }: Props = $props()
 
   const tw = useFieldVariants()
 </script>
@@ -20,6 +15,4 @@
   bind:ref
   class={cx(tw.slots.requiredIndicator(), className)}
   {...props}
->
-  {@render children?.()}
-</Field.RequiredIndicator>
+/>
