@@ -4,14 +4,9 @@
 
   import { useCheckboxVariants } from './context'
 
-  interface Props extends Checkbox.HiddenInputProps {}
+  interface Props extends Omit<Checkbox.HiddenInputProps, 'children'> {}
 
-  let {
-    ref = $bindable(null),
-    children,
-    class: className,
-    ...props
-  }: Props = $props()
+  let { ref = $bindable(null), class: className, ...props }: Props = $props()
 
   const tw = useCheckboxVariants()
 </script>
@@ -20,6 +15,4 @@
   bind:ref
   class={cx(tw.slots.hiddenInput(), className)}
   {...props}
->
-  {@render children?.()}
-</Checkbox.HiddenInput>
+/>
