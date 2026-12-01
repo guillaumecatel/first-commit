@@ -21,5 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Root scripts: `build`, `dev`, `test`, `typecheck`, `lint`, `format`, `gen`, `clean`, `nuke`
 - README documenting setup, generators, scripts and git workflow
 - MIT license
+- `@first-commit/components`: Svelte 5 component library wrapping 46 Ark UI components and the `portal` utility
+- Storybook app documenting every component, with interaction tests and blocking accessibility checks
+- Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
+
+### Changed
+
+- The `test` task now builds workspace dependencies first, so tests run on a clean checkout
 
 [Unreleased]: https://github.com/guillaumecatel/first-commit/commits/main

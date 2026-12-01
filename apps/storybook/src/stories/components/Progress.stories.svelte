@@ -1,0 +1,95 @@
+<script
+  lang="ts"
+  module
+>
+  import * as Progress from '@first-commit/components/progress'
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  type Args = ComponentProps<typeof Progress.Root>
+
+  const { Story } = defineMeta({
+    title: 'Components/Progress',
+    component: Progress.Root,
+    parameters: {
+      docs: {
+        description: {
+          component:
+            'Accessible progress indicator, linear or circular. Full documentation can be found at https://ark-ui.com/docs/components/progress',
+        },
+      },
+    },
+    args: {
+      min: 0,
+      max: 100,
+    },
+    argTypes: {
+      orientation: {
+        control: { type: 'radio' },
+        options: ['horizontal', 'vertical'],
+      },
+    },
+    render: template,
+    tags: ['autodocs'],
+  })
+</script>
+{#snippet template(args: Args)}
+  <Progress.Root {...args}>
+    <Progress.Label>Upload</Progress.Label>
+    <Progress.ValueText />
+    <Progress.Track>
+      <Progress.Range />
+    </Progress.Track>
+  </Progress.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  args={{ defaultValue: 40 }}
+  play={async ({ canvas }) => {
+    // Ark UI names the progressbar with its value text, not with the label.
+    const progressbar = canvas.getByRole('progressbar', { name: '40%' })
+
+    await expect(progressbar).toHaveAttribute('aria-valuenow', '40')
+    // Without children, the value text renders the formatted value.
+    await expect(canvas.getByText('40%')).toBeVisible()
+  }}
+/>
+
+<Story
+  name="Indeterminate"
+  args={{ defaultValue: null }}
+/>
+
+<Story
+  name="Circular"
+  args={{ defaultValue: 75 }}
+>
+  {#snippet template(args)}
+    <Progress.Root {...args}>
+      <Progress.Label>Upload</Progress.Label>
+      <Progress.Circle>
+        <Progress.CircleTrack />
+        <Progress.CircleRange />
+      </Progress.Circle>
+      <Progress.ValueText />
+    </Progress.Root>
+  {/snippet}
+</Story>
+
+<Story
+  name="Status views"
+  args={{ defaultValue: 100 }}
+>
+  {#snippet template(args)}
+    <Progress.Root {...args}>
+      <Progress.Label>Upload</Progress.Label>
+      <Progress.Track>
+        <Progress.Range />
+      </Progress.Track>
+      <Progress.View state="loading">Uploading…</Progress.View>
+      <Progress.View state="complete">Upload complete</Progress.View>
+    </Progress.Root>
+  {/snippet}
+</Story>

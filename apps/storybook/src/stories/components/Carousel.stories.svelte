@@ -1,0 +1,152 @@
+<script
+  lang="ts"
+  module
+>
+  import * as Carousel from '@first-commit/components/carousel'
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect, fn } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  type Args = ComponentProps<typeof Carousel.Root>
+
+  const images = [
+    { src: '/images/slide-1.svg', alt: 'Nature landscape' },
+    { src: '/images/slide-2.svg', alt: 'City skyline' },
+    { src: '/images/slide-3.svg', alt: 'Mountain view' },
+    { src: '/images/slide-4.svg', alt: 'Ocean sunset' },
+    { src: '/images/slide-5.svg', alt: 'Forest path' },
+  ]
+
+  const { Story } = defineMeta({
+    title: 'Components/Carousel',
+    component: Carousel.Root,
+    parameters: {
+      docs: {
+        description: {
+          component:
+            'Accessible carousel component for displaying a list of items. Full documentation can be found at https://ark-ui.com/docs/components/carousel',
+        },
+      },
+    },
+    args: {
+      slideCount: images.length,
+      allowMouseDrag: false,
+      autoSize: false,
+      loop: false,
+      inViewThreshold: 0.6,
+      onAutoplayStatusChange: fn(),
+      onDragStatusChange: fn(),
+      onPageChange: fn(),
+    },
+    argTypes: {
+      slideCount: {
+        control: false,
+      },
+    },
+    render: template,
+    tags: ['autodocs'],
+  })
+</script>
+
+{#snippet slides()}
+  <Carousel.ItemGroup>
+    {#each images as image, index (image.src)}
+      <Carousel.Item {index}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width="500"
+          height="300"
+        >
+      </Carousel.Item>
+    {/each}
+  </Carousel.ItemGroup>
+{/snippet}
+
+{#snippet indicators()}
+  <Carousel.IndicatorGroup>
+    {#each images as image, index (image.src)}
+      <Carousel.Indicator {index}>&#8226;</Carousel.Indicator>
+    {/each}
+  </Carousel.IndicatorGroup>
+{/snippet}
+
+{#snippet template(args: Args)}
+  <Carousel.Root {...args}>
+    <Carousel.Control>
+      <Carousel.PrevTrigger>&#8592;</Carousel.PrevTrigger>
+      {@render slides()}
+      <Carousel.NextTrigger>&#8594;</Carousel.NextTrigger>
+    </Carousel.Control>
+    {@render indicators()}
+  </Carousel.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ args, canvas, userEvent }) => {
+    await expect(
+      canvas.getByRole('button', { name: 'Previous slide' }),
+    ).toBeDisabled()
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }))
+
+    await expect(args.onPageChange).toHaveBeenCalledWith(
+      expect.objectContaining({ page: 1 }),
+    )
+  }}
+/>
+
+<Story
+  name="Loop"
+  args={{ loop: true }}
+/>
+
+<Story
+  name="Autoplay"
+  args={{ autoplay: { delay: 2000 }, loop: true }}
+>
+  {#snippet template(args)}
+    <Carousel.Root {...args}>
+      <Carousel.Control>
+        <Carousel.AutoplayTrigger>
+          <Carousel.AutoplayIndicator>
+            &#9208;
+            {#snippet fallback()}
+              &#9654;
+            {/snippet}
+          </Carousel.AutoplayIndicator>
+        </Carousel.AutoplayTrigger>
+        {@render slides()}
+      </Carousel.Control>
+      <Carousel.ProgressText />
+      {@render indicators()}
+    </Carousel.Root>
+  {/snippet}
+</Story>
+
+<Story
+  name="Controlled"
+  play={async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }))
+
+    await expect(canvas.getByTestId('page')).toHaveTextContent('Page 2')
+  }}
+>
+  {#snippet template(args)}
+    {let page = $state(0)}
+
+    <Carousel.Root
+      {...args}
+      bind:page
+    >
+      <Carousel.Control>
+        <Carousel.PrevTrigger>&#8592;</Carousel.PrevTrigger>
+        {@render slides()}
+        <Carousel.NextTrigger>&#8594;</Carousel.NextTrigger>
+      </Carousel.Control>
+      {@render indicators()}
+    </Carousel.Root>
+    <output data-testid="page">Page {page + 1}</output>
+  {/snippet}
+</Story>

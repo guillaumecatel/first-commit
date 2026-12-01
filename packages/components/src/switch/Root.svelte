@@ -1,0 +1,30 @@
+<script lang="ts">
+  import { Switch } from '@ark-ui/svelte/switch'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { setSwitchVariants } from './context'
+  import { styles } from './styles'
+
+  interface Props extends Switch.RootProps {}
+
+  let {
+    ref = $bindable(null),
+    checked = $bindable(),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
+
+  const slots = styles()
+
+  setSwitchVariants({ slots })
+</script>
+
+<Switch.Root
+  bind:ref
+  bind:checked
+  class={cx(slots.root(), className)}
+  {...props}
+>
+  {@render children?.()}
+</Switch.Root>

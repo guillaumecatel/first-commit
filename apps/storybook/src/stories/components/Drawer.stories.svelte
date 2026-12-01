@@ -1,0 +1,101 @@
+<script
+  lang="ts"
+  module
+>
+  import * as Drawer from '@first-commit/components/drawer'
+  import * as Portal from '@first-commit/components/portal'
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect, fn, within } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  type Args = ComponentProps<typeof Drawer.Root>
+
+  const { Story } = defineMeta({
+    title: 'Components/Drawer',
+    component: Drawer.Root,
+    parameters: {
+      docs: {
+        description: {
+          component:
+            'Accessible drawer panel that slides in from the edge of the screen. Full documentation can be found at https://ark-ui.com/docs/components/drawer',
+        },
+      },
+    },
+    args: {
+      onOpenChange: fn(),
+    },
+    argTypes: {
+      modal: {
+        control: { type: 'boolean' },
+      },
+    },
+    render: template,
+    tags: ['autodocs'],
+  })
+</script>
+{#snippet content()}
+  <Portal.Root>
+    <Drawer.Backdrop />
+    <Drawer.Positioner>
+      <Drawer.Content>
+        <Drawer.Grabber>
+          <Drawer.GrabberIndicator />
+        </Drawer.Grabber>
+        <Drawer.Title>Filters</Drawer.Title>
+        <Drawer.Description>Narrow down the results.</Drawer.Description>
+        <Drawer.CloseTrigger>Close</Drawer.CloseTrigger>
+      </Drawer.Content>
+    </Drawer.Positioner>
+  </Portal.Root>
+{/snippet}
+
+{#snippet template(args: Args)}
+  <Drawer.Root {...args}>
+    <Drawer.Trigger>Open drawer</Drawer.Trigger>
+    {@render content()}
+  </Drawer.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ args, canvas, canvasElement, userEvent }) => {
+    // The content is rendered in a portal, outside the story canvas.
+    const body = within(canvasElement.ownerDocument.body)
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Open drawer' }))
+
+    await expect(
+      await body.findByRole('dialog', { name: 'Filters' }),
+    ).toBeVisible()
+    await expect(args.onOpenChange).toHaveBeenCalledWith(
+      expect.objectContaining({ open: true }),
+    )
+  }}
+/>
+
+<Story
+  name="Snap points"
+  args={{ snapPoints: [0.25, 0.5, 1], defaultSnapPoint: 0.5 }}
+/>
+
+<Story
+  name="Controlled"
+  play={async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Open drawer' }))
+
+    await expect(canvas.getByTestId('open')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template(args)}
+    {let open = $state(false)}
+
+    <Drawer.Root
+      {...args}
+      bind:open
+    >
+      <Drawer.Trigger>Open drawer</Drawer.Trigger>
+      {@render content()}
+    </Drawer.Root>
+    <output data-testid="open">{String(open)}</output>
+  {/snippet}
+</Story>

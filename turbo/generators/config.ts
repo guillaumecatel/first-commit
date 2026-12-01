@@ -1,6 +1,13 @@
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import type { PlopTypes } from '@turbo/gen'
+
+import {
+  arkComponentsDir,
+  availableComponents,
+  generateComponent,
+} from './svelte-component'
 
 /** Shape of `turbo/generators/config.json`, injected into every template as `org`. */
 interface OrganizationConfig {
@@ -88,5 +95,60 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
         },
       ]
     },
+  })
+
+  const componentsDir = join(packagesDir, 'components')
+  const componentsSrcDir = join(componentsDir, 'src')
+  const storiesDir = join(
+    rootDir,
+    'apps',
+    'storybook',
+    'src',
+    'stories',
+    'components',
+  )
+
+  plop.setGenerator('svelte-component', {
+    description:
+      'Wrap an Ark UI component in @first-commit/components (parts, styles slots, context, index) with a Storybook story skeleton',
+    prompts: [
+      {
+        type: 'list',
+        name: 'component',
+        message: 'Ark UI component to wrap:',
+        // Computed eagerly: plop does not support choice functions with --args.
+        choices: availableComponents(
+          arkComponentsDir(componentsDir),
+          componentsSrcDir,
+        ),
+      },
+      {
+        type: 'input',
+        name: 'description',
+        message: 'One-sentence description for the Storybook docs:',
+        default: 'TODO: describe this component.',
+      },
+    ],
+    actions: [
+      (answers) => {
+        const { component, description } = answers as {
+          component: string
+          description: string
+        }
+        const written = generateComponent({
+          component,
+          description,
+          arkDir: arkComponentsDir(componentsDir),
+          srcDir: componentsSrcDir,
+          storiesDir,
+        })
+        // Apply the repository formatting to the generated files.
+        execFileSync('bun', ['biome', 'check', '--write', ...written], {
+          cwd: rootDir,
+          stdio: 'ignore',
+        })
+        return `${written.length} files written in ${relative(rootDir, join(componentsSrcDir, component))}`
+      },
+    ],
   })
 }
