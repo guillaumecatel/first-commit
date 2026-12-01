@@ -9,6 +9,7 @@ import type ItemTrigger from './ItemTrigger.svelte'
 import type Root from './Root.svelte'
 import type RootProvider from './RootProvider.svelte'
 
+export { useAccordion } from '@ark-ui/svelte/accordion'
 export { default as Context } from './Context.svelte'
 export { default as Item } from './Item.svelte'
 export { default as ItemContent } from './ItemContent.svelte'

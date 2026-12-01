@@ -7,6 +7,7 @@ import type Root from './Root.svelte'
 import type RootProvider from './RootProvider.svelte'
 import type Trigger from './Trigger.svelte'
 
+export { useCollapsible } from '@ark-ui/svelte/collapsible'
 export { default as Content } from './Content.svelte'
 export { default as Context } from './Context.svelte'
 export { default as Indicator } from './Indicator.svelte'

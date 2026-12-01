@@ -14,6 +14,7 @@ import type ProgressText from './ProgressText.svelte'
 import type Root from './Root.svelte'
 import type RootProvider from './RootProvider.svelte'
 
+export { useCarousel } from '@ark-ui/svelte/carousel'
 export { default as AutoplayIndicator } from './AutoplayIndicator.svelte'
 export { default as AutoplayTrigger } from './AutoplayTrigger.svelte'
 export { default as Context } from './Context.svelte'
