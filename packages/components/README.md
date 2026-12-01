@@ -1,79 +1,82 @@
-# Svelte library
+# @first-commit/components
 
-Everything you need to build a Svelte library, powered by [`sv`](https://npmjs.com/package/sv).
+Svelte 5 component library of the First Commit design system.
 
-Read more about creating a library [in the docs](https://svelte.dev/docs/kit/packaging).
+Components wrap [Ark UI](https://ark-ui.com/docs/overview/introduction) headless
+primitives: Ark UI owns behavior, state and accessibility, this package adds the
+design system styles and a consistent API.
 
-## Creating a project
+## Package status
 
-If you're seeing this, you've probably already done this step. Congrats!
+This package is currently private and intended for use inside the First Commit monorepo.
 
-```sh
-# create a new project in the current directory
-npx sv create
+Add it to another workspace package with:
 
-# create a new project in my-app
-npx sv create my-app
+```json
+{
+  "dependencies": {
+    "@first-commit/components": "workspace:*"
+  }
+}
 ```
 
-To recreate this project with the same configuration:
+`svelte` (`^5.59.2`) is a peer dependency.
+
+## Build
 
 ```sh
-# recreate this project
-bun x sv@1.7.1 create --template library --types ts --install bun .
+bun run build
 ```
 
-## Adding features
+[`svelte-package`](https://svelte.dev/docs/kit/packaging) copies `src/` to `dist/`
+and generates the TypeScript declarations.
 
-Add features to your project with `sv add`:
+Other scripts:
 
-```sh
-npx sv add
+- `bun run dev` — rebuild on change.
+- `bun run typecheck` — run `svelte-check`.
+
+## Usage
+
+Each component is exposed as a subpath export and follows the Ark UI compound
+component anatomy:
+
+```svelte
+<script lang="ts">
+  import * as Collapsible from '@first-commit/components/collapsible'
+
+  let open = $state(false)
+</script>
+
+<Collapsible.Root bind:open>
+  <Collapsible.Trigger>Toggle</Collapsible.Trigger>
+  <Collapsible.Content>Content</Collapsible.Content>
+</Collapsible.Root>
 ```
 
-For example, to add Tailwind CSS:
+Available components: `accordion`, `avatar`, `carousel`, `checkbox`,
+`collapsible`, `date-picker` and the `portal` utility.
 
-```sh
-npx sv add tailwindcss
-```
+Every module also exports the props type of each part (`RootProps`,
+`TriggerProps`…).
 
-## Developing
+Stories and live documentation live in the `storybook` app
+(`apps/storybook`).
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Wrapper conventions
 
-```sh
-npm run dev
+Every part follows the same contract, so new components should too:
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-Everything inside `src/lib` is part of your library, everything inside `src/routes` can be used as a showcase or preview app.
-
-## Building
-
-To build your library:
-
-```sh
-npm pack
-```
-
-To create a production version of your showcase app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-
-## Publishing
-
-Go into the `package.json` and give your package the desired name through the `"name"` option. Also consider adding a `"license"` field and point it to a `LICENSE` file which you can create from a template (one popular option is the [MIT license](https://opensource.org/license/mit/)).
-
-To publish your library to [npm](https://www.npmjs.com):
-
-```sh
-npm publish
-```
+- **Props** — extend the Ark UI props of the part (`interface Props extends
+  Collapsible.TriggerProps {}`).
+- **`ref`** — declared as `$bindable(null)` and forwarded with `bind:ref`.
+- **Bindable state** — roots forward every Ark UI `$bindable` prop (`open`,
+  `checked`, `value`, `page`…) with `bind:`.
+- **Styles** — `styles.ts` declares one `tailwind-variants` slot per part. The
+  root (and the `RootProvider`) resolves the slots and shares them through the
+  styles context in `context.ts`; parts read them with `use<Component>Variants()`
+  and merge the user `class` with `cx()`.
+- **Render-only parts** — `Context`, `ItemContext` and `Portal` render no
+  element: they forward their props as is, without `class` nor `ref`.
+- **Anatomy** — each module exposes the full Ark UI anatomy of the component,
+  including `Context` and `RootProvider`.
