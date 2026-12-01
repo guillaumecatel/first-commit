@@ -1,0 +1,68 @@
+<script lang="ts">
+  import * as Portal from '@first-commit/components/portal'
+  import * as Tour from '@first-commit/components/tour'
+
+  // useTour must run during component initialization, hence this example
+  // component instead of an inline story snippet.
+  const tour = Tour.useTour({
+    steps: [
+      {
+        id: 'welcome',
+        type: 'dialog',
+        title: 'Welcome',
+        description: 'Let us show you around.',
+        actions: [{ label: 'Next', action: 'next' }],
+      },
+      {
+        id: 'search',
+        type: 'tooltip',
+        title: 'Search',
+        description: 'Find anything from here.',
+        target: () => document.querySelector<HTMLElement>('#tour-search'),
+        actions: [
+          { label: 'Back', action: 'prev' },
+          { label: 'Finish', action: 'dismiss' },
+        ],
+      },
+    ],
+  })
+</script>
+
+<button
+  type="button"
+  onclick={() => tour().start()}
+>
+  Start tour
+</button>
+<input
+  id="tour-search"
+  type="search"
+  aria-label="Search"
+>
+
+<Tour.Root {tour}>
+  <Portal.Root>
+    <Tour.Backdrop />
+    <Tour.Spotlight />
+    <Tour.Positioner>
+      <Tour.Content>
+        <Tour.Arrow>
+          <Tour.ArrowTip />
+        </Tour.Arrow>
+        <Tour.Title>{tour().step?.title}</Tour.Title>
+        <Tour.Description>{tour().step?.description}</Tour.Description>
+        <Tour.ProgressText />
+        <Tour.CloseTrigger>&#10005;</Tour.CloseTrigger>
+        <Tour.Control>
+          <Tour.Actions>
+            {#snippet children(actions)}
+              {#each actions() as action (action.label)}
+                <Tour.ActionTrigger {action}>{action.label}</Tour.ActionTrigger>
+              {/each}
+            {/snippet}
+          </Tour.Actions>
+        </Tour.Control>
+      </Tour.Content>
+    </Tour.Positioner>
+  </Portal.Root>
+</Tour.Root>
