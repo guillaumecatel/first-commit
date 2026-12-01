@@ -92,14 +92,14 @@
     "accent": {
       "$description": "Brand accent: primary actions, selection, links.",
       "solid": {
-        "$value": "{palette.brand.800}",
+        "$value": "{palette.neutral.950}",
         "$description": "Background of solid (high emphasis) elements."
       },
       "solid-hover": {
-        "$value": "{palette.brand.900}"
+        "$value": "{palette.neutral.800}"
       },
       "solid-active": {
-        "$value": "{palette.brand.950}"
+        "$value": "{palette.neutral.700}"
       },
       "on-solid": {
         "$value": "{palette.white}",
@@ -113,7 +113,7 @@
         "$value": "{palette.brand.100}"
       },
       "fg": {
-        "$value": "{palette.brand.900}",
+        "$value": "{palette.brand.800}",
         "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
       },
       "border": {

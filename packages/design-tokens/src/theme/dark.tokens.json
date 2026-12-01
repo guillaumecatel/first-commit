@@ -58,7 +58,7 @@
         "$description": "Decorative borders and dividers."
       },
       "strong": {
-        "$value": "{palette.neutral.500}",
+        "$value": "{palette.neutral.400}",
         "$description": "Borders that identify a component (3:1 against adjacent colors)."
       }
     },
@@ -92,17 +92,17 @@
     "accent": {
       "$description": "Brand accent: primary actions, selection, links.",
       "solid": {
-        "$value": "{palette.brand.600}",
+        "$value": "{palette.neutral.50}",
         "$description": "Background of solid (high emphasis) elements."
       },
       "solid-hover": {
-        "$value": "{palette.brand.700}"
+        "$value": "{palette.neutral.200}"
       },
       "solid-active": {
-        "$value": "{palette.brand.800}"
+        "$value": "{palette.neutral.300}"
       },
       "on-solid": {
-        "$value": "{palette.white}",
+        "$value": "{palette.neutral.950}",
         "$description": "Text and icons on the solid background."
       },
       "subtle": {

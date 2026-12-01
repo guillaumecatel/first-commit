@@ -34,7 +34,7 @@
         <button
           type="button"
           aria-current={current === item.id ? 'page' : undefined}
-          class="{listItem} focus-visible:focus-ring aria-[current=page]:bg-accent-subtle aria-[current=page]:text-accent-fg"
+          class="{listItem} focus-visible:focus-ring aria-[current=page]:bg-surface-raised aria-[current=page]:text-fg aria-[current=page]:shadow-xs"
           onclick={() => onNavigate(item.id)}
         >
           <Glyph

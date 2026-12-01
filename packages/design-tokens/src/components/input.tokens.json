@@ -59,6 +59,11 @@
         "unit": "rem"
       },
       "$description": "Minimum height of a textarea (about three lines)."
+    },
+    "multiline-radius": {
+      "$type": "dimension",
+      "$value": "{surface.radius}",
+      "$description": "Multi-line boxes (textarea, listbox): a pill shape does not fit several lines."
     }
   }
 }

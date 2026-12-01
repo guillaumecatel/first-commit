@@ -3,8 +3,8 @@
   "control": {
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.md}",
-      "$description": "Corner radius shared by every form control and button."
+      "$value": "{radius.full}",
+      "$description": "Corner radius shared by every form control and button (pill shaped)."
     },
     "border-width": {
       "$type": "dimension",
@@ -15,7 +15,7 @@
   "surface": {
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.lg}",
+      "$value": "{radius.2xl}",
       "$description": "Corner radius of cards, popovers, menus and dialogs."
     }
   },

@@ -12,7 +12,7 @@ export const styles = tv({
   slots: {
     root: 'flex w-full flex-col gap-(--ds-field-gap)',
     content: [
-      'flex flex-col gap-3xs rounded-(--ds-input-radius) border border-control-border bg-control-bg p-(--ds-popover-list-padding)',
+      'flex flex-col gap-3xs rounded-(--ds-input-multiline-radius) border border-control-border bg-control-bg p-(--ds-popover-list-padding)',
       'outline-none focus-visible:focus-ring-inset',
       'data-[orientation=horizontal]:flex-row',
     ],

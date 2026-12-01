@@ -205,7 +205,7 @@ export const bareInput =
 /** Multi-line text area. */
 export const textarea = tv({
   base: [
-    'block w-full min-h-(--ds-input-textarea-min-height) rounded-(--ds-input-radius) border-(length:--ds-input-border-width) border-control-border bg-control-bg text-fg',
+    'block w-full min-h-(--ds-input-textarea-min-height) rounded-(--ds-input-multiline-radius) border-(length:--ds-input-border-width) border-control-border bg-control-bg text-fg',
     'transition-control outline-none placeholder:text-control-placeholder hover:border-control-border-hover focus-visible:focus-ring-inset',
     'aria-invalid:border-danger-solid data-invalid:border-danger-solid',
     'disabled:cursor-not-allowed disabled:bg-control-bg-disabled disabled:text-fg-disabled',

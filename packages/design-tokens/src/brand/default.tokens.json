@@ -2,74 +2,74 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "palette": {
     "brand": {
+      "$type": "color",
       "50": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.975, 0.02, 275]
+          "components": [0.975, 0.024, 293]
         }
       },
       "100": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.94, 0.04, 275]
+          "components": [0.94, 0.047, 293]
         }
       },
       "200": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.89, 0.07, 275]
+          "components": [0.89, 0.082, 293]
         }
       },
       "300": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.815, 0.11, 275]
+          "components": [0.815, 0.129, 293]
         }
       },
       "400": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.715, 0.16, 275]
+          "components": [0.715, 0.188, 293]
         }
       },
       "500": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.625, 0.19, 275]
+          "components": [0.625, 0.223, 293]
         }
       },
       "600": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.545, 0.2, 275]
+          "components": [0.545, 0.235, 293]
         }
       },
       "700": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.48, 0.19, 275]
+          "components": [0.48, 0.223, 293]
         }
       },
       "800": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.415, 0.164, 275]
+          "components": [0.415, 0.193, 293]
         }
       },
       "900": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.36, 0.13, 275]
+          "components": [0.36, 0.153, 293]
         }
       },
       "950": {
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.27, 0.09, 275]
+          "components": [0.27, 0.106, 293]
         }
       },
-      "$type": "color",
-      "$description": "Brand ramp: primary accent of the brand."
+      "$description": "Brand ramp: violet accent of the brand."
     }
   },
   "radius": {

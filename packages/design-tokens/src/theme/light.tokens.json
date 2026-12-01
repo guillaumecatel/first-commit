@@ -4,11 +4,11 @@
     "$type": "color",
     "bg": {
       "canvas": {
-        "$value": "{palette.white}",
+        "$value": "{palette.neutral.100}",
         "$description": "Background of the page."
       },
       "subtle": {
-        "$value": "{palette.neutral.50}",
+        "$value": "{palette.neutral.100}",
         "$description": "Background of secondary page areas."
       }
     },
@@ -92,14 +92,14 @@
     "accent": {
       "$description": "Brand accent: primary actions, selection, links.",
       "solid": {
-        "$value": "{palette.brand.600}",
+        "$value": "{palette.neutral.950}",
         "$description": "Background of solid (high emphasis) elements."
       },
       "solid-hover": {
-        "$value": "{palette.brand.700}"
+        "$value": "{palette.neutral.800}"
       },
       "solid-active": {
-        "$value": "{palette.brand.800}"
+        "$value": "{palette.neutral.700}"
       },
       "on-solid": {
         "$value": "{palette.white}",
@@ -124,7 +124,7 @@
     "neutral": {
       "$description": "Neutral tone: secondary actions and default emphasis.",
       "solid": {
-        "$value": "{palette.neutral.900}",
+        "$value": "{palette.neutral.950}",
         "$description": "Background of solid (high emphasis) elements."
       },
       "solid-hover": {

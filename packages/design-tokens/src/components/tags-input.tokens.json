@@ -30,7 +30,7 @@
     },
     "tag-radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
+      "$value": "{radius.full}"
     },
     "tag-padding-x": {
       "$type": "dimension",

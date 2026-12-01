@@ -36,7 +36,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{control.radius}"
+      "$value": "{radius.md}"
     },
     "indicator": {
       "$type": "color",
