@@ -6,7 +6,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import type { ComponentProps } from 'svelte'
 
-  type Args = ComponentProps<typeof Portal.Root>
+  type Args = Omit<ComponentProps<typeof Portal.Root>, 'children'>
 
   const { Story } = defineMeta({
     title: 'Utilities/Portal',
@@ -15,12 +15,13 @@
       docs: {
         description: {
           component:
-            'Accessible portal component for rendering content in a different part of the DOM. Full documentation can be found at https://ark-ui.com/docs/components/portal ',
+            'Accessible portal component for rendering content in a different part of the DOM. Full documentation can be found at https://ark-ui.com/docs/components/portal',
         },
       },
     },
-    args: {},
-    argTypes: {},
+    args: {
+      disabled: false,
+    },
     render: template,
     tags: ['autodocs'],
   })

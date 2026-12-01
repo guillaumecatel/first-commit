@@ -6,4 +6,4 @@
   let { children, ...props }: Props = $props()
 </script>
 
-<Portal {...props}> {@render children?.()} </Portal>
+<Portal {...props}>{@render children()}</Portal>

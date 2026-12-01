@@ -3,7 +3,7 @@
 
   interface Props extends DatePicker.ContextProps {}
 
-  let { children, ...props }: Props = $props()
+  let props: Props = $props()
 </script>
 
-<DatePicker.Context {...props}> {@render children?.()} </DatePicker.Context>
+<DatePicker.Context {...props} />
