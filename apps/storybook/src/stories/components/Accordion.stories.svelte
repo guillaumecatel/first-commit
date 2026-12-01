@@ -4,10 +4,28 @@
 >
   import * as Accordion from '@first-commit/components/accordion'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { fn } from 'storybook/test'
+  import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Accordion.Root>
+
+  const items = [
+    {
+      value: 'ark-ui',
+      title: 'What is Ark UI?',
+      content: 'A headless component library for building accessible web apps.',
+    },
+    {
+      value: 'getting-started',
+      title: 'How to get started?',
+      content: 'Install the package and import the components you need.',
+    },
+    {
+      value: 'maintainers',
+      title: 'Who maintains this project?',
+      content: 'Ark UI is maintained by the Chakra UI team.',
+    },
+  ]
 
   const { Story } = defineMeta({
     title: 'Components/Accordion',
@@ -35,58 +53,59 @@
       multiple: {
         control: { type: 'boolean' },
       },
+      disabled: {
+        control: { type: 'boolean' },
+      },
     },
     render: template,
     tags: ['autodocs'],
   })
 </script>
 
-{#snippet template(args: Args)}
-  {let value = $state<string[]>([])}
-  {let items = [
-    {
-      value: 'ark-ui',
-      title: 'What is Ark UI?',
-      content: 'A headless component library for building accessible web apps.',
-    },
-    {
-      value: 'getting-started',
-      title: 'How to get started?',
-      content: 'Install the package and import the components you need.',
-    },
-    {
-      value: 'maintainers',
-      title: 'Who maintains this project?',
-      content: 'Ark UI is maintained by the Chakra UI team.',
-    },
-  ]}
-  {const selectedItemIds = $derived(
-    items.map((item) => item.value).filter((v) => value.includes(v)),
-  )}
-
-  <Accordion.Root
-    bind:value
-    {...args}
-  >
-    {#each items as item}
-      <Accordion.Item value={item.value}>
-        <Accordion.ItemTrigger>
-          <span>{item.title}</span>
-          <Accordion.ItemIndicator
-            >{selectedItemIds.includes(item.value)
-              ? 'Close'
-              : 'Open'}</Accordion.ItemIndicator
-          >
-        </Accordion.ItemTrigger>
-        <Accordion.ItemContent>
-          {item.content}
-        </Accordion.ItemContent>
-      </Accordion.Item>
-    {/each}
-  </Accordion.Root>
+{#snippet itemsList()}
+  {#each items as item (item.value)}
+    <Accordion.Item value={item.value}>
+      <Accordion.ItemTrigger>
+        <span>{item.title}</span>
+        <Accordion.ItemContext>
+          {#snippet render(itemState)}
+            <Accordion.ItemIndicator>
+              {itemState().expanded ? '−' : '+'}
+            </Accordion.ItemIndicator>
+          {/snippet}
+        </Accordion.ItemContext>
+      </Accordion.ItemTrigger>
+      <Accordion.ItemContent>{item.content}</Accordion.ItemContent>
+    </Accordion.Item>
+  {/each}
 {/snippet}
 
-<Story name="Default" />
+{#snippet template(args: Args)}
+  <Accordion.Root {...args}>{@render itemsList()}</Accordion.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ args, canvas, userEvent }) => {
+    // The indicator is hidden from assistive technologies, so the trigger
+    // name is the title alone.
+    const trigger = canvas.getByRole('button', { name: 'What is Ark UI?' })
+
+    await userEvent.click(trigger)
+
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    await expect(args.onValueChange).toHaveBeenCalledWith({ value: ['ark-ui'] })
+    // The indicator must be phrasing content inside the trigger <button>.
+    await expect(
+      trigger.querySelector('[data-part="item-indicator"]')?.tagName,
+    ).toBe('SPAN')
+  }}
+/>
+
+<Story
+  name="Default value"
+  args={{ defaultValue: ['getting-started'] }}
+/>
 
 <Story
   name="Collapsible"
@@ -104,21 +123,32 @@
 />
 
 <Story
-  name="Collapsible Horizontal"
-  args={{ collapsible: true, orientation: 'horizontal' }}
+  name="Disabled"
+  args={{ disabled: true }}
 />
 
 <Story
-  name="Multiple Collapsible"
-  args={{ multiple: true, collapsible: true }}
-/>
+  name="Controlled"
+  args={{ multiple: true }}
+  play={async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'How to get started?' }),
+    )
 
-<Story
-  name="Multiple Horizontal"
-  args={{ multiple: true, orientation: 'horizontal' }}
-/>
+    await expect(canvas.getByTestId('value')).toHaveTextContent(
+      'ark-ui, getting-started',
+    )
+  }}
+>
+  {#snippet template(args)}
+    {let value = $state(['ark-ui'])}
 
-<Story
-  name="Multiple Collapsible Horizontal"
-  args={{ multiple: true, collapsible: true, orientation: 'horizontal' }}
-/>
+    <Accordion.Root
+      {...args}
+      bind:value
+    >
+      {@render itemsList()}
+    </Accordion.Root>
+    <output data-testid="value">{value.join(', ')}</output>
+  {/snippet}
+</Story>
