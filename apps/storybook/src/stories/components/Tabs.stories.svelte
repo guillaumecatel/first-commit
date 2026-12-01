@@ -70,9 +70,11 @@
     await userEvent.click(password)
 
     await expect(password).toHaveAttribute('aria-selected', 'true')
-    await expect(canvas.getByRole('tabpanel')).toHaveTextContent(
-      'Change your password.',
-    )
+    // Panels are labelled by their tab; the previous one may still be
+    // exposed while its presence exits.
+    await expect(
+      canvas.getByRole('tabpanel', { name: 'Password' }),
+    ).toHaveTextContent('Change your password.')
     await expect(args.onValueChange).toHaveBeenCalledWith({ value: 'password' })
   }}
 />
