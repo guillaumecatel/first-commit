@@ -1,5 +1,7 @@
+export { default as Context } from './Context.svelte'
 export { default as Item } from './Item.svelte'
 export { default as ItemContent } from './ItemContent.svelte'
+export { default as ItemContext } from './ItemContext.svelte'
 export { default as ItemIndicator } from './ItemIndicator.svelte'
 export { default as ItemTrigger } from './ItemTrigger.svelte'
 export { default as Root } from './Root.svelte'

@@ -1,3 +1,4 @@
+export { default as Context } from './Context.svelte'
 export { default as Control } from './Control.svelte'
 export { default as HiddenInput } from './HiddenInput.svelte'
 export { default as Indicator } from './Indicator.svelte'

@@ -1,5 +1,6 @@
 export { default as AutoplayIndicator } from './AutoplayIndicator.svelte'
 export { default as AutoplayTrigger } from './AutoplayTrigger.svelte'
+export { default as Context } from './Context.svelte'
 export { default as Control } from './Control.svelte'
 export { default as Indicator } from './Indicator.svelte'
 export { default as IndicatorGroup } from './IndicatorGroup.svelte'

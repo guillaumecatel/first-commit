@@ -1,4 +1,5 @@
 export { default as Content } from './Content.svelte'
+export { default as Context } from './Context.svelte'
 export { default as Indicator } from './Indicator.svelte'
 export { default as Root } from './Root.svelte'
 export { default as Trigger } from './Trigger.svelte'
