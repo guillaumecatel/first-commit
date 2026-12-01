@@ -1,14 +1,22 @@
 import { tv } from 'tailwind-variants/lite'
 
+import { bareInput, input, inputAddon, label } from '../recipes'
+
 export const styles = tv({
   slots: {
-    root: '',
+    root: 'flex w-full flex-col gap-(--ds-field-gap)',
     control: '',
-    indicator: '',
-    input: '',
-    label: '',
-    visibilityTrigger: '',
+    indicator: 'inline-flex items-center',
+    input: bareInput,
+    label,
+    visibilityTrigger: `${inputAddon} px-xs text-label-sm`,
   },
-  variants: {},
-  defaultVariants: {},
+  variants: {
+    size: {
+      sm: { control: input({ size: 'sm' }) },
+      md: { control: input({ size: 'md' }) },
+      lg: { control: input({ size: 'lg' }) },
+    },
+  },
+  defaultVariants: { size: 'md' },
 })

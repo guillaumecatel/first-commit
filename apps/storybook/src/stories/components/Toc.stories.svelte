@@ -35,7 +35,7 @@
   })
 </script>
 {#snippet template(args: Args)}
-  <div style="display: flex; gap: 2rem;">
+  <div class="flex gap-2xl">
     <Toc.Root {...args}>
       <Toc.Nav>
         <Toc.Title>On this page</Toc.Title>

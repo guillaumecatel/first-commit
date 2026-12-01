@@ -95,6 +95,9 @@ svelte.config.js.timestamp-*
 # --- Storybook ---
 
 storybook-static/
+
+# Vitest browser attachments (screenshot diffs of failed visual tests)
+.vitest/
 *.storybook.log
 debug-storybook.log
 

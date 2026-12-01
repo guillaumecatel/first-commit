@@ -25,8 +25,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Storybook app documenting every component, with interaction tests and blocking accessibility checks
 - Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
 
+- Token-driven design system:
+  - `@first-commit/design-tokens`: primitive, semantic and component tokens; theme (light, dark, high contrast), brand, density and motion modifiers applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
+  - `@first-commit/components`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
+  - Storybook: theme, brand, density and motion toolbar, side-by-side themes, Foundations documentation pages, tests in every theme, visual regression project
+- CI job reporting the design token diff of every pull request
+- Changesets to version the packages
+
 ### Changed
 
 - The `test` task now builds workspace dependencies first, so tests run on a clean checkout
+- The Storybook app is renamed `@first-commit/storybook` (it clashed with the `storybook` dependency)
+- The `svelte-component` generator adds a `size` variant, reactive styles context and an accessibility checklist
 
 [Unreleased]: https://github.com/guillaumecatel/first-commit/commits/main

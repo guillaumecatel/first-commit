@@ -1,0 +1,20 @@
+/// <reference types="@vitest/browser-playwright" />
+/**
+ * Loaded by the `visual*` Vitest projects only: exposes the screenshot
+ * assertion to the `afterEach` hook of the Storybook preview, which must not
+ * import Vitest (it is also bundled in the Storybook UI).
+ */
+import { expect } from 'vitest'
+
+declare global {
+  var __matchScreenshot:
+    | ((element: HTMLElement, storyId: string) => Promise<void>)
+    | undefined
+}
+
+// One baseline per story and theme: the theme projects share the test files.
+const theme = (import.meta.env.STORYBOOK_THEME as string | undefined) ?? 'light'
+
+globalThis.__matchScreenshot = async (element, storyId) => {
+  await expect.element(element).toMatchScreenshot(`${storyId}--${theme}`)
+}

@@ -6,7 +6,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
-  import ComboboxExample from './examples/ComboboxExample.svelte'
+  import ComboboxExample from '../../helpers/ComboboxExample.svelte'
 
   type Args = ComponentProps<typeof Combobox.Root>
 

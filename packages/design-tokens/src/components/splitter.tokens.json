@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "splitter": {
+    "$description": "Splitter resize handle.",
+    "handle-size": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "handle-thickness": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}"
+    },
+    "handle": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "handle-active": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    }
+  }
+}

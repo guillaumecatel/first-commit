@@ -4,7 +4,9 @@ Svelte 5 component library of the First Commit design system.
 
 Components wrap [Ark UI](https://ark-ui.com/docs/overview/introduction) headless
 primitives: Ark UI owns behavior, state and accessibility, this package adds the
-design system styles and a consistent API.
+design system styles and a consistent API. Every style comes from
+[`@first-commit/design-tokens`](../design-tokens): changing a token restyles the
+components, in every theme.
 
 ## Package status
 
@@ -20,7 +22,13 @@ Add it to another workspace package with:
 }
 ```
 
-`svelte` (`^5.59.2`) is a peer dependency.
+`svelte` (`^5.59.2`) is a peer dependency. The application must load the
+design tokens' Tailwind theme and scan the components:
+
+```css
+@import "@first-commit/design-tokens/tailwind.css";
+@source "../node_modules/@first-commit/components";
+```
 
 ## Build
 
@@ -35,6 +43,7 @@ Other scripts:
 
 - `bun run dev` — rebuild on change.
 - `bun run typecheck` — run `svelte-check`.
+- `bun run test` — check the component styles (see [Styling rules](#styling-rules)).
 
 ## Usage
 
@@ -55,6 +64,9 @@ component anatomy:
 ```
 
 Available components:
+
+- **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
+  `heading`, `icon`, `spinner`, `separator`
 
 - **Disclosure** — `accordion`, `collapsible`, `tabs`, `steps`, `toc`
 - **Overlays** — `dialog`, `drawer`, `floating-panel`, `hover-card`, `menu`,
@@ -80,6 +92,73 @@ Every module also exports:
 Stories and live documentation live in the `storybook` app
 (`apps/storybook`).
 
+## Variants
+
+Roots take the variant props of their styles, shared with every part:
+
+| Prop      | Values                                                                                | Components                                                                                                                                                                                                                                                                                                                                                               |
+| --------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `size`    | `sm`, `md`, `lg`                                                                      | buttons, every field (`input`, `select`, `combobox`, `number-input`, `password-input`, `pin-input`, `tags-input`, `date-picker`, `editable`, `field`), `checkbox`, `radio-group`, `switch`, `slider`, `rating-group`, `segment-group`, `toggle`, `toggle-group`, `tabs`, `pagination`, `progress`, `dialog`, `card`, `spinner`, `avatar` (`xs`…`xl`), `icon` (`xs`…`xl`) |
+| `tone`    | `accent`, `neutral`, `danger` (+ `warning`, `success`, `info` for `badge` and `text`) | `button`, `badge`, `progress`, `spinner`, `text`                                                                                                                                                                                                                                                                                                                         |
+| `variant` | `solid`, `outline`, `subtle`, `ghost`                                                 | `button`, `badge`, `card`                                                                                                                                                                                                                                                                                                                                                |
+
+Sizes follow the density (`data-density`), tones follow the theme.
+
+```svelte
+<Select.Root
+  size="sm"
+  {collection}
+  >…</Select.Root
+>
+<Button.Root
+  variant="outline"
+  tone="danger"
+  >Delete</Button.Root
+>
+```
+
+## Styling rules
+
+- Styles only use design tokens: semantic utilities (`bg-surface-raised`,
+  `text-fg-muted`, `p-md`, `text-label-md`) and component tokens through CSS
+  variables (`h-(--ds-input-height-md)`, `rounded-(--ds-popover-radius)`).
+- Shared looks come from the recipes in `src/recipes` (also exported as
+  `@first-commit/components/recipes`): `button`, `trigger`, `iconTrigger`,
+  `input`, `textarea`, `popover`, `listContent`, `listItem`, `backdrop`,
+  `label`, `helperText`, `errorText`…
+- States use the Ark UI data attributes (`data-[state=checked]:`,
+  `data-highlighted:`, `data-disabled:`, `data-invalid:`).
+- Focus uses `focus-visible:focus-ring` (or `data-focus-visible:focus-ring`
+  when Ark UI forwards focus to a hidden input).
+- Small controls use `target-min` so their hit area reaches 24px.
+
+`bun run test` (`scripts/check-styles.ts`) enforces them: every class of
+`styles.ts` and the recipes must compile against the token theme (no typo, no
+removed token), arbitrary values cannot hard-code colors or lengths, CSS
+variables must be existing `--ds-*` tokens or Ark UI runtime variables, and
+numeric utilities (`opacity-50`, `z-10`) are rejected. It also resolves every
+recipe with every combination of variants and rejects two classes setting the
+same property in the same state (`border-transparent` + `border-accent-border`):
+`tailwind-variants/lite` does not merge classes, so the winner would depend on
+Tailwind's output order.
+
+## Accessibility checklist
+
+Every story runs its play function and axe in the light, dark and high-contrast
+themes. Before adding or changing a component, check:
+
+- **Keyboard** — every interaction works with the keyboard; a play function
+  covers the main path.
+- **Name** — every interactive part has an accessible name.
+- **Focus** — the focused part shows the focus ring.
+- **Contrast** — text uses `text-fg*`, `text-<tone>-fg` or
+  `text-<tone>-on-solid`; a new color pair is added to
+  `packages/design-tokens/contrast.config.ts`.
+- **States** — hover, checked, disabled and invalid use the state tokens;
+  disabled labels stay readable (`text-fg-muted`).
+- **Target size** — small controls use `target-min`.
+- **Motion** — animations use the duration tokens (0 for reduced motion).
+
 ## Adding a component
 
 Wrap a new Ark UI component with the `svelte-component` generator:
@@ -90,8 +169,9 @@ bun run gen  # then pick "svelte-component" and the Ark UI component
 
 It lists the Ark UI components not wrapped yet, reads their anatomy from the
 installed Ark UI sources, and writes the module (one wrapper per part,
-`styles.ts`, `context.ts`, `index.ts`) following the conventions below, with a
-Storybook story skeleton in `apps/storybook`. Then compose the anatomy in the
+`styles.ts` with a `size` variant, `context.ts`, `index.ts`) following the
+conventions below, with a Storybook story skeleton (size control, accessibility
+checklist, play function) in `apps/storybook`. Then compose the anatomy in the
 story, add variants and play functions, and review the generated parts: a part
 rendered outside of its root must be added to `STANDALONE_PARTS`, and a helper
 the module needs to `EXTRA_EXPORTS`, in `turbo/generators/svelte-component.ts`.
@@ -105,10 +185,11 @@ Every part follows the same contract, so new components should too:
 - **`ref`** — declared as `$bindable(null)` and forwarded with `bind:ref`.
 - **Bindable state** — roots forward every Ark UI `$bindable` prop (`open`,
   `checked`, `value`, `page`…) with `bind:`.
-- **Styles** — `styles.ts` declares one `tailwind-variants` slot per part. The
-  root (and the `RootProvider`) resolves the slots and shares them through the
-  styles context in `context.ts`; parts read them with `use<Component>Variants()`
-  and merge the user `class` with `cx()`.
+- **Styles** — `styles.ts` declares one `tailwind-variants` slot per part and
+  the variants. The root (and the `RootProvider`) takes the variant props,
+  resolves the slots with `$derived` and shares them through the styles context
+  in `context.ts` (a getter, so parts follow prop changes); parts read them with
+  `use<Component>Variants()` and merge the user `class` with `cx()`.
 - **Roots without element** — some Ark UI roots render no element (`Dialog`,
   `Popover`, `Menu`, `Tooltip`…): they still provide the styles context, but
   take neither `class` nor `ref`.

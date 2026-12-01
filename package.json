@@ -10,6 +10,7 @@
   "scripts": {
     "biome": "biome",
     "build": "turbo run build",
+    "changeset": "changeset",
     "clean": "turbo run clean && shx rm -rf {node_modules,.turbo}",
     "dev": "turbo run dev",
     "format": "biome format . && syncpack format --check",
@@ -21,10 +22,12 @@
     "preinstall": "npx only-allow bun",
     "syncpack": "syncpack",
     "test": "turbo run test",
-    "typecheck": "turbo run typecheck"
+    "typecheck": "turbo run typecheck",
+    "version-packages": "changeset version && bun install"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
+    "@changesets/cli": "^3.1.0",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@turbo/gen": "^2.11.13",

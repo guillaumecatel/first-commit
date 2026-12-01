@@ -6,7 +6,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
-  import TourExample from './examples/TourExample.svelte'
+  import TourExample from '../../helpers/TourExample.svelte'
 
   type Args = ComponentProps<typeof Tour.Root>
 

@@ -1,17 +1,24 @@
 <script lang="ts">
   import { DatePicker } from '@ark-ui/svelte/date-picker'
+  import type { VariantProps } from 'tailwind-variants/lite'
   import { cx } from 'tailwind-variants/utils'
 
   import { setDatePickerVariants } from './context'
   import { styles } from './styles'
 
-  interface Props extends DatePicker.RootProviderProps {}
+  interface Props
+    extends DatePicker.RootProviderProps,
+      VariantProps<typeof styles> {}
 
-  let { value, children, class: className, ...props }: Props = $props()
+  let { value, children, class: className, size, ...props }: Props = $props()
 
-  const slots = styles()
+  const slots = $derived(styles({ size }))
 
-  setDatePickerVariants({ slots })
+  setDatePickerVariants({
+    get slots() {
+      return slots
+    },
+  })
 </script>
 
 <DatePicker.RootProvider

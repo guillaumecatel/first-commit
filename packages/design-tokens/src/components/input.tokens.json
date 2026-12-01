@@ -1,0 +1,64 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "input": {
+    "$description": "Text-entry and select-like controls: input, textarea, select trigger, combobox, number, password, date, tags and pin inputs.",
+    "radius": {
+      "$type": "dimension",
+      "$value": "{control.radius}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{control.border-width}"
+    },
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.height.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.height.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.height.lg}"
+      }
+    },
+    "padding-x": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.padding-x.lg}"
+      }
+    },
+    "gap": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.gap.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.gap.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.gap.lg}"
+      }
+    },
+    "textarea-min-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "rem"
+      },
+      "$description": "Minimum height of a textarea (about three lines)."
+    }
+  }
+}

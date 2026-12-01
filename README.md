@@ -13,10 +13,20 @@ The goal: run one command to scaffold a new package or application, with everyth
 - **[Commitlint](https://commitlint.js.org)** to enforce Conventional Commits
 - **[Syncpack](https://jamiemason.github.io/syncpack/)** to keep dependency versions aligned across the workspace
 - **Shared TypeScript configs** as an internal package (`@first-commit/tsconfigs`)
+- **Design tokens** (`@first-commit/design-tokens`): [DTCG](https://www.designtokens.org/)
+  tokens built by [Terrazzo](https://terrazzo.app) into CSS variables, a strict
+  Tailwind v4 theme and a typed resolver — primitives, semantic and component
+  layers; light, dark and high-contrast themes, brands, densities and reduced
+  motion; WCAG 2.2 AA contrast checked at build time
 - **Svelte 5 component library** (`@first-commit/components`) wrapping the
-  [Ark UI](https://ark-ui.com) headless components, with `tailwind-variants` style slots
-- **[Storybook](https://storybook.js.org)** documenting every component, with
-  interaction and accessibility tests run by Vitest in Chromium
+  [Ark UI](https://ark-ui.com) headless components, styled only with design
+  tokens through `tailwind-variants` recipes and variants (`size`, `tone`,
+  `variant`)
+- **[Storybook](https://storybook.js.org)** documenting the tokens and every
+  component, with a theme switcher and interaction and accessibility tests run
+  by Vitest in Chromium in every theme
+- **[Changesets](https://github.com/changesets/changesets)** to version the
+  packages and write their changelogs
 - **Turborepo generators** to scaffold new workspaces and components from templates
 
 ## Project structure
@@ -24,7 +34,7 @@ The goal: run one command to scaffold a new package or application, with everyth
 ```
 .
 ├── apps/
-│   └── storybook/           # Component documentation and tests
+│   └── storybook/           # Token and component documentation, tests in every theme
 ├── packages/
 │   ├── components/          # Svelte 5 component library built on Ark UI
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
@@ -101,31 +111,35 @@ Extend them from any workspace:
 
 All scripts are run from the repository root.
 
-| Script               | Description                            |
-| -------------------- | -------------------------------------- |
-| `bun run build`      | Build all workspaces                   |
-| `bun run dev`        | Start development tasks                |
-| `bun run test`       | Run all tests                          |
-| `bun run typecheck`  | Type-check all workspaces              |
-| `bun run lint`       | Lint with Biome                        |
-| `bun run lint:fix`   | Lint and apply fixes                   |
-| `bun run format`     | Check formatting (Biome and Syncpack)  |
-| `bun run format:fix` | Apply formatting (Biome and Syncpack)  |
-| `bun run gen`        | Run a generator, then install          |
-| `bun run clean`      | Remove build caches and `node_modules` |
-| `bun run nuke`       | `clean` and remove the lockfile        |
+| Script                     | Description                                              |
+| -------------------------- | -------------------------------------------------------- |
+| `bun run build`            | Build all workspaces                                     |
+| `bun run dev`              | Start development tasks                                  |
+| `bun run test`             | Run all tests                                            |
+| `bun run typecheck`        | Type-check all workspaces                                |
+| `bun run lint`             | Lint with Biome                                          |
+| `bun run lint:fix`         | Lint and apply fixes                                     |
+| `bun run format`           | Check formatting (Biome and Syncpack)                    |
+| `bun run format:fix`       | Apply formatting (Biome and Syncpack)                    |
+| `bun run gen`              | Run a generator, then install                            |
+| `bun run clean`            | Remove build caches and `node_modules`                   |
+| `bun run changeset`        | Describe a change for the next release                   |
+| `bun run version-packages` | Apply the changesets: bump versions and write changelogs |
+| `bun run nuke`             | `clean` and remove the lockfile                          |
 
 ## Git workflow
 
 - **`pre-commit`**: runs Biome on staged files (with auto-fix) and Syncpack when a `package.json` changes
 - **`commit-msg`**: Commitlint enforces [Conventional Commits](https://www.conventionalcommits.org), e.g. `feat(tsconfigs): add bun-library preset`
+- **Changesets**: add one with `bun run changeset` for every change to a package. Removing or renaming a design token is a breaking change (major); the CI posts a token diff on every pull request
 
 ## Roadmap
 
 - [ ] Application generators (with deployment configuration)
 - [ ] Additional package templates
 - [ ] CI/CD workflows
-- [ ] Release automation and changelog generation
+- [ ] Release automation (changesets are in place, publishing is not)
+- [ ] Extract a UI kit into the design tokens
 
 ## License
 

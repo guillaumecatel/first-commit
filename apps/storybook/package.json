@@ -1,5 +1,5 @@
 {
-  "name": "storybook",
+  "name": "@first-commit/storybook",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -7,7 +7,8 @@
     "build": "storybook build",
     "clean": "shx rm -rf {node_modules,.turbo,storybook-static,coverage}",
     "dev": "storybook dev -p 6006",
-    "test": "vitest --coverage --project=storybook",
+    "test": "vitest run --coverage --project='storybook*'",
+    "test:visual": "vitest run --project='visual*'",
     "typecheck": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "dependencies": {

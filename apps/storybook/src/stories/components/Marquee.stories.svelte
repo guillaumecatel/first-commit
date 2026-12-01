@@ -2,6 +2,7 @@
   lang="ts"
   module
 >
+  import * as Button from '@first-commit/components/button'
   import * as Marquee from '@first-commit/components/marquee'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
@@ -100,12 +101,12 @@
   {#snippet template(args)}
     {let paused = $state(false)}
 
-    <button
+    <Button.Root
       type="button"
       onclick={() => (paused = !paused)}
     >
       {paused ? 'Play' : 'Pause'}
-    </button>
+    </Button.Root>
     <Marquee.Root
       {...args}
       bind:paused

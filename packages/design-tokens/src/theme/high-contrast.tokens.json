@@ -1,0 +1,536 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{palette.white}",
+        "$description": "Background of the page."
+      },
+      "subtle": {
+        "$value": "{palette.white}",
+        "$description": "Background of secondary page areas."
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{palette.white}",
+        "$description": "Background of cards and contained areas."
+      },
+      "raised": {
+        "$value": "{palette.white}",
+        "$description": "Background of floating elements: popovers, menus, toasts."
+      },
+      "sunken": {
+        "$value": "{palette.neutral.50}",
+        "$description": "Background of recessed areas: wells, tracks, code blocks."
+      },
+      "overlay": {
+        "$value": "{palette.white}",
+        "$description": "Background of modal surfaces: dialogs and drawers."
+      }
+    },
+    "fg": {
+      "default": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Primary text."
+      },
+      "muted": {
+        "$value": "{palette.neutral.800}",
+        "$description": "Secondary text: descriptions, helper text."
+      },
+      "subtle": {
+        "$value": "{palette.neutral.700}",
+        "$description": "Tertiary text: placeholders, metadata. Still meets 4.5:1."
+      },
+      "disabled": {
+        "$value": "{palette.neutral.500}",
+        "$description": "Text of disabled elements (exempt from contrast requirements)."
+      },
+      "inverse": {
+        "$value": "{palette.white}",
+        "$description": "Text on inverted surfaces."
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{palette.neutral.700}",
+        "$description": "Decorative borders and dividers."
+      },
+      "strong": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Borders that identify a component (3:1 against adjacent colors)."
+      }
+    },
+    "control": {
+      "bg": {
+        "$value": "{palette.white}",
+        "$description": "Background of form controls."
+      },
+      "bg-hover": {
+        "$value": "{palette.neutral.50}"
+      },
+      "bg-disabled": {
+        "$value": "{palette.neutral.100}"
+      },
+      "border": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Border of form controls (3:1 against the background)."
+      },
+      "border-hover": {
+        "$value": "{palette.neutral.800}"
+      },
+      "placeholder": {
+        "$value": "{palette.neutral.700}",
+        "$description": "Placeholder text (4.5:1 against the control background)."
+      },
+      "track": {
+        "$value": "{palette.neutral.500}",
+        "$description": "Unfilled track of sliders, progress bars and switches."
+      }
+    },
+    "accent": {
+      "$description": "Brand accent: primary actions, selection, links.",
+      "solid": {
+        "$value": "{palette.brand.800}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.brand.900}"
+      },
+      "solid-active": {
+        "$value": "{palette.brand.950}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.brand.50}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.brand.100}"
+      },
+      "fg": {
+        "$value": "{palette.brand.900}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.brand.800}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "neutral": {
+      "$description": "Neutral tone: secondary actions and default emphasis.",
+      "solid": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.neutral.900}"
+      },
+      "solid-active": {
+        "$value": "{palette.neutral.800}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.neutral.100}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.neutral.200}"
+      },
+      "fg": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "danger": {
+      "$description": "Destructive actions and error feedback.",
+      "solid": {
+        "$value": "{palette.red.800}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.red.900}"
+      },
+      "solid-active": {
+        "$value": "{palette.red.950}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.red.50}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.red.100}"
+      },
+      "fg": {
+        "$value": "{palette.red.900}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.red.800}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "warning": {
+      "$description": "Warning feedback.",
+      "solid": {
+        "$value": "{palette.amber.300}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.amber.400}"
+      },
+      "solid-active": {
+        "$value": "{palette.amber.500}"
+      },
+      "on-solid": {
+        "$value": "{palette.neutral.950}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.amber.50}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.amber.100}"
+      },
+      "fg": {
+        "$value": "{palette.amber.900}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.amber.800}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "success": {
+      "$description": "Success feedback.",
+      "solid": {
+        "$value": "{palette.green.800}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.green.900}"
+      },
+      "solid-active": {
+        "$value": "{palette.green.950}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.green.50}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.green.100}"
+      },
+      "fg": {
+        "$value": "{palette.green.900}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.green.800}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "info": {
+      "$description": "Informative feedback.",
+      "solid": {
+        "$value": "{palette.blue.800}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.blue.900}"
+      },
+      "solid-active": {
+        "$value": "{palette.blue.950}"
+      },
+      "on-solid": {
+        "$value": "{palette.white}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.blue.50}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.blue.100}"
+      },
+      "fg": {
+        "$value": "{palette.blue.900}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.blue.800}",
+        "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "focus-ring": {
+      "$value": "{palette.neutral.950}",
+      "$description": "Focus indicator (3:1 against the background)."
+    },
+    "backdrop": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [0.145, 0.012, 260],
+        "alpha": 0.5
+      },
+      "$description": "Backdrop behind modal surfaces."
+    }
+  },
+  "focus-ring": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "Width of the focus indicator."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation shadows.",
+    "xs": {
+      "$value": {
+        "color": {
+          "colorSpace": "oklch",
+          "components": [0.2, 0.02, 260],
+          "alpha": 0.1
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 1,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 2,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "sm": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.15
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 3,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "md": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.15
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "lg": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.15
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 10,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 15,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -3,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -4,
+            "unit": "px"
+          }
+        }
+      ]
+    },
+    "xl": {
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.15
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 20,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 25,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -5,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "oklch",
+            "components": [0.2, 0.02, 260],
+            "alpha": 0.1
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 10,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -6,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  }
+}

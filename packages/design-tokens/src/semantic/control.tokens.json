@@ -1,0 +1,32 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "control": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}",
+      "$description": "Corner radius shared by every form control and button."
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.sm}",
+      "$description": "Border width shared by every outlined control."
+    }
+  },
+  "surface": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}",
+      "$description": "Corner radius of cards, popovers, menus and dialogs."
+    }
+  },
+  "focus-ring": {
+    "offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Gap between the element and its focus indicator."
+    }
+  }
+}

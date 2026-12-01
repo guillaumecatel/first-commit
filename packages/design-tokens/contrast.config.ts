@@ -1,0 +1,84 @@
+/**
+ * Color pairs that must meet WCAG 2.2 level AA in every theme and brand.
+ *
+ * - Text: 4.5:1 (1.4.3 Contrast Minimum).
+ * - Large text and non-text UI (borders of controls, focus indicators, state
+ *   indicators): 3:1 (1.4.3 and 1.4.11 Non-text Contrast). Flagged `largeText`,
+ *   which is the 3:1 threshold of Terrazzo's `a11y/min-contrast` rule.
+ *
+ * Disabled colors are exempt and intentionally absent.
+ */
+export interface ContrastPair {
+  foreground: string
+  background: string
+  largeText?: boolean
+}
+
+const TONES = ['accent', 'neutral', 'danger', 'warning', 'success', 'info']
+const SURFACES = [
+  'color.bg.canvas',
+  'color.bg.subtle',
+  'color.surface.default',
+  'color.surface.raised',
+  'color.surface.overlay',
+]
+
+const text = (foreground: string, backgrounds: string[]): ContrastPair[] =>
+  backgrounds.map((background) => ({ foreground, background }))
+
+const ui = (foreground: string, backgrounds: string[]): ContrastPair[] =>
+  backgrounds.map((background) => ({ foreground, background, largeText: true }))
+
+export const contrastPairs: ContrastPair[] = [
+  // Text on every surface.
+  ...text('color.fg.default', [...SURFACES, 'color.surface.sunken']),
+  ...text('color.fg.muted', [...SURFACES, 'color.surface.sunken']),
+  ...text('color.fg.subtle', SURFACES),
+  ...text('color.fg.inverse', ['color.neutral.solid']),
+
+  // Controls.
+  ...text('color.fg.default', ['color.control.bg', 'color.control.bg-hover']),
+  ...text('color.control.placeholder', ['color.control.bg']),
+  ...ui('color.control.border', [
+    'color.control.bg',
+    'color.bg.canvas',
+    'color.surface.default',
+  ]),
+  ...ui('color.border.strong', [
+    'color.bg.canvas',
+    'color.surface.default',
+    'color.surface.raised',
+  ]),
+
+  // Highlighted options and pressed toggles.
+  ...text('color.fg.default', [
+    'color.neutral.subtle',
+    'color.neutral.subtle-hover',
+  ]),
+  ...text('color.fg.muted', ['color.neutral.subtle']),
+
+  // Focus indicator, drawn outside the element.
+  ...ui('color.focus-ring', SURFACES),
+
+  // Tones.
+  ...TONES.flatMap((tone) => [
+    ...text(`color.${tone}.on-solid`, [
+      `color.${tone}.solid`,
+      `color.${tone}.solid-hover`,
+      `color.${tone}.solid-active`,
+    ]),
+    ...text(`color.${tone}.fg`, [
+      `color.${tone}.subtle`,
+      `color.${tone}.subtle-hover`,
+      'color.bg.canvas',
+      'color.surface.default',
+      'color.surface.raised',
+    ]),
+  ]),
+  // Solid elements identified by their background alone (checked checkbox,
+  // slider range, selected tab indicator…). Warning solids are light by
+  // design and always carry an icon or text.
+  ...TONES.filter((tone) => tone !== 'warning').flatMap((tone) =>
+    ui(`color.${tone}.solid`, ['color.bg.canvas', 'color.surface.default']),
+  ),
+]

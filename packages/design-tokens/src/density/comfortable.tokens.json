@@ -1,0 +1,112 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "control": {
+    "$type": "dimension",
+    "height": {
+      "$description": "Height of buttons, inputs, selects and other single-line controls.",
+      "sm": {
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      }
+    },
+    "padding-x": {
+      "$description": "Inline padding of single-line controls.",
+      "sm": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      }
+    },
+    "gap": {
+      "$description": "Gap between the content of a control (icon, text, indicator).",
+      "sm": {
+        "$value": {
+          "value": 0.375,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 0.5,
+          "unit": "rem"
+        }
+      }
+    },
+    "indicator": {
+      "$description": "Size of checkbox, radio and switch thumb indicators.",
+      "sm": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "md": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        }
+      },
+      "lg": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      }
+    }
+  },
+  "inset": {
+    "$type": "dimension",
+    "$description": "Padding of surfaces: cards, dialogs, popovers, menus.",
+    "sm": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    }
+  }
+}

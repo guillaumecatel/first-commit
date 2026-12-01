@@ -1,0 +1,165 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "typography": {
+    "$type": "typography",
+    "$description": "Text styles. Components use these roles, never raw font sizes.",
+    "display": {
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": "{font-size.5xl}",
+        "fontWeight": "{font-weight.bold}",
+        "lineHeight": "{line-height.tight}",
+        "letterSpacing": "{letter-spacing.tight}"
+      },
+      "$description": "Hero and marketing headlines."
+    },
+    "heading": {
+      "2xl": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{font-size.4xl}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.tight}"
+        }
+      },
+      "xl": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{font-size.3xl}",
+          "fontWeight": "{font-weight.bold}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.tight}"
+        }
+      },
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{font-size.2xl}",
+          "fontWeight": "{font-weight.semibold}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.tight}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{font-size.xl}",
+          "fontWeight": "{font-weight.semibold}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{font-size.lg}",
+          "fontWeight": "{font-weight.semibold}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      },
+      "xs": {
+        "$value": {
+          "fontFamily": "{font-family.display}",
+          "fontSize": "{font-size.md}",
+          "fontWeight": "{font-weight.semibold}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.lg}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.relaxed}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Long-form reading text."
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.md}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Default text of the interface."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.sm}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Dense interfaces, descriptions and helper text."
+      }
+    },
+    "label": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.md}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.sm}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Labels of controls and buttons."
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.xs}",
+          "fontWeight": "{font-weight.medium}",
+          "lineHeight": "{line-height.snug}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": "{font-size.xs}",
+        "fontWeight": "{font-weight.regular}",
+        "lineHeight": "{line-height.normal}",
+        "letterSpacing": "{letter-spacing.normal}"
+      },
+      "$description": "Captions, counters and metadata."
+    },
+    "code": {
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.mono}",
+          "fontSize": "{font-size.sm}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.mono}",
+          "fontSize": "{font-size.xs}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.normal}",
+          "letterSpacing": "{letter-spacing.normal}"
+        }
+      }
+    }
+  }
+}

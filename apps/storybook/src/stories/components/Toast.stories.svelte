@@ -2,9 +2,10 @@
   lang="ts"
   module
 >
+  import * as Button from '@first-commit/components/button'
   import * as Toast from '@first-commit/components/toast'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect } from 'storybook/test'
+  import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Toast.Root>
@@ -31,7 +32,7 @@
   })
 </script>
 {#snippet template(_args: Args)}
-  <button
+  <Button.Root
     type="button"
     onclick={() =>
       toaster.create({
@@ -41,7 +42,7 @@
       })}
   >
     Show toast
-  </button>
+  </Button.Root>
   <Toast.Toaster {toaster}>
     {#snippet children(toast)}
       <Toast.Root>
@@ -58,13 +59,13 @@
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }))
 
-    await expect(await canvas.findByText('Changes saved')).toBeVisible()
+    await waitFor(() => expect(canvas.getByText('Changes saved')).toBeVisible())
   }}
 />
 
 <Story name="With action">
   {#snippet template()}
-    <button
+    <Button.Root
       type="button"
       onclick={() =>
         toaster.create({
@@ -74,7 +75,7 @@
         })}
     >
       Delete file
-    </button>
+    </Button.Root>
     <Toast.Toaster {toaster}>
       {#snippet children(toast)}
         <Toast.Root>

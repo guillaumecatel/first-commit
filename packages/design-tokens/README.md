@@ -1,14 +1,16 @@
 # @first-commit/design-tokens
 
-A modular design token pipeline for validating, transforming, and distributing DTCG-compliant tokens across platforms and design systems.
+Design tokens of the First Commit design system: the single source of truth for
+every color, size, typography style, radius, shadow and duration of the
+components.
 
-The source of truth lives in `src/` as DTCG JSON. [Terrazzo](https://terrazzo.app/docs/) validates the token files and generates CSS and JavaScript artifacts in `dist/`.
+Tokens are written as [DTCG](https://www.designtokens.org/) JSON in `src/` and
+built by [Terrazzo](https://terrazzo.app/docs/) into CSS variables, a Tailwind v4
+theme and a typed JavaScript resolver.
 
 ## Package status
 
 This package is currently private and intended for use inside the First Commit monorepo.
-
-Add it to another workspace package with:
 
 ```json
 {
@@ -18,96 +20,144 @@ Add it to another workspace package with:
 }
 ```
 
-## Build
-
-```sh
-bun run build
-```
-
-This generates:
-
-- `dist/tokens.css` — CSS custom properties with light and dark theme permutations.
-- `dist/tokens.tailwind.css` — the Tailwind v4 compatible CSS output.
-- `dist/tokens.js` — the JavaScript token resolver.
-- `dist/tokens.d.ts` — generated TypeScript declarations.
-
 ## Usage
 
-### CSS
+### Tailwind (recommended)
 
-Import the generated stylesheet from your application:
+```css
+@import "@first-commit/design-tokens/tailwind.css";
+```
+
+It imports Tailwind, the token variables, and a theme made of the tokens only:
+Tailwind's default palette, spacing scale, radii and shadows are removed, so
+`bg-red-500` or `p-4` do not compile.
+
+| Utility                             | Tokens                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| `bg-*`, `text-*`, `border-*`…       | `color.*` — `bg-surface`, `text-fg-muted`, `bg-accent-solid`, `border-control-border` |
+| `p-*`, `gap-*`, `m-*`               | `space.*` — `p-md`, `gap-sm` · `inset.*` — `p-inset-md`                               |
+| `size-*`, `w-*`, `h-*`              | `size.*` — `size-icon-md`, `min-h-target-min`                                         |
+| `max-w-layout-*`                    | `layout-width.*`                                                                      |
+| `rounded-*`                         | `radius.*` (from the brand)                                                           |
+| `shadow-*`                          | `shadow.*` (from the theme)                                                           |
+| `text-*` (styles)                   | `typography.*` — `text-body-md`, `text-heading-lg`, `text-label-sm`                   |
+| `font-*`                            | `font-family.*`, `font-weight.*`                                                      |
+| `leading-*`, `tracking-*`, `ease-*` | `line-height.*`, `letter-spacing.*`, `easing.*`                                       |
+| `sm:`, `md:`…                       | `breakpoint.*`                                                                        |
+
+Every other token is available as a CSS variable, through Tailwind's
+`(--var)` syntax: `h-(--ds-button-height-md)`, `z-(--ds-z-modal)`,
+`duration-(--ds-duration-fast)`.
+
+The template also defines:
+
+- `focus-ring` / `focus-ring-inset` — the focus indicator (an outline, kept in
+  forced colors mode);
+- `target-min` — extends the hit area to 24px (WCAG 2.2, 2.5.8);
+- `transition-control`, `transition-layout` and `animate-*` utilities driven by
+  the duration and easing tokens;
+- the `dark`, `high-contrast` and `compact` variants.
+
+### CSS only
 
 ```css
 @import "@first-commit/design-tokens/css";
 ```
 
-The stylesheet follows the operating system color-scheme preference:
-
-- Light tokens are applied by default.
-- Dark tokens are applied inside `prefers-color-scheme: dark`.
-
-### Tailwind
-
-Import the generated Tailwind v4 compatible stylesheet from your application:
-
-```css
-@import "@first-commit/design-tokens/tailwind";
-```
-
 ### JavaScript
-
-Select a theme permutation with the generated resolver:
 
 ```ts
 import { resolver } from '@first-commit/design-tokens'
+import { defaults, modifiers } from '@first-commit/design-tokens/modifiers'
 
-const tokens = resolver.apply({ theme: 'light' })
+const tokens = resolver.apply({ theme: 'dark', brand: 'alt' })
+tokens['color.accent.solid'].$value // { colorSpace: 'oklch', components: [...] }
+
+modifiers // [{ name: 'theme', attribute: 'data-theme', contexts: ['light', 'dark', 'high-contrast'], default: 'light' }, …]
 ```
 
-The resolver provides typed access to the resolved token set.
+## Theming
 
-It is intended for programmatic token consumption. For browser styling, prefer the generated CSS output.
+Four orthogonal modifiers, each applied with a data attribute:
 
-## Validation
+| Modifier  | Contexts                         | Attribute      | System fallback                            |
+| --------- | -------------------------------- | -------------- | ------------------------------------------ |
+| `theme`   | `light`, `dark`, `high-contrast` | `data-theme`   | `prefers-color-scheme`, `prefers-contrast` |
+| `brand`   | `default`, `alt`                 | `data-brand`   | —                                          |
+| `density` | `comfortable`, `compact`         | `data-density` | —                                          |
+| `motion`  | `no-preference`, `reduced`       | `data-motion`  | `prefers-reduced-motion`                   |
 
-```sh
-bun run check
+```html
+<html data-theme="dark" data-brand="alt" data-density="compact">
 ```
 
-This validates the resolver configuration and runs Terrazzo's token lint rules.
-
-## Scripts
-
-| Script          | Description                                        |
-| --------------- | -------------------------------------------------- |
-| `bun run build` | Generates CSS and JavaScript artifacts in `dist/`. |
-| `bun run dev`   | Watches token sources and rebuilds artifacts.      |
-| `bun run check` | Validates the resolver and lints token sources.    |
-| `bun run test`  | Runs the package validation checks.                |
-| `bun run clean` | Removes generated build artifacts.                 |
+Any element with `data-theme` is a theme root: themes can be nested. Put
+`data-brand`, `data-density` and `data-motion` on a theme root or one of its
+ancestors.
 
 ## Source structure
 
 ```text
 src/
-├── foundation/
-│   ├── colors.tokens.json
-│   └── layout.tokens.json
-├── theme/
-│   ├── dark.tokens.json
-│   └── light.tokens.json
-└── tokens.resolver.json
+├── foundation/          # Primitives: palette, spacing, sizes, type scale, easing, z-index
+├── semantic/            # Theme-independent semantic tokens: typography styles, control and surface base
+├── components/          # Component tokens, one file per family (aliases of semantic tokens)
+├── brand/               # brand modifier: brand ramp, radius scale, font families
+├── density/             # density modifier: control sizes, surface insets
+├── motion/              # motion modifier: durations
+├── theme/               # theme modifier: semantic colors, shadows, focus ring width
+├── tailwind.template.css
+└── tokens.resolver.json # Composes the sets and modifiers
 ```
 
-- `foundation/` contains shared primitive tokens.
-- `theme/` contains theme-specific semantic tokens.
-- `tokens.resolver.json` composes the token sets and theme modifiers.
+The three layers:
 
-## Theming
+1. **Primitives** (`foundation/`) — raw scales, never used by components.
+2. **Semantic** — roles: `color.fg.muted`, `color.danger.solid`,
+   `control.height.md`, `typography.label.md`. Every tone (`accent`, `neutral`,
+   `danger`, `warning`, `success`, `info`) has the same color roles.
+3. **Component** (`components/`) — `button.height.md → {control.height.md}`.
+   Override one to restyle a component family only.
 
-The CSS output currently supports automatic color-scheme detection through the `prefers-color-scheme` media feature.
+## Rules
 
-Theme selection is controlled by the user's operating system preferences.
+`bun run build` (and `bun run check`) validates, on top of Terrazzo's lint:
+
+- every `*.tokens.json` is referenced by the resolver;
+- a token belongs to a single set or modifier (orthogonality), and every context
+  of a modifier defines the same tokens;
+- component tokens alias semantic tokens — never primitives. Colors and shadows
+  must alias; a component-specific dimension may be a literal with a
+  `$description`;
+- every pair of `contrast.config.ts` meets **WCAG 2.2 AA** (4.5:1 for text, 3:1
+  for UI and large text) in every theme and brand.
+
+## Scripts
+
+| Script                                                  | Description                                                                             |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `bun run build`                                         | Builds `dist/` and validates the tokens.                                                |
+| `bun run dev`                                           | Rebuilds on change.                                                                     |
+| `bun run check`                                         | Terrazzo check and lint, then `scripts/check-tokens.ts`.                                |
+| `bun run diff <base dist> <head dist> [components src]` | Markdown report of added, changed and removed tokens (run on every pull request by CI). |
+| `bun run typecheck`                                     | Type-checks the config, plugins and scripts.                                            |
+| `bun run clean`                                         | Removes generated artifacts.                                                            |
+
+Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
+`tokens.d.ts` (resolver of every theme × brand × density), `modifiers.js` /
+`modifiers.d.ts`.
+
+## How it is built
+
+- `terrazzo.config.ts` — CSS permutations (one block per modifier context) and
+  plugins.
+- `lib/resolver.ts` — reads the resolver to know which tokens each set and
+  modifier owns.
+- `plugins/tailwind-theme.ts` — maps the Tailwind theme to the `--ds-*`
+  variables in `@theme inline`, so utilities follow nested theme roots
+  (`@terrazzo/plugin-tailwind` writes resolved values instead).
+- `plugins/modifiers.ts` — emits `modifiers.js`.
+- `scripts/check-tokens.ts`, `scripts/diff-tokens.ts` — validation and diff.
 
 ## License
 

@@ -2,6 +2,7 @@
   lang="ts"
   module
 >
+  import * as Button from '@first-commit/components/button'
   import * as ImageCropper from '@first-commit/components/image-cropper'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
@@ -93,12 +94,12 @@
   {#snippet template(args)}
     {let zoom = $state(1)}
 
-    <button
+    <Button.Root
       type="button"
       onclick={() => (zoom += 0.5)}
     >
       Zoom in
-    </button>
+    </Button.Root>
     <ImageCropper.Root
       {...args}
       bind:zoom

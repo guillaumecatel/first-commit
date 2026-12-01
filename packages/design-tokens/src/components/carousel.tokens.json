@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "carousel": {
+    "$description": "Carousel indicators and controls.",
+    "indicator-size": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "indicator-active-width": {
+      "$type": "dimension",
+      "$value": "{space.xl}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{color.control.border}"
+    },
+    "indicator-active": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    }
+  }
+}

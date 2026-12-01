@@ -2,6 +2,7 @@
   lang="ts"
   module
 >
+  import * as Button from '@first-commit/components/button'
   import * as Swap from '@first-commit/components/swap'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'
@@ -32,7 +33,7 @@
 {#snippet template(args: Args)}
   {let muted = $state(false)}
 
-  <button
+  <Button.Root
     type="button"
     aria-pressed={muted}
     onclick={() => (muted = !muted)}
@@ -44,7 +45,7 @@
       <Swap.Indicator type="on">Unmute</Swap.Indicator>
       <Swap.Indicator type="off">Mute</Swap.Indicator>
     </Swap.Root>
-  </button>
+  </Button.Root>
 {/snippet}
 
 <Story

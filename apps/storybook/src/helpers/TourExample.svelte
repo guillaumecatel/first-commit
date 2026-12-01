@@ -1,4 +1,6 @@
 <script lang="ts">
+  import * as Button from '@first-commit/components/button'
+  import * as Input from '@first-commit/components/input'
   import * as Portal from '@first-commit/components/portal'
   import * as Tour from '@first-commit/components/tour'
 
@@ -28,17 +30,18 @@
   })
 </script>
 
-<button
+<Button.Root
   type="button"
   onclick={() => tour().start()}
 >
   Start tour
-</button>
-<input
+</Button.Root>
+<Input.Root
   id="tour-search"
   type="search"
   aria-label="Search"
->
+  class="mt-sm max-w-layout-xs"
+/>
 
 <Tour.Root {tour}>
   <Portal.Root>

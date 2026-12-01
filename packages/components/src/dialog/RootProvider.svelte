@@ -1,16 +1,23 @@
 <script lang="ts">
   import { Dialog } from '@ark-ui/svelte/dialog'
+  import type { VariantProps } from 'tailwind-variants/lite'
 
   import { setDialogVariants } from './context'
   import { styles } from './styles'
 
-  interface Props extends Dialog.RootProviderProps {}
+  interface Props
+    extends Dialog.RootProviderProps,
+      VariantProps<typeof styles> {}
 
-  let { children, ...props }: Props = $props()
+  let { children, size, ...props }: Props = $props()
 
-  const slots = styles()
+  const slots = $derived(styles({ size }))
 
-  setDialogVariants({ slots })
+  setDialogVariants({
+    get slots() {
+      return slots
+    },
+  })
 </script>
 
 <Dialog.RootProvider {...props}> {@render children?.()} </Dialog.RootProvider>
