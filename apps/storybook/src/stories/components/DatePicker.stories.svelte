@@ -37,7 +37,7 @@
     <DatePicker.Control>
       <DatePicker.Input />
       <DatePicker.Trigger> Trigger </DatePicker.Trigger>
-      <!-- <DatePicker.ClearTrigger>Clear</DatePicker.ClearTrigger> -->
+      <DatePicker.ClearTrigger>Clear</DatePicker.ClearTrigger>
     </DatePicker.Control>
     <Portal.Root>
       <DatePicker.Positioner>
@@ -50,9 +50,7 @@
                   <DatePicker.ViewTrigger>
                     <DatePicker.RangeText />
                   </DatePicker.ViewTrigger>
-                  <!-- <DatePicker.NextTrigger>
-                    Next
-                  </DatePicker.NextTrigger> -->
+                  <DatePicker.NextTrigger> Next </DatePicker.NextTrigger>
                 </DatePicker.ViewControl>
                 <DatePicker.Table>
                   <DatePicker.TableHead>
@@ -89,9 +87,7 @@
                   <DatePicker.ViewTrigger>
                     <DatePicker.RangeText />
                   </DatePicker.ViewTrigger>
-                  <!-- <DatePicker.NextTrigger>
-                    Next
-                  </DatePicker.NextTrigger> -->
+                  <DatePicker.NextTrigger> Next </DatePicker.NextTrigger>
                 </DatePicker.ViewControl>
                 <DatePicker.Table>
                   <DatePicker.TableBody>
@@ -122,9 +118,7 @@
                   <DatePicker.ViewTrigger>
                     <DatePicker.RangeText />
                   </DatePicker.ViewTrigger>
-                  <!-- <DatePicker.NextTrigger>
-                    Next
-                  </DatePicker.NextTrigger> -->
+                  <DatePicker.NextTrigger> Next </DatePicker.NextTrigger>
                 </DatePicker.ViewControl>
                 <DatePicker.Table>
                   <DatePicker.TableBody>
