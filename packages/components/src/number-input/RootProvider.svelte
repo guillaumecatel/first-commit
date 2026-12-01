@@ -1,0 +1,28 @@
+<script lang="ts">
+  import { NumberInput } from '@ark-ui/svelte/number-input'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { setNumberInputVariants } from './context'
+  import { styles } from './styles'
+
+  interface Props extends NumberInput.RootProviderProps {}
+
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
+
+  const slots = styles()
+
+  setNumberInputVariants({ slots })
+</script>
+
+<NumberInput.RootProvider
+  bind:ref
+  class={cx(slots.root(), className)}
+  {...props}
+>
+  {@render children?.()}
+</NumberInput.RootProvider>

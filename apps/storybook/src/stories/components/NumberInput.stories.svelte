@@ -1,0 +1,116 @@
+<script
+  lang="ts"
+  module
+>
+  import * as NumberInput from '@first-commit/components/number-input'
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect, fn } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  type Args = ComponentProps<typeof NumberInput.Root>
+
+  const { Story } = defineMeta({
+    title: 'Components/NumberInput',
+    component: NumberInput.Root,
+    parameters: {
+      docs: {
+        description: {
+          component:
+            'Accessible number input with increment and decrement controls. Full documentation can be found at https://ark-ui.com/docs/components/number-input',
+        },
+      },
+    },
+    args: {
+      onValueChange: fn(),
+    },
+    argTypes: {
+      disabled: {
+        control: { type: 'boolean' },
+      },
+    },
+    render: template,
+    tags: ['autodocs'],
+  })
+</script>
+{#snippet template(args: Args)}
+  <NumberInput.Root {...args}>
+    <NumberInput.Label>Quantity</NumberInput.Label>
+    <NumberInput.Control>
+      <NumberInput.DecrementTrigger>-</NumberInput.DecrementTrigger>
+      <NumberInput.Input />
+      <NumberInput.IncrementTrigger>+</NumberInput.IncrementTrigger>
+    </NumberInput.Control>
+  </NumberInput.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  args={{ defaultValue: '1' }}
+  play={async ({ args, canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'increment value' }),
+    )
+
+    await expect(
+      canvas.getByRole('spinbutton', { name: 'Quantity' }),
+    ).toHaveValue('2')
+    await expect(args.onValueChange).toHaveBeenCalledWith(
+      expect.objectContaining({ value: '2' }),
+    )
+  }}
+/>
+
+<Story
+  name="Min and max"
+  args={{ defaultValue: '5', min: 0, max: 10 }}
+/>
+
+<Story
+  name="Step"
+  args={{
+    defaultValue: '0',
+    step: 0.5,
+    formatOptions: { minimumFractionDigits: 1 },
+  }}
+/>
+
+<Story
+  name="Currency"
+  args={{
+    defaultValue: '1000',
+    formatOptions: { style: 'currency', currency: 'EUR' },
+  }}
+/>
+
+<Story
+  name="Disabled"
+  args={{ defaultValue: '1', disabled: true }}
+/>
+
+<Story
+  name="Controlled"
+  play={async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'decrease value' }),
+    )
+
+    await expect(canvas.getByTestId('value')).toHaveTextContent('9')
+  }}
+>
+  {#snippet template(args)}
+    {let value = $state('10')}
+
+    <NumberInput.Root
+      {...args}
+      bind:value
+    >
+      <NumberInput.Label>Quantity</NumberInput.Label>
+      <NumberInput.Control>
+        <NumberInput.DecrementTrigger>-</NumberInput.DecrementTrigger>
+        <NumberInput.Input />
+        <NumberInput.IncrementTrigger>+</NumberInput.IncrementTrigger>
+      </NumberInput.Control>
+    </NumberInput.Root>
+    <output data-testid="value">{value}</output>
+  {/snippet}
+</Story>
