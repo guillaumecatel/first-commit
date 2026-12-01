@@ -1,5 +1,7 @@
 export { default as Context } from './Context.svelte'
 export { default as Control } from './Control.svelte'
+export { default as Group } from './Group.svelte'
+export { default as GroupProvider } from './GroupProvider.svelte'
 export { default as HiddenInput } from './HiddenInput.svelte'
 export { default as Indicator } from './Indicator.svelte'
 export { default as Label } from './Label.svelte'
