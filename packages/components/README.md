@@ -54,11 +54,28 @@ component anatomy:
 </Collapsible.Root>
 ```
 
-Available components: `accordion`, `avatar`, `carousel`, `checkbox`,
-`collapsible`, `date-picker` and the `portal` utility.
+Available components:
 
-Every module also exports the props type of each part (`RootProps`,
-`TriggerProps`…).
+- **Disclosure** — `accordion`, `collapsible`, `tabs`, `steps`, `toc`
+- **Overlays** — `dialog`, `drawer`, `floating-panel`, `hover-card`, `menu`,
+  `navigation-menu`, `popover`, `toast`, `tooltip`, `tour`
+- **Forms** — `checkbox`, `combobox`, `date-picker`, `editable`, `field`,
+  `fieldset`, `file-upload`, `listbox`, `number-input`, `password-input`,
+  `pin-input`, `radio-group`, `rating-group`, `segment-group`, `select`,
+  `slider`, `switch`, `tags-input`, `toggle`, `toggle-group`
+- **Display** — `avatar`, `carousel`, `image-cropper`, `marquee`,
+  `pagination`, `progress`, `qr-code`, `splitter`, `swap`, `timer`,
+  `tree-view`
+- **Utilities** — `portal`
+
+Every module also exports:
+
+- the props type of each part (`RootProps`, `TriggerProps`…);
+- the Ark UI hook expected by its `RootProvider` (`useDialog`, `useSelect`…);
+- the Ark UI helpers it cannot be used without: `createListCollection`
+  (`select`, `combobox`, `listbox`), `useListCollection` (`combobox`),
+  `createTreeCollection` (`tree-view`), `createToaster` (`toast`),
+  `parseDate` (`date-picker`).
 
 Stories and live documentation live in the `storybook` app
 (`apps/storybook`).
@@ -76,6 +93,17 @@ Every part follows the same contract, so new components should too:
   root (and the `RootProvider`) resolves the slots and shares them through the
   styles context in `context.ts`; parts read them with `use<Component>Variants()`
   and merge the user `class` with `cx()`.
+- **Roots without element** — some Ark UI roots render no element (`Dialog`,
+  `Popover`, `Menu`, `Tooltip`…): they still provide the styles context, but
+  take neither `class` nor `ref`.
+- **Parts outside the root** — parts rendered outside of their root
+  (`Checkbox.Group`, `Drawer.Indent`, `Toast.Toaster`…) cannot read the styles
+  context: they resolve their own slots with `styles()`.
+- **Children** — parts that render a void element or their own content
+  (`HiddenInput`, `MonthSelect`…) take no children. Parts whose children take
+  parameters, or that render default content without children (`ValueText`,
+  `Tour.Title`, `FileUpload.ItemName`…), only forward `children` when the
+  caller provides them.
 - **Render-only parts** — `Context`, `ItemContext` and `Portal` render no
   element: they forward their props as is, without `class` nor `ref`.
 - **Anatomy** — each module exposes the full Ark UI anatomy of the component,
