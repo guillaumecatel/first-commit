@@ -43,11 +43,11 @@
 
 {#snippet viewControl()}
   <DatePicker.ViewControl>
-    <DatePicker.PrevTrigger>Prev</DatePicker.PrevTrigger>
+    <DatePicker.PrevTrigger>&#8592;</DatePicker.PrevTrigger>
     <DatePicker.ViewTrigger>
       <DatePicker.RangeText />
     </DatePicker.ViewTrigger>
-    <DatePicker.NextTrigger>Next</DatePicker.NextTrigger>
+    <DatePicker.NextTrigger>&#8594;</DatePicker.NextTrigger>
   </DatePicker.ViewControl>
 {/snippet}
 
@@ -149,7 +149,7 @@
         <DatePicker.Input />
       {/if}
       <DatePicker.Trigger>📅</DatePicker.Trigger>
-      <DatePicker.ClearTrigger>Clear</DatePicker.ClearTrigger>
+      <DatePicker.ClearTrigger>&#10005;</DatePicker.ClearTrigger>
     </DatePicker.Control>
     {@render calendar()}
   </DatePicker.Root>

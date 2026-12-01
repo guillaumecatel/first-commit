@@ -111,9 +111,9 @@
       <Carousel.Control>
         <Carousel.AutoplayTrigger>
           <Carousel.AutoplayIndicator>
-            Pause
+            &#9208;
             {#snippet fallback()}
-              Play
+              &#9654;
             {/snippet}
           </Carousel.AutoplayIndicator>
         </Carousel.AutoplayTrigger>
