@@ -80,6 +80,22 @@ Every module also exports:
 Stories and live documentation live in the `storybook` app
 (`apps/storybook`).
 
+## Adding a component
+
+Wrap a new Ark UI component with the `svelte-component` generator:
+
+```sh
+bun run gen  # then pick "svelte-component" and the Ark UI component
+```
+
+It lists the Ark UI components not wrapped yet, reads their anatomy from the
+installed Ark UI sources, and writes the module (one wrapper per part,
+`styles.ts`, `context.ts`, `index.ts`) following the conventions below, with a
+Storybook story skeleton in `apps/storybook`. Then compose the anatomy in the
+story, add variants and play functions, and review the generated parts: a part
+rendered outside of its root must be added to `STANDALONE_PARTS`, and a helper
+the module needs to `EXTRA_EXPORTS`, in `turbo/generators/svelte-component.ts`.
+
 ## Wrapper conventions
 
 Every part follows the same contract, so new components should too:
