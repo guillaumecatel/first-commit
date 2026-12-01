@@ -13,17 +13,25 @@ The goal: run one command to scaffold a new package or application, with everyth
 - **[Commitlint](https://commitlint.js.org)** to enforce Conventional Commits
 - **[Syncpack](https://jamiemason.github.io/syncpack/)** to keep dependency versions aligned across the workspace
 - **Shared TypeScript configs** as an internal package (`@first-commit/tsconfigs`)
-- **Turborepo generators** to scaffold new workspaces from templates
+- **Svelte 5 component library** (`@first-commit/components`) wrapping the
+  [Ark UI](https://ark-ui.com) headless components, with `tailwind-variants` style slots
+- **[Storybook](https://storybook.js.org)** documenting every component, with
+  interaction and accessibility tests run by Vitest in Chromium
+- **Turborepo generators** to scaffold new workspaces and components from templates
 
 ## Project structure
 
 ```
 .
-├── apps/                    # Applications
+├── apps/
+│   └── storybook/           # Component documentation and tests
 ├── packages/
+│   ├── components/          # Svelte 5 component library built on Ark UI
+│   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
 │   └── tsconfigs/           # Shared TypeScript configurations
 ├── turbo/
 │   └── generators/          # Turborepo generators and Handlebars templates
+│       ├── svelte-component.ts      # Ark UI component wrapper generator
 │       └── templates/
 │           ├── shared/              # Files common to every workspace (README, LICENSE, CHANGELOG)
 │           └── typescript-package/  # TypeScript package template
@@ -103,7 +111,7 @@ All scripts are run from the repository root.
 | `bun run lint:fix`   | Lint and apply fixes                   |
 | `bun run format`     | Check formatting (Biome and Syncpack)  |
 | `bun run format:fix` | Apply formatting (Biome and Syncpack)  |
-| `bun run gen`        | Scaffold a new workspace, then install |
+| `bun run gen`        | Run a generator, then install          |
 | `bun run clean`      | Remove build caches and `node_modules` |
 | `bun run nuke`       | `clean` and remove the lockfile        |
 
