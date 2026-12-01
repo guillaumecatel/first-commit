@@ -6,12 +6,18 @@
 
   interface Props extends Carousel.ItemGroupProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useCarouselVariants()
 </script>
 
 <Carousel.ItemGroup
+  bind:ref
   class={cx(tw.slots.itemGroup(), className)}
   {...props}
 >

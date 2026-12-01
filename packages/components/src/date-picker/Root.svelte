@@ -7,7 +7,16 @@
 
   interface Props extends DatePicker.RootProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    value = $bindable(),
+    focusedValue = $bindable(),
+    open = $bindable(),
+    view = $bindable(),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const slots = styles()
 
@@ -15,6 +24,11 @@
 </script>
 
 <DatePicker.Root
+  bind:ref
+  bind:value
+  bind:focusedValue
+  bind:open
+  bind:view
   class={cx(slots.root(), className)}
   {...props}
 >

@@ -6,12 +6,18 @@
 
   interface Props extends Accordion.ItemProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useAccordionVariants()
 </script>
 
 <Accordion.Item
+  bind:ref
   class={cx(tw.slots.item(), className)}
   {...props}
 >

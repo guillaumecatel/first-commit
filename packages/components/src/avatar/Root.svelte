@@ -7,7 +7,12 @@
 
   interface Props extends Avatar.RootProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const slots = styles()
 
@@ -15,6 +20,7 @@
 </script>
 
 <Avatar.Root
+  bind:ref
   class={cx(slots.root(), className)}
   {...props}
 >

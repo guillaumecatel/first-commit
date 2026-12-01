@@ -8,6 +8,7 @@
   interface Props extends Accordion.RootProps {}
 
   let {
+    ref = $bindable(null),
     children,
     class: className,
     value = $bindable(),
@@ -25,6 +26,7 @@
 </script>
 
 <Accordion.Root
+  bind:ref
   bind:value
   class={cx(slots.root(), className)}
   {orientation}

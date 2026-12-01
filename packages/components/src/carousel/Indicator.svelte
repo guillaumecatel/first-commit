@@ -6,12 +6,18 @@
 
   interface Props extends Carousel.IndicatorProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useCarouselVariants()
 </script>
 
 <Carousel.Indicator
+  bind:ref
   class={cx(tw.slots.indicator(), className)}
   {...props}
 >

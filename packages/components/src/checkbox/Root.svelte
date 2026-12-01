@@ -7,7 +7,13 @@
 
   interface Props extends Checkbox.RootProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    checked = $bindable(),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const slots = styles()
 
@@ -15,6 +21,8 @@
 </script>
 
 <Checkbox.Root
+  bind:ref
+  bind:checked
   class={cx(slots.root(), className)}
   {...props}
 >

@@ -6,12 +6,18 @@
 
   interface Props extends DatePicker.TableCellTriggerProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useDatePickerVariants()
 </script>
 
 <DatePicker.TableCellTrigger
+  bind:ref
   class={cx(tw.slots.tableCellTrigger(), className)}
   {...props}
 >

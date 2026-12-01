@@ -6,12 +6,18 @@
 
   interface Props extends DatePicker.PositionerProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useDatePickerVariants()
 </script>
 
 <DatePicker.Positioner
+  bind:ref
   class={cx(tw.slots.positioner(), className)}
   {...props}
 >

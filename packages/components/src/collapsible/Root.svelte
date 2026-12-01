@@ -7,7 +7,13 @@
 
   interface Props extends Collapsible.RootProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    open = $bindable(),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const slots = styles()
 
@@ -15,6 +21,8 @@
 </script>
 
 <Collapsible.Root
+  bind:ref
+  bind:open
   class={cx(slots.root(), className)}
   {...props}
 >

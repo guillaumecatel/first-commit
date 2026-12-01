@@ -7,7 +7,13 @@
 
   interface Props extends Carousel.RootProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    page = $bindable(),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const slots = styles()
 
@@ -15,6 +21,8 @@
 </script>
 
 <Carousel.Root
+  bind:ref
+  bind:page
   class={cx(slots.root(), className)}
   {...props}
 >

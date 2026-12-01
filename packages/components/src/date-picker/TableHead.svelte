@@ -6,12 +6,18 @@
 
   interface Props extends DatePicker.TableHeadProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useDatePickerVariants()
 </script>
 
 <DatePicker.TableHead
+  bind:ref
   class={cx(tw.slots.tableHead(), className)}
   {...props}
 >

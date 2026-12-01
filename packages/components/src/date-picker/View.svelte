@@ -6,12 +6,18 @@
 
   interface Props extends DatePicker.ViewProps {}
 
-  let { children, class: className, ...props }: Props = $props()
+  let {
+    ref = $bindable(null),
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
 
   const tw = useDatePickerVariants()
 </script>
 
 <DatePicker.View
+  bind:ref
   class={cx(tw.slots.view(), className)}
   {...props}
 >
