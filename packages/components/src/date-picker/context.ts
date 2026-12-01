@@ -8,4 +8,4 @@ export const [getDatePickerVariants, setDatePickerVariants] = createContext<{
   readonly slots: Slots
 }>()
 
-export const useCollapsibleVariants = getDatePickerVariants
+export const useDatePickerVariants = getDatePickerVariants

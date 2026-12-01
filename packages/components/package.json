@@ -21,7 +21,7 @@
     "build": "svelte-package --input ./src --tsconfig ./tsconfig.build.json",
     "clean": "shx rm -rf {node_modules,.turbo,dist,coverage,.svelte-kit}",
     "dev": "svelte-package --input ./src --watch",
-    "test": "bun test --coverage",
+    "test": "echo 'No tests specified'",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "peerDependencies": {

@@ -1,0 +1,19 @@
+<script lang="ts">
+  import { DatePicker } from '@ark-ui/svelte/date-picker'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { useDatePickerVariants } from './context'
+
+  interface Props extends DatePicker.ViewTriggerProps {}
+
+  let { children, class: className, ...props }: Props = $props()
+
+  const tw = useDatePickerVariants()
+</script>
+
+<DatePicker.ViewTrigger
+  class={cx(tw.slots.viewTrigger(), className)}
+  {...props}
+>
+  {@render children?.()}
+</DatePicker.ViewTrigger>

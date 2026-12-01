@@ -41,3 +41,33 @@
 {/snippet}
 
 <Story name="Default" />
+
+<Story
+  name="Default open"
+  args={{ defaultOpen: true }}
+/>
+
+<Story
+  name="Open"
+  args={{ open: true }}
+/>
+
+<Story
+  name="Closed"
+  args={{ open: false }}
+/>
+
+<Story
+  name="Disabled"
+  args={{ disabled: true }}
+/>
+
+<Story
+  name="Collapsed width"
+  args={{ collapsedWidth: '100px' }}
+/>
+
+<Story
+  name="Collapsed height"
+  args={{ collapsedHeight: '100px' }}
+/>

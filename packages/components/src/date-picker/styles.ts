@@ -17,6 +17,7 @@ export const styles = tv({
     tableRow: '',
     tableCell: '',
     tableCellTrigger: '',
+    rangeText: '',
     tableBody: '',
     trigger: '',
     view: '',
