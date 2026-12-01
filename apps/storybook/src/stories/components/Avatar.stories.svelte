@@ -4,7 +4,7 @@
 >
   import * as Avatar from '@first-commit/components/avatar'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { fn } from 'storybook/test'
+  import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Avatar.Root>
@@ -23,20 +23,45 @@
     args: {
       onStatusChange: fn(),
     },
-    argTypes: {},
     render: template,
     tags: ['autodocs'],
   })
 </script>
 
-{#snippet template(args: Args)}
+{#snippet avatar(args: Args, src: string)}
   <Avatar.Root {...args}>
     <Avatar.Image
-      src="https://via.placeholder.com/150"
-      alt="User Avatar"
+      {src}
+      alt="Jane Doe"
     />
-    <Avatar.Fallback> U </Avatar.Fallback>
+    <Avatar.Fallback>JD</Avatar.Fallback>
   </Avatar.Root>
 {/snippet}
 
-<Story name="Default" />
+{#snippet template(args: Args)}
+  {@render avatar(args, '/images/avatar.svg')}
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ args, canvas }) => {
+    await waitFor(() =>
+      expect(args.onStatusChange).toHaveBeenCalledWith({ status: 'loaded' }),
+    )
+    await expect(canvas.getByRole('img', { name: 'Jane Doe' })).toBeVisible()
+  }}
+/>
+
+<Story
+  name="Fallback"
+  play={async ({ args, canvas }) => {
+    await waitFor(() =>
+      expect(args.onStatusChange).toHaveBeenCalledWith({ status: 'error' }),
+    )
+    await expect(canvas.getByText('JD')).toBeVisible()
+  }}
+>
+  {#snippet template(args)}
+    {@render avatar(args, '/images/missing.png')}
+  {/snippet}
+</Story>
