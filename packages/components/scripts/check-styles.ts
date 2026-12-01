@@ -9,7 +9,8 @@
  *    `p-[13px]`): use a token.
  * 3. CSS variables must be existing design tokens (`--ds-*`) or variables set at runtime
  *    by Ark UI (`--reference-width`, `--height`…).
- * 4. Numeric utilities that bypass the token scales (`opacity-50`, `z-10`,
+ * 4. Text colors are text tokens, whose contrast is checked.
+ * 5. Numeric utilities that bypass the token scales (`opacity-50`, `z-10`,
  *    `duration-300`…) are not allowed.
  */
 import { readdirSync, readFileSync } from 'node:fs'
@@ -41,6 +42,14 @@ const HARD_CODED = [
 /** Utilities with a bare number instead of a token. */
 const NUMERIC_UTILITY =
   /(^|:)-?(opacity|z|duration|delay|ring|outline|border(-[xytrblse])?|rounded(-[a-z]+)?|shadow|blur)-[1-9]\d*$/
+
+/**
+ * Text colors must be text tokens (`text-fg*`, `text-<tone>-fg`,
+ * `text-<tone>-on-solid`…), whose contrast is checked by the design tokens.
+ * Background and border tokens have no contrast guarantee as text.
+ */
+const NON_TEXT_COLOR =
+  /(^|:)text-((accent|neutral|danger|warning|success|info)-(solid|solid-hover|solid-active|subtle|subtle-hover|border)|border(-strong)?|bg-[\w-]+|surface(-[\w-]+)?|control-(bg|bg-hover|bg-disabled|border|border-hover|track)|focus-ring|backdrop)$/
 
 /** Markers that are not utilities by themselves. */
 const MARKERS = /^(group|peer)(\/[\w-]+)?$/
@@ -163,6 +172,11 @@ for (const file of walk(SRC)) {
           )
         }
       }
+    }
+    if (NON_TEXT_COLOR.test(candidate)) {
+      errors.push(
+        `${where(line)} "${candidate}" uses a background or border color as text: use a text token (text-fg*, text-<tone>-fg, text-<tone>-on-solid)`,
+      )
     }
     if (NUMERIC_UTILITY.test(candidate)) {
       errors.push(`${where(line)} "${candidate}" bypasses the token scale`)
