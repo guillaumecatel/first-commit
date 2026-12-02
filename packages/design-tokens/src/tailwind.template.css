@@ -50,6 +50,17 @@
 @custom-variant compact (
   &:where([data-density="compact"], [data-density="compact"] *)
 );
+/* Reduced motion, from `data-motion` or, without it, the system preference. */
+@custom-variant reduced-motion {
+  &:where([data-motion="reduced"], [data-motion="reduced"] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:where(:root:not([data-motion]), :root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+}
 
 /*
  * Focus indicator. An outline (not a box-shadow) so it survives Windows High
@@ -172,6 +183,36 @@
 }
 @utility animate-slide-out {
   animation: ds-slide-out var(--ds-duration-normal) var(--ds-easing-accelerate);
+}
+/*
+ * Marquee content. Ark UI sets the duration (from its `speed`), the delay, the
+ * loop count and the distance as CSS variables on the marquee root.
+ */
+@keyframes ds-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--marquee-translate));
+  }
+}
+@keyframes ds-marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--marquee-translate));
+  }
+}
+@utility animate-marquee {
+  animation: ds-marquee-x var(--marquee-duration) linear var(--marquee-delay)
+    var(--marquee-loop-count);
+  &:where([data-orientation="vertical"]) {
+    animation-name: ds-marquee-y;
+  }
+  &:where([data-reverse]) {
+    animation-direction: reverse;
+  }
 }
 /* A spinner keeps turning with reduced motion, slower, to still signal activity. */
 @utility animate-spin {
