@@ -10,7 +10,10 @@ theme and a typed JavaScript resolver.
 
 ## Package status
 
-This package is currently private and intended for use inside the First Commit monorepo.
+This package is private: it is only consumed inside the First Commit monorepo
+(by `@first-commit/components` and the Storybook app). It is still built, so
+the generated outputs are tested like a published package. `tailwindcss` is a
+peer dependency: `tokens.tailwind.css` imports it.
 
 ```json
 {
@@ -90,6 +93,9 @@ Four orthogonal modifiers, each applied with a data attribute:
 ```html
 <html data-theme="dark" data-brand="alt" data-density="compact">
 ```
+
+`prefers-contrast: more` selects the high-contrast theme for a light preference
+only: it is a light theme, so a dark preference keeps the dark theme.
 
 Any element with `data-theme` is a theme root: themes can be nested. Put
 `data-brand`, `data-density` and `data-motion` on a theme root or one of its

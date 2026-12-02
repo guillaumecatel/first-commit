@@ -45,6 +45,9 @@
     "test": "bun run check",
     "typecheck": "tsc -p tsconfig.json"
   },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
+  },
   "dependencies": {
     "@terrazzo/token-types": "^2.10.0"
   },

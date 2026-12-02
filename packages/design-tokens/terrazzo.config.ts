@@ -86,7 +86,9 @@ const permutations: Permutation[] = [
     input: { ...DEFAULT_INPUT, theme: 'high-contrast' },
     include: owners.theme,
     prepare: media(
-      '@media (prefers-contrast: more)',
+      // Light users only: the high-contrast theme is light, and the dark theme
+      // already meets AA, so a dark preference is not overridden.
+      '@media (prefers-contrast: more) and (not (prefers-color-scheme: dark))',
       ':root:not([data-theme])',
       '    color-scheme: light;\n',
     ),

@@ -49,8 +49,10 @@ one owns its own tokens, so they combine freely:
 <html data-theme="dark" data-brand="alt" data-density="compact">
 ```
 
-- Without `data-theme`, the page follows `prefers-color-scheme` and
-  `prefers-contrast`; without `data-motion`, `prefers-reduced-motion`.
+- Without `data-theme`, the page follows `prefers-color-scheme` and, for a
+  light preference, `prefers-contrast` (the high-contrast theme is light; the
+  dark theme is kept for a dark preference). Without `data-motion`, the page
+  follows `prefers-reduced-motion`.
 - Any element with `data-theme` is a *theme root*: nested themes work (try the
   **Layout → All themes side by side** toolbar menu). Put `data-brand`,
   `data-density` and `data-motion` on a theme root or one of its ancestors.
