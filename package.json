@@ -41,6 +41,7 @@
     "typescript": "~7.0.2"
   },
   "patchedDependencies": {
-    "@storybook/svelte-vite@10.6.10": "patches/@storybook%2Fsvelte-vite@10.6.10.patch"
+    "@storybook/svelte-vite@10.6.10": "patches/@storybook%2Fsvelte-vite@10.6.10.patch",
+    "@storybook/addon-svelte-csf@5.1.6": "patches/@storybook%2Faddon-svelte-csf@5.1.6.patch"
   }
 }

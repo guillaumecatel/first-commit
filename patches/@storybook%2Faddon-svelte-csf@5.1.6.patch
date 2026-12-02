@@ -1,0 +1,191 @@
+diff --git a/dist/parser/analyse/story/content.js b/dist/parser/analyse/story/content.js
+index 3cb0a348e098c1c6f4d743f08dcf27e734cc8a04..1eccccd3f85c8425ef340048ef13fe1604c8c5c7 100644
+--- a/dist/parser/analyse/story/content.js
++++ b/dist/parser/analyse/story/content.js
+@@ -7,7 +7,7 @@ import { extractStoryAttributesNodes } from '../../extract/svelte/story/attribut
+  * Extract the source code of the `<Story />` component content (children or template snippet).
+  * Reference: Step 2 from the comment: https://github.com/storybookjs/addon-svelte-csf/pull/181#issuecomment-2143539873
+  */
+-export function getStoryContentRawCode(params) {
++function getStoryContentRawCodeWithoutInlining(params) {
+     const { nodes, originalCode, filename } = params;
+     const { component, svelte } = nodes;
+     // `<Story />` component is self-closing...
+@@ -162,3 +162,177 @@ function getSnippetBlockBodyRawCode(originalCode, node) {
+     const rawCode = originalCode.slice(firstNode.start, lastNode.end);
+     return dedent(rawCode);
+ }
++
++/**
++ * Patch: the source shown by "Show code" is the raw body of the story's
++ * snippet, so a story that renders a helper snippet of the same file showed
++ * `{@render avatar(args, '/images/avatar.svg')}` instead of the markup.
++ * Inline every `{@render name(...)}` that targets a root snippet of the file,
++ * with its parameters replaced by the arguments of the call.
++ */
++export function getStoryContentRawCode(params) {
++    const rawCode = getStoryContentRawCodeWithoutInlining(params);
++    const snippets = new Map();
++    for (const block of params.nodes.svelte.snippetBlocks ?? []) {
++        snippets.set(block.expression.name, block);
++    }
++    if (!snippets.size)
++        return rawCode;
++    const definitions = new Set();
++    const code = inlineRenderedSnippets(rawCode, params.originalCode, snippets, [], definitions);
++    // Recursive snippets cannot be inlined: their definition is shown above.
++    return [...definitions, code].join('\n\n');
++}
++const IDENTIFIER = /[A-Za-z_$][\w$]*/y;
++/** Index of the character closing the bracket opened at `start`, strings skipped. */
++function matchingBracket(code, start) {
++    const pairs = { '(': ')', '[': ']', '{': '}' };
++    const stack = [];
++    for (let i = start; i < code.length; i++) {
++        const char = code[i];
++        if (char === '"' || char === "'" || char === '`') {
++            const end = code.indexOf(char, i + 1);
++            if (end === -1)
++                return -1;
++            i = end;
++        }
++        else if (pairs[char]) {
++            stack.push(pairs[char]);
++        }
++        else if (char === stack[stack.length - 1]) {
++            stack.pop();
++            if (stack.length === 0)
++                return i;
++        }
++    }
++    return -1;
++}
++/** Splits call arguments on their top-level commas. */
++function splitArguments(code) {
++    const result = [];
++    let start = 0;
++    for (let i = 0; i < code.length; i++) {
++        const char = code[i];
++        if ('([{"\'`'.includes(char)) {
++            const end = '"\'`'.includes(char) ? code.indexOf(char, i + 1) : matchingBracket(code, i);
++            if (end === -1)
++                break;
++            i = end;
++        }
++        else if (char === ',') {
++            result.push(code.slice(start, i));
++            start = i + 1;
++        }
++    }
++    result.push(code.slice(start));
++    return result.map((arg) => arg.trim()).filter(Boolean);
++}
++const STRING_LITERAL = /^(['"`])([^'"`$\\]*)\1$/;
++/** Whether `index` is inside a tag (`<a {...}>`) rather than in text content. */
++function isInsideTag(code, index) {
++    return code.lastIndexOf('<', index) > code.lastIndexOf('>', index);
++}
++/** Replaces the parameters of a snippet by the call arguments in its body. */
++function substitute(body, values) {
++    if (values.size === 0)
++        return body;
++    let result = '';
++    let i = 0;
++    while (i < body.length) {
++        const open = body.indexOf('{', i);
++        if (open === -1)
++            break;
++        const close = matchingBracket(body, open);
++        if (close === -1)
++            break;
++        result += body.slice(i, open);
++        const expression = body.slice(open + 1, close);
++        const name = expression.trim();
++        const attribute = /([\w:-]+)=$/.exec(body.slice(Math.max(0, open - 64), open));
++        const literal = values.has(name) ? STRING_LITERAL.exec(values.get(name)) : null;
++        if (literal && attribute) {
++            // src={src} → src="/images/avatar.svg"
++            result += `"${literal[2]}"`;
++        }
++        else if (values.has(name) && isInsideTag(body, open)) {
++            // {src} shorthand → src="…" or src={value}
++            result += literal ? `${name}="${literal[2]}"` : `${name}={${values.get(name)}}`;
++        }
++        else if (/^\.\.\.[A-Za-z_$][\w$]*$/.test(name) && values.has(name.slice(3))) {
++            // {...args} with an object literal → {...args} value={framework}
++            const value = values.get(name.slice(3));
++            result += /^\{[\s\S]*\}$/.test(value)
++                ? splitArguments(value.slice(1, -1))
++                    .map((entry) => {
++                    const property = /^([\w$]+)\s*:\s*([\s\S]+)$/.exec(entry);
++                    if (entry.startsWith('...'))
++                        return `{${entry}}`;
++                    if (!property)
++                        return `{${entry}}`;
++                    const literal = STRING_LITERAL.exec(property[2]);
++                    return literal ? `${property[1]}="${literal[2]}"` : `${property[1]}={${property[2]}}`;
++                })
++                    .join(' ')
++                : `{...${value}}`;
++        }
++        else if (literal) {
++            // Text content: {label} → Label
++            result += literal[2];
++        }
++        else {
++            result += `{${expression.replace(/(?<![\w$]|(?<!\.)\.)[A-Za-z_$][\w$]*(?![\w$])(?!\s*:(?!:))/g, (identifier) => values.get(identifier) ?? identifier)}}`;
++        }
++        i = close + 1;
++    }
++    return result + body.slice(i);
++}
++function inlineRenderedSnippets(code, originalCode, snippets, stack, definitions) {
++    let result = '';
++    let i = 0;
++    const render = /\{@render\s+/g;
++    for (let match = render.exec(code); match; match = render.exec(code)) {
++        IDENTIFIER.lastIndex = render.lastIndex;
++        const name = IDENTIFIER.exec(code)?.[0];
++        const block = name && snippets.get(name);
++        const parenthesis = IDENTIFIER.lastIndex;
++        if (!block || stack.includes(name) || code[parenthesis] !== '(')
++            continue;
++        const closeParenthesis = matchingBracket(code, parenthesis);
++        const end = closeParenthesis === -1 ? -1 : code.indexOf('}', closeParenthesis);
++        if (end === -1 || code.slice(closeParenthesis + 1, end).trim() !== '')
++            continue;
++        const parameters = block.parameters ?? [];
++        // Destructured parameters are left as they are.
++        if (parameters.some((parameter) => parameter.type !== 'Identifier'))
++            continue;
++        const args = splitArguments(code.slice(parenthesis + 1, closeParenthesis));
++        const values = new Map();
++        parameters.forEach((parameter, index) => {
++            const value = args[index] ?? 'undefined';
++            if (value !== parameter.name)
++                values.set(parameter.name, value);
++        });
++        const { nodes } = block.body;
++        if (nodes.length === 0)
++            continue;
++        let body = dedent(originalCode.slice(nodes[0].start, nodes[nodes.length - 1].end)).trim();
++        if (new RegExp(`\\{@render\\s+${name}\\s*\\(`).test(body)) {
++            definitions.add(originalCode.slice(originalCode.lastIndexOf('\n', block.start) + 1, block.end));
++            continue;
++        }
++        // A recursive snippet stays a `{@render}` inside its own body.
++        body = inlineRenderedSnippets(substitute(body, values), originalCode, snippets, [...stack, name], definitions);
++        const lineStart = code.lastIndexOf('\n', match.index) + 1;
++        const indentation = /^[ \t]*/.exec(code.slice(lineStart))[0];
++        const before = code.slice(lineStart, match.index).trim();
++        const after = code.slice(end + 1, code.indexOf('\n', end) === -1 ? code.length : code.indexOf('\n', end)).trim();
++        // Rendered inline (`<Icon>{@render star()}</Icon>`): the body goes on its own lines.
++        const inline = (before || after) && body.includes('\n');
++        const inner = inline ? `${indentation}  ` : indentation;
++        const indented = body.replaceAll('\n', `\n${inner}`);
++        result += code.slice(i, match.index) + (inline ? `\n${inner}${indented}\n${indentation}` : indented);
++        i = end + 1;
++        render.lastIndex = i;
++    }
++    return result + code.slice(i);
++}
