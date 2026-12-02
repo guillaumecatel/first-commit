@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible input for one-time codes and PINs. Full documentation can be found at https://ark-ui.com/docs/components/pin-input',
+            'For pin or verification codes with auto-focus transfer and masking options.',
         },
       },
     },

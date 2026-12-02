@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible pagination for navigating between pages of data. Full documentation can be found at https://ark-ui.com/docs/components/pagination',
+            'A navigation component that allows users to browse through pages.',
         },
       },
     },

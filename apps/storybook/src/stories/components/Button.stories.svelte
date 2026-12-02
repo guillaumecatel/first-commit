@@ -34,6 +34,23 @@
       variant: { control: 'inline-radio', options: VARIANTS },
       tone: { control: 'inline-radio', options: TONES },
       size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+      // Native attributes of <button>, not documented by the docgen.
+      disabled: {
+        control: 'boolean',
+        description: 'Prevents the user from interacting with the button.',
+        table: {
+          category: 'HTML attributes',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
+      onclick: {
+        description: 'Called when the button is clicked.',
+        table: {
+          category: 'Events',
+          type: { summary: 'MouseEventHandler<HTMLButtonElement>' },
+        },
+      },
     },
     render: template,
     tags: ['autodocs', 'visual'],

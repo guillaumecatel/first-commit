@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible avatar component for displaying user profile images. Full documentation can be found at https://ark-ui.com/docs/components/avatar',
+            'A graphical representation of the user, often used in profile sections.',
         },
       },
     },

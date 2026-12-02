@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible image cropper with a resizable selection. Full documentation can be found at https://ark-ui.com/docs/components/image-cropper',
+            'Crop and transform images with zoom, rotation, and aspect ratio controls.',
         },
       },
     },

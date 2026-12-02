@@ -23,7 +23,7 @@
       docs: {
         description: {
           component:
-            'Accessible toast notifications, created imperatively through a toaster. Full documentation can be found at https://ark-ui.com/docs/components/toast',
+            'A message that appears on the screen to provide feedback on an action.',
         },
       },
     },

@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible drawer panel that slides in from the edge of the screen. Full documentation can be found at https://ark-ui.com/docs/components/drawer',
+            'A panel that slides in from the edge of the screen, typically used for navigation or forms.',
         },
       },
     },

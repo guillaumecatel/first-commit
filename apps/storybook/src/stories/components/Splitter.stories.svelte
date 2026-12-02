@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible resizable panels separated by draggable handles. Full documentation can be found at https://ark-ui.com/docs/components/splitter',
+            'A component that divides your interface into resizable sections.',
         },
       },
     },

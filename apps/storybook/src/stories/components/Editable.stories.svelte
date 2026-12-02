@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible inline editable text. Full documentation can be found at https://ark-ui.com/docs/components/editable',
+          component: 'A component that allows users to edit text in place.',
         },
       },
       // zag sets aria-label (and aria-readonly, aria-disabled) on the preview

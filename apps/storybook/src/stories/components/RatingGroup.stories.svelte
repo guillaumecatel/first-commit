@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible rating component for giving a score. Full documentation can be found at https://ark-ui.com/docs/components/rating-group',
+          component: 'Allows users to rate items using a set of icons.',
         },
       },
     },

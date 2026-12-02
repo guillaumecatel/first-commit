@@ -26,7 +26,7 @@
       docs: {
         description: {
           component:
-            'Accessible scrolling marquee that can be paused. Full documentation can be found at https://ark-ui.com/docs/components/marquee',
+            'A continuous scrolling component for displaying content in a seamless loop.',
         },
       },
     },

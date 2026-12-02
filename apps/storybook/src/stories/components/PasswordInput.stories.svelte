@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible password input with a visibility toggle. Full documentation can be found at https://ark-ui.com/docs/components/password-input',
+            'A component that allows users to enter secure text like (passwords and api keys).',
         },
       },
     },

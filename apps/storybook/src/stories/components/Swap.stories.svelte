@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Visual swap between two indicators, typically used inside a toggle button. Full documentation can be found at https://ark-ui.com/docs/components/swap',
+            'Visual swap between two indicators, typically used inside a toggle button.',
         },
       },
     },

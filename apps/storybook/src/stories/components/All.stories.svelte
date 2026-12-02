@@ -85,9 +85,7 @@
       return {
         name: title.split('/').at(-1) ?? title,
         group: title.split('/')[0],
-        description: (parameters?.docs?.description?.component ?? '')
-          .replace(/\s*Full documentation can be found at \S+/, '')
-          .trim(),
+        description: parameters?.docs?.description?.component ?? '',
         storyId: toId(title, storyNameFromExport(exports[0] ?? 'default')),
         docsId: `${sanitize(title)}--docs`,
         stories: exports.length,

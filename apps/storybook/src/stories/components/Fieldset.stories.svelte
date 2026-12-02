@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible fieldset grouping related form fields under a legend. Full documentation can be found at https://ark-ui.com/docs/components/fieldset',
+            'A set of form controls optionally grouped under a common name.',
         },
       },
     },

@@ -24,6 +24,22 @@
     args: { size: 'md', placeholder: 'name@company.com', disabled: false },
     argTypes: {
       size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+      // Native attributes of <input>, not documented by the docgen.
+      placeholder: {
+        control: 'text',
+        description:
+          'Hint shown while the input is empty. Not a replacement for a label.',
+        table: { category: 'HTML attributes', type: { summary: 'string' } },
+      },
+      disabled: {
+        control: 'boolean',
+        description: 'Prevents the user from interacting with the input.',
+        table: {
+          category: 'HTML attributes',
+          type: { summary: 'boolean' },
+          defaultValue: { summary: 'false' },
+        },
+      },
     },
     render: template,
     tags: ['autodocs', 'visual'],

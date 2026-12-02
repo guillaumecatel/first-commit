@@ -16,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Card previewing content available behind a link, shown on hover or focus. Full documentation can be found at https://ark-ui.com/docs/components/hover-card',
+          component: 'A card that appears when a user hovers over an element.',
         },
       },
     },

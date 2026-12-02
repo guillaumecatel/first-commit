@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible dropdown menu with items, groups, checkbox and radio items. Full documentation can be found at https://ark-ui.com/docs/components/menu',
+            'A list of options that appears when a user interacts with a button.',
         },
       },
     },

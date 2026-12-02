@@ -25,8 +25,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible select for picking one or more options from a list. Full documentation can be found at https://ark-ui.com/docs/components/select',
+          component: 'Displays a list of options for the user to pick from.',
         },
       },
     },

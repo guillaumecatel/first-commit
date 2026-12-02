@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible checkbox component for selecting options. Full documentation can be found at https://ark-ui.com/docs/components/checkbox',
+            'A control element that allows for multiple selections within a set.',
         },
       },
     },

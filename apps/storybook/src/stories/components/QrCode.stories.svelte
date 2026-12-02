@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'QR code generator with an optional overlay and download trigger. Full documentation can be found at https://ark-ui.com/docs/components/qr-code',
+            'A component that generates a QR code based on the provided data.',
         },
       },
     },

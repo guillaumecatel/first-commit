@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible input for entering a list of tags. Full documentation can be found at https://ark-ui.com/docs/components/tags-input',
+            'A component that allows users to add tags to an input field.',
         },
       },
     },

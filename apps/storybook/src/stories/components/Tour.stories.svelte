@@ -16,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Guided product tour highlighting elements step by step. Full documentation can be found at https://ark-ui.com/docs/components/tour',
+          component: 'A guided tour that helps users understand the interface.',
         },
       },
     },

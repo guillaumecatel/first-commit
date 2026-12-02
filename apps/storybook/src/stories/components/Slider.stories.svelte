@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible slider for selecting a value or a range within bounds. Full documentation can be found at https://ark-ui.com/docs/components/slider',
+          component: 'A control element that allows for a range of selections.',
         },
       },
     },

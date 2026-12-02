@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible toggle button with a pressed state. Full documentation can be found at https://ark-ui.com/docs/components/toggle',
+          component: 'A two-state button that can be toggled on or off.',
         },
       },
     },

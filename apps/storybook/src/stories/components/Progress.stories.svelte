@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible progress indicator, linear or circular. Full documentation can be found at https://ark-ui.com/docs/components/progress',
+            'An element that shows either determinate or indeterminate progress.',
         },
       },
     },

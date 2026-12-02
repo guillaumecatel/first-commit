@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible combobox with a filterable list of options. Full documentation can be found at https://ark-ui.com/docs/components/combobox',
+            'A single input field that combines the functionality of a select and input.',
         },
       },
     },

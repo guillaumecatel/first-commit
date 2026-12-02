@@ -294,7 +294,7 @@ function generateStory(
       docs: {
         description: {
           component:
-            '${description.replaceAll("'", "\\'")} Full documentation can be found at https://ark-ui.com/docs/components/${component}',
+            '${description.replaceAll("'", "\\'")}',
         },
       },
     },

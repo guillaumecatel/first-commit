@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible number input with increment and decrement controls. Full documentation can be found at https://ark-ui.com/docs/components/number-input',
+          component: 'A field that allows user input of numeric values.',
         },
       },
     },

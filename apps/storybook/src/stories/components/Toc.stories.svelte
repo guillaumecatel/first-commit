@@ -22,7 +22,7 @@
       docs: {
         description: {
           component:
-            'Table of contents highlighting the section currently in view. Full documentation can be found at https://ark-ui.com/docs/components/toc',
+            'A navigation component that tracks and highlights the active section as users scroll through document content.',
         },
       },
     },

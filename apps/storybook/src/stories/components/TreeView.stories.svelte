@@ -46,8 +46,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible tree view for hierarchical data. Full documentation can be found at https://ark-ui.com/docs/components/tree-view',
+          component: 'A component that is used to show a tree hierarchy.',
         },
       },
     },

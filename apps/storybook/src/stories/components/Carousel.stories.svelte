@@ -24,7 +24,7 @@
       docs: {
         description: {
           component:
-            'Accessible carousel component for displaying a list of items. Full documentation can be found at https://ark-ui.com/docs/components/carousel',
+            'An interactive slideshow component for cycling through elements.',
         },
       },
     },

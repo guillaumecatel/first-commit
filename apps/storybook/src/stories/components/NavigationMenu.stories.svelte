@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible site navigation with expandable sections. Full documentation can be found at https://ark-ui.com/docs/components/navigation-menu',
+          component: 'A collection of links and menus for website navigation.',
         },
       },
     },

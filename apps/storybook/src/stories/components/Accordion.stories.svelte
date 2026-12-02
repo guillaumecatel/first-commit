@@ -34,7 +34,7 @@
       docs: {
         description: {
           component:
-            'Accessible accordion component for displaying collapsible content sections. Full documentation can be found at https://ark-ui.com/docs/components/accordion',
+            'A collapsible component for displaying content in a vertical stack.',
         },
       },
     },

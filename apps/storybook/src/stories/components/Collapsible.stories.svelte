@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible collapsible component for showing and hiding content. Full documentation can be found at https://ark-ui.com/docs/components/collapsible',
+            'An interactive component that can be expanded or collapsed.',
         },
       },
     },

@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible date picker component. Full documentation can be found at https://ark-ui.com/docs/components/date-picker',
+            'A component that allows users to select a date from a calendar.',
         },
       },
     },

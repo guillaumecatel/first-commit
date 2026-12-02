@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Countdown or stopwatch timer with start, pause and reset actions. Full documentation can be found at https://ark-ui.com/docs/components/timer',
+            'Used to record the time elapsed from zero or since a specified target time.',
         },
       },
     },

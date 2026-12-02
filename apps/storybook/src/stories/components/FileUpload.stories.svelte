@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible file upload with a dropzone and a file list. Full documentation can be found at https://ark-ui.com/docs/components/file-upload',
+          component: 'A component that is used to upload multiple files.',
         },
       },
     },

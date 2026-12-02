@@ -125,7 +125,8 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       {
         type: 'input',
         name: 'description',
-        message: 'One-sentence description for the Storybook docs:',
+        message:
+          'One-sentence description for the Storybook docs (the one of the Ark docs page):',
         default: 'TODO: describe this component.',
       },
     ],

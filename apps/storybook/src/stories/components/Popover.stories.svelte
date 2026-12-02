@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible popover displaying rich content next to a trigger. Full documentation can be found at https://ark-ui.com/docs/components/popover',
+            'An overlay that displays additional information or options when triggered.',
         },
       },
     },

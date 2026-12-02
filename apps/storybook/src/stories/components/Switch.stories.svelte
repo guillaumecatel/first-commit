@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible switch component for toggling a setting on or off. Full documentation can be found at https://ark-ui.com/docs/components/switch',
+          component: 'A control element that allows for a binary selection.',
         },
       },
     },

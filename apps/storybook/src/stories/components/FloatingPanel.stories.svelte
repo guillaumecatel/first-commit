@@ -16,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Draggable and resizable floating panel. Full documentation can be found at https://ark-ui.com/docs/components/floating-panel',
+          component: 'Used to display content in a non-modal floating window.',
         },
       },
     },

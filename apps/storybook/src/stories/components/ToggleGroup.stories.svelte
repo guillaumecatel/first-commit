@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible group of toggle buttons with single or multiple selection. Full documentation can be found at https://ark-ui.com/docs/components/toggle-group',
+            'A set of two-state buttons that can be toggled on or off.',
         },
       },
     },

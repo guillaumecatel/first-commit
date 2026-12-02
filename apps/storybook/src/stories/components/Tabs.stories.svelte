@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible tabs component for switching between related views. Full documentation can be found at https://ark-ui.com/docs/components/tabs',
+            'Flexible navigation tool with various modes and features.',
         },
       },
     },

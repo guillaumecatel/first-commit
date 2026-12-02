@@ -25,7 +25,7 @@
       docs: {
         description: {
           component:
-            'Accessible list of selectable options, always visible. Full documentation can be found at https://ark-ui.com/docs/components/listbox',
+            'A component for selecting a single or multiple items from a list.',
         },
       },
     },

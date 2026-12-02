@@ -16,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible modal dialog. Full documentation can be found at https://ark-ui.com/docs/components/dialog',
+          component: 'A modal window that appears on top of the main content.',
         },
       },
     },

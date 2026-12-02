@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible segmented control for selecting a single option. Full documentation can be found at https://ark-ui.com/docs/components/segment-group',
+          component: 'Organizes and navigates between sections in a view.',
         },
       },
     },

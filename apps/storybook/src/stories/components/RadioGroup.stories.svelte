@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible radio group for selecting a single option. Full documentation can be found at https://ark-ui.com/docs/components/radio-group',
+          component: 'Allows single selection from multiple options.',
         },
       },
     },
