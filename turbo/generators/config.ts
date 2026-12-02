@@ -142,6 +142,11 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           srcDir: componentsSrcDir,
           storiesDir,
         })
+        // Expose the new module in package.json.
+        execFileSync('bun', ['scripts/sync-exports.ts'], {
+          cwd: componentsDir,
+          stdio: 'ignore',
+        })
         // Apply the repository formatting to the generated files.
         execFileSync('bun', ['biome', 'check', '--write', ...written], {
           cwd: rootDir,
