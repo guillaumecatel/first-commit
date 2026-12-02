@@ -8,9 +8,11 @@
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
     /** Accessible name; decorative without it. */
     label?: string
+    /** Filled shape instead of a stroke (stars). */
+    filled?: boolean
   }
 
-  let { name, size = 'md', label }: Props = $props()
+  let { name, size = 'md', label, filled = false }: Props = $props()
 </script>
 
 <Icon.Root
@@ -19,7 +21,7 @@
 >
   <svg
     viewBox="0 0 24 24"
-    fill="none"
+    fill={filled ? 'currentColor' : 'none'}
     stroke="currentColor"
     stroke-width="2"
     stroke-linecap="round"

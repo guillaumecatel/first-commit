@@ -222,3 +222,24 @@ export const FOOTER = [
     links: ['Documentation', 'Guides', 'Security', 'Status'],
   },
 ] as const
+
+export const STEPS: { icon: IconName; title: string; description: string }[] = [
+  {
+    icon: 'link',
+    title: 'Connect your stack',
+    description:
+      'Link your banks, cards, ERP and payroll in a few clicks. History is imported automatically.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Automate the busywork',
+    description:
+      'Rules match transactions, chase receipts and route approvals while you sleep.',
+  },
+  {
+    icon: 'flag',
+    title: 'Close with confidence',
+    description:
+      'Review the exceptions, sign off the checklist and share reports the same day.',
+  },
+]

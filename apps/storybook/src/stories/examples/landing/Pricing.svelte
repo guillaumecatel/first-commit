@@ -36,13 +36,15 @@
     </SegmentGroup.Item>
   </SegmentGroup.Root>
 
-  <ul class="grid w-full gap-md lg:grid-cols-3">
+  <ul class="grid w-full items-stretch gap-md lg:grid-cols-3">
     {#each PLANS as plan (plan.id)}
       <li class="flex">
         <Card.Root
           variant={plan.featured ? 'elevated' : 'outline'}
           size="lg"
-          class="w-full"
+          class="w-full {plan.featured
+            ? 'shadow-xl outline-(length:--ds-border-width-md) outline-accent-solid lg:-translate-y-sm'
+            : ''}"
         >
           <Card.Header>
             <div class="flex items-center gap-xs">
