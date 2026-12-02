@@ -1,0 +1,103 @@
+<script lang="ts">
+  import * as Badge from '@first-commit/components/badge'
+  import * as Card from '@first-commit/components/card'
+  import { button } from '@first-commit/components/recipes'
+  import * as SegmentGroup from '@first-commit/components/segment-group'
+
+  import { type Billing, PLANS } from './data'
+  import Glyph from './Glyph.svelte'
+
+  let billing = $state<Billing>('yearly')
+
+  const format = new Intl.NumberFormat('en', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: 0,
+  })
+</script>
+
+<div class="flex flex-col items-center gap-xl">
+  <SegmentGroup.Root
+    orientation="horizontal"
+    value={billing}
+    onValueChange={(details) => (billing = details.value as Billing)}
+  >
+    <SegmentGroup.Label class="sr-only">Billing period</SegmentGroup.Label>
+    <SegmentGroup.Indicator />
+    <SegmentGroup.Item value="monthly">
+      <SegmentGroup.ItemText>Monthly</SegmentGroup.ItemText>
+      <SegmentGroup.ItemControl />
+      <SegmentGroup.ItemHiddenInput />
+    </SegmentGroup.Item>
+    <SegmentGroup.Item value="yearly">
+      <SegmentGroup.ItemText>Yearly · save 20%</SegmentGroup.ItemText>
+      <SegmentGroup.ItemControl />
+      <SegmentGroup.ItemHiddenInput />
+    </SegmentGroup.Item>
+  </SegmentGroup.Root>
+
+  <ul class="grid w-full gap-md lg:grid-cols-3">
+    {#each PLANS as plan (plan.id)}
+      <li class="flex">
+        <Card.Root
+          variant={plan.featured ? 'elevated' : 'outline'}
+          size="lg"
+          class="w-full"
+        >
+          <Card.Header>
+            <div class="flex items-center gap-xs">
+              <Card.Title>{plan.name}</Card.Title>
+              {#if plan.featured}
+                <Badge.Root
+                  tone="accent"
+                  size="sm"
+                  >Most popular</Badge.Root
+                >
+              {/if}
+            </div>
+            <Card.Description>{plan.description}</Card.Description>
+          </Card.Header>
+
+          <Card.Body class="flex-1">
+            <p class="flex items-baseline gap-2xs">
+              {#if plan.price}
+                <span class="text-heading-xl text-fg"
+                  >{format.format(plan.price[billing])}</span
+                >
+                <span class="text-body-sm text-fg-muted">
+                  per month{billing === 'yearly' ? ', billed yearly' : ''}
+                </span>
+              {:else}
+                <span class="text-heading-xl text-fg">Custom</span>
+                <span class="text-body-sm text-fg-muted">tailored quote</span>
+              {/if}
+            </p>
+            <ul class="flex flex-col gap-xs">
+              {#each plan.features as feature (feature)}
+                <li class="flex items-start gap-xs text-body-sm text-fg">
+                  <span class="text-accent-fg"
+                    ><Glyph
+                      name="check"
+                      size="sm"
+                    /></span
+                  >
+                  {feature}
+                </li>
+              {/each}
+            </ul>
+          </Card.Body>
+
+          <a
+            href={plan.price ? '#get-started' : '#contact-sales'}
+            class={button({
+              variant: plan.featured ? 'solid' : 'outline',
+              tone: plan.featured ? 'accent' : 'neutral',
+            })}
+            aria-label="{plan.cta} — {plan.name} plan"
+            >{plan.cta}</a
+          >
+        </Card.Root>
+      </li>
+    {/each}
+  </ul>
+</div>
