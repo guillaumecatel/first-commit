@@ -2,7 +2,16 @@
  * Content of the SaaS landing page example. Orbitale is a fictional product;
  * every company and person below is made up.
  */
-import type { IconName } from './icons'
+import type { LucideIcon } from '@lucide/svelte'
+import ChartColumnIcon from '@lucide/svelte/icons/chart-column'
+import CheckIcon from '@lucide/svelte/icons/check'
+import FlagIcon from '@lucide/svelte/icons/flag'
+import GlobeIcon from '@lucide/svelte/icons/globe'
+import LinkIcon from '@lucide/svelte/icons/link'
+import PlugIcon from '@lucide/svelte/icons/plug'
+import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw'
+import ShieldCheckIcon from '@lucide/svelte/icons/shield-check'
+import ZapIcon from '@lucide/svelte/icons/zap'
 
 export const PRODUCT = {
   name: 'Orbitale',
@@ -43,44 +52,44 @@ export const CUSTOMERS: Customer[] = [
 ]
 
 export interface Feature {
-  icon: IconName
+  icon: LucideIcon
   title: string
   description: string
 }
 
-export const FEATURES: Feature[] = [
+export const FEATURES: [Feature, ...Feature[]] = [
   {
-    icon: 'sync',
+    icon: RefreshCwIcon,
     title: 'Automatic reconciliation',
     description:
       'Bank feeds, card transactions and invoices are matched as they arrive. You only review the exceptions.',
   },
   {
-    icon: 'check',
+    icon: CheckIcon,
     title: 'Approval workflows',
     description:
       'Route spend to the right approver by amount, team or vendor, with a full audit trail.',
   },
   {
-    icon: 'chart',
+    icon: ChartColumnIcon,
     title: 'Real-time reporting',
     description:
       'Cash, burn and budget against actuals, always up to date. No more spreadsheets exported on the 3rd.',
   },
   {
-    icon: 'globe',
+    icon: GlobeIcon,
     title: 'Multi-entity and currency',
     description:
       'Consolidate subsidiaries in 40 currencies with exchange rates applied automatically.',
   },
   {
-    icon: 'plug',
+    icon: PlugIcon,
     title: '200+ integrations',
     description:
       'Connect your ERP, banks, payroll and CRM in minutes. Data flows both ways.',
   },
   {
-    icon: 'shield',
+    icon: ShieldCheckIcon,
     title: 'Security first',
     description:
       'SOC 2 Type II, GDPR, SSO and granular roles. Your data is hosted in the EU.',
@@ -100,7 +109,7 @@ export interface Testimonial {
   initials: string
 }
 
-export const TESTIMONIALS: Testimonial[] = [
+export const TESTIMONIALS: [Testimonial, ...Testimonial[]] = [
   {
     quote:
       'We went from a twelve-day close to four. The team finally spends its time on analysis instead of chasing receipts.',
@@ -223,23 +232,24 @@ export const FOOTER = [
   },
 ] as const
 
-export const STEPS: { icon: IconName; title: string; description: string }[] = [
-  {
-    icon: 'link',
-    title: 'Connect your stack',
-    description:
-      'Link your banks, cards, ERP and payroll in a few clicks. History is imported automatically.',
-  },
-  {
-    icon: 'bolt',
-    title: 'Automate the busywork',
-    description:
-      'Rules match transactions, chase receipts and route approvals while you sleep.',
-  },
-  {
-    icon: 'flag',
-    title: 'Close with confidence',
-    description:
-      'Review the exceptions, sign off the checklist and share reports the same day.',
-  },
-]
+export const STEPS: { icon: LucideIcon; title: string; description: string }[] =
+  [
+    {
+      icon: LinkIcon,
+      title: 'Connect your stack',
+      description:
+        'Link your banks, cards, ERP and payroll in a few clicks. History is imported automatically.',
+    },
+    {
+      icon: ZapIcon,
+      title: 'Automate the busywork',
+      description:
+        'Rules match transactions, chase receipts and route approvals while you sleep.',
+    },
+    {
+      icon: FlagIcon,
+      title: 'Close with confidence',
+      description:
+        'Review the exceptions, sign off the checklist and share reports the same day.',
+    },
+  ]

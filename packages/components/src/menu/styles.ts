@@ -24,7 +24,7 @@ export const styles = tv({
     itemGroup: 'flex flex-col',
     itemGroupLabel: listItemGroupLabel,
     itemIndicator:
-      'inline-flex w-icon-sm shrink-0 items-center justify-center text-accent-fg data-[state=unchecked]:invisible',
+      'inline-flex w-icon-sm shrink-0 items-center justify-center text-accent-fg data-[state=unchecked]:invisible [&_svg]:size-icon-sm',
     itemText: 'flex-1 truncate',
     positioner: '',
     radioItem: listItem,

@@ -3,6 +3,7 @@
   module
 >
   import * as Checkbox from '@first-commit/components/checkbox'
+  import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -31,7 +32,7 @@
 {#snippet checkbox(args: Args, label: string)}
   <Checkbox.Root {...args}>
     <Checkbox.Control>
-      <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+      <Checkbox.Indicator aria-hidden="true"><CheckIcon /></Checkbox.Indicator>
       <Checkbox.Indicator
         indeterminate
         aria-hidden="true"
@@ -101,7 +102,9 @@
       bind:checked
     >
       <Checkbox.Control>
-        <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+        <Checkbox.Indicator aria-hidden="true"
+          ><CheckIcon /></Checkbox.Indicator
+        >
       </Checkbox.Control>
       <Checkbox.Label>Label</Checkbox.Label>
       <Checkbox.HiddenInput />

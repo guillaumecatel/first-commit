@@ -4,6 +4,8 @@
 >
   import * as Menu from '@first-commit/components/menu'
   import * as Portal from '@first-commit/components/portal'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import CircleSmallIcon from '@lucide/svelte/icons/circle-small'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -63,7 +65,9 @@
             value="wrap"
             checked={false}
           >
-            <Menu.ItemIndicator aria-hidden="true">✓</Menu.ItemIndicator>
+            <Menu.ItemIndicator aria-hidden="true"
+              ><CheckIcon /></Menu.ItemIndicator
+            >
             <Menu.ItemText>Word wrap</Menu.ItemText>
           </Menu.CheckboxItem>
           <Menu.Separator />
@@ -71,7 +75,9 @@
             <Menu.ItemGroupLabel>Theme</Menu.ItemGroupLabel>
             {#each ['light', 'dark'] as theme (theme)}
               <Menu.RadioItem value={theme}>
-                <Menu.ItemIndicator aria-hidden="true">●</Menu.ItemIndicator>
+                <Menu.ItemIndicator aria-hidden="true"
+                  ><CircleSmallIcon fill="currentColor" /></Menu.ItemIndicator
+                >
                 <Menu.ItemText>{theme}</Menu.ItemText>
               </Menu.RadioItem>
             {/each}

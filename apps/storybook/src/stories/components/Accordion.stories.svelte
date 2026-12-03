@@ -11,19 +11,19 @@
 
   const items = [
     {
-      value: 'ark-ui',
-      title: 'What is Ark UI?',
-      content: 'A headless component library for building accessible web apps.',
+      value: 'returns',
+      title: 'What is your return policy?',
+      content: 'Items can be returned within 30 days of delivery.',
     },
     {
-      value: 'getting-started',
-      title: 'How to get started?',
-      content: 'Install the package and import the components you need.',
+      value: 'shipping',
+      title: 'How long does shipping take?',
+      content: 'Orders ship within two business days.',
     },
     {
-      value: 'maintainers',
-      title: 'Who maintains this project?',
-      content: 'Ark UI is maintained by the Chakra UI team.',
+      value: 'support',
+      title: 'How can I contact support?',
+      content: 'Write to us any day; we answer within a few hours.',
     },
   ]
 
@@ -89,12 +89,16 @@
   play={async ({ args, canvas, userEvent }) => {
     // The indicator is hidden from assistive technologies, so the trigger
     // name is the title alone.
-    const trigger = canvas.getByRole('button', { name: 'What is Ark UI?' })
+    const trigger = canvas.getByRole('button', {
+      name: 'What is your return policy?',
+    })
 
     await userEvent.click(trigger)
 
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    await expect(args.onValueChange).toHaveBeenCalledWith({ value: ['ark-ui'] })
+    await expect(args.onValueChange).toHaveBeenCalledWith({
+      value: ['returns'],
+    })
     // The indicator must be phrasing content inside the trigger <button>.
     await expect(
       trigger.querySelector('[data-part="item-indicator"]')?.tagName,
@@ -104,7 +108,7 @@
 
 <Story
   name="Default value"
-  args={{ defaultValue: ['getting-started'] }}
+  args={{ defaultValue: ['shipping'] }}
 />
 
 <Story
@@ -132,16 +136,16 @@
   args={{ multiple: true }}
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'How to get started?' }),
+      canvas.getByRole('button', { name: 'How long does shipping take?' }),
     )
 
     await expect(canvas.getByTestId('value')).toHaveTextContent(
-      'ark-ui, getting-started',
+      'returns, shipping',
     )
   }}
 >
   {#snippet template(args)}
-    {let value = $state(['ark-ui'])}
+    {let value = $state(['returns'])}
 
     <Accordion.Root
       {...args}

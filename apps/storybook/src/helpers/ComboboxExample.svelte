@@ -1,6 +1,7 @@
 <script lang="ts">
   import * as Combobox from '@first-commit/components/combobox'
   import * as Portal from '@first-commit/components/portal'
+  import CheckIcon from '@lucide/svelte/icons/check'
   import type { ComponentProps } from 'svelte'
 
   type Props = Omit<ComponentProps<typeof Combobox.Root>, 'collection'>
@@ -42,7 +43,7 @@
             <Combobox.Item {item}>
               <Combobox.ItemText>{item}</Combobox.ItemText>
               <Combobox.ItemIndicator aria-hidden="true"
-                >✓</Combobox.ItemIndicator
+                ><CheckIcon /></Combobox.ItemIndicator
               >
             </Combobox.Item>
           {/each}

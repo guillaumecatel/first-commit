@@ -1,5 +1,13 @@
 /** Fake, deterministic data of the ERP example. */
 
+import ChartColumnIcon from '@lucide/svelte/icons/chart-column'
+import FileTextIcon from '@lucide/svelte/icons/file-text'
+import HouseIcon from '@lucide/svelte/icons/house'
+import PackageIcon from '@lucide/svelte/icons/package'
+import SettingsIcon from '@lucide/svelte/icons/settings'
+import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart'
+import UsersIcon from '@lucide/svelte/icons/users'
+
 export type OrderStatus =
   | 'pending'
   | 'processing'
@@ -52,26 +60,30 @@ const CUSTOMERS = [
   'Studio Bonnet',
 ]
 
+/** Cycles through a non-empty list. */
+const pick = <T>(list: readonly T[], index: number): T =>
+  list[index % list.length] as T
+
 export const ORDERS: Order[] = Array.from({ length: 26 }, (_, i) => {
   const day = 28 - (i % 28)
   return {
     id: `SO-${String(1042 - i).padStart(5, '0')}`,
-    customer: CUSTOMERS[(i * 7) % CUSTOMERS.length],
+    customer: pick(CUSTOMERS, i * 7),
     date: `2026-11-${String(day).padStart(2, '0')}`,
-    warehouse: WAREHOUSES[i % WAREHOUSES.length].value,
-    status: STATUSES[(i * 3) % STATUSES.length].value,
+    warehouse: pick(WAREHOUSES, i).value,
+    status: pick(STATUSES, i * 3).value,
     total: Math.round(((i * 7919) % 4800) + 120) + (i % 4) * 0.25,
   }
 })
 
 export const NAVIGATION = [
-  { id: 'dashboard', label: 'Dashboard', icon: 'home' },
-  { id: 'orders', label: 'Sales orders', icon: 'cart' },
-  { id: 'inventory', label: 'Inventory', icon: 'box' },
-  { id: 'customers', label: 'Customers', icon: 'users' },
-  { id: 'invoices', label: 'Invoices', icon: 'file' },
-  { id: 'reports', label: 'Reports', icon: 'chart' },
-  { id: 'settings', label: 'Settings', icon: 'cog' },
+  { id: 'dashboard', label: 'Dashboard', icon: HouseIcon },
+  { id: 'orders', label: 'Sales orders', icon: ShoppingCartIcon },
+  { id: 'inventory', label: 'Inventory', icon: PackageIcon },
+  { id: 'customers', label: 'Customers', icon: UsersIcon },
+  { id: 'invoices', label: 'Invoices', icon: FileTextIcon },
+  { id: 'reports', label: 'Reports', icon: ChartColumnIcon },
+  { id: 'settings', label: 'Settings', icon: SettingsIcon },
 ] as const
 
 export type PageId = (typeof NAVIGATION)[number]['id']

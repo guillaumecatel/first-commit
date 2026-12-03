@@ -1,8 +1,8 @@
 <script lang="ts">
   import * as Portal from '@first-commit/components/portal'
   import * as Select from '@first-commit/components/select'
-
-  import Glyph from './Glyph.svelte'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
 
   interface Props {
     label: string
@@ -36,10 +36,7 @@
     <Select.Trigger>
       <Select.ValueText {placeholder} />
       <Select.Indicator>
-        <Glyph
-          name="chevron"
-          size="sm"
-        />
+        <ChevronDownIcon />
       </Select.Indicator>
     </Select.Trigger>
   </Select.Control>
@@ -49,7 +46,9 @@
         {#each collection.items as item (item.value)}
           <Select.Item {item}>
             <Select.ItemText>{item.label}</Select.ItemText>
-            <Select.ItemIndicator aria-hidden="true">✓</Select.ItemIndicator>
+            <Select.ItemIndicator aria-hidden="true"
+              ><CheckIcon /></Select.ItemIndicator
+            >
           </Select.Item>
         {/each}
       </Select.Content>

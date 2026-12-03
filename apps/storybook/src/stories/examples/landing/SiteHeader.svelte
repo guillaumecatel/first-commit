@@ -1,11 +1,14 @@
 <script lang="ts">
   import * as Button from '@first-commit/components/button'
   import * as Drawer from '@first-commit/components/drawer'
+  import * as Icon from '@first-commit/components/icon'
   import * as Portal from '@first-commit/components/portal'
   import { button, focusRing } from '@first-commit/components/recipes'
+  import MenuIcon from '@lucide/svelte/icons/menu'
+  import OrbitIcon from '@lucide/svelte/icons/orbit'
+  import XIcon from '@lucide/svelte/icons/x'
 
   import { NAVIGATION, PRODUCT } from './data'
-  import Glyph from './Glyph.svelte'
 
   let menuOpen = $state(false)
 
@@ -22,7 +25,9 @@
       href="/"
       class="flex items-center gap-xs rounded-md text-heading-sm text-fg {focusRing}"
     >
-      <span class="text-accent-fg"><Glyph name="logo" /></span>
+      <span class="text-accent-fg"
+        ><Icon.Root><OrbitIcon /></Icon.Root></span
+      >
       {PRODUCT.name}
     </a>
 
@@ -64,7 +69,7 @@
       aria-label="Open menu"
       onclick={() => (menuOpen = true)}
     >
-      <Glyph name="menu" />
+      <MenuIcon />
     </Button.Root>
   </div>
 </header>
@@ -104,7 +109,9 @@
             >Start free trial</a
           >
         </div>
-        <Drawer.CloseTrigger aria-label="Close menu">✕</Drawer.CloseTrigger>
+        <Drawer.CloseTrigger aria-label="Close menu"
+          ><XIcon /></Drawer.CloseTrigger
+        >
       </Drawer.Content>
     </Drawer.Positioner>
   </Portal.Root>

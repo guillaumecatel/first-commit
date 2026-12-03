@@ -3,6 +3,7 @@
   module
 >
   import * as Button from '@first-commit/components/button'
+  import PlusIcon from '@lucide/svelte/icons/plus'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -120,15 +121,7 @@
         iconOnly
         aria-label="Add item"
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
-        >
-          <path d="M12 5v14M5 12h14" />
-        </svg>
+        <PlusIcon aria-hidden="true" />
       </Button.Root>
     </div>
   {/snippet}

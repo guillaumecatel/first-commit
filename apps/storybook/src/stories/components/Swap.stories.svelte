@@ -4,6 +4,14 @@
 >
   import * as Button from '@first-commit/components/button'
   import * as Swap from '@first-commit/components/swap'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import MoonIcon from '@lucide/svelte/icons/moon'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import SunIcon from '@lucide/svelte/icons/sun'
+  import Volume2Icon from '@lucide/svelte/icons/volume-2'
+  import VolumeXIcon from '@lucide/svelte/icons/volume-x'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -14,23 +22,23 @@
   const DEMOS = {
     fade: {
       label: 'Favorite',
-      on: 'M20 6 9 17l-5-5',
-      off: 'M18 6 6 18M6 6l12 12',
+      on: CheckIcon,
+      off: XIcon,
     },
     scale: {
       label: 'Mute',
-      on: 'M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6',
-      off: 'M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14',
+      on: VolumeXIcon,
+      off: Volume2Icon,
     },
     rotate: {
       label: 'Dark mode',
-      on: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z',
-      off: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+      on: MoonIcon,
+      off: SunIcon,
     },
     flip: {
       label: 'Pause',
-      on: 'M6 4h4v16H6zM14 4h4v16h-4z',
-      off: 'M6 4l14 8-14 8z',
+      on: PauseIcon,
+      off: PlayIcon,
     },
   } as const
 
@@ -79,18 +87,9 @@
       swap={args.swap ?? pressed}
     >
       {#each ['on', 'off'] as const as type (type)}
+        {@const Glyph = demo[type]}
         <Swap.Indicator {type}>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d={demo[type]} />
-          </svg>
+          <Glyph aria-hidden="true" />
         </Swap.Indicator>
       {/each}
     </Swap.Root>

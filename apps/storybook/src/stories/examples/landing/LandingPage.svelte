@@ -3,8 +3,14 @@
   import * as Avatar from '@first-commit/components/avatar'
   import * as Badge from '@first-commit/components/badge'
   import * as Card from '@first-commit/components/card'
+  import * as Icon from '@first-commit/components/icon'
   import * as Marquee from '@first-commit/components/marquee'
   import { button, focusRing } from '@first-commit/components/recipes'
+  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import OrbitIcon from '@lucide/svelte/icons/orbit'
+  import StarIcon from '@lucide/svelte/icons/star'
 
   import CustomerLogo from './CustomerLogo.svelte'
   import {
@@ -17,7 +23,6 @@
     STEPS,
     TESTIMONIALS,
   } from './data'
-  import Glyph from './Glyph.svelte'
   import Pricing from './Pricing.svelte'
   import ProductPreview from './ProductPreview.svelte'
   import Seo from './Seo.svelte'
@@ -65,11 +70,7 @@
     aria-hidden="true"
   >
     {#each [0, 1, 2, 3, 4] as star (star)}
-      <Glyph
-        name="star"
-        size="sm"
-        filled
-      />
+      <Icon.Root size="sm"><StarIcon fill="currentColor" /></Icon.Root>
     {/each}
   </span>
 {/snippet}
@@ -119,10 +120,7 @@
             Multi-entity consolidation is here
             <span
               class="text-fg-muted transition-layout group-hover:translate-x-3xs"
-              ><Glyph
-                name="arrow"
-                size="sm"
-              /></span
+              ><Icon.Root size="sm"><ArrowRightIcon /></Icon.Root></span
             >
           </a>
           <h1
@@ -143,7 +141,7 @@
               class={button({ size: 'lg' })}
             >
               Start free trial
-              <Glyph name="arrow" />
+              <ArrowRightIcon />
             </a>
             <a
               href="#demo"
@@ -244,7 +242,7 @@
               <span
                 class="mb-sm inline-flex size-avatar-md items-center justify-center rounded-xl bg-accent-solid text-accent-on-solid"
               >
-                <Glyph name={featured.icon} />
+                <Icon.Root><featured.icon /></Icon.Root>
               </span>
               <Card.Title>{featured.title}</Card.Title>
               <Card.Description>{featured.description}</Card.Description>
@@ -263,10 +261,7 @@
                   >
                   <span
                     class="inline-flex size-avatar-xs items-center justify-center rounded-full bg-success-subtle text-success-fg"
-                    ><Glyph
-                      name="check"
-                      size="xs"
-                    /></span
+                    ><Icon.Root size="xs"><CheckIcon /></Icon.Root></span
                   >
                   <span
                     class="flex justify-between gap-xs truncate rounded-lg border border-border bg-surface px-sm py-xs text-fg"
@@ -285,7 +280,7 @@
               <span
                 class="inline-flex size-avatar-md items-center justify-center rounded-xl bg-accent-subtle text-accent-fg"
               >
-                <Glyph name={feature.icon} />
+                <Icon.Root><feature.icon /></Icon.Root>
               </span>
               <Card.Header>
                 <Card.Title>{feature.title}</Card.Title>
@@ -319,7 +314,9 @@
                 class="inline-flex size-avatar-sm items-center justify-center rounded-full bg-accent-solid text-label-md text-accent-on-solid"
                 >{index + 1}</span
               >
-              <span class="text-accent-fg"><Glyph name={step.icon} /></span>
+              <span class="text-accent-fg"
+                ><Icon.Root><step.icon /></Icon.Root></span
+              >
             </span>
             <h3 class="text-heading-sm text-fg">{step.title}</h3>
             <p class="text-body-md text-fg-muted">{step.description}</p>
@@ -497,7 +494,7 @@
             <Accordion.ItemTrigger>
               {item.question}
               <Accordion.ItemIndicator>
-                <Glyph name="chevron" />
+                <ChevronDownIcon />
               </Accordion.ItemIndicator>
             </Accordion.ItemTrigger>
             <Accordion.ItemContent>
@@ -532,10 +529,7 @@
           <span
             class="inline-flex size-avatar-lg items-center justify-center rounded-2xl bg-accent-solid text-accent-on-solid shadow-lg"
           >
-            <Glyph
-              name="logo"
-              size="lg"
-            />
+            <Icon.Root size="lg"><OrbitIcon /></Icon.Root>
           </span>
           <h2
             id="cta-title"
@@ -556,7 +550,9 @@
     <div class="{container} grid gap-2xl py-3xl md:grid-cols-5">
       <div class="flex flex-col gap-sm md:col-span-2">
         <p class="flex items-center gap-xs text-heading-sm text-fg">
-          <span class="text-accent-fg"><Glyph name="logo" /></span>
+          <span class="text-accent-fg"
+            ><Icon.Root><OrbitIcon /></Icon.Root></span
+          >
           {PRODUCT.name}
         </p>
         <p class="max-w-layout-sm text-body-sm text-fg-muted">

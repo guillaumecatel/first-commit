@@ -3,6 +3,7 @@
   module
 >
   import * as Icon from '@first-commit/components/icon'
+  import StarIcon from '@lucide/svelte/icons/star'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -33,14 +34,7 @@
 </script>
 
 {#snippet star()}
-  <svg
-    viewBox="0 0 24 24"
-    fill="currentColor"
-  >
-    <path
-      d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"
-    />
-  </svg>
+  <StarIcon fill="currentColor" />
 {/snippet}
 
 {#snippet template(args: Args)}

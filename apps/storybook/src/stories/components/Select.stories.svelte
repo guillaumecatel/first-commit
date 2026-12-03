@@ -4,6 +4,7 @@
 >
   import * as Portal from '@first-commit/components/portal'
   import * as Select from '@first-commit/components/select'
+  import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -57,7 +58,9 @@
           {#each collection.items as item (item.value)}
             <Select.Item {item}>
               <Select.ItemText>{item.label}</Select.ItemText>
-              <Select.ItemIndicator aria-hidden="true">✓</Select.ItemIndicator>
+              <Select.ItemIndicator aria-hidden="true"
+                ><CheckIcon /></Select.ItemIndicator
+              >
             </Select.Item>
           {/each}
         </Select.ItemGroup>

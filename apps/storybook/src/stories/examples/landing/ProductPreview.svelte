@@ -1,16 +1,21 @@
 <script lang="ts">
   import * as Badge from '@first-commit/components/badge'
-
-  import Glyph from './Glyph.svelte'
-  import type { IconName } from './icons'
+  import * as Icon from '@first-commit/components/icon'
+  import type { LucideIcon } from '@lucide/svelte'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import FileTextIcon from '@lucide/svelte/icons/file-text'
+  import FlagIcon from '@lucide/svelte/icons/flag'
+  import HouseIcon from '@lucide/svelte/icons/house'
+  import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw'
+  import UsersIcon from '@lucide/svelte/icons/users'
 
   // Illustration only: one image for assistive technologies.
-  const NAVIGATION: { icon: IconName; label: string; active?: boolean }[] = [
-    { icon: 'home', label: 'Overview', active: true },
-    { icon: 'sync', label: 'Reconciliation' },
-    { icon: 'check', label: 'Approvals' },
-    { icon: 'file', label: 'Reports' },
-    { icon: 'users', label: 'Vendors' },
+  const NAVIGATION: { icon: LucideIcon; label: string; active?: boolean }[] = [
+    { icon: HouseIcon, label: 'Overview', active: true },
+    { icon: RefreshCwIcon, label: 'Reconciliation' },
+    { icon: CheckIcon, label: 'Approvals' },
+    { icon: FileTextIcon, label: 'Reports' },
+    { icon: UsersIcon, label: 'Vendors' },
   ]
   const KPIS = [
     { label: 'Cash balance', value: '€2.48M', trend: '+4.2%' },
@@ -64,10 +69,7 @@
               ? 'bg-neutral-subtle text-fg'
               : 'text-fg-muted'}"
           >
-            <Glyph
-              name={item.icon}
-              size="sm"
-            />
+            <Icon.Root size="sm"><item.icon /></Icon.Root>
             {item.label}
           </span>
         {/each}
@@ -140,10 +142,7 @@
   >
     <span
       class="inline-flex size-avatar-sm items-center justify-center rounded-full bg-success-subtle text-success-fg"
-      ><Glyph
-        name="check"
-        size="sm"
-      /></span
+      ><Icon.Root size="sm"><CheckIcon /></Icon.Root></span
     >
     <span class="flex flex-col">
       <span class="text-label-sm text-fg">128 transactions matched</span>
@@ -156,10 +155,7 @@
   >
     <span class="flex items-center gap-xs text-label-sm text-fg">
       <span class="text-warning-fg"
-        ><Glyph
-          name="flag"
-          size="sm"
-        /></span
+        ><Icon.Root size="sm"><FlagIcon /></Icon.Root></span
       >
       Approval needed
     </span>

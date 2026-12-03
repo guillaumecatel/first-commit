@@ -3,6 +3,8 @@
   module
 >
   import * as NumberInput from '@first-commit/components/number-input'
+  import MinusIcon from '@lucide/svelte/icons/minus'
+  import PlusIcon from '@lucide/svelte/icons/plus'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -35,9 +37,9 @@
   <NumberInput.Root {...args}>
     <NumberInput.Label>Quantity</NumberInput.Label>
     <NumberInput.Control>
-      <NumberInput.DecrementTrigger>-</NumberInput.DecrementTrigger>
+      <NumberInput.DecrementTrigger><MinusIcon /></NumberInput.DecrementTrigger>
       <NumberInput.Input />
-      <NumberInput.IncrementTrigger>+</NumberInput.IncrementTrigger>
+      <NumberInput.IncrementTrigger><PlusIcon /></NumberInput.IncrementTrigger>
     </NumberInput.Control>
   </NumberInput.Root>
 {/snippet}
@@ -105,9 +107,13 @@
     >
       <NumberInput.Label>Quantity</NumberInput.Label>
       <NumberInput.Control>
-        <NumberInput.DecrementTrigger>-</NumberInput.DecrementTrigger>
+        <NumberInput.DecrementTrigger
+          ><MinusIcon /></NumberInput.DecrementTrigger
+        >
         <NumberInput.Input />
-        <NumberInput.IncrementTrigger>+</NumberInput.IncrementTrigger>
+        <NumberInput.IncrementTrigger
+          ><PlusIcon /></NumberInput.IncrementTrigger
+        >
       </NumberInput.Control>
     </NumberInput.Root>
     <output data-testid="value">{value}</output>

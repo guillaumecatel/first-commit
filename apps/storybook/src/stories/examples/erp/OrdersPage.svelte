@@ -9,6 +9,11 @@
   import * as Pagination from '@first-commit/components/pagination'
   import * as Portal from '@first-commit/components/portal'
   import * as Progress from '@first-commit/components/progress'
+  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import MinusIcon from '@lucide/svelte/icons/minus'
+  import PlusIcon from '@lucide/svelte/icons/plus'
+  import XIcon from '@lucide/svelte/icons/x'
 
   import {
     currency,
@@ -19,7 +24,6 @@
     WAREHOUSES,
   } from './data'
   import FilterSelect from './FilterSelect.svelte'
-  import Glyph from './Glyph.svelte'
 
   interface Props {
     orders: Order[]
@@ -105,10 +109,7 @@
     </div>
 
     <Button.Root onclick={() => (dialogOpen = true)}>
-      <Glyph
-        name="plus"
-        size="sm"
-      />
+      <PlusIcon />
       New order
     </Button.Root>
     <Dialog.Root bind:open={dialogOpen}>
@@ -150,11 +151,11 @@
                   <NumberInput.Label>Amount (EUR)</NumberInput.Label>
                   <NumberInput.Control>
                     <NumberInput.DecrementTrigger aria-label="Decrease amount"
-                      >−</NumberInput.DecrementTrigger
+                      ><MinusIcon /></NumberInput.DecrementTrigger
                     >
                     <NumberInput.Input />
                     <NumberInput.IncrementTrigger aria-label="Increase amount"
-                      >+</NumberInput.IncrementTrigger
+                      ><PlusIcon /></NumberInput.IncrementTrigger
                     >
                   </NumberInput.Control>
                 </NumberInput.Root>
@@ -169,7 +170,9 @@
                 <Button.Root type="submit">Create order</Button.Root>
               </div>
             </form>
-            <Dialog.CloseTrigger aria-label="Close">✕</Dialog.CloseTrigger>
+            <Dialog.CloseTrigger aria-label="Close"
+              ><XIcon /></Dialog.CloseTrigger
+            >
           </Dialog.Content>
         </Dialog.Positioner>
       </Portal.Root>
@@ -382,7 +385,7 @@
         aria-label="Orders pages"
       >
         <Pagination.PrevTrigger aria-label="Previous page"
-          >‹</Pagination.PrevTrigger
+          ><ChevronLeftIcon /></Pagination.PrevTrigger
         >
         <Pagination.Context>
           {#snippet render(pagination)}
@@ -396,7 +399,7 @@
           {/snippet}
         </Pagination.Context>
         <Pagination.NextTrigger aria-label="Next page"
-          >›</Pagination.NextTrigger
+          ><ChevronRightIcon /></Pagination.NextTrigger
         >
       </Pagination.Root>
     {/if}

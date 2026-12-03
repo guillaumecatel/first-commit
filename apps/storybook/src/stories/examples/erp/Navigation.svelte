@@ -1,9 +1,9 @@
 <script lang="ts">
   import * as Badge from '@first-commit/components/badge'
+  import * as Icon from '@first-commit/components/icon'
   import { listItem } from '@first-commit/components/recipes'
 
   import { NAVIGATION, type PageId } from './data'
-  import Glyph from './Glyph.svelte'
 
   interface Props {
     current: PageId
@@ -37,10 +37,7 @@
           class="{listItem} focus-visible:focus-ring aria-[current=page]:bg-surface-raised aria-[current=page]:text-fg aria-[current=page]:shadow-xs"
           onclick={() => onNavigate(item.id)}
         >
-          <Glyph
-            name={item.icon}
-            size="sm"
-          />
+          <Icon.Root size="sm"><item.icon /></Icon.Root>
           <span class="flex-1 truncate text-start">{item.label}</span>
           {#if item.id === 'orders' && pending}
             <Badge.Root

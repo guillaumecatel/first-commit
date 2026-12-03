@@ -1,11 +1,12 @@
 <script lang="ts">
   import * as Badge from '@first-commit/components/badge'
   import * as Card from '@first-commit/components/card'
+  import * as Icon from '@first-commit/components/icon'
   import { button } from '@first-commit/components/recipes'
   import * as SegmentGroup from '@first-commit/components/segment-group'
+  import CheckIcon from '@lucide/svelte/icons/check'
 
   import { type Billing, PLANS } from './data'
-  import Glyph from './Glyph.svelte'
 
   let billing = $state<Billing>('yearly')
 
@@ -78,10 +79,7 @@
               {#each plan.features as feature (feature)}
                 <li class="flex items-start gap-xs text-body-sm text-fg">
                   <span class="text-accent-fg"
-                    ><Glyph
-                      name="check"
-                      size="sm"
-                    /></span
+                    ><Icon.Root size="sm"><CheckIcon /></Icon.Root></span
                   >
                   {feature}
                 </li>
