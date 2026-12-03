@@ -145,6 +145,7 @@ The three layers:
 | `bun run build`                                         | Builds `dist/` and validates the tokens.                                                |
 | `bun run dev`                                           | Rebuilds on change.                                                                     |
 | `bun run check`                                         | Terrazzo check and lint, then `scripts/check-tokens.ts`.                                |
+| `bun run test`                                          | Unit tests of the scripts' rules (`bun test`, 90 % coverage), then `check`.             |
 | `bun run diff <base dist> <head dist> [components src]` | Markdown report of added, changed and removed tokens (run on every pull request by CI). |
 | `bun run typecheck`                                     | Type-checks the config, plugins and scripts.                                            |
 | `bun run clean`                                         | Removes generated artifacts.                                                            |
@@ -163,7 +164,9 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
   variables in `@theme inline`, so utilities follow nested theme roots
   (`@terrazzo/plugin-tailwind` writes resolved values instead).
 - `plugins/modifiers.ts` — emits `modifiers.js`.
-- `scripts/check-tokens.ts`, `scripts/diff-tokens.ts` — validation and diff.
+- `scripts/check-tokens.ts`, `scripts/diff-tokens.ts` — validation and diff;
+  their rules live in `scripts/lib` (`token-rules.ts`, `token-diff.ts`), unit
+  tested with `bun test`.
 
 ## License
 

@@ -10,17 +10,18 @@ design tokens through the workspace protocol.
 
 Run them from this folder, or through Turborepo from the repository root.
 
-| Script                | Description                                                                                         |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| `bun run dev`         | Start Storybook on http://localhost:6006                                                            |
-| `bun run build`       | Build the static Storybook into `storybook-static/`                                                 |
-| `bun run test`        | Run every story as a test in Chromium, in each theme (Vitest, with coverage)                        |
-| `bun run test:visual` | Compare the stories tagged `visual` with their baseline screenshots, in each theme (`-u` to update) |
-| `bun run typecheck`   | Type-check the stories and the Storybook config                                                     |
+| Script                       | Description                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| `bun run dev`                | Start Storybook on http://localhost:6006                                                            |
+| `bun run build`              | Build the static Storybook into `storybook-static/`                                                 |
+| `bun run test`               | Run every story as a test in Chromium, in each theme (Vitest, with coverage)                        |
+| `bun run test:visual`        | Compare the stories tagged `visual` with their baseline screenshots, in each theme (`-u` to update) |
+| `bun run test:visual:docker` | Same, in the CI's Playwright Docker image (`-u` to update the committed baselines)                  |
+| `bun run typecheck`          | Type-check the stories and the Storybook config                                                     |
 
-Stories import `@first-commit/components` from its `dist` folder: build the
-library first (`bun run build` from the root does it), or run `bun run dev`
-from the root to rebuild it on change.
+Stories import `@first-commit/components` from its sources (`src/`): Vite
+compiles them, with hot reload. The design tokens are built on install and by
+Turborepo before `dev`, `test` and `build`.
 
 Tests need the Playwright Chromium browser:
 
@@ -44,27 +45,68 @@ enter and exit animations do not race the assertions.
 
 ### Visual regression
 
-Stories tagged `visual` (the building-block components and the theme sample) are compared with
-baseline screenshots by `bun run test:visual`, in each theme. Baselines depend
-on the operating system and browser version: create them on the reference
-platform with `bun run test:visual -u` and commit the `__screenshots__` folders.
+Stories tagged `visual` (the building-block components and the theme sample)
+are compared with baseline screenshots in each theme. Screenshots depend on the
+operating system, fonts and browser version, so the committed baselines are the
+Linux ones, made in the Playwright image the CI runs (`visual` job):
+
+```sh
+bun run test:visual:docker      # compare, from any OS (needs Docker)
+bun run test:visual:docker -u   # update after an intended visual change
+```
+
+The script reads the Playwright and Bun versions from the package manifests,
+so the image always matches the lockfile. With `-u`, it replaces every Linux
+baseline: those of renamed or removed stories are deleted. Commit the updated
+`*-linux.png` files of the `__screenshots__` folders. A local
+`bun run test:visual` on macOS writes `*-darwin.png` baselines, which are
+git-ignored.
+
+### Coverage
+
+`bun run test` measures the coverage of `packages/components/src` by the
+stories and fails under the thresholds of `vite.config.ts` (just under the
+current coverage). The HTML report is written to `coverage/`.
+
+## Documentation pages
+
+The Foundations pages are MDX files whose token tables and samples are React
+components (`src/docs/blocks`): Storybook's docs renderer is React, whatever
+the stories' framework. They read the tokens from
+`@first-commit/design-tokens` and follow the toolbar modifiers like the
+stories: `.storybook/ThemedDocsContainer.ts` rebuilds the docs theme from the
+computed tokens. React and React DOM are dev dependencies of this app for that
+purpose only; components and stories stay Svelte.
+
+Docs pages are styled with the design tokens too: `preview.css` widens
+`.sbdocs-content` (Storybook's docs container class) for the side-by-side
+theme layout. That selector is Storybook's internal markup: check it when
+upgrading Storybook.
+
+## Icons
+
+Stories and examples use [Lucide](https://lucide.dev) (`@lucide/svelte`),
+imported per icon (`@lucide/svelte/icons/<name>`) to keep the dev server fast.
+The components themselves are icon-agnostic.
 
 ## Structure
 
 ```
 src/
-├── docs/                    # Helpers of the Foundations pages (token tables, contrast)
+├── docs/                    # React blocks of the Foundations MDX pages (token tables, samples)
 ├── helpers/                 # Components used by some stories (hooks that must run at initialization)
 ├── stories/
 │   ├── Welcome.mdx
 │   ├── foundations/         # Token architecture, colors, typography, spacing, motion, component tokens, themes
 │   ├── components/          # One <Component>.stories.svelte per component, and All (every component, live previews)
-│   ├── examples/            # Screens composed from the components (ERP admin…)
+│   ├── examples/            # Screens composed from the components (ERP admin, SaaS landing page)
 │   └── utilities/           # Utility stories (Portal)
 └── styles/
     └── preview.css          # Design tokens and Tailwind sources
 public/
 └── images/                  # Local images used by the stories
+scripts/
+└── test-visual-docker.sh    # Visual tests in the CI's Playwright image
 ```
 
 ## Story conventions

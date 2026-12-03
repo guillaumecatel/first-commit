@@ -10,7 +10,9 @@ components, in every theme.
 
 ## Package status
 
-This package is currently private and intended for use inside the First Commit monorepo.
+This package is **internal**: it is private, not published, and has no build
+step. Workspaces consume its TypeScript and Svelte sources directly (`exports`
+point to `src/`), and their own bundler (Vite, SvelteKit) compiles them.
 
 Add it to another workspace package with:
 
@@ -30,20 +32,35 @@ design tokens' Tailwind theme and scan the components:
 @source "../node_modules/@first-commit/components";
 ```
 
-## Build
+## Scripts
 
-```sh
-bun run build
-```
-
-[`svelte-package`](https://svelte.dev/docs/kit/packaging) copies `src/` to `dist/`
-and generates the TypeScript declarations.
-
-Other scripts:
-
-- `bun run dev` — rebuild on change.
 - `bun run typecheck` — run `svelte-check`.
-- `bun run test` — check the component styles (see [Styling rules](#styling-rules)).
+- `bun run test` — unit tests of the scripts, export map check and style check
+  (see [Styling rules](#styling-rules)).
+- `bun run test:unit` — unit tests of the style and export rules
+  (`scripts/lib`) only.
+- `bun run sync:exports` — regenerate the `exports` map from `src/`.
+
+Publishing it would mean adding a `svelte-package` build and pointing the
+`exports` to `dist/`: the components rely on nothing else from the monorepo
+than the design tokens.
+
+## Icons
+
+The components ship no icons and accept any SVG: `Icon.Root` sizes its child
+`<svg>` with the `size.icon.*` tokens, and buttons, badges and indicators size
+nested SVGs themselves. The stories and examples use
+[Lucide](https://lucide.dev/guide/packages/lucide-svelte) (`@lucide/svelte`),
+imported per icon:
+
+```svelte
+<script lang="ts">
+  import * as Icon from '@first-commit/components/icon'
+  import BellIcon from '@lucide/svelte/icons/bell'
+</script>
+
+<Icon.Root size="sm"><BellIcon /></Icon.Root>
+```
 
 ## Usage
 
@@ -132,7 +149,8 @@ Sizes follow the density (`data-density`), tones follow the theme.
   when Ark UI forwards focus to a hidden input).
 - Small controls use `target-min` so their hit area reaches 24px.
 
-`bun run test` (`scripts/check-styles.ts`) enforces them: every class of
+`bun run check:styles` (`scripts/check-styles.ts`, rules in
+`scripts/lib/style-rules.ts`) enforces them: every class of
 `styles.ts` and the recipes must compile against the token theme (no typo, no
 removed token), arbitrary values cannot hard-code colors or lengths, CSS
 variables must be existing `--ds-*` tokens or Ark UI runtime variables, and

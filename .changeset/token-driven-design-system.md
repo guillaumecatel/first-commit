@@ -1,5 +1,4 @@
 ---
-
 "@first-commit/design-tokens": minor
 "@first-commit/components": minor
 ---
