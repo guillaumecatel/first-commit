@@ -2,12 +2,45 @@
   lang="ts"
   module
 >
+  import * as Button from '@first-commit/components/button'
   import * as Swap from '@first-commit/components/swap'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import MoonIcon from '@lucide/svelte/icons/moon'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import SunIcon from '@lucide/svelte/icons/sun'
+  import Volume2Icon from '@lucide/svelte/icons/volume-2'
+  import VolumeXIcon from '@lucide/svelte/icons/volume-x'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Swap.Root>
+
+  // A toggle button per effect: its name stays the same, `aria-pressed` tells the state.
+  const DEMOS = {
+    fade: {
+      label: 'Favorite',
+      on: CheckIcon,
+      off: XIcon,
+    },
+    scale: {
+      label: 'Mute',
+      on: VolumeXIcon,
+      off: Volume2Icon,
+    },
+    rotate: {
+      label: 'Dark mode',
+      on: MoonIcon,
+      off: SunIcon,
+    },
+    flip: {
+      label: 'Pause',
+      on: PauseIcon,
+      off: PlayIcon,
+    },
+  } as const
 
   const { Story } = defineMeta({
     title: 'Components/Swap',
@@ -16,7 +49,7 @@
       docs: {
         description: {
           component:
-            'Visual swap between two indicators, typically used inside a toggle button. Full documentation can be found at https://ark-ui.com/docs/components/swap',
+            'A component for swapping between two visual states with optional animation.',
         },
       },
     },
@@ -24,42 +57,118 @@
       swap: {
         control: { type: 'boolean' },
       },
+      effect: {
+        control: { type: 'select' },
+        options: ['fade', 'scale', 'rotate', 'flip'],
+      },
+    },
+    args: {
+      effect: 'fade',
     },
     render: template,
     tags: ['autodocs'],
   })
 </script>
 {#snippet template(args: Args)}
-  {let muted = $state(false)}
+  {let pressed = $state(false)}
+  {@const demo = DEMOS[args.effect ?? 'fade']}
 
-  <button
+  <Button.Root
     type="button"
-    aria-pressed={muted}
-    onclick={() => (muted = !muted)}
+    variant="outline"
+    tone="neutral"
+    iconOnly
+    aria-label={demo.label}
+    aria-pressed={args.swap ?? pressed}
+    onclick={() => (pressed = !pressed)}
   >
     <Swap.Root
       {...args}
-      swap={args.swap ?? muted}
+      swap={args.swap ?? pressed}
     >
-      <Swap.Indicator type="on">Unmute</Swap.Indicator>
-      <Swap.Indicator type="off">Mute</Swap.Indicator>
+      {#each ['on', 'off'] as const as type (type)}
+        {@const Glyph = demo[type]}
+        <Swap.Indicator {type}>
+          <Glyph aria-hidden="true" />
+        </Swap.Indicator>
+      {/each}
     </Swap.Root>
-  </button>
+  </Button.Root>
 {/snippet}
 
 <Story
-  name="Default"
-  play={async ({ canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: 'Mute' })
+  name="Fade"
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Favorite' })
+    const indicator = (type: string) =>
+      canvasElement.querySelector(
+        `[data-part="indicator"][data-type="${type}"]`,
+      )
+
+    await expect(button).toHaveAttribute('aria-pressed', 'false')
+    await expect(indicator('off')).toBeVisible()
+    await expect(indicator('on')).not.toBeVisible()
 
     await userEvent.click(button)
 
-    // The indicators are swapped through presence, after the click.
-    await waitFor(() => expect(button).toHaveAccessibleName('Unmute'))
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    await expect(indicator('on')).toHaveAttribute('data-state', 'open')
+    // Presence hides the leaving indicator once its exit animation ends.
+    await waitFor(() => expect(indicator('off')).not.toBeVisible())
   }}
 />
 
 <Story
-  name="On"
+  name="Scale"
+  args={{ effect: 'scale' }}
+/>
+
+<Story
+  name="Rotate"
+  args={{ effect: 'rotate' }}
+/>
+
+<Story
+  name="Flip"
+  args={{ effect: 'flip' }}
+/>
+
+<Story
+  name="Swapped"
   args={{ swap: true }}
 />
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Mute' })
+    await userEvent.click(button)
+    // The hook outside the component exposes its state.
+    await expect(canvas.getByTestId('swap')).toHaveTextContent('true')
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+  }}
+>
+  {#snippet template(args)}
+    {let pressed = $state(false)}
+    {const swap = Swap.useSwap(() => ({ swap: pressed }))}
+
+    <Button.Root
+      type="button"
+      variant="outline"
+      tone="neutral"
+      iconOnly
+      aria-label="Mute"
+      aria-pressed={pressed}
+      onclick={() => (pressed = !pressed)}
+    >
+      <Swap.RootProvider
+        value={swap}
+        effect={args.effect}
+      >
+        <Swap.Indicator type="on"><VolumeXIcon /></Swap.Indicator>
+        <Swap.Indicator type="off"><Volume2Icon /></Swap.Indicator>
+      </Swap.RootProvider>
+    </Button.Root>
+    <output data-testid="swap">{swap().swap}</output>
+  {/snippet}
+</Story>

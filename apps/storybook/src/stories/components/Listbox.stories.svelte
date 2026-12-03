@@ -3,6 +3,7 @@
   module
 >
   import * as Listbox from '@first-commit/components/listbox'
+  import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -25,7 +26,7 @@
       docs: {
         description: {
           component:
-            'Accessible list of selectable options, always visible. Full documentation can be found at https://ark-ui.com/docs/components/listbox',
+            'A component for selecting a single or multiple items from a list.',
         },
       },
     },
@@ -59,7 +60,9 @@
       {#each collection.items as item (item.value)}
         <Listbox.Item {item}>
           <Listbox.ItemText>{item.label}</Listbox.ItemText>
-          <Listbox.ItemIndicator aria-hidden="true">✓</Listbox.ItemIndicator>
+          <Listbox.ItemIndicator aria-hidden="true"
+            ><CheckIcon /></Listbox.ItemIndicator
+          >
         </Listbox.Item>
       {/each}
     </Listbox.Content>

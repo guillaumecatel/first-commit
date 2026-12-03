@@ -72,13 +72,19 @@ interface Part {
 
 type Kind = 'render' | 'root' | 'standalone' | 'element'
 
+/**
+ * Variant props of every generated component. Sizes follow the density tokens;
+ * remove the variant from `styles.ts` and the root when it makes no sense.
+ */
+const VARIANTS = ['size']
+
 const pascal = (name: string) =>
   name
     .split('-')
-    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join('')
 
-const camel = (name: string) => name[0].toLowerCase() + name.slice(1)
+const camel = (name: string) => name.charAt(0).toLowerCase() + name.slice(1)
 
 /** Resolves `@ark-ui/svelte/dist/components` from the components package. */
 export function arkComponentsDir(componentsPackageDir: string): string {
@@ -103,7 +109,9 @@ function analyze(arkDir: string, component: string) {
   const exportPattern =
     /export \{ default as (\w+)(.*?)\} from '\.\/([\w-]+)\.svelte\.js'/gs
 
-  for (const [, name, rest, file] of namespace.matchAll(exportPattern)) {
+  for (const [, name = '', rest = '', file = ''] of namespace.matchAll(
+    exportPattern,
+  )) {
     const propsAlias = new RegExp(`type (\\w+) as ${name}Props\\b`).exec(rest)
     const src = readFileSync(join(dir, `${file}.svelte`), 'utf-8')
 
@@ -121,8 +129,8 @@ function analyze(arkDir: string, component: string) {
       name,
       hasProps: Boolean(propsAlias),
       tag,
-      binds: [...src.matchAll(/(\w+) = \$bindable(?:<[^(]*>)?\(\)/g)].map(
-        (match) => match[1],
+      binds: [...src.matchAll(/(\w+) = \$bindable(?:<[^(]*>)?\(\)/g)].flatMap(
+        (match) => match[1] ?? [],
       ),
       ref: src.includes('ref = $bindable(null)'),
       ownContent: Boolean(ark?.[2] && !ark[2].includes('children')),
@@ -130,7 +138,7 @@ function analyze(arkDir: string, component: string) {
       defaultContent:
         /\{#if [^}]*children[^}]*\}/.test(src) && src.includes('{:else}'),
       void: tag !== null && VOID_ELEMENTS.has(tag),
-      generic: generic
+      generic: generic?.[1]
         ? { type: generic[1], fallback: generic[2] ?? '' }
         : null,
     })
@@ -200,9 +208,15 @@ function generatePart(component: string, ns: string, part: Part): string {
   destructured.push(...part.binds.map((bind) => `${bind} = $bindable()`))
   if (!noChildren && !forwardChildren) destructured.push('children')
   if (hasElement) destructured.push('class: className')
+  // Roots take the variant props of the styles and share the resolved slots.
+  if (partKind === 'root') destructured.push(...VARIANTS)
   destructured.push('...props')
 
-  const lines = [`  interface Props extends ${propsType} {}`, '']
+  const extendsList =
+    partKind === 'root'
+      ? `${propsType}, VariantProps<typeof styles>`
+      : propsType
+  const lines = [`  interface Props extends ${extendsList} {}`, '']
   if (destructured.length <= 3 && destructured.join(', ').length < 50) {
     lines.push(`  let { ${destructured.join(', ')} }: Props = $props()`)
   } else {
@@ -215,10 +229,13 @@ function generatePart(component: string, ns: string, part: Part): string {
 
   let className: string
   if (partKind === 'root') {
+    imports.push("  import type { VariantProps } from 'tailwind-variants/lite'")
     imports.push(`  import { set${ns}Variants } from './context'`)
     imports.push("  import { styles } from './styles'")
-    lines.push('  const slots = styles()\n')
-    lines.push(`  set${ns}Variants({ slots })`)
+    lines.push(`  const slots = $derived(styles({ ${VARIANTS.join(', ')} }))\n`)
+    lines.push(
+      `  set${ns}Variants({\n    get slots() {\n      return slots\n    },\n  })`,
+    )
     className = 'slots.root()'
   } else if (partKind === 'standalone') {
     imports.push("  import { styles } from './styles'")
@@ -267,6 +284,7 @@ function generateStory(
 >
   import * as ${ns} from '@first-commit/components/${component}'
   import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof ${ns}.Root>
@@ -278,22 +296,46 @@ function generateStory(
       docs: {
         description: {
           component:
-            '${description.replaceAll("'", "\\'")} Full documentation can be found at https://ark-ui.com/docs/components/${component}',
+            '${description.replaceAll("'", "\\'")}',
         },
       },
+    },
+    args: { size: 'md' },
+    argTypes: {
+      size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     },
     render: template,
     tags: ['autodocs'],
   })
 </script>
 
+<!--
+  Accessibility checklist (axe runs on every story, in every theme):
+  - [ ] Keyboard: every interaction works with the keyboard (Tab, arrows,
+        Enter/Space, Escape); a play function covers the main path.
+  - [ ] Name: every interactive part has an accessible name (label, aria-label).
+  - [ ] Focus: the focused part shows \`focus-visible:focus-ring\` (or
+        \`data-focus-visible:\` when Ark UI forwards focus).
+  - [ ] Contrast: text uses \`text-fg*\` / \`text-<tone>-fg\` /
+        \`text-<tone>-on-solid\`; new color pairs go to contrast.config.ts.
+  - [ ] States: hover, checked, disabled and invalid use the state tokens.
+  - [ ] Target size: small controls use \`target-min\` (24px).
+  - [ ] Motion: animations use the duration tokens (0 for reduced motion).
+-->
+
 {#snippet template(args: Args)}
   <${ns}.Root {...args}>
-    <!-- TODO: compose the ${ns} anatomy, then add variants and play functions. -->
+    <!-- TODO: compose the ${ns} anatomy. -->
   </${ns}.Root>
 {/snippet}
 
-<Story name="Default" />
+<Story
+  name="Default"
+  play={async ({ canvasElement }) => {
+    // TODO: interact with the component and assert its state.
+    await expect(canvasElement).toBeInTheDocument()
+  }}
+/>
 `
 }
 
@@ -342,9 +384,28 @@ export function generateComponent(options: GenerateOptions): string[] {
   ]
   write(
     join(dir, 'styles.ts'),
-    "import { tv } from 'tailwind-variants/lite'\n\nexport const styles = tv({\n  slots: {\n" +
-      slots.map((slot) => `    ${slot}: '',\n`).join('') +
-      '  },\n  variants: {},\n  defaultVariants: {},\n})\n',
+    [
+      "import { tv } from 'tailwind-variants/lite'",
+      '',
+      '// Design tokens only: semantic utilities (`bg-surface-raised`, `text-fg-muted`),',
+      '// component tokens (`h-(--ds-input-height-md)`) and the shared recipes',
+      "// (`import { input, listItem, popover } from '../recipes'`).",
+      '// `bun run test` in this package rejects anything else.',
+      'export const styles = tv({',
+      '  slots: {',
+      ...slots.map((slot) => `    ${slot}: '',`),
+      '  },',
+      '  variants: {',
+      '    size: {',
+      '      sm: {},',
+      '      md: {},',
+      '      lg: {},',
+      '    },',
+      '  },',
+      "  defaultVariants: { size: 'md' },",
+      '})',
+      '',
+    ].join('\n'),
   )
 
   write(

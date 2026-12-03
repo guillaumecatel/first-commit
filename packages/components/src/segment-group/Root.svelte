@@ -1,23 +1,29 @@
 <script lang="ts">
   import { SegmentGroup } from '@ark-ui/svelte/segment-group'
+  import type { VariantProps } from 'tailwind-variants/lite'
   import { cx } from 'tailwind-variants/utils'
 
   import { setSegmentGroupVariants } from './context'
   import { styles } from './styles'
 
-  interface Props extends SegmentGroup.RootProps {}
+  interface Props extends SegmentGroup.RootProps, VariantProps<typeof styles> {}
 
   let {
     ref = $bindable(null),
     value = $bindable(),
     children,
     class: className,
+    size,
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  const slots = $derived(styles({ size }))
 
-  setSegmentGroupVariants({ slots })
+  setSegmentGroupVariants({
+    get slots() {
+      return slots
+    },
+  })
 </script>
 
 <SegmentGroup.Root

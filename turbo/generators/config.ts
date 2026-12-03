@@ -34,6 +34,17 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
     readFileSync(join(rootDir, 'meta.json'), 'utf-8'),
   ) as OrganizationConfig
 
+  // Exact versions of the tooling, read from the workspace so generated
+  // packages pass `syncpack lint` (TypeScript 6 in the workspaces).
+  const manifest = (path: string) =>
+    JSON.parse(readFileSync(join(rootDir, path, 'package.json'), 'utf-8')) as {
+      devDependencies: Record<string, string>
+    }
+  const versions = {
+    typesBun: manifest('.').devDependencies['@types/bun'],
+    typescript: manifest('packages/components').devDependencies.typescript,
+  }
+
   plop.setGenerator('typescript-package', {
     description:
       'Create a new TypeScript package for the Bun runtime, pre-configured with the shared tsconfig, license, readme and changelog',
@@ -65,6 +76,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       // Handlebars template rendered by the actions below.
       answers.org = org
       answers.year = new Date().getFullYear()
+      answers.versions = versions
 
       const destination = 'packages/{{ dashCase name }}'
 
@@ -125,7 +137,8 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       {
         type: 'input',
         name: 'description',
-        message: 'One-sentence description for the Storybook docs:',
+        message:
+          'One-sentence description for the Storybook docs (the one of the Ark docs page):',
         default: 'TODO: describe this component.',
       },
     ],
@@ -141,6 +154,11 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           arkDir: arkComponentsDir(componentsDir),
           srcDir: componentsSrcDir,
           storiesDir,
+        })
+        // Expose the new module in package.json.
+        execFileSync('bun', ['scripts/sync-exports.ts'], {
+          cwd: componentsDir,
+          stdio: 'ignore',
         })
         // Apply the repository formatting to the generated files.
         execFileSync('bun', ['biome', 'check', '--write', ...written], {

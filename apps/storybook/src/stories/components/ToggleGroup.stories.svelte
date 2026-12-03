@@ -3,6 +3,9 @@
   module
 >
   import * as ToggleGroup from '@first-commit/components/toggle-group'
+  import TextAlignCenterIcon from '@lucide/svelte/icons/text-align-center'
+  import TextAlignEndIcon from '@lucide/svelte/icons/text-align-end'
+  import TextAlignStartIcon from '@lucide/svelte/icons/text-align-start'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -16,7 +19,7 @@
       docs: {
         description: {
           component:
-            'Accessible group of toggle buttons with single or multiple selection. Full documentation can be found at https://ark-ui.com/docs/components/toggle-group',
+            'A set of two-state buttons that can be toggled on or off.',
         },
       },
     },
@@ -44,9 +47,21 @@
     aria-label="Text alignment"
     {...args}
   >
-    <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
-    <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
-    <ToggleGroup.Item value="right">Right</ToggleGroup.Item>
+    <ToggleGroup.Item
+      value="left"
+      aria-label="Left"
+      ><TextAlignStartIcon /></ToggleGroup.Item
+    >
+    <ToggleGroup.Item
+      value="center"
+      aria-label="Center"
+      ><TextAlignCenterIcon /></ToggleGroup.Item
+    >
+    <ToggleGroup.Item
+      value="right"
+      aria-label="Right"
+      ><TextAlignEndIcon /></ToggleGroup.Item
+    >
   </ToggleGroup.Root>
 {/snippet}
 
@@ -95,10 +110,57 @@
       {...args}
       bind:value
     >
-      <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
-      <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
-      <ToggleGroup.Item value="right">Right</ToggleGroup.Item>
+      <ToggleGroup.Item
+        value="left"
+        aria-label="Left"
+        ><TextAlignStartIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="center"
+        aria-label="Center"
+        ><TextAlignCenterIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="right"
+        aria-label="Right"
+        ><TextAlignEndIcon /></ToggleGroup.Item
+      >
     </ToggleGroup.Root>
     <output data-testid="value">{value.join(', ')}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('radio', { name: 'Center' }))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('center')
+  }}
+>
+  {#snippet template()}
+    {const api = ToggleGroup.useToggleGroup({ id: 'toggle-group-provider' })}
+
+    <ToggleGroup.RootProvider
+      value={api}
+      aria-label="Text alignment"
+    >
+      <ToggleGroup.Item
+        value="left"
+        aria-label="Left"
+        ><TextAlignStartIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="center"
+        aria-label="Center"
+        ><TextAlignCenterIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="right"
+        aria-label="Right"
+        ><TextAlignEndIcon /></ToggleGroup.Item
+      >
+    </ToggleGroup.RootProvider>
+    <output data-testid="state">{api().value.join(', ')}</output>
   {/snippet}
 </Story>

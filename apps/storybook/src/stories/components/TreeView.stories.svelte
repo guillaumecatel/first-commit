@@ -3,6 +3,7 @@
   module
 >
   import * as TreeView from '@first-commit/components/tree-view'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -46,8 +47,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible tree view for hierarchical data. Full documentation can be found at https://ark-ui.com/docs/components/tree-view',
+          component: 'A component that is used to show a tree hierarchy.',
         },
       },
     },
@@ -74,7 +74,7 @@
       <TreeView.Branch>
         <TreeView.BranchControl>
           <TreeView.BranchIndicator aria-hidden="true"
-            >&#9656;</TreeView.BranchIndicator
+            ><ChevronRightIcon /></TreeView.BranchIndicator
           >
           <TreeView.BranchText>{node.name}</TreeView.BranchText>
         </TreeView.BranchControl>

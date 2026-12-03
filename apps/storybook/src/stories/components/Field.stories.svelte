@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible form field that wires a label, a control, a helper text and an error text together. Full documentation can be found at https://ark-ui.com/docs/components/field',
+            'Provides a flexible container for form inputs, labels, and helper text.',
         },
       },
     },

@@ -11,5 +11,5 @@ pre-commit:
       stage_fixed: true
     syncpack:
       glob: "**/package.json"
-      run: bun syncpack format
+      run: bun syncpack format && bun syncpack lint
       stage_fixed: true

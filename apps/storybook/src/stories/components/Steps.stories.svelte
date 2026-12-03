@@ -22,7 +22,7 @@
       docs: {
         description: {
           component:
-            'Accessible multi-step flow with progress indication. Full documentation can be found at https://ark-ui.com/docs/components/steps',
+            'Used to guide users through a series of steps in a process.',
         },
       },
     },

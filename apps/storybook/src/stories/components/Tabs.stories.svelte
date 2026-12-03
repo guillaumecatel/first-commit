@@ -3,6 +3,9 @@
   module
 >
   import * as Tabs from '@first-commit/components/tabs'
+  import CreditCardIcon from '@lucide/svelte/icons/credit-card'
+  import KeyRoundIcon from '@lucide/svelte/icons/key-round'
+  import UserIcon from '@lucide/svelte/icons/user'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -16,7 +19,7 @@
       docs: {
         description: {
           component:
-            'Accessible tabs component for switching between related views. Full documentation can be found at https://ark-ui.com/docs/components/tabs',
+            'Flexible navigation tool with various modes and features.',
         },
       },
     },
@@ -112,5 +115,54 @@
       <Tabs.Content value="password">Change your password.</Tabs.Content>
     </Tabs.Root>
     <output data-testid="value">{value}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="With icons"
+  args={{ defaultValue: 'account' }}
+  play={async ({ canvas, userEvent }) => {
+    // Decorative icons leave the tab names unchanged.
+    const password = canvas.getByRole('tab', { name: 'Password' })
+    await userEvent.click(password)
+    await expect(password).toHaveAttribute('aria-selected', 'true')
+  }}
+>
+  {#snippet template(args)}
+    <Tabs.Root {...args}>
+      <Tabs.List aria-label="Account settings">
+        <Tabs.Trigger value="account"><UserIcon />Account</Tabs.Trigger>
+        <Tabs.Trigger value="password"><KeyRoundIcon />Password</Tabs.Trigger>
+        <Tabs.Trigger value="billing"><CreditCardIcon />Billing</Tabs.Trigger>
+        <Tabs.Indicator />
+      </Tabs.List>
+      <Tabs.Content value="account">Manage your account details.</Tabs.Content>
+      <Tabs.Content value="password">Change your password.</Tabs.Content>
+      <Tabs.Content value="billing">Review your invoices.</Tabs.Content>
+    </Tabs.Root>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('tab', { name: 'Password' }))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('password')
+  }}
+>
+  {#snippet template()}
+    {const api = Tabs.useTabs({ id: 'tabs-provider', defaultValue: 'account' })}
+
+    <Tabs.RootProvider value={api}>
+      <Tabs.List aria-label="Account settings">
+        <Tabs.Trigger value="account">Account</Tabs.Trigger>
+        <Tabs.Trigger value="password">Password</Tabs.Trigger>
+        <Tabs.Indicator />
+      </Tabs.List>
+      <Tabs.Content value="account">Manage your account details.</Tabs.Content>
+      <Tabs.Content value="password">Change your password.</Tabs.Content>
+    </Tabs.RootProvider>
+    <output data-testid="state">{api().value}</output>
   {/snippet}
 </Story>

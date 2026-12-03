@@ -2,9 +2,11 @@
   lang="ts"
   module
 >
+  import * as Button from '@first-commit/components/button'
   import * as Toast from '@first-commit/components/toast'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect } from 'storybook/test'
+  import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Toast.Root>
@@ -22,7 +24,7 @@
       docs: {
         description: {
           component:
-            'Accessible toast notifications, created imperatively through a toaster. Full documentation can be found at https://ark-ui.com/docs/components/toast',
+            'A message that appears on the screen to provide feedback on an action.',
         },
       },
     },
@@ -31,7 +33,7 @@
   })
 </script>
 {#snippet template(_args: Args)}
-  <button
+  <Button.Root
     type="button"
     onclick={() =>
       toaster.create({
@@ -41,13 +43,13 @@
       })}
   >
     Show toast
-  </button>
+  </Button.Root>
   <Toast.Toaster {toaster}>
     {#snippet children(toast)}
       <Toast.Root>
         <Toast.Title>{toast().title}</Toast.Title>
         <Toast.Description>{toast().description}</Toast.Description>
-        <Toast.CloseTrigger>&#10005;</Toast.CloseTrigger>
+        <Toast.CloseTrigger><XIcon /></Toast.CloseTrigger>
       </Toast.Root>
     {/snippet}
   </Toast.Toaster>
@@ -58,13 +60,13 @@
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }))
 
-    await expect(await canvas.findByText('Changes saved')).toBeVisible()
+    await waitFor(() => expect(canvas.getByText('Changes saved')).toBeVisible())
   }}
 />
 
 <Story name="With action">
   {#snippet template()}
-    <button
+    <Button.Root
       type="button"
       onclick={() =>
         toaster.create({
@@ -74,7 +76,7 @@
         })}
     >
       Delete file
-    </button>
+    </Button.Root>
     <Toast.Toaster {toaster}>
       {#snippet children(toast)}
         <Toast.Root>
@@ -82,7 +84,7 @@
           {#if toast().action}
             <Toast.ActionTrigger>{toast().action?.label}</Toast.ActionTrigger>
           {/if}
-          <Toast.CloseTrigger>&#10005;</Toast.CloseTrigger>
+          <Toast.CloseTrigger><XIcon /></Toast.CloseTrigger>
         </Toast.Root>
       {/snippet}
     </Toast.Toaster>

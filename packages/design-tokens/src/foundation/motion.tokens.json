@@ -1,0 +1,19 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Easing curves of transitions and animations.",
+    "standard": {
+      "$value": [0.2, 0, 0, 1]
+    },
+    "decelerate": {
+      "$value": [0, 0, 0, 1]
+    },
+    "accelerate": {
+      "$value": [0.3, 0, 1, 1]
+    },
+    "emphasized": {
+      "$value": [0.3, 0, 0, 1]
+    }
+  }
+}

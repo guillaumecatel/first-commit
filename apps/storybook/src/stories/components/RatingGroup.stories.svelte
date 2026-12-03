@@ -3,6 +3,7 @@
   module
 >
   import * as RatingGroup from '@first-commit/components/rating-group'
+  import StarIcon from '@lucide/svelte/icons/star'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -15,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible rating component for giving a score. Full documentation can be found at https://ark-ui.com/docs/components/rating-group',
+          component: 'Allows users to rate items using a set of icons.',
         },
       },
     },
@@ -50,7 +50,9 @@
               <RatingGroup.ItemContext>
                 {#snippet render(item)}
                   <span aria-hidden="true"
-                    >{item().highlighted ? '★' : '☆'}</span
+                    ><StarIcon
+                      fill={item().highlighted ? 'currentColor' : 'none'}
+                    /></span
                   >
                 {/snippet}
               </RatingGroup.ItemContext>
@@ -67,7 +69,7 @@
   name="Default"
   args={{ count: 5 }}
   play={async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getAllByRole('radio')[3])
+    await userEvent.click(canvas.getAllByRole('radio')[3] as HTMLElement)
 
     await expect(args.onValueChange).toHaveBeenCalledWith({ value: 4 })
   }}

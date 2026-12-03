@@ -15,33 +15,68 @@ const dirname =
     : path.dirname(fileURLToPath(import.meta.url))
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
+/**
+ * Every story runs once per theme: the play functions and the accessibility
+ * checks (contrast included) must pass in light, dark and high contrast.
+ */
+const THEMES = ['light', 'dark', 'high-contrast']
+
+// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
+/** Storybook test project of one theme (`visual` also compares screenshots). */
+const storybookProject = (theme: string, visual = false) => ({
+  extends: true as const,
+  plugins: [
+    // The plugin will run tests for the stories defined in your Storybook config
+    // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
+    storybookTest({
+      configDir: path.join(dirname, '.storybook'),
+      // Screenshots are taken of the stories tagged `visual` only.
+      ...(visual ? { tags: { include: ['visual'] } } : {}),
+    }),
+  ],
+  define: {
+    'import.meta.env.STORYBOOK_THEME': JSON.stringify(theme),
+    'import.meta.env.STORYBOOK_MOTION': JSON.stringify('reduced'),
+  },
+  test: {
+    name: [visual ? 'visual' : 'storybook', theme === 'light' ? '' : theme]
+      .filter(Boolean)
+      .join(':'),
+    setupFiles: visual ? ['./.storybook/vitest.visual-setup.ts'] : [],
+    browser: {
+      enabled: true,
+      headless: true,
+      provider: playwright({}),
+      instances: [{ browser: 'chromium' as const }],
+      viewport: { width: 1024, height: 768 },
+      expect: {
+        toMatchScreenshot: {
+          comparatorName: 'pixelmatch' as const,
+          comparatorOptions: { allowedMismatchedPixelRatio: 0.01 },
+        },
+      },
+    },
+  },
+})
+
+// More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
   plugins: [svelte(), tailwindcss()],
   test: {
+    // Coverage of the component library by the stories' play functions.
+    coverage: {
+      provider: 'v8',
+      // The library lives outside this app.
+      allowExternal: true,
+      include: ['../../packages/components/src/**/*.{ts,svelte}'],
+      reporter: ['text-summary', 'html'],
+      // Just under the current coverage: a drop fails the run.
+      thresholds: { lines: 80, statements: 80, functions: 78 },
+    },
     projects: [
-      {
-        extends: true,
-        plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({
-            configDir: path.join(dirname, '.storybook'),
-          }),
-        ],
-        test: {
-          name: 'storybook',
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright({}),
-            instances: [
-              {
-                browser: 'chromium',
-              },
-            ],
-          },
-        },
-      },
+      ...THEMES.map((theme) => storybookProject(theme)),
+      // Visual regression: `bun run test:visual` (`-u` to update baselines).
+      ...THEMES.map((theme) => storybookProject(theme, true)),
     ],
   },
 })

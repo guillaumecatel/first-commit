@@ -4,6 +4,8 @@
 >
   import * as Popover from '@first-commit/components/popover'
   import * as Portal from '@first-commit/components/portal'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -17,7 +19,7 @@
       docs: {
         description: {
           component:
-            'Accessible popover displaying rich content next to a trigger. Full documentation can be found at https://ark-ui.com/docs/components/popover',
+            'An overlay that displays additional information or options when triggered.',
         },
       },
     },
@@ -50,7 +52,9 @@
         <Popover.Description
           >Invite people to this project.</Popover.Description
         >
-        <Popover.CloseTrigger>Close</Popover.CloseTrigger>
+        <Popover.CloseTrigger aria-label="Close"
+          ><XIcon /></Popover.CloseTrigger
+        >
       </Popover.Content>
     </Popover.Positioner>
   </Portal.Root>
@@ -60,7 +64,9 @@
   <Popover.Root {...args}>
     <Popover.Trigger>
       Share
-      <Popover.Indicator aria-hidden="true">&#9662;</Popover.Indicator>
+      <Popover.Indicator aria-hidden="true"
+        ><ChevronDownIcon /></Popover.Indicator
+      >
     </Popover.Trigger>
     {@render content()}
   </Popover.Root>

@@ -12,18 +12,25 @@
     open = $bindable(),
     children,
     class: className,
+    collapsedWidth,
     ...props
   }: Props = $props()
 
-  const slots = styles()
+  // A collapsed width animates the width, otherwise the height.
+  const slots = $derived(styles({ axis: collapsedWidth ? 'x' : 'y' }))
 
-  setCollapsibleVariants({ slots })
+  setCollapsibleVariants({
+    get slots() {
+      return slots
+    },
+  })
 </script>
 
 <Collapsible.Root
   bind:ref
   bind:open
   class={cx(slots.root(), className)}
+  {collapsedWidth}
   {...props}
 >
   {@render children?.()}

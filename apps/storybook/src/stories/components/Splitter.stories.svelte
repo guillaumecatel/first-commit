@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible resizable panels separated by draggable handles. Full documentation can be found at https://ark-ui.com/docs/components/splitter',
+            'A component that divides your interface into resizable sections.',
         },
       },
     },
@@ -36,17 +36,45 @@
     tags: ['autodocs'],
   })
 </script>
+{#snippet panelContent(title: string, text: string)}
+  <div class="flex flex-col gap-3xs p-md">
+    <span class="text-label-md text-fg">{title}</span>
+    <span class="text-body-sm text-fg-muted">{text}</span>
+  </div>
+{/snippet}
+
 {#snippet template(args: Args)}
-  <Splitter.Root {...args}>
-    <Splitter.Panel id="a">Navigation</Splitter.Panel>
-    <Splitter.ResizeTrigger
-      id="a:b"
-      aria-label="Resize panels"
-    >
-      <Splitter.ResizeTriggerIndicator />
-    </Splitter.ResizeTrigger>
-    <Splitter.Panel id="b">Content</Splitter.Panel>
-  </Splitter.Root>
+  <!-- The splitter fills its container: give the container a size. -->
+  <div
+    class="h-[20rem] w-full max-w-layout-md overflow-hidden rounded-lg border border-border"
+  >
+    <Splitter.Root {...args}>
+      <Splitter.Panel
+        id="a"
+        class="bg-surface-sunken"
+      >
+        {@render panelContent(
+          'Navigation',
+          'Drag the handle or use the arrow keys.',
+        )}
+      </Splitter.Panel>
+      <Splitter.ResizeTrigger
+        id="a:b"
+        aria-label="Resize panels"
+      >
+        <Splitter.ResizeTriggerIndicator />
+      </Splitter.ResizeTrigger>
+      <Splitter.Panel
+        id="b"
+        class="bg-surface"
+      >
+        {@render panelContent(
+          'Content',
+          'This panel takes the remaining space.',
+        )}
+      </Splitter.Panel>
+    </Splitter.Root>
+  </div>
 {/snippet}
 
 <Story
@@ -64,6 +92,11 @@
 <Story
   name="Vertical"
   args={{ orientation: 'vertical' }}
+  play={async ({ canvas }) => {
+    // Both panels are laid out with a height in vertical mode.
+    await expect(canvas.getByText('Navigation')).toBeVisible()
+    await expect(canvas.getByText('Content')).toBeVisible()
+  }}
 />
 
 <Story

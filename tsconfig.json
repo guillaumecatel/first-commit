@@ -1,9 +1,5 @@
 {
-  "files": [],
-  "references": [
-    { "path": "./packages/components" },
-    { "path": "./packages/design-tokens" },
-
-    { "path": "./apps/storybook" }
-  ]
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@first-commit/tsconfigs/node",
+  "include": ["*.ts"]
 }

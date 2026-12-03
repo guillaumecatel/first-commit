@@ -3,6 +3,7 @@
   module
 >
   import * as FileUpload from '@first-commit/components/file-upload'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -15,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible file upload with a dropzone and a file list. Full documentation can be found at https://ark-ui.com/docs/components/file-upload',
+          component: 'A component that is used to upload multiple files.',
         },
       },
     },
@@ -53,7 +53,7 @@
               <FileUpload.ItemName />
               <FileUpload.ItemSizeText />
               <FileUpload.ItemDeleteTrigger
-                >&#10005;</FileUpload.ItemDeleteTrigger
+                ><XIcon /></FileUpload.ItemDeleteTrigger
               >
             </FileUpload.Item>
           {/each}

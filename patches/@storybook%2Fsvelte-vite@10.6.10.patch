@@ -1,0 +1,31 @@
+diff --git a/dist/preset.js b/dist/preset.js
+index 03770987dfee80cd2ec50e1d325f7b040b5143f9..0aafc431e6b77a145785c9a44c2d4791eff10fbf 100644
+--- a/dist/preset.js
++++ b/dist/preset.js
+@@ -58,6 +58,8 @@ function convertType(type, checker) {
+     return { type: "intersection", types: type.types.map((t) => convertType(t, checker)).filter((t) => t !== void 0) };
+ }
+ function initializerToDefaultValue(expr, checker) {
++  if (ts.isCallExpression(expr) && ts.isIdentifier(expr.expression) && expr.expression.text === "$bindable")
++    return expr.arguments.length > 0 ? initializerToDefaultValue(expr.arguments[0], checker) : void 0;
+   if (ts.isNumericLiteral(expr))
+     return { text: expr.text };
+   if (ts.isStringLiteral(expr))
+@@ -140,7 +142,7 @@ function createDocgenCache() {
+ function generateDocgen(targetFileName, cache) {
+   if (targetFileName.endsWith(".svelte") && (targetFileName = targetFileName + ".tsx"), cache.options === void 0 || !cache.rootNames?.has(targetFileName)) {
+     [cache.options, cache.rootNames] = loadConfig(targetFileName);
+-    let shimFilename = import.meta.resolve("svelte2tsx/svelte-shims-v4.d.ts");
++    let shimFilename = CJS_COMPAT_NODE_URL_okj55x81ut.fileURLToPath(import.meta.resolve("svelte2tsx/svelte-shims-v4.d.ts"));
+     cache.rootNames.add(shimFilename), cache.rootNames.add(targetFileName);
+   }
+   let originalHost = ts.createCompilerHost(cache.options), host = {
+@@ -156,7 +158,7 @@ function generateDocgen(targetFileName, cache) {
+       if (fileName.endsWith(path.sep + "package.json") && cache.fileCache[fileName])
+         return !0;
+       let exists = originalHost.fileExists(fileName);
+-      return exists || (fileName.endsWith(".svelte.tsx") || fileName.endsWith(".svelte.jsx") ? (fileName = fileName.slice(0, -4), exists = originalHost.fileExists(fileName), exists) : !1);
++      return exists || (!fileName.includes(path.sep + "node_modules" + path.sep) && (fileName.endsWith(".svelte.tsx") || fileName.endsWith(".svelte.jsx")) ? (fileName = fileName.slice(0, -4), exists = originalHost.fileExists(fileName), exists) : !1);
+     },
+     getSourceFile(fileName, languageVersion, onError) {
+       if (fileName.endsWith(".svelte.tsx") || fileName.endsWith(".svelte.jsx")) {

@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible radio group for selecting a single option. Full documentation can be found at https://ark-ui.com/docs/components/radio-group',
+          component: 'Allows single selection from multiple options.',
         },
       },
     },
@@ -104,5 +103,31 @@
       {/each}
     </RadioGroup.Root>
     <output data-testid="value">{value}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('radio', { name: 'Svelte' }))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('svelte')
+  }}
+>
+  {#snippet template()}
+    {const api = RadioGroup.useRadioGroup({ id: 'radio-group-provider' })}
+
+    <RadioGroup.RootProvider value={api}>
+      <RadioGroup.Label>Framework</RadioGroup.Label>
+      <RadioGroup.Indicator />
+      {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
+        <RadioGroup.Item value={framework.toLowerCase()}>
+          <RadioGroup.ItemText>{framework}</RadioGroup.ItemText>
+          <RadioGroup.ItemControl />
+          <RadioGroup.ItemHiddenInput />
+        </RadioGroup.Item>
+      {/each}
+    </RadioGroup.RootProvider>
+    <output data-testid="state">{api().value}</output>
   {/snippet}
 </Story>

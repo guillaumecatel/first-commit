@@ -15,8 +15,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible switch component for toggling a setting on or off. Full documentation can be found at https://ark-ui.com/docs/components/switch',
+          component: 'A control element that allows for a binary selection.',
         },
       },
     },
@@ -94,5 +93,29 @@
       <Switch.HiddenInput />
     </Switch.Root>
     <output data-testid="checked">{String(checked)}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: 'Notifications' }),
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template()}
+    {const api = Switch.useSwitch({ id: 'switch-provider' })}
+
+    <Switch.RootProvider value={api}>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Label>Notifications</Switch.Label>
+      <Switch.HiddenInput />
+    </Switch.RootProvider>
+    <output data-testid="state">{api().checked}</output>
   {/snippet}
 </Story>

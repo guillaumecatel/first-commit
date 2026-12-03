@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible portal component for rendering content in a different part of the DOM. Full documentation can be found at https://ark-ui.com/docs/components/portal',
+            'Renders its content in another part of the DOM, outside the overflow and stacking context of its parent.',
         },
       },
     },

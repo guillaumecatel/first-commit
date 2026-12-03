@@ -2,6 +2,7 @@
   lang="ts"
   module
 >
+  import * as Field from '@first-commit/components/field'
   import * as Fieldset from '@first-commit/components/fieldset'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
@@ -16,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible fieldset grouping related form fields under a legend. Full documentation can be found at https://ark-ui.com/docs/components/fieldset',
+            'A set of form controls optionally grouped under a common name.',
         },
       },
     },
@@ -36,14 +37,14 @@
   <Fieldset.Root {...args}>
     <Fieldset.Legend>Contact details</Fieldset.Legend>
     <Fieldset.HelperText>How can we reach you?</Fieldset.HelperText>
-    <label>
-      Phone
-      <input type="tel">
-    </label>
-    <label>
-      Email
-      <input type="email">
-    </label>
+    <Field.Root>
+      <Field.Label>Phone</Field.Label>
+      <Field.Input type="tel" />
+    </Field.Root>
+    <Field.Root>
+      <Field.Label>Email</Field.Label>
+      <Field.Input type="email" />
+    </Field.Root>
     <Fieldset.ErrorText
       >Provide at least one contact method.</Fieldset.ErrorText
     >

@@ -1,17 +1,296 @@
 @import "tailwindcss";
 
-/**
- * Default theme
+/*
+ * Runtime values of every token (`--ds-*`), themed with data attributes.
+ * In the theme layer so applications can override tokens from `@layer base`.
+ */
+@import "./tokens.css" layer(theme);
+
+/*
+ * Only design tokens exist: Tailwind's default palette, spacing scale, radii,
+ * shadows, fonts… are removed, so `bg-red-500` or `p-4` do not compile.
  */
 @theme {
-  /* biome-ignore lint/suspicious/noUnknownAtRules: custom at-rule for Terrazzo */
-  @tz (theme: "light");
+  --*: initial;
+  --spacing: initial;
+  /* Structural values, not design decisions: `m-0`, `inset-0`, `min-w-0`, `h-px`… */
+  --spacing-0: 0px;
+  --spacing-px: 1px;
 }
 
-/**
- * Dark theme
+/*
+ * Tailwind theme → design tokens. `inline` makes utilities read the `--ds-*`
+ * variables directly, so they follow the closest theme root.
  */
-@variant dark {
-  /* biome-ignore lint/suspicious/noUnknownAtRules: custom at-rule for Terrazzo */
-  @tz (theme: "dark");
+@theme inline {
+  /* @tz-theme */
+}
+
+/* Theme variants, for the rare styles a semantic token cannot express. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant high-contrast {
+  &:where([data-theme="high-contrast"], [data-theme="high-contrast"] *) {
+    @slot;
+  }
+  @media (prefers-contrast: more) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant compact (
+  &:where([data-density="compact"], [data-density="compact"] *)
+);
+/* Reduced motion, from `data-motion` or, without it, the system preference. */
+@custom-variant reduced-motion {
+  &:where([data-motion="reduced"], [data-motion="reduced"] *) {
+    @slot;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:where(:root:not([data-motion]), :root:not([data-motion]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * Focus indicator. An outline (not a box-shadow) so it survives Windows High
+ * Contrast / forced colors mode.
+ */
+@utility focus-ring {
+  outline: var(--ds-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+@utility focus-ring-inset {
+  outline: var(--ds-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: calc(var(--ds-focus-ring-width) * -1);
+}
+
+/*
+ * Minimum pointer target (WCAG 2.2, 2.5.8), without changing the visual size.
+ * The element must be positioned (`relative`, `absolute`…).
+ */
+@utility target-min {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    min-width: max(100%, var(--ds-size-target-min));
+    min-height: max(100%, var(--ds-size-target-min));
+  }
+}
+
+/* Motion: transitions use the duration tokens, set to 0 for reduced motion. */
+@utility transition-control {
+  transition-property:
+    color, background-color, border-color, outline-color, box-shadow, opacity;
+  transition-duration: var(--ds-duration-fast);
+  transition-timing-function: var(--ds-easing-standard);
+}
+@utility transition-layout {
+  transition-property: width, height, translate, transform, inset;
+  transition-duration: var(--ds-duration-normal);
+  transition-timing-function: var(--ds-easing-standard);
+}
+
+@keyframes ds-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ds-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ds-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes ds-scale-out {
+  to {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes ds-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/*
+ * Disclosure content. Ark UI measures the content (`--height`, `--width`) and,
+ * for a partially collapsed collapsible, sets `--collapsed-height` or
+ * `--collapsed-width`.
+ */
+@keyframes ds-collapse-down {
+  from {
+    height: var(--collapsed-height, 0);
+  }
+  to {
+    height: var(--height);
+  }
+}
+/* `max-*`: a partially collapsed content is capped while closed. */
+@keyframes ds-collapse-up {
+  from {
+    height: var(--height);
+    max-height: var(--height);
+  }
+  to {
+    height: var(--collapsed-height, 0);
+  }
+}
+@keyframes ds-expand-x {
+  from {
+    width: var(--collapsed-width, 0);
+  }
+  to {
+    width: var(--width);
+  }
+}
+@keyframes ds-collapse-x {
+  from {
+    width: var(--width);
+    max-width: var(--width);
+  }
+  to {
+    width: var(--collapsed-width, 0);
+  }
+}
+/*
+ * Swap indicators: both are stacked, one enters while the other leaves. Set
+ * `--swap-scale` and `--swap-rotate-from` / `--swap-rotate-to` for the effect.
+ */
+@keyframes ds-swap-in {
+  from {
+    opacity: 0;
+    scale: var(--swap-scale, 1);
+    rotate: var(--swap-rotate-from, none);
+  }
+}
+@keyframes ds-swap-out {
+  to {
+    opacity: 0;
+    scale: var(--swap-scale, 1);
+    rotate: var(--swap-rotate-to, none);
+  }
+}
+
+@keyframes ds-slide-in {
+  from {
+    translate: var(--slide-from, 0 100%);
+  }
+}
+@keyframes ds-slide-out {
+  to {
+    translate: var(--slide-from, 0 100%);
+  }
+}
+
+@utility animate-enter {
+  animation: ds-scale-in var(--ds-duration-normal) var(--ds-easing-decelerate);
+}
+@utility animate-exit {
+  animation: ds-scale-out var(--ds-duration-fast) var(--ds-easing-accelerate);
+}
+@utility animate-fade-in {
+  animation: ds-fade-in var(--ds-duration-normal) var(--ds-easing-decelerate);
+}
+@utility animate-fade-out {
+  animation: ds-fade-out var(--ds-duration-fast) var(--ds-easing-accelerate);
+}
+@utility animate-collapse-down {
+  animation: ds-collapse-down var(--ds-duration-normal)
+    var(--ds-easing-standard);
+}
+@utility animate-collapse-up {
+  animation: ds-collapse-up var(--ds-duration-normal) var(--ds-easing-standard);
+}
+@utility animate-expand-x {
+  animation: ds-expand-x var(--ds-duration-normal) var(--ds-easing-standard);
+}
+@utility animate-collapse-x {
+  animation: ds-collapse-x var(--ds-duration-normal) var(--ds-easing-standard);
+}
+@utility animate-swap-in {
+  animation: ds-swap-in var(--ds-duration-normal) var(--ds-easing-decelerate);
+}
+@utility animate-swap-out {
+  animation: ds-swap-out var(--ds-duration-normal) var(--ds-easing-accelerate);
+}
+/* Sheets: set `--slide-from` (`0 100%`, `-100% 0`…) to choose the edge. */
+@utility animate-slide-in {
+  animation: ds-slide-in var(--ds-duration-slow) var(--ds-easing-decelerate);
+}
+@utility animate-slide-out {
+  animation: ds-slide-out var(--ds-duration-normal) var(--ds-easing-accelerate);
+}
+/*
+ * Marquee content. Ark UI sets the duration (from its `speed`), the delay, the
+ * loop count and the distance as CSS variables on the marquee root.
+ */
+@keyframes ds-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--marquee-translate));
+  }
+}
+@keyframes ds-marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--marquee-translate));
+  }
+}
+@utility animate-marquee {
+  animation: ds-marquee-x var(--marquee-duration) linear var(--marquee-delay)
+    var(--marquee-loop-count);
+  &:where([data-orientation="vertical"]) {
+    animation-name: ds-marquee-y;
+  }
+  &:where([data-reverse]) {
+    animation-direction: reverse;
+  }
+}
+/* A spinner keeps turning with reduced motion, slower, to still signal activity. */
+@utility animate-spin {
+  animation: ds-spin calc(var(--ds-duration-slow) * 2.5 + 600ms) linear infinite;
+}
+
+@layer base {
+  html {
+    background-color: var(--ds-color-bg-canvas);
+    color: var(--ds-color-fg-default);
+    font-family: var(--ds-font-family-sans);
+    font-size: var(--ds-typography-body-md-font-size);
+    line-height: var(--ds-typography-body-md-line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--ds-color-accent-subtle-hover);
+    color: var(--ds-color-fg-default);
+  }
+
+  :focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
 }

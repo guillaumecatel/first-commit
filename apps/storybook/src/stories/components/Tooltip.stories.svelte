@@ -16,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible tooltip describing a control on hover or focus. Full documentation can be found at https://ark-ui.com/docs/components/tooltip',
+          component: 'A label that provides information on hover or focus.',
         },
       },
     },

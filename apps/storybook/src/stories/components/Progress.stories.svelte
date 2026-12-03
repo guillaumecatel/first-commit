@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Accessible progress indicator, linear or circular. Full documentation can be found at https://ark-ui.com/docs/components/progress',
+            'An element that shows either determinate or indeterminate progress.',
         },
       },
     },
@@ -91,5 +91,33 @@
       <Progress.View state="loading">Uploading…</Progress.View>
       <Progress.View state="complete">Upload complete</Progress.View>
     </Progress.Root>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas }) => {
+    // State lives in the hook, read outside the component.
+    await expect(canvas.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      '40',
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('40')
+  }}
+>
+  {#snippet template()}
+    {const api = Progress.useProgress({
+      id: 'progress-provider',
+      defaultValue: 40,
+    })}
+
+    <Progress.RootProvider value={api}>
+      <Progress.Label>Upload</Progress.Label>
+      <Progress.ValueText />
+      <Progress.Track>
+        <Progress.Range />
+      </Progress.Track>
+    </Progress.RootProvider>
+    <output data-testid="state">{api().percent}</output>
   {/snippet}
 </Story>

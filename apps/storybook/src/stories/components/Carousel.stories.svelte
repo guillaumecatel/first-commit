@@ -3,6 +3,10 @@
   module
 >
   import * as Carousel from '@first-commit/components/carousel'
+  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -24,7 +28,7 @@
       docs: {
         description: {
           component:
-            'Accessible carousel component for displaying a list of items. Full documentation can be found at https://ark-ui.com/docs/components/carousel',
+            'An interactive slideshow component for cycling through elements.',
         },
       },
     },
@@ -66,7 +70,7 @@
 {#snippet indicators()}
   <Carousel.IndicatorGroup>
     {#each images as image, index (image.src)}
-      <Carousel.Indicator {index}>&#8226;</Carousel.Indicator>
+      <Carousel.Indicator {index} />
     {/each}
   </Carousel.IndicatorGroup>
 {/snippet}
@@ -74,9 +78,9 @@
 {#snippet template(args: Args)}
   <Carousel.Root {...args}>
     <Carousel.Control>
-      <Carousel.PrevTrigger>&#8592;</Carousel.PrevTrigger>
+      <Carousel.PrevTrigger><ChevronLeftIcon /></Carousel.PrevTrigger>
       {@render slides()}
-      <Carousel.NextTrigger>&#8594;</Carousel.NextTrigger>
+      <Carousel.NextTrigger><ChevronRightIcon /></Carousel.NextTrigger>
     </Carousel.Control>
     {@render indicators()}
   </Carousel.Root>
@@ -111,9 +115,9 @@
       <Carousel.Control>
         <Carousel.AutoplayTrigger>
           <Carousel.AutoplayIndicator>
-            &#9208;
+            <PauseIcon />
             {#snippet fallback()}
-              &#9654;
+              <PlayIcon />
             {/snippet}
           </Carousel.AutoplayIndicator>
         </Carousel.AutoplayTrigger>
@@ -141,9 +145,9 @@
       bind:page
     >
       <Carousel.Control>
-        <Carousel.PrevTrigger>&#8592;</Carousel.PrevTrigger>
+        <Carousel.PrevTrigger><ChevronLeftIcon /></Carousel.PrevTrigger>
         {@render slides()}
-        <Carousel.NextTrigger>&#8594;</Carousel.NextTrigger>
+        <Carousel.NextTrigger><ChevronRightIcon /></Carousel.NextTrigger>
       </Carousel.Control>
       {@render indicators()}
     </Carousel.Root>

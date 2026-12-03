@@ -6,7 +6,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
-  import ComboboxExample from './examples/ComboboxExample.svelte'
+  import ComboboxExample from '../../helpers/ComboboxExample.svelte'
 
   type Args = ComponentProps<typeof Combobox.Root>
 
@@ -17,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible combobox with a filterable list of options. Full documentation can be found at https://ark-ui.com/docs/components/combobox',
+            'A single input field that combines the functionality of a select and input.',
         },
       },
     },

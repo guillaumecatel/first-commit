@@ -4,6 +4,9 @@
 >
   import * as Portal from '@first-commit/components/portal'
   import * as Select from '@first-commit/components/select'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -25,8 +28,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible select for picking one or more options from a list. Full documentation can be found at https://ark-ui.com/docs/components/select',
+          component: 'Displays a list of options for the user to pick from.',
         },
       },
     },
@@ -58,7 +60,9 @@
           {#each collection.items as item (item.value)}
             <Select.Item {item}>
               <Select.ItemText>{item.label}</Select.ItemText>
-              <Select.ItemIndicator aria-hidden="true">✓</Select.ItemIndicator>
+              <Select.ItemIndicator aria-hidden="true"
+                ><CheckIcon /></Select.ItemIndicator
+              >
             </Select.Item>
           {/each}
         </Select.ItemGroup>
@@ -76,9 +80,11 @@
     <Select.Control>
       <Select.Trigger>
         <Select.ValueText placeholder="Select a framework" />
-        <Select.Indicator aria-hidden="true">&#9662;</Select.Indicator>
+        <Select.Indicator aria-hidden="true"
+          ><ChevronDownIcon /></Select.Indicator
+        >
       </Select.Trigger>
-      <Select.ClearTrigger>&#10005;</Select.ClearTrigger>
+      <Select.ClearTrigger><XIcon /></Select.ClearTrigger>
     </Select.Control>
     {@render options()}
     <Select.HiddenSelect />

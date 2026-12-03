@@ -3,6 +3,7 @@
   module
 >
   import * as TagsInput from '@first-commit/components/tags-input'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -16,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible input for entering a list of tags. Full documentation can be found at https://ark-ui.com/docs/components/tags-input',
+            'A component that allows users to add tags to an input field.',
         },
       },
     },
@@ -50,7 +51,7 @@
               <TagsInput.ItemPreview>
                 <TagsInput.ItemText>{value}</TagsInput.ItemText>
                 <TagsInput.ItemDeleteTrigger
-                  >&#10005;</TagsInput.ItemDeleteTrigger
+                  ><XIcon /></TagsInput.ItemDeleteTrigger
                 >
               </TagsInput.ItemPreview>
               <TagsInput.ItemInput />

@@ -1,0 +1,141 @@
+<script
+  lang="ts"
+  module
+>
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect, waitFor, within } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  import ErpApp from './erp/ErpApp.svelte'
+
+  type Args = ComponentProps<typeof ErpApp>
+
+  const { Story } = defineMeta({
+    title: 'Examples/ERP administration',
+    component: ErpApp,
+    parameters: {
+      layout: 'fullscreen',
+      docs: {
+        description: {
+          component:
+            'Responsive back-office screen composed from the components only: a resizable `Splitter` holds the navigation on wide screens (a `Drawer` on compact ones), with `Card`, `Progress`, `Select`, `Input`, `Badge`, `Pagination`, `Dialog`, `Field`, `NumberInput`, `Menu`, `Avatar`, `Toast` and a `Swap` theme toggle. Switch the theme, brand and density in the toolbar.',
+        },
+        story: { inline: false, iframeHeight: 720 },
+      },
+    },
+    args: { layout: 'auto' },
+    argTypes: {
+      layout: {
+        control: 'inline-radio',
+        options: ['auto', 'split', 'stacked'],
+      },
+    },
+    render: template,
+    tags: ['autodocs'],
+  })
+</script>
+
+{#snippet template(args: Args)}
+  <ErpApp {...args} />
+{/snippet}
+
+<Story name="Responsive" />
+
+<Story
+  name="Split pane"
+  args={{ layout: 'split' }}
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body)
+
+    // The navigation pane can be resized with the keyboard.
+    const handle = canvas.getByRole('separator', {
+      name: 'Resize the navigation',
+    })
+    const before = handle.getAttribute('aria-valuenow')
+    handle.focus()
+    await userEvent.keyboard('{ArrowRight}')
+    await waitFor(() =>
+      expect(handle.getAttribute('aria-valuenow')).not.toBe(before),
+    )
+
+    // Search filters the orders.
+    await userEvent.type(
+      canvas.getByRole('searchbox', { name: 'Search' }),
+      'Bellevue',
+    )
+    const table = canvas.getByRole('table')
+    const rows = within(table).getAllByRole('row').slice(1)
+    await expect(rows.length).toBeGreaterThan(0)
+    for (const row of rows) {
+      await expect(row).toHaveTextContent('Hôtel Bellevue')
+    }
+
+    // A new order is added at the top of the list.
+    await userEvent.clear(canvas.getByRole('searchbox', { name: 'Search' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'New order' }))
+    const dialog = await body.findByRole('dialog', { name: 'New sales order' })
+    await userEvent.type(
+      within(dialog).getByRole('textbox', { name: /Customer/ }),
+      'Fromagerie Laurent',
+    )
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: 'Create order' }),
+    )
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
+    await expect(
+      within(canvas.getByRole('table')).getAllByRole('row')[1],
+    ).toHaveTextContent('Fromagerie Laurent')
+    // Ark UI fades the toast in once mounted.
+    await waitFor(() =>
+      expect(body.getByText(/Order SO-\d+ created/)).toBeVisible(),
+    )
+
+    // Navigation changes the page.
+    await userEvent.click(canvas.getByRole('button', { name: 'Inventory' }))
+    await expect(
+      canvas.getByRole('button', { name: 'Inventory' }),
+    ).toHaveAttribute('aria-current', 'page')
+    await expect(canvas.getByRole('main', { name: 'Inventory' })).toBeVisible()
+  }}
+/>
+
+<Story
+  name="Compact screen"
+  args={{ layout: 'stacked' }}
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const body = within(canvasElement.ownerDocument.body)
+
+    // The navigation lives in a drawer.
+    await expect(canvas.queryByRole('navigation', { name: 'Main' })).toBeNull()
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Open navigation' }),
+    )
+    const drawer = await body.findByRole('dialog', { name: 'Navigation' })
+    await userEvent.click(
+      within(drawer).getByRole('button', { name: 'Customers' }),
+    )
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
+    await expect(canvas.getByRole('main', { name: 'Customers' })).toBeVisible()
+  }}
+/>
+
+<Story
+  name="Theme toggle"
+  args={{ layout: 'split' }}
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const html = canvasElement.ownerDocument.documentElement
+    const initial = html.dataset.theme
+    const toggle = canvas.getByRole('button', { name: 'Dark theme' })
+    const dark = toggle.getAttribute('aria-pressed') === 'true'
+
+    // The Swap turns the sun into a moon and the page follows.
+    await userEvent.click(toggle)
+    await expect(toggle).toHaveAttribute('aria-pressed', String(!dark))
+    await expect(html.dataset.theme).toBe(dark ? 'light' : 'dark')
+
+    // Toggling back restores the toolbar theme.
+    await userEvent.click(toggle)
+    await expect(toggle).toHaveAttribute('aria-pressed', String(dark))
+    await expect(html.dataset.theme).toBe(initial ?? 'light')
+  }}
+/>

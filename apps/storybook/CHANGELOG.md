@@ -17,6 +17,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accessibility checks failing the tests on violations (`a11y.test: 'error'`)
 - Local images in `public/images`, so stories and tests do not depend on the
   network
-- Example components (`src/stories/components/examples`) for stories relying
-  on hooks that must run during component initialization
 - README documenting scripts and story conventions
+- Toolbar for the theme, brand, density and motion modifiers, applied on
+  `<html>` and to the docs pages; side-by-side themes layout
+- Foundations pages in MDX (architecture, colors, typography, spacing, radius
+  and elevation, motion, component tokens, themes)
+- Play functions and accessibility checks run once per theme (light, dark,
+  high contrast), with coverage thresholds on the component library
+- Visual regression project with committed Linux baselines, run in the CI's
+  Playwright image by `bun run test:visual:docker` from any OS
+- ERP administration and SaaS landing page examples (`src/stories/examples`),
+  with a theme toggle built with `Swap`
+- Components catalog (`Components/All`) discovered from the story files
+- Lucide icons (`@lucide/svelte`) in the stories and examples, and stories
+  showing icons in buttons, badges, menus, tabs and avatars
+- `Root provider` stories driving components from their Ark UI hook
+
+### Changed
+
+- One stories file per component (Textarea no longer lives in Input)
+- Components are described without referring to Ark UI

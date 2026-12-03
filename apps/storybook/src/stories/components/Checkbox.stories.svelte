@@ -3,6 +3,7 @@
   module
 >
   import * as Checkbox from '@first-commit/components/checkbox'
+  import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -16,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible checkbox component for selecting options. Full documentation can be found at https://ark-ui.com/docs/components/checkbox',
+            'A control element that allows for multiple selections within a set.',
         },
       },
     },
@@ -31,7 +32,7 @@
 {#snippet checkbox(args: Args, label: string)}
   <Checkbox.Root {...args}>
     <Checkbox.Control>
-      <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+      <Checkbox.Indicator aria-hidden="true"><CheckIcon /></Checkbox.Indicator>
       <Checkbox.Indicator
         indeterminate
         aria-hidden="true"
@@ -101,7 +102,9 @@
       bind:checked
     >
       <Checkbox.Control>
-        <Checkbox.Indicator aria-hidden="true">✓</Checkbox.Indicator>
+        <Checkbox.Indicator aria-hidden="true"
+          ><CheckIcon /></Checkbox.Indicator
+        >
       </Checkbox.Control>
       <Checkbox.Label>Label</Checkbox.Label>
       <Checkbox.HiddenInput />
@@ -133,5 +136,31 @@
       {/each}
     </Checkbox.Group>
     <output data-testid="value">{value.join(', ')}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: 'Accept terms' }),
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template()}
+    {const api = Checkbox.useCheckbox({ id: 'checkbox-provider' })}
+
+    <Checkbox.RootProvider value={api}>
+      <Checkbox.Control>
+        <Checkbox.Indicator aria-hidden="true"
+          ><CheckIcon /></Checkbox.Indicator
+        >
+      </Checkbox.Control>
+      <Checkbox.Label>Accept terms</Checkbox.Label>
+      <Checkbox.HiddenInput />
+    </Checkbox.RootProvider>
+    <output data-testid="state">{api().checked}</output>
   {/snippet}
 </Story>

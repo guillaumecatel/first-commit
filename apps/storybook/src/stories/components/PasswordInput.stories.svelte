@@ -3,6 +3,8 @@
   module
 >
   import * as PasswordInput from '@first-commit/components/password-input'
+  import EyeIcon from '@lucide/svelte/icons/eye'
+  import EyeOffIcon from '@lucide/svelte/icons/eye-off'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -16,7 +18,7 @@
       docs: {
         description: {
           component:
-            'Accessible password input with a visibility toggle. Full documentation can be found at https://ark-ui.com/docs/components/password-input',
+            'A component that allows users to enter secure text like (passwords and api keys).',
         },
       },
     },
@@ -39,9 +41,9 @@
       <PasswordInput.Input />
       <PasswordInput.VisibilityTrigger>
         <PasswordInput.Indicator>
-          Hide
+          <EyeOffIcon />
           {#snippet fallback()}
-            Show
+            <EyeIcon />
           {/snippet}
         </PasswordInput.Indicator>
       </PasswordInput.VisibilityTrigger>
@@ -91,14 +93,45 @@
         <PasswordInput.Input bind:value />
         <PasswordInput.VisibilityTrigger>
           <PasswordInput.Indicator>
-            Hide
+            <EyeOffIcon />
             {#snippet fallback()}
-              Show
+              <EyeIcon />
             {/snippet}
           </PasswordInput.Indicator>
         </PasswordInput.VisibilityTrigger>
       </PasswordInput.Control>
     </PasswordInput.Root>
     <output data-testid="length">{value.length}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('button'))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template()}
+    {const api = PasswordInput.usePasswordInput({
+      id: 'password-input-provider',
+    })}
+
+    <PasswordInput.RootProvider value={api}>
+      <PasswordInput.Label>Password</PasswordInput.Label>
+      <PasswordInput.Control>
+        <PasswordInput.Input />
+        <PasswordInput.VisibilityTrigger>
+          <PasswordInput.Indicator>
+            <EyeOffIcon />
+            {#snippet fallback()}
+              <EyeIcon />
+            {/snippet}
+          </PasswordInput.Indicator>
+        </PasswordInput.VisibilityTrigger>
+      </PasswordInput.Control>
+    </PasswordInput.RootProvider>
+    <output data-testid="state">{api().visible}</output>
   {/snippet}
 </Story>

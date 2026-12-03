@@ -4,6 +4,7 @@
 >
   import * as Drawer from '@first-commit/components/drawer'
   import * as Portal from '@first-commit/components/portal'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -17,7 +18,7 @@
       docs: {
         description: {
           component:
-            'Accessible drawer panel that slides in from the edge of the screen. Full documentation can be found at https://ark-ui.com/docs/components/drawer',
+            'A panel that slides in from the edge of the screen, typically used for navigation or forms.',
         },
       },
     },
@@ -43,7 +44,7 @@
         </Drawer.Grabber>
         <Drawer.Title>Filters</Drawer.Title>
         <Drawer.Description>Narrow down the results.</Drawer.Description>
-        <Drawer.CloseTrigger>Close</Drawer.CloseTrigger>
+        <Drawer.CloseTrigger aria-label="Close"><XIcon /></Drawer.CloseTrigger>
       </Drawer.Content>
     </Drawer.Positioner>
   </Portal.Root>

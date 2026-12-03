@@ -1,0 +1,36 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "checkbox": {
+    "$description": "Checkbox control.",
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{control.indicator.sm}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{control.indicator.md}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{control.indicator.lg}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xs}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "bg-checked": {
+      "$type": "color",
+      "$value": "{color.accent.solid}"
+    },
+    "fg-checked": {
+      "$type": "color",
+      "$value": "{color.accent.on-solid}"
+    }
+  }
+}

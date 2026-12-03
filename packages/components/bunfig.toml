@@ -1,9 +1,10 @@
 telemetry = false
 
 [test]
+# Unit tests of the scripts' rules (`scripts/lib`).
+root = "scripts"
 coverage = true
+coverageThreshold = { lines = 0.9, functions = 0.9 }
 coverageSkipTestFiles = true
-coverageThreshold = 0.9
-coverageReporter = 'lcov'
+coverageReporter = ['text', 'lcov']
 coverageDir = 'coverage'
-coveragePathIgnorePatterns = ['!src/**']

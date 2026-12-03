@@ -10,15 +10,19 @@
     ref = $bindable(null),
     children,
     class: className,
+    tabindex = 0,
     ...props
   }: Props = $props()
 
   const tw = useTocVariants()
+
+  // The content scrolls: it must be reachable with the keyboard.
 </script>
 
 <Toc.Content
   bind:ref
   class={cx(tw.slots.content(), className)}
+  {tabindex}
   {...props}
 >
   {@render children?.()}

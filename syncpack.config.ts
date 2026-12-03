@@ -1,5 +1,27 @@
 export default {
   sortPackages: true,
+  versionGroups: [
+    {
+      // Peer dependencies state the range a consumer may install.
+      label: 'Peer ranges stay open',
+      dependencyTypes: ['peer'],
+      isIgnored: true,
+    },
+    {
+      // The root runs the native TypeScript 7 compiler (\`tsc\`); svelte-check
+      // still needs the JavaScript API of TypeScript 6 in the packages.
+      label: 'TypeScript 7 at the root',
+      dependencies: ['typescript'],
+      packages: ['first-commit'],
+      pinVersion: '7.0.2',
+    },
+    {
+      label: 'TypeScript 6 in the workspaces (svelte-check)',
+      dependencies: ['typescript'],
+      packages: ['**'],
+      pinVersion: '6.0.3',
+    },
+  ],
   semverGroups: [
     {
       label: 'enforce versions to match',

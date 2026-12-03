@@ -3,8 +3,9 @@
   module
 >
   import * as NavigationMenu from '@first-commit/components/navigation-menu'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect, fn } from 'storybook/test'
+  import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof NavigationMenu.Root>
@@ -15,8 +16,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible site navigation with expandable sections. Full documentation can be found at https://ark-ui.com/docs/components/navigation-menu',
+          component: 'A collection of links and menus for website navigation.',
         },
       },
     },
@@ -33,21 +33,62 @@
     tags: ['autodocs'],
   })
 </script>
+{#snippet chevron()}
+  <NavigationMenu.ItemIndicator aria-hidden="true">
+    <ChevronDownIcon />
+  </NavigationMenu.ItemIndicator>
+{/snippet}
+
+{#snippet richLink(href: string, title: string, description: string)}
+  <NavigationMenu.Link
+    {href}
+    class="py-xs"
+  >
+    <span class="flex flex-col gap-3xs">
+      <span class="text-label-md text-fg">{title}</span>
+      <span class="text-body-sm text-fg-muted">{description}</span>
+    </span>
+  </NavigationMenu.Link>
+{/snippet}
+
 {#snippet template(args: Args)}
   <NavigationMenu.Root {...args}>
     <NavigationMenu.List>
       <NavigationMenu.Item value="products">
         <NavigationMenu.Trigger>
           Products
-          <NavigationMenu.ItemIndicator aria-hidden="true"
-            >&#9662;</NavigationMenu.ItemIndicator
-          >
+          {@render chevron()}
         </NavigationMenu.Trigger>
         <NavigationMenu.Content>
-          <NavigationMenu.Link href="#analytics">Analytics</NavigationMenu.Link>
-          <NavigationMenu.Link href="#automation"
-            >Automation</NavigationMenu.Link
-          >
+          {@render richLink(
+            '#analytics',
+            'Analytics',
+            'Dashboards and reports',
+          )}
+          {@render richLink(
+            '#automation',
+            'Automation',
+            'Workflows that run themselves',
+          )}
+          {@render richLink(
+            '#integrations',
+            'Integrations',
+            'Connect the tools you use',
+          )}
+        </NavigationMenu.Content>
+      </NavigationMenu.Item>
+      <NavigationMenu.Item value="resources">
+        <NavigationMenu.Trigger>
+          Resources
+          {@render chevron()}
+        </NavigationMenu.Trigger>
+        <NavigationMenu.Content>
+          {@render richLink('#guides', 'Guides', 'Step-by-step tutorials')}
+          {@render richLink(
+            '#changelog',
+            'Changelog',
+            'What shipped this month',
+          )}
         </NavigationMenu.Content>
       </NavigationMenu.Item>
       <NavigationMenu.Item value="docs">
@@ -66,7 +107,9 @@
     await userEvent.click(trigger)
 
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    await expect(canvas.getByRole('link', { name: 'Analytics' })).toBeVisible()
+    await waitFor(() =>
+      expect(canvas.getByRole('link', { name: /^Analytics/ })).toBeVisible(),
+    )
     await expect(args.onValueChange).toHaveBeenCalledWith({ value: 'products' })
   }}
 />
@@ -76,19 +119,35 @@
     <NavigationMenu.Root {...args}>
       <NavigationMenu.List>
         <NavigationMenu.Item value="products">
-          <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+          <NavigationMenu.Trigger>
+            Products
+            {@render chevron()}
+          </NavigationMenu.Trigger>
           <NavigationMenu.Content>
-            <NavigationMenu.Link href="#analytics"
-              >Analytics</NavigationMenu.Link
-            >
+            {@render richLink(
+              '#analytics',
+              'Analytics',
+              'Dashboards and reports',
+            )}
+            {@render richLink(
+              '#automation',
+              'Automation',
+              'Workflows that run themselves',
+            )}
           </NavigationMenu.Content>
         </NavigationMenu.Item>
         <NavigationMenu.Item value="company">
-          <NavigationMenu.Trigger>Company</NavigationMenu.Trigger>
+          <NavigationMenu.Trigger>
+            Company
+            {@render chevron()}
+          </NavigationMenu.Trigger>
           <NavigationMenu.Content>
-            <NavigationMenu.Link href="#about">About</NavigationMenu.Link>
+            {@render richLink('#about', 'About', 'Our story and team')}
+            {@render richLink('#careers', 'Careers', 'Open positions')}
+            {@render richLink('#press', 'Press', 'News and media kit')}
           </NavigationMenu.Content>
         </NavigationMenu.Item>
+        <NavigationMenu.Indicator />
       </NavigationMenu.List>
       <NavigationMenu.ViewportPositioner>
         <NavigationMenu.Viewport />

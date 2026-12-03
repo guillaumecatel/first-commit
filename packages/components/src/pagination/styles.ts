@@ -1,15 +1,26 @@
 import { tv } from 'tailwind-variants/lite'
 
+import { button } from '../recipes'
+
+const navItem = button({ variant: 'ghost', tone: 'neutral', iconOnly: true })
+
 export const styles = tv({
   slots: {
-    root: '',
-    ellipsis: '',
-    firstTrigger: '',
-    item: '',
-    lastTrigger: '',
-    nextTrigger: '',
-    prevTrigger: '',
+    root: 'flex flex-wrap items-center gap-(--ds-pagination-gap)',
+    ellipsis:
+      'inline-flex items-center justify-center text-fg-muted [&_svg]:size-icon-sm',
+    firstTrigger: navItem,
+    item: `${navItem} tabular-nums data-selected:bg-accent-solid data-selected:text-accent-on-solid data-selected:hover:bg-accent-solid-hover`,
+    lastTrigger: navItem,
+    nextTrigger: navItem,
+    prevTrigger: navItem,
   },
-  variants: {},
-  defaultVariants: {},
+  variants: {
+    size: {
+      sm: { root: '[&>*]:size-(--ds-pagination-size-sm) [&>*]:text-label-sm' },
+      md: { root: '[&>*]:size-(--ds-pagination-size-md)' },
+      lg: { root: '[&>*]:size-(--ds-pagination-size-lg) [&>*]:text-label-lg' },
+    },
+  },
+  defaultVariants: { size: 'md' },
 })

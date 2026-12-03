@@ -3,8 +3,9 @@
   module
 >
   import * as Collapsible from '@first-commit/components/collapsible'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect, fn } from 'storybook/test'
+  import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Collapsible.Root>
@@ -16,7 +17,7 @@
       docs: {
         description: {
           component:
-            'Accessible collapsible component for showing and hiding content. Full documentation can be found at https://ark-ui.com/docs/components/collapsible',
+            'An interactive component that can be expanded or collapsed.',
         },
       },
     },
@@ -32,15 +33,24 @@
 {#snippet content()}
   <Collapsible.Trigger>
     <span>Toggle details</span>
-    <Collapsible.Context>
-      {#snippet render(collapsible)}
-        <Collapsible.Indicator>
-          {collapsible().open ? '−' : '+'}
-        </Collapsible.Indicator>
-      {/snippet}
-    </Collapsible.Context>
+    <Collapsible.Indicator><ChevronDownIcon /></Collapsible.Indicator>
   </Collapsible.Trigger>
-  <Collapsible.Content>Content</Collapsible.Content>
+  <Collapsible.Content>
+    <div class="flex w-layout-sm max-w-full flex-col gap-xs">
+      <p>
+        Orbitale reconciles your bank feeds every night and flags the
+        transactions it cannot match.
+      </p>
+      <p>
+        Invoices above your approval threshold wait for a reviewer before they
+        are paid, and every decision is kept in the audit trail.
+      </p>
+      <p>
+        Exports follow your chart of accounts, so month-end closing takes
+        minutes instead of days.
+      </p>
+    </div>
+  </Collapsible.Content>
 {/snippet}
 
 {#snippet template(args: Args)}
@@ -77,13 +87,53 @@
 
 <Story
   name="Collapsed height"
-  args={{ collapsedHeight: '100px' }}
+  args={{ collapsedHeight: '64px' }}
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const content = canvasElement.querySelector<HTMLElement>(
+      '[data-part="content"]',
+    )
+
+    // Closed, the content stays visible but is cut to the collapsed height.
+    await expect(content).toBeVisible()
+    await expect(content?.getBoundingClientRect().height).toBe(64)
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Toggle details' }),
+    )
+
+    await waitFor(() =>
+      expect(content?.getBoundingClientRect().height).toBeGreaterThan(64),
+    )
+  }}
 />
 
 <Story
   name="Collapsed width"
-  args={{ collapsedWidth: '100px' }}
-/>
+  args={{ collapsedWidth: '120px' }}
+>
+  {#snippet template(args)}
+    <Collapsible.Root {...args}>
+      <Collapsible.Trigger>Toggle tags</Collapsible.Trigger>
+      <Collapsible.Content>
+        <ul class="flex w-max gap-xs">
+          {#each [
+            'Finance',
+            'Approvals',
+            'Bank feeds',
+            'Reports',
+            'Audit',
+          ] as tag (tag)}
+            <li
+              class="rounded-full border border-border px-sm py-3xs text-label-sm text-fg"
+            >
+              {tag}
+            </li>
+          {/each}
+        </ul>
+      </Collapsible.Content>
+    </Collapsible.Root>
+  {/snippet}
+</Story>
 
 <Story
   name="Controlled"

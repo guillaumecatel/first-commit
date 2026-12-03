@@ -14,7 +14,10 @@ referenced directly from a workspace's `tsconfig.json`:
 | Export                                | File               | Use case                                               |
 | ------------------------------------- | ------------------ | ------------------------------------------------------ |
 | `@first-commit/tsconfigs/base`        | `base.json`        | Shared compiler options, extended by all other configs |
+| `@first-commit/tsconfigs/bun`         | `bun.json`         | Bun scripts and packages, not emitted (`bun` types)    |
 | `@first-commit/tsconfigs/bun-library` | `bun-library.json` | TypeScript packages built for the Bun runtime          |
+| `@first-commit/tsconfigs/node`        | `node.json`        | Node tooling (root configs, Vite config, generators)   |
+| `@first-commit/tsconfigs/svelte`      | `svelte.json`      | Svelte code checked by `svelte-check`, DOM types       |
 
 ## Usage
 
@@ -37,6 +40,6 @@ referenced directly from a workspace's `tsconfig.json`:
 > configs here and must be declared in each consuming package's own
 > `tsconfig.json`, as shown above.
 
-New flavors (e.g. `/svelte`, `/node`) can be added the same way: create the
+New flavors can be added the same way: create the
 new `*.json` file at the root of this package and expose it under
 `exports` in [package.json](./package.json).

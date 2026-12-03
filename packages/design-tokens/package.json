@@ -27,25 +27,38 @@
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
     },
+    "./modifiers": {
+      "types": "./dist/modifiers.d.ts",
+      "default": "./dist/modifiers.js"
+    },
     "./package.json": "./package.json",
     "./tailwind.css": "./dist/tokens.tailwind.css"
   },
   "scripts": {
-    "build": "tz build",
-    "check": "tz check && tz lint",
-    "clean": "shx rm -rf {node_modules,dist,.turbo}",
+    "build": "tz build && bun run check:tokens",
+    "check": "tz check && tz lint && bun run check:tokens",
+    "check:tokens": "bun scripts/check-tokens.ts",
+    "clean": "shx rm -rf {node_modules,dist,.turbo,coverage}",
     "dev": "tz build --watch",
-    "postinstall": "bun run build",
-    "test": "bun run check"
+    "diff": "bun scripts/diff-tokens.ts",
+    "postinstall": "tz build",
+    "test": "bun test && bun run check",
+    "test:unit": "bun test",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "tailwindcss": "^4.3.5"
   },
   "dependencies": {
-    "@terrazzo/token-types": "^2.10.0"
+    "@terrazzo/token-types": "2.11.0"
   },
   "devDependencies": {
-    "@terrazzo/cli": "^2.10.0",
-    "@terrazzo/plugin-css": "^2.10.0",
-    "@terrazzo/plugin-js": "^2.10.0",
-    "@terrazzo/plugin-tailwind": "^2.10.0",
+    "@first-commit/tsconfigs": "workspace:*",
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0",
+    "@terrazzo/plugin-js": "2.11.0",
+    "@terrazzo/plugin-tailwind": "2.11.0",
+    "colorjs.io": "0.7.1",
     "tailwindcss": "4.3.5"
   }
 }

@@ -3,6 +3,8 @@
   module
 >
   import * as NumberInput from '@first-commit/components/number-input'
+  import MinusIcon from '@lucide/svelte/icons/minus'
+  import PlusIcon from '@lucide/svelte/icons/plus'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -15,8 +17,7 @@
     parameters: {
       docs: {
         description: {
-          component:
-            'Accessible number input with increment and decrement controls. Full documentation can be found at https://ark-ui.com/docs/components/number-input',
+          component: 'A field that allows user input of numeric values.',
         },
       },
     },
@@ -36,9 +37,9 @@
   <NumberInput.Root {...args}>
     <NumberInput.Label>Quantity</NumberInput.Label>
     <NumberInput.Control>
-      <NumberInput.DecrementTrigger>-</NumberInput.DecrementTrigger>
+      <NumberInput.DecrementTrigger><MinusIcon /></NumberInput.DecrementTrigger>
       <NumberInput.Input />
-      <NumberInput.IncrementTrigger>+</NumberInput.IncrementTrigger>
+      <NumberInput.IncrementTrigger><PlusIcon /></NumberInput.IncrementTrigger>
     </NumberInput.Control>
   </NumberInput.Root>
 {/snippet}
@@ -106,11 +107,47 @@
     >
       <NumberInput.Label>Quantity</NumberInput.Label>
       <NumberInput.Control>
-        <NumberInput.DecrementTrigger>-</NumberInput.DecrementTrigger>
+        <NumberInput.DecrementTrigger
+          ><MinusIcon /></NumberInput.DecrementTrigger
+        >
         <NumberInput.Input />
-        <NumberInput.IncrementTrigger>+</NumberInput.IncrementTrigger>
+        <NumberInput.IncrementTrigger
+          ><PlusIcon /></NumberInput.IncrementTrigger
+        >
       </NumberInput.Control>
     </NumberInput.Root>
     <output data-testid="value">{value}</output>
+  {/snippet}
+</Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'increment value' }),
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('2')
+  }}
+>
+  {#snippet template()}
+    {const api = NumberInput.useNumberInput({
+      id: 'number-input-provider',
+      defaultValue: '1',
+    })}
+
+    <NumberInput.RootProvider value={api}>
+      <NumberInput.Label>Quantity</NumberInput.Label>
+      <NumberInput.Control>
+        <NumberInput.DecrementTrigger
+          ><MinusIcon /></NumberInput.DecrementTrigger
+        >
+        <NumberInput.Input />
+        <NumberInput.IncrementTrigger
+          ><PlusIcon /></NumberInput.IncrementTrigger
+        >
+      </NumberInput.Control>
+    </NumberInput.RootProvider>
+    <output data-testid="state">{api().valueAsNumber}</output>
   {/snippet}
 </Story>
