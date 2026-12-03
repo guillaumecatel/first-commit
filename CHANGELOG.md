@@ -33,11 +33,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Storybook: theme, brand, density and motion toolbar, side-by-side themes, Foundations documentation pages, tests in every theme, visual regression project
 - CI job reporting the design token diff of every pull request
 - Changesets to version the packages
+- CI workflow: lint, typecheck, tests and build; visual regression tests in the
+  Playwright image; commit messages; Playwright browsers cached per version
+- Dependabot for npm dependencies and GitHub Actions, grouped by ecosystem
+- `@first-commit/tsconfigs` presets `bun`, `node` and `svelte`, used by every
+  workspace and the root
+- Unit tests of the build scripts and of the generators with coverage
+  thresholds; root `typecheck:root` and `test:root` scripts
 
 ### Changed
 
 - The `test` task now builds workspace dependencies first, so tests run on a clean checkout
 - The Storybook app is renamed `@first-commit/storybook` (it clashed with the `storybook` dependency)
 - The `svelte-component` generator adds a `size` variant, reactive styles context and an accessibility checklist
+- Dependencies are pinned to exact versions and GitHub Actions to commit SHAs
+- `@first-commit/components` is internal: no build step, exports point to the sources
+- The generated packages pass `syncpack lint`
+- Biome no longer formats `.changeset/*.md` (it broke their front matter)
+- `nuke` no longer fails without a lockfile
 
 [Unreleased]: https://github.com/guillaumecatel/first-commit/commits/main

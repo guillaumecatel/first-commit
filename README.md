@@ -190,7 +190,8 @@ be updated together):
 
 - [ ] Application generators (with deployment configuration)
 - [ ] Additional package templates
-- [ ] CI/CD workflows
+- [x] CI workflows (lint, typecheck, tests, visual regression, token diff)
+- [ ] Deployment workflows
 - [ ] Release automation (changesets are in place, publishing is not)
 - [ ] Extract a UI kit into the design tokens
 
