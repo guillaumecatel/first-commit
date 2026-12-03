@@ -4,6 +4,10 @@
 >
   import * as FloatingPanel from '@first-commit/components/floating-panel'
   import * as Portal from '@first-commit/components/portal'
+  import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
+  import MinusIcon from '@lucide/svelte/icons/minus'
+  import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -48,17 +52,26 @@
             <FloatingPanel.Header>
               <FloatingPanel.Title>Inspector</FloatingPanel.Title>
               <FloatingPanel.Control>
-                <FloatingPanel.StageTrigger stage="minimized">
-                  &#8722;
+                <FloatingPanel.StageTrigger
+                  stage="minimized"
+                  aria-label="Minimize"
+                >
+                  <MinusIcon />
                 </FloatingPanel.StageTrigger>
-                <FloatingPanel.StageTrigger stage="maximized">
-                  &#9633;
+                <FloatingPanel.StageTrigger
+                  stage="maximized"
+                  aria-label="Maximize"
+                >
+                  <Maximize2Icon />
                 </FloatingPanel.StageTrigger>
-                <FloatingPanel.StageTrigger stage="default">
-                  &#8634;
+                <FloatingPanel.StageTrigger
+                  stage="default"
+                  aria-label="Restore"
+                >
+                  <RotateCcwIcon />
                 </FloatingPanel.StageTrigger>
-                <FloatingPanel.CloseTrigger
-                  >&#10005;</FloatingPanel.CloseTrigger
+                <FloatingPanel.CloseTrigger aria-label="Close"
+                  ><XIcon /></FloatingPanel.CloseTrigger
                 >
               </FloatingPanel.Control>
             </FloatingPanel.Header>

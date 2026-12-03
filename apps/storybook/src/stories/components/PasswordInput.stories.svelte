@@ -3,6 +3,8 @@
   module
 >
   import * as PasswordInput from '@first-commit/components/password-input'
+  import EyeIcon from '@lucide/svelte/icons/eye'
+  import EyeOffIcon from '@lucide/svelte/icons/eye-off'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -39,9 +41,9 @@
       <PasswordInput.Input />
       <PasswordInput.VisibilityTrigger>
         <PasswordInput.Indicator>
-          Hide
+          <EyeOffIcon />
           {#snippet fallback()}
-            Show
+            <EyeIcon />
           {/snippet}
         </PasswordInput.Indicator>
       </PasswordInput.VisibilityTrigger>
@@ -91,9 +93,9 @@
         <PasswordInput.Input bind:value />
         <PasswordInput.VisibilityTrigger>
           <PasswordInput.Indicator>
-            Hide
+            <EyeOffIcon />
             {#snippet fallback()}
-              Show
+              <EyeIcon />
             {/snippet}
           </PasswordInput.Indicator>
         </PasswordInput.VisibilityTrigger>

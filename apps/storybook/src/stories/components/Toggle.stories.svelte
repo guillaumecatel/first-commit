@@ -3,6 +3,7 @@
   module
 >
   import * as Toggle from '@first-commit/components/toggle'
+  import LetterBIcon from '@lucide/svelte/icons/letter-b'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -36,12 +37,7 @@
     aria-label="Bold"
     {...args}
   >
-    <Toggle.Indicator>
-      B
-      {#snippet fallback()}
-        b
-      {/snippet}
-    </Toggle.Indicator>
+    <LetterBIcon />
   </Toggle.Root>
 {/snippet}
 

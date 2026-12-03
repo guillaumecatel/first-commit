@@ -5,6 +5,7 @@
   import * as Menu from '@first-commit/components/menu'
   import * as Portal from '@first-commit/components/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import CircleSmallIcon from '@lucide/svelte/icons/circle-small'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
@@ -44,7 +45,7 @@
   <Menu.Root {...args}>
     <Menu.Trigger>
       Actions
-      <Menu.Indicator aria-hidden="true">&#9662;</Menu.Indicator>
+      <Menu.Indicator aria-hidden="true"><ChevronDownIcon /></Menu.Indicator>
     </Menu.Trigger>
     <Portal.Root>
       <Menu.Positioner>

@@ -4,6 +4,7 @@
 >
   import * as Button from '@first-commit/components/button'
   import * as Toast from '@first-commit/components/toast'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -48,7 +49,7 @@
       <Toast.Root>
         <Toast.Title>{toast().title}</Toast.Title>
         <Toast.Description>{toast().description}</Toast.Description>
-        <Toast.CloseTrigger>&#10005;</Toast.CloseTrigger>
+        <Toast.CloseTrigger><XIcon /></Toast.CloseTrigger>
       </Toast.Root>
     {/snippet}
   </Toast.Toaster>
@@ -83,7 +84,7 @@
           {#if toast().action}
             <Toast.ActionTrigger>{toast().action?.label}</Toast.ActionTrigger>
           {/if}
-          <Toast.CloseTrigger>&#10005;</Toast.CloseTrigger>
+          <Toast.CloseTrigger><XIcon /></Toast.CloseTrigger>
         </Toast.Root>
       {/snippet}
     </Toast.Toaster>

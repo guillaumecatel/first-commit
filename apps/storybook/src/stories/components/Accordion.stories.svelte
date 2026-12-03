@@ -3,6 +3,7 @@
   module
 >
   import * as Accordion from '@first-commit/components/accordion'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -67,13 +68,7 @@
     <Accordion.Item value={item.value}>
       <Accordion.ItemTrigger>
         <span>{item.title}</span>
-        <Accordion.ItemContext>
-          {#snippet render(itemState)}
-            <Accordion.ItemIndicator>
-              {itemState().expanded ? '−' : '+'}
-            </Accordion.ItemIndicator>
-          {/snippet}
-        </Accordion.ItemContext>
+        <Accordion.ItemIndicator><ChevronDownIcon /></Accordion.ItemIndicator>
       </Accordion.ItemTrigger>
       <Accordion.ItemContent>{item.content}</Accordion.ItemContent>
     </Accordion.Item>

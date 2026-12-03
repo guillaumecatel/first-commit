@@ -14,9 +14,9 @@ export const toggleItem = tv({
   ],
   variants: {
     size: {
-      sm: 'h-(--ds-toggle-height-sm) min-w-(--ds-toggle-height-sm) px-(--ds-toggle-padding-x-sm) text-label-sm',
-      md: 'h-(--ds-toggle-height-md) min-w-(--ds-toggle-height-md) px-(--ds-toggle-padding-x-md) text-label-md',
-      lg: 'h-(--ds-toggle-height-lg) min-w-(--ds-toggle-height-lg) px-(--ds-toggle-padding-x-lg) text-label-lg',
+      sm: 'h-(--ds-toggle-height-sm) min-w-(--ds-toggle-height-sm) px-(--ds-toggle-padding-x-sm) text-label-sm [&_svg]:size-icon-sm',
+      md: 'h-(--ds-toggle-height-md) min-w-(--ds-toggle-height-md) px-(--ds-toggle-padding-x-md) text-label-md [&_svg]:size-icon-sm',
+      lg: 'h-(--ds-toggle-height-lg) min-w-(--ds-toggle-height-lg) px-(--ds-toggle-padding-x-lg) text-label-lg [&_svg]:size-icon-md',
     },
   },
   defaultVariants: { size: 'md' },
@@ -25,7 +25,7 @@ export const toggleItem = tv({
 export const styles = tv({
   slots: {
     root: '',
-    indicator: 'inline-flex items-center',
+    indicator: 'inline-flex items-center [&_svg]:size-icon-sm',
   },
   variants: {
     size: {

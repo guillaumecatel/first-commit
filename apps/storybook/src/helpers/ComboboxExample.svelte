@@ -2,6 +2,8 @@
   import * as Combobox from '@first-commit/components/combobox'
   import * as Portal from '@first-commit/components/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import XIcon from '@lucide/svelte/icons/x'
   import type { ComponentProps } from 'svelte'
 
   type Props = Omit<ComponentProps<typeof Combobox.Root>, 'collection'>
@@ -30,8 +32,8 @@
   <Combobox.Label>Framework</Combobox.Label>
   <Combobox.Control>
     <Combobox.Input placeholder="Search a framework" />
-    <Combobox.Trigger>&#9662;</Combobox.Trigger>
-    <Combobox.ClearTrigger>&#10005;</Combobox.ClearTrigger>
+    <Combobox.Trigger><ChevronDownIcon /></Combobox.Trigger>
+    <Combobox.ClearTrigger><XIcon /></Combobox.ClearTrigger>
   </Combobox.Control>
   <Portal.Root>
     <Combobox.Positioner>

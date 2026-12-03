@@ -3,6 +3,9 @@
   module
 >
   import * as ToggleGroup from '@first-commit/components/toggle-group'
+  import TextAlignCenterIcon from '@lucide/svelte/icons/text-align-center'
+  import TextAlignEndIcon from '@lucide/svelte/icons/text-align-end'
+  import TextAlignStartIcon from '@lucide/svelte/icons/text-align-start'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -44,9 +47,21 @@
     aria-label="Text alignment"
     {...args}
   >
-    <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
-    <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
-    <ToggleGroup.Item value="right">Right</ToggleGroup.Item>
+    <ToggleGroup.Item
+      value="left"
+      aria-label="Left"
+      ><TextAlignStartIcon /></ToggleGroup.Item
+    >
+    <ToggleGroup.Item
+      value="center"
+      aria-label="Center"
+      ><TextAlignCenterIcon /></ToggleGroup.Item
+    >
+    <ToggleGroup.Item
+      value="right"
+      aria-label="Right"
+      ><TextAlignEndIcon /></ToggleGroup.Item
+    >
   </ToggleGroup.Root>
 {/snippet}
 
@@ -95,9 +110,21 @@
       {...args}
       bind:value
     >
-      <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
-      <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
-      <ToggleGroup.Item value="right">Right</ToggleGroup.Item>
+      <ToggleGroup.Item
+        value="left"
+        aria-label="Left"
+        ><TextAlignStartIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="center"
+        aria-label="Center"
+        ><TextAlignCenterIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="right"
+        aria-label="Right"
+        ><TextAlignEndIcon /></ToggleGroup.Item
+      >
     </ToggleGroup.Root>
     <output data-testid="value">{value.join(', ')}</output>
   {/snippet}

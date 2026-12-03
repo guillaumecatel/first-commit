@@ -3,6 +3,7 @@
   module
 >
   import * as TreeView from '@first-commit/components/tree-view'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -73,7 +74,7 @@
       <TreeView.Branch>
         <TreeView.BranchControl>
           <TreeView.BranchIndicator aria-hidden="true"
-            >&#9656;</TreeView.BranchIndicator
+            ><ChevronRightIcon /></TreeView.BranchIndicator
           >
           <TreeView.BranchText>{node.name}</TreeView.BranchText>
         </TreeView.BranchControl>

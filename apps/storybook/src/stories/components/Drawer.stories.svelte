@@ -4,6 +4,7 @@
 >
   import * as Drawer from '@first-commit/components/drawer'
   import * as Portal from '@first-commit/components/portal'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -43,7 +44,7 @@
         </Drawer.Grabber>
         <Drawer.Title>Filters</Drawer.Title>
         <Drawer.Description>Narrow down the results.</Drawer.Description>
-        <Drawer.CloseTrigger>Close</Drawer.CloseTrigger>
+        <Drawer.CloseTrigger aria-label="Close"><XIcon /></Drawer.CloseTrigger>
       </Drawer.Content>
     </Drawer.Positioner>
   </Portal.Root>

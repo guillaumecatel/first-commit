@@ -3,6 +3,7 @@
   module
 >
   import * as Collapsible from '@first-commit/components/collapsible'
+  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -32,13 +33,7 @@
 {#snippet content()}
   <Collapsible.Trigger>
     <span>Toggle details</span>
-    <Collapsible.Context>
-      {#snippet render(collapsible)}
-        <Collapsible.Indicator>
-          {collapsible().open ? '−' : '+'}
-        </Collapsible.Indicator>
-      {/snippet}
-    </Collapsible.Context>
+    <Collapsible.Indicator><ChevronDownIcon /></Collapsible.Indicator>
   </Collapsible.Trigger>
   <Collapsible.Content>
     <div class="flex w-layout-sm max-w-full flex-col gap-xs">

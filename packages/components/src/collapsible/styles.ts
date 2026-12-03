@@ -7,7 +7,7 @@ export const styles = tv({
     root: 'flex flex-col gap-xs',
     trigger: `${button({ variant: 'ghost', tone: 'neutral' })} self-start`,
     indicator:
-      'inline-flex items-center justify-center text-fg-muted transition-layout data-[state=open]:rotate-180',
+      'inline-flex items-center justify-center text-fg-muted transition-layout data-[state=open]:rotate-180 [&_svg]:size-icon-sm',
     content: 'flex flex-col overflow-hidden text-body-md text-fg-muted',
   },
   variants: {

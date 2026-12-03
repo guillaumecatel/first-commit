@@ -3,6 +3,7 @@
   module
 >
   import * as TagsInput from '@first-commit/components/tags-input'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -50,7 +51,7 @@
               <TagsInput.ItemPreview>
                 <TagsInput.ItemText>{value}</TagsInput.ItemText>
                 <TagsInput.ItemDeleteTrigger
-                  >&#10005;</TagsInput.ItemDeleteTrigger
+                  ><XIcon /></TagsInput.ItemDeleteTrigger
                 >
               </TagsInput.ItemPreview>
               <TagsInput.ItemInput />

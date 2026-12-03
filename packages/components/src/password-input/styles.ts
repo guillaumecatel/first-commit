@@ -6,7 +6,7 @@ export const styles = tv({
   slots: {
     root: 'flex w-full flex-col gap-(--ds-field-gap)',
     control: '',
-    indicator: 'inline-flex items-center',
+    indicator: 'inline-flex items-center [&_svg]:size-icon-sm',
     input: bareInput,
     label,
     visibilityTrigger: `${inputAddon} px-xs text-label-sm`,

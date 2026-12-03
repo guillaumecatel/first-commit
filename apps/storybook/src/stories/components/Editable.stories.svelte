@@ -3,6 +3,9 @@
   module
 >
   import * as Editable from '@first-commit/components/editable'
+  import CheckIcon from '@lucide/svelte/icons/check'
+  import PencilIcon from '@lucide/svelte/icons/pencil'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -53,10 +56,10 @@
       {#snippet render(editable)}
         <Editable.Control>
           {#if editable().editing}
-            <Editable.SubmitTrigger>Submit</Editable.SubmitTrigger>
-            <Editable.CancelTrigger>Cancel</Editable.CancelTrigger>
+            <Editable.SubmitTrigger><CheckIcon />Submit</Editable.SubmitTrigger>
+            <Editable.CancelTrigger><XIcon />Cancel</Editable.CancelTrigger>
           {:else}
-            <Editable.EditTrigger>Edit</Editable.EditTrigger>
+            <Editable.EditTrigger><PencilIcon />Edit</Editable.EditTrigger>
           {/if}
         </Editable.Control>
       {/snippet}
@@ -115,7 +118,7 @@
         <Editable.Preview />
       </Editable.Area>
       <Editable.Control>
-        <Editable.EditTrigger>Edit</Editable.EditTrigger>
+        <Editable.EditTrigger><PencilIcon />Edit</Editable.EditTrigger>
       </Editable.Control>
     </Editable.Root>
     <output data-testid="value">{value}</output>

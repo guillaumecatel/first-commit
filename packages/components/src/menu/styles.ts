@@ -19,7 +19,7 @@ export const styles = tv({
     contextTrigger:
       'flex items-center justify-center rounded-(--ds-surface-radius) border border-dashed border-border-strong p-xl text-body-sm text-fg-muted outline-none focus-visible:focus-ring',
     indicator:
-      'inline-flex items-center transition-layout data-[state=open]:rotate-180',
+      'inline-flex items-center transition-layout data-[state=open]:rotate-180 [&_svg]:size-icon-sm',
     item: listItem,
     itemGroup: 'flex flex-col',
     itemGroupLabel: listItemGroupLabel,

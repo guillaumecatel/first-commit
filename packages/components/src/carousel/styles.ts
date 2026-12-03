@@ -5,7 +5,7 @@ import { iconTrigger } from '../recipes'
 export const styles = tv({
   slots: {
     root: 'relative flex w-full flex-col gap-(--ds-carousel-gap)',
-    autoplayIndicator: 'inline-flex items-center',
+    autoplayIndicator: 'inline-flex items-center [&_svg]:size-icon-sm',
     autoplayTrigger: iconTrigger,
     control: 'flex items-center justify-between gap-(--ds-carousel-gap)',
     indicator: [

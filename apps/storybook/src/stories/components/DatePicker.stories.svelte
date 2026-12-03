@@ -4,6 +4,10 @@
 >
   import * as DatePicker from '@first-commit/components/date-picker'
   import * as Portal from '@first-commit/components/portal'
+  import CalendarIcon from '@lucide/svelte/icons/calendar'
+  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -43,11 +47,11 @@
 
 {#snippet viewControl()}
   <DatePicker.ViewControl>
-    <DatePicker.PrevTrigger>&#8592;</DatePicker.PrevTrigger>
+    <DatePicker.PrevTrigger><ChevronLeftIcon /></DatePicker.PrevTrigger>
     <DatePicker.ViewTrigger>
       <DatePicker.RangeText />
     </DatePicker.ViewTrigger>
-    <DatePicker.NextTrigger>&#8594;</DatePicker.NextTrigger>
+    <DatePicker.NextTrigger><ChevronRightIcon /></DatePicker.NextTrigger>
   </DatePicker.ViewControl>
 {/snippet}
 
@@ -148,8 +152,8 @@
       {:else}
         <DatePicker.Input />
       {/if}
-      <DatePicker.Trigger>📅</DatePicker.Trigger>
-      <DatePicker.ClearTrigger>&#10005;</DatePicker.ClearTrigger>
+      <DatePicker.Trigger><CalendarIcon /></DatePicker.Trigger>
+      <DatePicker.ClearTrigger><XIcon /></DatePicker.ClearTrigger>
     </DatePicker.Control>
     {@render calendar()}
   </DatePicker.Root>
@@ -211,7 +215,7 @@
       <DatePicker.Label>Date</DatePicker.Label>
       <DatePicker.Control>
         <DatePicker.Input />
-        <DatePicker.Trigger>📅</DatePicker.Trigger>
+        <DatePicker.Trigger><CalendarIcon /></DatePicker.Trigger>
       </DatePicker.Control>
       {@render calendar()}
     </DatePicker.Root>

@@ -3,6 +3,7 @@
   module
 >
   import * as FileUpload from '@first-commit/components/file-upload'
+  import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -52,7 +53,7 @@
               <FileUpload.ItemName />
               <FileUpload.ItemSizeText />
               <FileUpload.ItemDeleteTrigger
-                >&#10005;</FileUpload.ItemDeleteTrigger
+                ><XIcon /></FileUpload.ItemDeleteTrigger
               >
             </FileUpload.Item>
           {/each}

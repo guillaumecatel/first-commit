@@ -20,11 +20,12 @@ export const styles = tv({
     branchIndentGuide:
       'absolute inset-y-0 start-[calc(var(--ds-tree-view-padding-x)+var(--ds-tree-view-indent)*(var(--depth,1)-1)+var(--ds-size-icon-sm)/2)] w-px bg-border',
     branchIndicator:
-      'inline-flex size-icon-sm shrink-0 items-center justify-center text-fg-muted transition-layout data-[state=open]:rotate-90',
+      'inline-flex size-icon-sm shrink-0 items-center justify-center text-fg-muted transition-layout data-[state=open]:rotate-90 [&_svg]:size-full',
     branchText: 'flex-1 truncate',
     branchTrigger: 'inline-flex items-center',
     item: `${row} ps-[calc(var(--ds-tree-view-padding-x)+var(--ds-size-icon-sm)+var(--ds-tree-view-gap)+var(--ds-tree-view-indent)*(var(--depth,1)-1))]`,
-    itemIndicator: 'inline-flex items-center text-accent-fg',
+    itemIndicator:
+      'inline-flex items-center text-accent-fg [&_svg]:size-icon-sm',
     itemText: 'flex-1 truncate',
     label,
     nodeCheckbox:

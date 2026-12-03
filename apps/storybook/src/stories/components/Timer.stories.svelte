@@ -3,6 +3,9 @@
   module
 >
   import * as Timer from '@first-commit/components/timer'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
+  import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -41,10 +44,18 @@
       <Timer.Item type="seconds" />
     </Timer.Area>
     <Timer.Control>
-      <Timer.ActionTrigger action="start">Start</Timer.ActionTrigger>
-      <Timer.ActionTrigger action="pause">Pause</Timer.ActionTrigger>
-      <Timer.ActionTrigger action="resume">Resume</Timer.ActionTrigger>
-      <Timer.ActionTrigger action="reset">Reset</Timer.ActionTrigger>
+      <Timer.ActionTrigger action="start"
+        ><PlayIcon />Start</Timer.ActionTrigger
+      >
+      <Timer.ActionTrigger action="pause"
+        ><PauseIcon />Pause</Timer.ActionTrigger
+      >
+      <Timer.ActionTrigger action="resume"
+        ><PlayIcon />Resume</Timer.ActionTrigger
+      >
+      <Timer.ActionTrigger action="reset"
+        ><RotateCcwIcon />Reset</Timer.ActionTrigger
+      >
     </Timer.Control>
   </Timer.Root>
 {/snippet}

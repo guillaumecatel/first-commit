@@ -3,6 +3,7 @@
   import * as Input from '@first-commit/components/input'
   import * as Portal from '@first-commit/components/portal'
   import * as Tour from '@first-commit/components/tour'
+  import XIcon from '@lucide/svelte/icons/x'
 
   // useTour must run during component initialization, hence this example
   // component instead of an inline story snippet.
@@ -55,7 +56,7 @@
         <Tour.Title />
         <Tour.Description />
         <Tour.ProgressText />
-        <Tour.CloseTrigger>&#10005;</Tour.CloseTrigger>
+        <Tour.CloseTrigger aria-label="Close tour"><XIcon /></Tour.CloseTrigger>
         <Tour.Control>
           <Tour.Actions>
             {#snippet children(actions)}

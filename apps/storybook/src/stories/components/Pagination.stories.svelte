@@ -3,6 +3,11 @@
   module
 >
   import * as Pagination from '@first-commit/components/pagination'
+  import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
+  import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
+  import ChevronsLeftIcon from '@lucide/svelte/icons/chevrons-left'
+  import ChevronsRightIcon from '@lucide/svelte/icons/chevrons-right'
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -32,21 +37,21 @@
 </script>
 {#snippet template(args: Args)}
   <Pagination.Root {...args}>
-    <Pagination.FirstTrigger>&laquo;</Pagination.FirstTrigger>
-    <Pagination.PrevTrigger>&lsaquo;</Pagination.PrevTrigger>
+    <Pagination.FirstTrigger><ChevronsLeftIcon /></Pagination.FirstTrigger>
+    <Pagination.PrevTrigger><ChevronLeftIcon /></Pagination.PrevTrigger>
     <Pagination.Context>
       {#snippet render(pagination)}
         {#each pagination().pages as page, index (index)}
           {#if page.type === 'page'}
             <Pagination.Item {...page}>{page.value}</Pagination.Item>
           {:else}
-            <Pagination.Ellipsis {index}>&#8230;</Pagination.Ellipsis>
+            <Pagination.Ellipsis {index}><EllipsisIcon /></Pagination.Ellipsis>
           {/if}
         {/each}
       {/snippet}
     </Pagination.Context>
-    <Pagination.NextTrigger>&rsaquo;</Pagination.NextTrigger>
-    <Pagination.LastTrigger>&raquo;</Pagination.LastTrigger>
+    <Pagination.NextTrigger><ChevronRightIcon /></Pagination.NextTrigger>
+    <Pagination.LastTrigger><ChevronsRightIcon /></Pagination.LastTrigger>
   </Pagination.Root>
 {/snippet}
 
@@ -89,19 +94,21 @@
       {...args}
       bind:page
     >
-      <Pagination.PrevTrigger>&lsaquo;</Pagination.PrevTrigger>
+      <Pagination.PrevTrigger><ChevronLeftIcon /></Pagination.PrevTrigger>
       <Pagination.Context>
         {#snippet render(pagination)}
           {#each pagination().pages as item, index (index)}
             {#if item.type === 'page'}
               <Pagination.Item {...item}>{item.value}</Pagination.Item>
             {:else}
-              <Pagination.Ellipsis {index}>&#8230;</Pagination.Ellipsis>
+              <Pagination.Ellipsis {index}
+                ><EllipsisIcon /></Pagination.Ellipsis
+              >
             {/if}
           {/each}
         {/snippet}
       </Pagination.Context>
-      <Pagination.NextTrigger>&rsaquo;</Pagination.NextTrigger>
+      <Pagination.NextTrigger><ChevronRightIcon /></Pagination.NextTrigger>
     </Pagination.Root>
     <output data-testid="page">{page}</output>
   {/snippet}
