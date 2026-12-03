@@ -34,6 +34,17 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
     readFileSync(join(rootDir, 'meta.json'), 'utf-8'),
   ) as OrganizationConfig
 
+  // Exact versions of the tooling, read from the workspace so generated
+  // packages pass `syncpack lint` (TypeScript 6 in the workspaces).
+  const manifest = (path: string) =>
+    JSON.parse(readFileSync(join(rootDir, path, 'package.json'), 'utf-8')) as {
+      devDependencies: Record<string, string>
+    }
+  const versions = {
+    typesBun: manifest('.').devDependencies['@types/bun'],
+    typescript: manifest('packages/components').devDependencies.typescript,
+  }
+
   plop.setGenerator('typescript-package', {
     description:
       'Create a new TypeScript package for the Bun runtime, pre-configured with the shared tsconfig, license, readme and changelog',
@@ -65,6 +76,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
       // Handlebars template rendered by the actions below.
       answers.org = org
       answers.year = new Date().getFullYear()
+      answers.versions = versions
 
       const destination = 'packages/{{ dashCase name }}'
 
