@@ -1,0 +1,27 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+
+import * as ThemesStories from './Themes.stories.svelte'
+
+<Meta of={ThemesStories} />
+
+# Themes
+
+Each modifier is applied with a data attribute on a theme root (`<html>` by
+default): `data-theme`, `data-brand`, `data-density`, `data-motion`. Switch
+them in the toolbar.
+
+## Current theme
+
+The components follow the modifiers of `<html>`.
+
+<Canvas
+  of={ThemesStories.CurrentTheme}
+  sourceState="none"
+/>
+
+## Nested theme roots
+
+Put `data-theme` on any element, with `data-brand` / `data-density` on the same
+element or an ancestor, to theme a part of the page differently.
+
+<Canvas of={ThemesStories.NestedThemeRoots} />

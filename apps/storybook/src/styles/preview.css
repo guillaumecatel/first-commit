@@ -1,3 +1,11 @@
 @import "@first-commit/design-tokens/tailwind.css";
 
 @source "../../node_modules/@first-commit/components";
+
+/*
+ * "All themes side by side" on a docs page: the Foundations blocks lay out one
+ * column per theme, so let the page use the full width.
+ */
+html[data-docs-layout="themes"] .sbdocs-content {
+  max-width: none;
+}

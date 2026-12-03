@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+import { Palette, SemanticColors } from '../../docs/blocks/Colors'
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Semantic colors of the current theme and brand: switch them in the toolbar, or
+pick **All themes side by side** to compare the themes. Components only use
+these tokens; the primitive palette below is their source.
+
+## Semantic colors
+
+Every color role exists for the six tones (`accent`, `neutral`, `danger`,
+`warning`, `success`, `info`). The contrast column is measured against
+`color.bg.canvas`: 4.5:1 is required for text, 3:1 for UI elements
+(WCAG 2.2 AA).
+
+<SemanticColors />
+
+## Palette
+
+Primitive ramps, never used by a component directly: the palette is not even
+exposed as Tailwind utilities.
+
+<Palette />

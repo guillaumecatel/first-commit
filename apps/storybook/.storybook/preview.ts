@@ -70,6 +70,8 @@ const applyModifiers = ({ globals }: { globals: Record<string, string> }) => {
   for (const { name, attribute } of modifiers) {
     if (globals[name]) root.setAttribute(attribute, globals[name])
   }
+  // Read by the Foundations docs blocks (one column, or one per theme).
+  root.setAttribute('data-docs-layout', globals.layout ?? 'single')
 }
 const channel = addons.getChannel()
 channel.on(SET_GLOBALS, applyModifiers)

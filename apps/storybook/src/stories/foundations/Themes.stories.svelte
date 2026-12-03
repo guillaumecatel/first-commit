@@ -20,7 +20,7 @@
         },
       },
     },
-    tags: ['autodocs', 'visual'],
+    tags: ['visual'],
   })
 </script>
 

@@ -12,8 +12,10 @@
  * 4. Text colors are text tokens, whose contrast is checked.
  * 5. Numeric utilities that bypass the token scales (`opacity-50`, `z-10`,
  *    `duration-300`…) are not allowed.
+ *
+ * Every family of component tokens must also be read by a style file.
  */
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { __unstable__loadDesignSystem } from 'tailwindcss'
@@ -185,6 +187,29 @@ for (const file of walk(SRC)) {
       errors.push(`${where(line)} "${candidate}" bypasses the token scale`)
     }
   })
+}
+
+// ---------------------------------------------------------------- families
+// Every family of component tokens (one file in the design tokens) must be
+// read by at least one style file: a family nobody reads is dead weight.
+
+const styleSources = readdirSync(SRC, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .flatMap((entry) =>
+    ['styles.ts', 'index.ts']
+      .map((name) => join(SRC, entry.name, name))
+      .filter((path) => existsSync(path))
+      .map((path) => readFileSync(path, 'utf8')),
+  )
+
+const familiesDir = join(tokensPackage, 'src/components')
+for (const file of readdirSync(familiesDir)) {
+  const family = file.replace('.tokens.json', '')
+  if (!styleSources.some((source) => source.includes(`--ds-${family}-`))) {
+    errors.push(
+      `design-tokens/src/components/${file}: no style file reads --ds-${family}-*`,
+    )
+  }
 }
 
 // ---------------------------------------------------------------- conflicts
