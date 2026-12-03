@@ -9,21 +9,26 @@
  * 5. Every contrast pair of `contrast.config.ts` meets WCAG 2.2 AA in every
  *    theme and brand.
  *
- * Run after `tz build`: it reads the generated `dist/tokens.js`.
+ * Run after `tz build`: it reads the generated `dist/tokens.js`. The rules
+ * live in `lib/token-rules.ts`.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import Color from 'colorjs.io'
 
-import { type ContrastPair, contrastPairs } from '../contrast.config'
+import { contrastPairs } from '../contrast.config'
 import { contextIds, modifiers, owners, referencedFiles } from '../lib/resolver'
+import {
+  componentTokenErrors,
+  contrastErrors,
+  incompleteContexts,
+  ownership,
+  type TokenSet,
+  unreferenced,
+} from './lib/token-rules'
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url))
-const errors: string[] = []
-const fail = (message: string) => errors.push(message)
 
-// 1. Unreferenced sources ----------------------------------------------------
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory()
@@ -32,120 +37,45 @@ const walk = (dir: string): string[] =>
         ? [relative(SRC, join(dir, entry.name))]
         : [],
   )
-for (const file of walk(SRC)) {
-  if (!referencedFiles.includes(file)) {
-    fail(`${file} is not referenced by tokens.resolver.json`)
-  }
-}
+const files = walk(SRC)
 
-// 2. Orthogonality ------------------------------------------------------------
-const ownerOf = new Map<string, string>()
-for (const [owner, ids] of Object.entries(owners)) {
-  for (const id of ids) {
-    const previous = ownerOf.get(id)
-    if (previous) fail(`${id} is declared by both "${previous}" and "${owner}"`)
-    ownerOf.set(id, owner)
-  }
-}
+// 1. Unreferenced sources.
+const errors = unreferenced(files, referencedFiles)
 
-// 3. Complete contexts --------------------------------------------------------
+// 2. Orthogonality.
+const { errors: ownershipErrors, ownerOf } = ownership(owners)
+errors.push(...ownershipErrors)
+
+// 3. Complete contexts.
 for (const modifier of Object.keys(modifiers)) {
-  const contexts = Object.entries(contextIds(modifier))
-  const all = new Set(contexts.flatMap(([, ids]) => ids))
-  for (const [context, ids] of contexts) {
-    const missing = [...all].filter((id) => !ids.includes(id))
-    if (missing.length) {
-      fail(`${modifier}/${context} is missing ${missing.join(', ')}`)
-    }
-  }
+  errors.push(...incompleteContexts(modifier, contextIds(modifier)))
 }
 
-// 4. Component tokens -----------------------------------------------------------
-// Colors and shadows alias semantic tokens, so themes keep working. Other types
-// alias a semantic token too, unless the value is specific to the component
-// (a switch track width…): it is then a literal, documented by `$description`.
-type Node = { [key: string]: Node | unknown }
-const THEMED_TYPES = new Set(['color', 'shadow', 'border', 'gradient'])
-const componentFiles = walk(SRC).filter((file) => file.startsWith('components'))
-for (const file of componentFiles) {
-  const visit = (node: Node, path: string[], inheritedType?: string) => {
-    const type = (node.$type as string | undefined) ?? inheritedType
-    if ('$value' in node) {
-      const value = node.$value
-      const id = path.join('.')
-      const isAlias = typeof value === 'string' && /^\{[^}]+\}$/.test(value)
-      if (isAlias && value.startsWith('{palette.')) {
-        fail(
-          `${file}: ${id} aliases the primitive ${value}; use a semantic token`,
-        )
-      } else if (!isAlias && type && THEMED_TYPES.has(type)) {
-        fail(`${file}: ${id} is a ${type}: it must alias a semantic token`)
-      } else if (!isAlias && !node.$description) {
-        fail(
-          `${file}: ${id} is a literal value: alias a semantic token or add a $description`,
-        )
-      }
-      return
-    }
-    for (const [key, child] of Object.entries(node)) {
-      if (!key.startsWith('$') && typeof child === 'object' && child !== null) {
-        visit(child as Node, [...path, key], type)
-      }
-    }
-  }
-  visit(JSON.parse(readFileSync(join(SRC, file), 'utf8')), [])
+// 4. Component tokens.
+for (const file of files.filter((f) => f.startsWith('components'))) {
+  errors.push(
+    ...componentTokenErrors(
+      file,
+      JSON.parse(readFileSync(join(SRC, file), 'utf8')),
+    ),
+  )
 }
 
-// 5. Contrast -----------------------------------------------------------------
-interface ColorValue {
-  colorSpace: string
-  components: (number | 'none')[]
-  alpha?: number
-}
-type TokenSet = Record<string, { $type: string; $value: unknown }>
-
+// 5. Contrast.
 const { resolver } = (await import('../dist/tokens.js')) as unknown as {
   resolver: { apply(input: Record<string, string>): TokenSet }
 }
-
-const toColor = (value: ColorValue) =>
-  new Color(
-    value.colorSpace,
-    value.components.map((c) => (c === 'none' ? 0 : c)) as [
-      number,
-      number,
-      number,
-    ],
-    value.alpha ?? 1,
-  )
-
-const threshold = (pair: ContrastPair) => (pair.largeText ? 3 : 4.5)
 let checked = 0
-
 for (const theme of modifiers.theme) {
   for (const brand of modifiers.brand) {
-    const tokens = resolver.apply({ theme, brand })
-    for (const pair of contrastPairs) {
-      const fg = tokens[pair.foreground]
-      const bg = tokens[pair.background]
-      if (!fg || !bg) {
-        fail(
-          `contrast: unknown token ${!fg ? pair.foreground : pair.background}`,
-        )
-        continue
-      }
-      const ratio = toColor(fg.$value as ColorValue).contrast(
-        toColor(bg.$value as ColorValue),
-        'WCAG21',
-      )
-      checked++
-      if (ratio < threshold(pair)) {
-        fail(
-          `contrast [theme=${theme}, brand=${brand}] ${pair.foreground} on ${pair.background}: ` +
-            `${ratio.toFixed(2)}:1, expected ${threshold(pair)}:1`,
-        )
-      }
-    }
+    errors.push(
+      ...contrastErrors(
+        resolver.apply({ theme, brand }),
+        contrastPairs,
+        `theme=${theme}, brand=${brand}`,
+      ),
+    )
+    checked += contrastPairs.length
   }
 }
 

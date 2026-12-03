@@ -18,6 +18,8 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { exportsMap, sameExports } from './lib/exports'
+
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PACKAGE = join(ROOT, 'package.json')
 const check = process.argv.includes('--check')
@@ -31,21 +33,12 @@ const modules = readdirSync(join(ROOT, 'src'), { withFileTypes: true })
   .map((entry) => entry.name)
   .sort()
 
-// Keys sorted like Syncpack sorts them (`sortAz` includes `exports`).
-const exports: Record<string, unknown> = Object.fromEntries(
-  [
-    ...modules.map((name) => {
-      const entry = `./src/${name}/index.ts`
-      return [`./${name}`, { types: entry, svelte: entry, default: entry }]
-    }),
-    ['./package.json', './package.json'],
-  ].sort(([a], [b]) => ((a as string) < (b as string) ? -1 : 1)),
-)
+const exports = exportsMap(modules)
 
 const manifest = JSON.parse(readFileSync(PACKAGE, 'utf8'))
 
 // Compared as data: Biome and Syncpack own the formatting of package.json.
-if (JSON.stringify(manifest.exports) === JSON.stringify(exports)) {
+if (sameExports(manifest.exports, exports)) {
   console.log(
     `✔ package.json exports are up to date (${modules.length} modules)`,
   )
