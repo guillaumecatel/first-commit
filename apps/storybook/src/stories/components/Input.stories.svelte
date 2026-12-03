@@ -3,7 +3,6 @@
   module
 >
   import * as Input from '@first-commit/components/input'
-  import * as Textarea from '@first-commit/components/textarea'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -94,22 +93,6 @@
           placeholder={`Size ${size}`}
         />
       {/each}
-    </div>
-  {/snippet}
-</Story>
-
-<Story name="Textarea">
-  {#snippet template()}
-    <div class="flex max-w-layout-sm flex-col gap-2xs">
-      <label
-        for="textarea-message"
-        class="text-label-md text-fg"
-        >Message</label
-      >
-      <Textarea.Root
-        id="textarea-message"
-        placeholder="Write a message"
-      />
     </div>
   {/snippet}
 </Story>
