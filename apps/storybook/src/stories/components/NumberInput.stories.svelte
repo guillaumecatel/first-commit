@@ -119,3 +119,35 @@
     <output data-testid="value">{value}</output>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'increment value' }),
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('2')
+  }}
+>
+  {#snippet template()}
+    {const api = NumberInput.useNumberInput({
+      id: 'number-input-provider',
+      defaultValue: '1',
+    })}
+
+    <NumberInput.RootProvider value={api}>
+      <NumberInput.Label>Quantity</NumberInput.Label>
+      <NumberInput.Control>
+        <NumberInput.DecrementTrigger
+          ><MinusIcon /></NumberInput.DecrementTrigger
+        >
+        <NumberInput.Input />
+        <NumberInput.IncrementTrigger
+          ><PlusIcon /></NumberInput.IncrementTrigger
+        >
+      </NumberInput.Control>
+    </NumberInput.RootProvider>
+    <output data-testid="state">{api().valueAsNumber}</output>
+  {/snippet}
+</Story>

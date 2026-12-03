@@ -105,3 +105,29 @@
     <output data-testid="value">{value}</output>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('radio', { name: 'Svelte' }))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('svelte')
+  }}
+>
+  {#snippet template()}
+    {const api = SegmentGroup.useSegmentGroup({ id: 'segment-group-provider' })}
+
+    <SegmentGroup.RootProvider value={api}>
+      <SegmentGroup.Label>Framework</SegmentGroup.Label>
+      <SegmentGroup.Indicator />
+      {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
+        <SegmentGroup.Item value={framework.toLowerCase()}>
+          <SegmentGroup.ItemText>{framework}</SegmentGroup.ItemText>
+          <SegmentGroup.ItemControl />
+          <SegmentGroup.ItemHiddenInput />
+        </SegmentGroup.Item>
+      {/each}
+    </SegmentGroup.RootProvider>
+    <output data-testid="state">{api().value}</output>
+  {/snippet}
+</Story>

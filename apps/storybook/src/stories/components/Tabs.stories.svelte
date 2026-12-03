@@ -142,3 +142,27 @@
     </Tabs.Root>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('tab', { name: 'Password' }))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('password')
+  }}
+>
+  {#snippet template()}
+    {const api = Tabs.useTabs({ id: 'tabs-provider', defaultValue: 'account' })}
+
+    <Tabs.RootProvider value={api}>
+      <Tabs.List aria-label="Account settings">
+        <Tabs.Trigger value="account">Account</Tabs.Trigger>
+        <Tabs.Trigger value="password">Password</Tabs.Trigger>
+        <Tabs.Indicator />
+      </Tabs.List>
+      <Tabs.Content value="account">Manage your account details.</Tabs.Content>
+      <Tabs.Content value="password">Change your password.</Tabs.Content>
+    </Tabs.RootProvider>
+    <output data-testid="state">{api().value}</output>
+  {/snippet}
+</Story>

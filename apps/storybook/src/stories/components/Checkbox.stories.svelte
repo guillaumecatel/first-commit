@@ -138,3 +138,29 @@
     <output data-testid="value">{value.join(', ')}</output>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: 'Accept terms' }),
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template()}
+    {const api = Checkbox.useCheckbox({ id: 'checkbox-provider' })}
+
+    <Checkbox.RootProvider value={api}>
+      <Checkbox.Control>
+        <Checkbox.Indicator aria-hidden="true"
+          ><CheckIcon /></Checkbox.Indicator
+        >
+      </Checkbox.Control>
+      <Checkbox.Label>Accept terms</Checkbox.Label>
+      <Checkbox.HiddenInput />
+    </Checkbox.RootProvider>
+    <output data-testid="state">{api().checked}</output>
+  {/snippet}
+</Story>

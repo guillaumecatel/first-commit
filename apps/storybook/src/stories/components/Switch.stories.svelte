@@ -95,3 +95,27 @@
     <output data-testid="checked">{String(checked)}</output>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: 'Notifications' }),
+    )
+    await expect(canvas.getByTestId('state')).toHaveTextContent('true')
+  }}
+>
+  {#snippet template()}
+    {const api = Switch.useSwitch({ id: 'switch-provider' })}
+
+    <Switch.RootProvider value={api}>
+      <Switch.Control>
+        <Switch.Thumb />
+      </Switch.Control>
+      <Switch.Label>Notifications</Switch.Label>
+      <Switch.HiddenInput />
+    </Switch.RootProvider>
+    <output data-testid="state">{api().checked}</output>
+  {/snippet}
+</Story>

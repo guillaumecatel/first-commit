@@ -91,3 +91,26 @@
     </Avatar.Root>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas }) => {
+    // State lives in the hook, read outside the component.
+    await waitFor(() =>
+      expect(canvas.getByTestId('state')).toHaveTextContent('true'),
+    )
+  }}
+>
+  {#snippet template()}
+    {const api = Avatar.useAvatar({ id: 'avatar-provider' })}
+
+    <Avatar.RootProvider value={api}>
+      <Avatar.Image
+        src="/images/avatar.svg"
+        alt="Jane Doe"
+      />
+      <Avatar.Fallback>JD</Avatar.Fallback>
+    </Avatar.RootProvider>
+    <output data-testid="state">{api().loaded}</output>
+  {/snippet}
+</Story>

@@ -129,3 +129,38 @@
     <output data-testid="value">{value.join(', ')}</output>
   {/snippet}
 </Story>
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    // State lives in the hook, read outside the component.
+    await userEvent.click(canvas.getByRole('radio', { name: 'Center' }))
+    await expect(canvas.getByTestId('state')).toHaveTextContent('center')
+  }}
+>
+  {#snippet template()}
+    {const api = ToggleGroup.useToggleGroup({ id: 'toggle-group-provider' })}
+
+    <ToggleGroup.RootProvider
+      value={api}
+      aria-label="Text alignment"
+    >
+      <ToggleGroup.Item
+        value="left"
+        aria-label="Left"
+        ><TextAlignStartIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="center"
+        aria-label="Center"
+        ><TextAlignCenterIcon /></ToggleGroup.Item
+      >
+      <ToggleGroup.Item
+        value="right"
+        aria-label="Right"
+        ><TextAlignEndIcon /></ToggleGroup.Item
+      >
+    </ToggleGroup.RootProvider>
+    <output data-testid="state">{api().value.join(', ')}</output>
+  {/snippet}
+</Story>

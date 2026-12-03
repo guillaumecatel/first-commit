@@ -137,3 +137,38 @@
   name="Swapped"
   args={{ swap: true }}
 />
+
+<Story
+  name="Root provider"
+  play={async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Mute' })
+    await userEvent.click(button)
+    // The hook outside the component exposes its state.
+    await expect(canvas.getByTestId('swap')).toHaveTextContent('true')
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+  }}
+>
+  {#snippet template(args)}
+    {let pressed = $state(false)}
+    {const swap = Swap.useSwap(() => ({ swap: pressed }))}
+
+    <Button.Root
+      type="button"
+      variant="outline"
+      tone="neutral"
+      iconOnly
+      aria-label="Mute"
+      aria-pressed={pressed}
+      onclick={() => (pressed = !pressed)}
+    >
+      <Swap.RootProvider
+        value={swap}
+        effect={args.effect}
+      >
+        <Swap.Indicator type="on"><VolumeXIcon /></Swap.Indicator>
+        <Swap.Indicator type="off"><Volume2Icon /></Swap.Indicator>
+      </Swap.RootProvider>
+    </Button.Root>
+    <output data-testid="swap">{swap().swap}</output>
+  {/snippet}
+</Story>
