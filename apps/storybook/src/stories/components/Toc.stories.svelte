@@ -4,7 +4,7 @@
 >
   import * as Toc from '@first-commit/components/toc'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect, fn } from 'storybook/test'
+  import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   type Args = ComponentProps<typeof Toc.Root>
@@ -12,7 +12,10 @@
   const sections = [
     { value: 'introduction', title: 'Introduction', depth: 2 },
     { value: 'installation', title: 'Installation', depth: 2 },
+    { value: 'configuration', title: 'Configuration', depth: 3 },
     { value: 'usage', title: 'Usage', depth: 2 },
+    { value: 'theming', title: 'Theming', depth: 3 },
+    { value: 'conclusion', title: 'Conclusion', depth: 2 },
   ]
 
   const { Story } = defineMeta({
@@ -34,36 +37,71 @@
     tags: ['autodocs'],
   })
 </script>
+
 {#snippet template(args: Args)}
-  <div class="flex gap-2xl">
-    <Toc.Root {...args}>
-      <Toc.Nav>
-        <Toc.Title>On this page</Toc.Title>
-        <Toc.List>
-          {#each sections as section (section.value)}
-            <Toc.Item item={{ value: section.value, depth: section.depth }}>
-              <Toc.Link href="#{section.value}">{section.title}</Toc.Link>
-            </Toc.Item>
-          {/each}
-        </Toc.List>
-        <Toc.Indicator />
-      </Toc.Nav>
-    </Toc.Root>
-    <article>
+  {let contentEl = $state<HTMLElement | null>(null)}
+
+  <!-- `scrollEl` is the element that scrolls: the TOC tracks its headings. -->
+  <Toc.Root
+    {...args}
+    scrollEl={() => contentEl}
+    class="h-[24rem]"
+  >
+    <Toc.Content
+      bind:ref={contentEl}
+      class="gap-lg pe-md"
+    >
       {#each sections as section (section.value)}
-        <h2 id={section.value}>{section.title}</h2>
-        <p>Content of the {section.title.toLowerCase()} section.</p>
+        <section class="flex flex-col gap-xs">
+          <svelte:element
+            this={section.depth === 2 ? 'h2' : 'h3'}
+            id={section.value}
+            class={section.depth === 2
+              ? 'text-heading-sm text-fg'
+              : 'text-heading-xs text-fg'}
+          >
+            {section.title}
+          </svelte:element>
+          {#each [0, 1, 2] as paragraph (paragraph)}
+            <p class="text-body-md text-fg-muted">
+              The {section.title.toLowerCase()} section explains one step of the
+              setup. Scroll the content: the table of contents follows the
+              visible headings and moves its indicator.
+            </p>
+          {/each}
+        </section>
       {/each}
-    </article>
-  </div>
+    </Toc.Content>
+
+    <!-- The title names the navigation landmark. -->
+    <Toc.Nav>
+      <Toc.Title>On this page</Toc.Title>
+      <Toc.List>
+        <Toc.Indicator />
+        {#each sections as section (section.value)}
+          <Toc.Item item={{ value: section.value, depth: section.depth }}>
+            <Toc.Link href="#{section.value}">{section.title}</Toc.Link>
+          </Toc.Item>
+        {/each}
+      </Toc.List>
+    </Toc.Nav>
+  </Toc.Root>
 {/snippet}
 
 <Story
   name="Default"
-  play={async ({ canvas }) => {
-    await expect(canvas.getByRole('navigation')).toBeVisible()
-    await expect(
-      canvas.getByRole('link', { name: 'Installation' }),
-    ).toHaveAttribute('href', '#installation')
+  play={async ({ canvas, userEvent }) => {
+    const nav = canvas.getByRole('navigation', { name: 'On this page' })
+    await expect(nav).toBeVisible()
+
+    const link = canvas.getByRole('link', { name: 'Conclusion' })
+    await expect(link).toHaveAttribute('href', '#conclusion')
+
+    // The link scrolls the content in place, without navigating.
+    await userEvent.click(link)
+
+    await waitFor(() =>
+      expect(link).toHaveAttribute('aria-current', 'location'),
+    )
   }}
 />

@@ -4,7 +4,7 @@ import { labelBase } from '../recipes'
 
 export const styles = tv({
   slots: {
-    root: 'group/checkbox inline-flex cursor-pointer items-center gap-(--ds-checkbox-gap) data-disabled:cursor-not-allowed',
+    root: 'group/checkbox inline-flex cursor-pointer items-center align-middle gap-(--ds-checkbox-gap) data-disabled:cursor-not-allowed',
     control: [
       'relative inline-flex shrink-0 items-center justify-center rounded-(--ds-checkbox-radius) border border-control-border bg-control-bg text-transparent',
       'transition-control target-min',

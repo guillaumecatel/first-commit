@@ -4,7 +4,7 @@
 >
   import * as Tour from '@first-commit/components/tour'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect, within } from 'storybook/test'
+  import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
   import TourExample from '../../helpers/TourExample.svelte'
 
@@ -36,8 +36,16 @@
 
     await userEvent.click(canvas.getByRole('button', { name: 'Start tour' }))
 
+    const welcome = await body.findByRole('dialog', { name: 'Welcome' })
+    await waitFor(() => expect(welcome).toBeVisible())
+
+    await userEvent.click(body.getByRole('button', { name: 'Next' }))
     await expect(
-      await body.findByRole('dialog', { name: 'Welcome' }),
-    ).toBeVisible()
+      await body.findByRole('dialog', { name: 'Search' }),
+    ).toBeInTheDocument()
+
+    // The tooltip step sits above the backdrop: its actions are clickable.
+    await userEvent.click(body.getByRole('button', { name: 'Finish' }))
+    await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
   }}
 />

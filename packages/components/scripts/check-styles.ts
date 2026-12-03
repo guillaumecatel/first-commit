@@ -21,7 +21,7 @@ import { __unstable__loadDesignSystem } from 'tailwindcss'
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const SRC = join(ROOT, 'src')
 
-/** CSS variables Ark UI sets at runtime, that styles may read. */
+/** CSS variables set at runtime (mostly by Ark UI), that styles may read. */
 const RUNTIME_VARS = [
   /^--ds-/,
   /^--(width|height|left|top|x|y|scale|opacity|z-index|depth)$/,
@@ -30,6 +30,9 @@ const RUNTIME_VARS = [
   /^--(size|thickness|radius|percent)$/,
   /^--(arrow-size|arrow-background|transition-duration|transition-timing-function)$/,
   /^--(thumb-size|range|toc-depth|marquee-spacing|slide-from)$/,
+  /^--tour-z-index$/,
+  // Parameters of the template animations (`animate-swap-in`…).
+  /^--swap-(scale|rotate-from|rotate-to)$/,
 ]
 
 /** Literal colors and absolute lengths in arbitrary values. */

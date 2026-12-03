@@ -5,7 +5,7 @@ export const styles = tv({
   variants: {
     orientation: {
       horizontal: 'h-(--ds-separator-thickness) w-full',
-      vertical: 'w-(--ds-separator-thickness) self-stretch',
+      vertical: 'h-auto w-(--ds-separator-thickness) self-stretch',
     },
   },
   defaultVariants: { orientation: 'horizontal' },

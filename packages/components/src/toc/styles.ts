@@ -2,10 +2,12 @@ import { tv } from 'tailwind-variants/lite'
 
 export const styles = tv({
   slots: {
-    root: 'flex flex-col',
-    content: 'flex flex-col',
+    root: 'flex gap-2xl',
+    content:
+      'flex min-w-0 flex-1 flex-col overflow-y-auto rounded-(--ds-radius-xs) outline-none focus-visible:focus-ring',
+    // Zag positions the indicator (absolute) from the active items, relative to the list.
     indicator: [
-      'start-0 w-(--ds-toc-indicator-thickness) rounded-full bg-(--ds-toc-indicator)',
+      '-start-(--ds-toc-indicator-thickness) w-(--ds-toc-indicator-thickness) rounded-full bg-(--ds-toc-indicator)',
       'h-(--height) top-(--top) transition-layout',
     ],
     item: 'flex [--toc-depth:calc(var(--depth,1)-1)]',
@@ -15,7 +17,7 @@ export const styles = tv({
       'data-active:text-accent-fg data-active:font-medium',
     ],
     list: 'relative flex flex-col border-s border-border',
-    nav: 'relative flex flex-col gap-sm',
+    nav: 'flex shrink-0 flex-col gap-md',
     title: 'text-label-sm text-fg-muted uppercase tracking-wide',
   },
   variants: {},

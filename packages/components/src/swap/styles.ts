@@ -3,9 +3,26 @@ import { tv } from 'tailwind-variants/lite'
 export const styles = tv({
   slots: {
     root: 'inline-grid place-items-center',
-    indicator:
-      '[grid-area:1/1] transition-control data-[state=closed]:opacity-0',
+    // Both indicators share the grid cell; presence keeps the leaving one
+    // mounted until its exit animation ends.
+    indicator: [
+      'inline-flex [grid-area:1/1] items-center justify-center',
+      'data-[state=open]:animate-swap-in data-[state=closed]:animate-swap-out',
+    ],
   },
-  variants: {},
-  defaultVariants: {},
+  variants: {
+    effect: {
+      fade: {},
+      scale: { indicator: '[--swap-scale:0.4]' },
+      rotate: {
+        indicator: '[--swap-rotate-from:-90deg] [--swap-rotate-to:90deg]',
+      },
+      flip: {
+        indicator: '[--swap-rotate-from:y_90deg] [--swap-rotate-to:y_-90deg]',
+      },
+    },
+  },
+  defaultVariants: {
+    effect: 'fade',
+  },
 })

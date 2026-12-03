@@ -4,9 +4,11 @@ export const styles = tv({
   slots: {
     root: 'flex w-full',
     item: 'flex border-border [overflow-anchor:none]',
+    // The end spacing is a pseudo-element: padding would stay visible while
+    // the size animates down to 0.
     itemContent: [
-      'overflow-hidden text-body-md text-fg-muted',
-      'data-[state=open]:animate-collapse-down data-[state=closed]:animate-collapse-up',
+      'flex overflow-hidden text-body-md text-fg-muted',
+      'after:shrink-0 after:content-[""]',
     ],
     itemTrigger: [
       'flex cursor-pointer items-center justify-between gap-(--ds-accordion-gap) py-(--ds-accordion-padding-y) px-(--ds-accordion-padding-x)',
@@ -22,11 +24,20 @@ export const styles = tv({
         root: 'flex-col',
         item: 'flex-col border-b',
         itemTrigger: 'w-full flex-row',
+        itemContent: [
+          'flex-col px-(--ds-accordion-padding-x) after:h-(--ds-accordion-padding-y)',
+          'data-[state=open]:animate-collapse-down data-[state=closed]:animate-collapse-up',
+        ],
       },
       horizontal: {
         root: 'flex-row',
         item: 'flex-row border-e',
         itemTrigger: 'h-full flex-row [writing-mode:sideways-lr]',
+        itemContent: [
+          'max-w-layout-xs flex-row py-(--ds-accordion-padding-y) before:w-(--ds-accordion-gap) after:w-(--ds-accordion-padding-y)',
+          'before:shrink-0 before:content-[""]',
+          'data-[state=open]:animate-expand-x data-[state=closed]:animate-collapse-x',
+        ],
       },
     },
   },
