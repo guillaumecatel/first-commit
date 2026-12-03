@@ -81,10 +81,10 @@ const VARIANTS = ['size']
 const pascal = (name: string) =>
   name
     .split('-')
-    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join('')
 
-const camel = (name: string) => name[0].toLowerCase() + name.slice(1)
+const camel = (name: string) => name.charAt(0).toLowerCase() + name.slice(1)
 
 /** Resolves `@ark-ui/svelte/dist/components` from the components package. */
 export function arkComponentsDir(componentsPackageDir: string): string {
@@ -109,7 +109,9 @@ function analyze(arkDir: string, component: string) {
   const exportPattern =
     /export \{ default as (\w+)(.*?)\} from '\.\/([\w-]+)\.svelte\.js'/gs
 
-  for (const [, name, rest, file] of namespace.matchAll(exportPattern)) {
+  for (const [, name = '', rest = '', file = ''] of namespace.matchAll(
+    exportPattern,
+  )) {
     const propsAlias = new RegExp(`type (\\w+) as ${name}Props\\b`).exec(rest)
     const src = readFileSync(join(dir, `${file}.svelte`), 'utf-8')
 
@@ -127,8 +129,8 @@ function analyze(arkDir: string, component: string) {
       name,
       hasProps: Boolean(propsAlias),
       tag,
-      binds: [...src.matchAll(/(\w+) = \$bindable(?:<[^(]*>)?\(\)/g)].map(
-        (match) => match[1],
+      binds: [...src.matchAll(/(\w+) = \$bindable(?:<[^(]*>)?\(\)/g)].flatMap(
+        (match) => match[1] ?? [],
       ),
       ref: src.includes('ref = $bindable(null)'),
       ownContent: Boolean(ark?.[2] && !ark[2].includes('children')),
@@ -136,7 +138,7 @@ function analyze(arkDir: string, component: string) {
       defaultContent:
         /\{#if [^}]*children[^}]*\}/.test(src) && src.includes('{:else}'),
       void: tag !== null && VOID_ELEMENTS.has(tag),
-      generic: generic
+      generic: generic?.[1]
         ? { type: generic[1], fallback: generic[2] ?? '' }
         : null,
     })

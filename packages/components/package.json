@@ -1,15 +1,22 @@
 {
   "name": "@first-commit/components",
   "version": "0.0.1",
+  "description": "Svelte 5 component library of the First Commit design system, built on Ark UI and styled with the design tokens.",
   "type": "module",
+  "license": "MIT",
+  "private": true,
+  "author": "First Commit",
+  "homepage": "https://github.com/guillaumecatel/first-commit/tree/main/packages/components#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guillaumecatel/first-commit.git",
+    "directory": "packages/components"
+  },
   "keywords": [
     "svelte"
   ],
   "files": [
-    "dist",
-    "src",
-    "!dist/**/*.test.*",
-    "!dist/**/*.spec.*"
+    "src"
   ],
   "exports": {
     "./accordion": {
@@ -305,28 +312,27 @@
     }
   },
   "scripts": {
-    "build": "svelte-package --input ./src --tsconfig ./tsconfig.build.json",
     "check:styles": "bun scripts/check-styles.ts",
-    "clean": "shx rm -rf {node_modules,.turbo,dist,coverage,.svelte-kit}",
-    "dev": "svelte-package --input ./src --watch",
+    "clean": "shx rm -rf {node_modules,.turbo,coverage}",
     "sync:exports": "bun scripts/sync-exports.ts",
-    "test": "bun scripts/sync-exports.ts --check && bun run check:styles",
+    "test": "bun test && bun scripts/sync-exports.ts --check && bun run check:styles",
+    "test:unit": "bun test",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "peerDependencies": {
     "svelte": "^5.59.2"
   },
   "dependencies": {
-    "@ark-ui/svelte": "^5.25.2",
+    "@ark-ui/svelte": "5.25.2",
     "@first-commit/design-tokens": "workspace:*",
-    "tailwind-variants": "^4.1.0"
+    "tailwind-variants": "4.1.0"
   },
   "devDependencies": {
-    "@sveltejs/package": "^3.0.2",
+    "@first-commit/tsconfigs": "workspace:*",
     "@types/bun": "1.4.5",
-    "svelte": "^5.59.2",
-    "svelte-check": "^4.7.8",
-    "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "svelte": "5.60.0",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
   }
 }

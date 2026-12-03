@@ -17,6 +17,9 @@
   ],
   "exports": {
     "./base": "./base.json",
-    "./bun-library": "./bun-library.json"
+    "./bun": "./bun.json",
+    "./bun-library": "./bun-library.json",
+    "./node": "./node.json",
+    "./svelte": "./svelte.json"
   }
 }

@@ -16,7 +16,8 @@
       "!**/.svelte-kit",
       "!**/node_modules",
       "!**/*.min.js",
-      "!**/coverage"
+      "!**/coverage",
+      "!.changeset/*.md"
     ],
     "maxSize": 3000000
   },

@@ -85,7 +85,7 @@ function toLinearRgb({
     ) as [number, number, number]
   }
   // OKLCH → OKLab → LMS → linear sRGB (Björn Ottosson).
-  const [L, C, H] = components
+  const [L = 0, C = 0, H = 0] = components
   const a = C * Math.cos((H * Math.PI) / 180)
   const b = C * Math.sin((H * Math.PI) / 180)
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3

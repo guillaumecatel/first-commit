@@ -19,7 +19,7 @@ const toRgb = (color: string) => {
   context2d.clearRect(0, 0, 1, 1)
   context2d.fillStyle = color
   context2d.fillRect(0, 0, 1, 1)
-  const [r, g, b, a] = context2d.getImageData(0, 0, 1, 1).data
+  const [r = 0, g = 0, b = 0, a = 255] = context2d.getImageData(0, 0, 1, 1).data
   return `rgba(${r}, ${g}, ${b}, ${Math.round((a / 255) * 100) / 100})`
 }
 

@@ -55,7 +55,7 @@
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getAllByRole('textbox')[0])
+    await userEvent.click(canvas.getAllByRole('textbox')[0] as HTMLElement)
     await userEvent.keyboard('1234')
 
     await expect(args.onValueComplete).toHaveBeenCalledWith(

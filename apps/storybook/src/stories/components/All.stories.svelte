@@ -84,7 +84,7 @@
       )
       return {
         name: title.split('/').at(-1) ?? title,
-        group: title.split('/')[0],
+        group: title.split('/')[0] ?? title,
         description: parameters?.docs?.description?.component ?? '',
         storyId: toId(title, storyNameFromExport(exports[0] ?? 'default')),
         docsId: `${sanitize(title)}--docs`,
@@ -93,7 +93,7 @@
           ...(sources[path] ?? '').matchAll(
             /from '@first-commit\/components\/([\w-]+)'/g,
           ),
-        ].map((match) => match[1]),
+        ].flatMap((match) => match[1] ?? []),
       }
     })
     .sort((a, b) => a.name.localeCompare(b.name))

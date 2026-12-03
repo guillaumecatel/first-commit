@@ -25,7 +25,7 @@ const globalTypes: Preview['globalTypes'] = {
       {
         description: modifier.description,
         toolbar: {
-          title: modifier.name[0].toUpperCase() + modifier.name.slice(1),
+          title: modifier.name.charAt(0).toUpperCase() + modifier.name.slice(1),
           icon: ICONS[modifier.name],
           items: modifier.contexts.map((context) => ({
             value: context,

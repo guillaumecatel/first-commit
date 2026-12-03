@@ -78,9 +78,9 @@ function SemanticTables() {
 
 function PaletteRamps() {
   const tokens = byPrefix(useTokens(), 'palette.')
-  const ramps = [...new Set(tokens.map((t) => t.id.split('.')[1]))].filter(
-    (ramp) => !['white', 'black'].includes(ramp),
-  )
+  const ramps = [
+    ...new Set(tokens.map((t) => t.id.split('.')[1] ?? '')),
+  ].filter((ramp) => ramp && !['white', 'black'].includes(ramp))
 
   return (
     <div className="flex flex-col gap-lg">
