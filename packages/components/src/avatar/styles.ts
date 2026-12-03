@@ -5,7 +5,7 @@ export const styles = tv({
     root: 'relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-(--ds-avatar-radius) bg-(--ds-avatar-bg) align-middle',
     image: 'size-full object-cover',
     fallback:
-      'inline-flex size-full items-center justify-center uppercase text-(--ds-avatar-fg)',
+      'inline-flex size-full items-center justify-center uppercase text-(--ds-avatar-fg) [&_svg]:size-1/2',
   },
   variants: {
     size: {

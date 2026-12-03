@@ -15,7 +15,7 @@ export const styles = tv({
       'data-[orientation=vertical]:flex-col data-[orientation=vertical]:border-s',
     ],
     trigger: [
-      'relative inline-flex cursor-pointer select-none items-center justify-center gap-2xs whitespace-nowrap rounded-t-(--ds-tabs-radius)',
+      'relative inline-flex cursor-pointer select-none items-center justify-center gap-2xs whitespace-nowrap rounded-t-(--ds-tabs-radius) [&_svg]:size-icon-sm [&_svg]:shrink-0',
       'text-fg-muted outline-none transition-control hover:text-fg focus-visible:focus-ring-inset',
       'data-selected:text-fg',
       'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled',

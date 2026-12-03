@@ -251,7 +251,7 @@ export const listContent = `${popover} min-w-(--reference-width) max-h-(--availa
 /** Option of a list. */
 export const listItem = [
   'relative flex w-full cursor-pointer select-none items-center gap-(--ds-list-item-gap) min-h-(--ds-list-item-height) px-(--ds-list-item-padding-x) rounded-(--ds-list-item-radius)',
-  'text-body-sm text-fg outline-none transition-control',
+  'text-body-sm text-fg outline-none transition-control [&_svg]:size-icon-sm [&_svg]:shrink-0',
   'data-highlighted:bg-neutral-subtle',
   'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled',
 ].join(' ')
