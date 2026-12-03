@@ -1,6 +1,8 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to the monorepo (tooling, CI, workspace setup) are
+documented in this file. Changes to the packages are versioned with
+Changesets: see `.changeset/` and the `CHANGELOG.md` of each package.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -21,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Root scripts: `build`, `dev`, `test`, `typecheck`, `lint`, `format`, `gen`, `clean`, `nuke`
 - README documenting setup, generators, scripts and git workflow
 - MIT license
-- `@first-commit/components`: Svelte 5 component library wrapping 46 Ark UI components and the `portal` utility
+- `@first-commit/components`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
 - Storybook app documenting every component, with interaction tests and blocking accessibility checks
 - Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
 

@@ -19,7 +19,7 @@
     "gen": "turbo gen && bun i",
     "lint": "biome lint .",
     "lint:fix": "biome lint . --write",
-    "nuke": "shx rm bun.lock && bun run clean",
+    "nuke": "shx rm -f bun.lock && bun run clean",
     "preinstall": "npx only-allow bun",
     "syncpack": "syncpack",
     "test": "turbo run test && bun run test:root",
