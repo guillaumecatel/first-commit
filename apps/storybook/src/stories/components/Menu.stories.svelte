@@ -7,6 +7,9 @@
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import CircleSmallIcon from '@lucide/svelte/icons/circle-small'
+  import FilePlusIcon from '@lucide/svelte/icons/file-plus'
+  import FolderOpenIcon from '@lucide/svelte/icons/folder-open'
+  import Trash2Icon from '@lucide/svelte/icons/trash-2'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -52,13 +55,13 @@
         <Menu.Content>
           <Menu.ItemGroup>
             <Menu.ItemGroupLabel>File</Menu.ItemGroupLabel>
-            <Menu.Item value="new">New file</Menu.Item>
-            <Menu.Item value="open">Open…</Menu.Item>
+            <Menu.Item value="new"><FilePlusIcon />New file</Menu.Item>
+            <Menu.Item value="open"><FolderOpenIcon />Open…</Menu.Item>
             <Menu.Item
               value="delete"
               disabled
             >
-              Delete
+              <Trash2Icon />Delete
             </Menu.Item>
           </Menu.ItemGroup>
           <Menu.Separator />

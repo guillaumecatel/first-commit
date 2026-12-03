@@ -3,7 +3,10 @@
   module
 >
   import * as Button from '@first-commit/components/button'
+  import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
+  import DownloadIcon from '@lucide/svelte/icons/download'
   import PlusIcon from '@lucide/svelte/icons/plus'
+  import Trash2Icon from '@lucide/svelte/icons/trash-2'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -123,6 +126,50 @@
       >
         <PlusIcon aria-hidden="true" />
       </Button.Root>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="With icons"
+  play={async ({ canvas }) => {
+    // Icons are decorative: icon-only buttons are named by aria-label.
+    for (const size of ['sm', 'md', 'lg']) {
+      await expect(
+        canvas.getByRole('button', { name: `Add item (${size})` }),
+      ).toBeVisible()
+    }
+    await expect(canvas.getByRole('button', { name: 'Download' })).toBeVisible()
+  }}
+>
+  {#snippet template(args)}
+    <div class="flex flex-col gap-md">
+      <div class="flex flex-wrap items-center gap-sm">
+        <Button.Root {...args}><DownloadIcon />Download</Button.Root>
+        <Button.Root
+          {...args}
+          variant="outline"
+          >Continue<ArrowRightIcon /></Button.Root
+        >
+        <Button.Root
+          {...args}
+          variant="subtle"
+          tone="danger"
+          ><Trash2Icon />Delete</Button.Root
+        >
+      </div>
+      <div class="flex flex-wrap items-center gap-sm">
+        {#each ['sm', 'md', 'lg'] as const as size (size)}
+          <Button.Root
+            {...args}
+            {size}
+            iconOnly
+            aria-label="Add item ({size})"
+          >
+            <PlusIcon />
+          </Button.Root>
+        {/each}
+      </div>
     </div>
   {/snippet}
 </Story>

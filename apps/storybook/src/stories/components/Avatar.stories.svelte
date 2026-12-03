@@ -3,6 +3,7 @@
   module
 >
   import * as Avatar from '@first-commit/components/avatar'
+  import UserIcon from '@lucide/svelte/icons/user'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -63,5 +64,30 @@
 >
   {#snippet template(args)}
     {@render avatar(args, '/images/missing.png')}
+  {/snippet}
+</Story>
+
+<Story
+  name="Icon fallback"
+  play={async ({ args, canvas }) => {
+    await waitFor(() =>
+      expect(args.onStatusChange).toHaveBeenCalledWith({ status: 'error' }),
+    )
+    // The icon is decorative: the fallback is named for assistive tech.
+    await expect(canvas.getByRole('img', { name: 'Jane Doe' })).toBeVisible()
+  }}
+>
+  {#snippet template(args)}
+    <Avatar.Root {...args}>
+      <Avatar.Image
+        src="/images/missing.png"
+        alt="Jane Doe"
+      />
+      <Avatar.Fallback
+        role="img"
+        aria-label="Jane Doe"
+        ><UserIcon /></Avatar.Fallback
+      >
+    </Avatar.Root>
   {/snippet}
 </Story>

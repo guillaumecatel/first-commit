@@ -8,6 +8,7 @@
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import XIcon from '@lucide/svelte/icons/x'
 
+  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import { NAVIGATION, PRODUCT } from './data'
 
   let menuOpen = $state(false)
@@ -48,7 +49,10 @@
       </ul>
     </nav>
 
-    <div class="ms-auto hidden items-center gap-xs md:flex">
+    <div class="ms-auto flex items-center gap-xs">
+      <ThemeToggle />
+    </div>
+    <div class="hidden items-center gap-xs md:flex">
       <a
         href="#sign-in"
         class={button({ variant: 'ghost', tone: 'neutral' })}
@@ -65,7 +69,7 @@
       variant="ghost"
       tone="neutral"
       iconOnly
-      class="ms-auto md:hidden"
+      class="md:hidden"
       aria-label="Open menu"
       onclick={() => (menuOpen = true)}
     >

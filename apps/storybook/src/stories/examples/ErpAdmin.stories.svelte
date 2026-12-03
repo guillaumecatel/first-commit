@@ -18,7 +18,7 @@
       docs: {
         description: {
           component:
-            'Responsive back-office screen composed from the components only: a resizable `Splitter` holds the navigation on wide screens (a `Drawer` on compact ones), with `Card`, `Progress`, `Select`, `Input`, `Badge`, `Pagination`, `Dialog`, `Field`, `NumberInput`, `Menu`, `Avatar` and `Toast`. Switch the theme, brand and density in the toolbar.',
+            'Responsive back-office screen composed from the components only: a resizable `Splitter` holds the navigation on wide screens (a `Drawer` on compact ones), with `Card`, `Progress`, `Select`, `Input`, `Badge`, `Pagination`, `Dialog`, `Field`, `NumberInput`, `Menu`, `Avatar`, `Toast` and a `Swap` theme toggle. Switch the theme, brand and density in the toolbar.',
         },
         story: { inline: false, iframeHeight: 720 },
       },
@@ -116,5 +116,26 @@
     )
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
     await expect(canvas.getByRole('main', { name: 'Customers' })).toBeVisible()
+  }}
+/>
+
+<Story
+  name="Theme toggle"
+  args={{ layout: 'split' }}
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const html = canvasElement.ownerDocument.documentElement
+    const initial = html.dataset.theme
+    const toggle = canvas.getByRole('button', { name: 'Dark theme' })
+    const dark = toggle.getAttribute('aria-pressed') === 'true'
+
+    // The Swap turns the sun into a moon and the page follows.
+    await userEvent.click(toggle)
+    await expect(toggle).toHaveAttribute('aria-pressed', String(!dark))
+    await expect(html.dataset.theme).toBe(dark ? 'light' : 'dark')
+
+    // Toggling back restores the toolbar theme.
+    await userEvent.click(toggle)
+    await expect(toggle).toHaveAttribute('aria-pressed', String(dark))
+    await expect(html.dataset.theme).toBe(initial ?? 'light')
   }}
 />

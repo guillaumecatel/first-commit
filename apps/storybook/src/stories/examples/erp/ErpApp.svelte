@@ -3,16 +3,18 @@
   import * as Button from '@first-commit/components/button'
   import * as Card from '@first-commit/components/card'
   import * as Drawer from '@first-commit/components/drawer'
-  import * as Icon from '@first-commit/components/icon'
   import * as Menu from '@first-commit/components/menu'
   import * as Portal from '@first-commit/components/portal'
   import * as Splitter from '@first-commit/components/splitter'
   import * as Toast from '@first-commit/components/toast'
   import BellIcon from '@lucide/svelte/icons/bell'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import LogOutIcon from '@lucide/svelte/icons/log-out'
   import MenuIcon from '@lucide/svelte/icons/menu'
+  import SettingsIcon from '@lucide/svelte/icons/settings'
+  import UserIcon from '@lucide/svelte/icons/user'
   import XIcon from '@lucide/svelte/icons/x'
-
+  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import { NAVIGATION, ORDERS, type Order, type PageId } from './data'
   import Navigation from './Navigation.svelte'
   import OrdersPage from './OrdersPage.svelte'
@@ -92,6 +94,7 @@
       Acme ERP <span aria-hidden="true">/</span>
       <span class="text-fg">{pageLabel}</span>
     </p>
+    <ThemeToggle />
     <Button.Root
       variant="ghost"
       tone="neutral"
@@ -111,7 +114,7 @@
         <!-- Visible from sm, always announced. -->
         <span class="sr-only sm:not-sr-only">Camille Dupont</span>
         <Menu.Indicator>
-          <Icon.Root size="sm"><ChevronDownIcon /></Icon.Root>
+          <ChevronDownIcon />
         </Menu.Indicator>
       </Menu.Trigger>
       <Portal.Root>
@@ -119,11 +122,13 @@
           <Menu.Content>
             <Menu.ItemGroup>
               <Menu.ItemGroupLabel>Sales manager</Menu.ItemGroupLabel>
-              <Menu.Item value="profile">Profile</Menu.Item>
-              <Menu.Item value="preferences">Preferences</Menu.Item>
+              <Menu.Item value="profile"><UserIcon />Profile</Menu.Item>
+              <Menu.Item value="preferences"
+                ><SettingsIcon />Preferences</Menu.Item
+              >
             </Menu.ItemGroup>
             <Menu.Separator />
-            <Menu.Item value="sign-out">Sign out</Menu.Item>
+            <Menu.Item value="sign-out"><LogOutIcon />Sign out</Menu.Item>
           </Menu.Content>
         </Menu.Positioner>
       </Portal.Root>
