@@ -28,6 +28,11 @@ for arg in "$@"; do
   ARGS="$ARGS '$(printf '%s' "$arg" | sed "s/'/'\\\\''/g")'"
 done
 
+# An update rewrites every baseline: the container starts without the Linux
+# ones, so baselines of renamed or removed stories are not sent back.
+EXCLUDE_LINUX=""
+if [ "$UPDATE" = true ]; then EXCLUDE_LINUX="--exclude=*-linux.png"; fi
+
 OUT=$(mktemp)
 trap 'rm -f "$OUT"' EXIT
 
@@ -36,7 +41,7 @@ set +e
 COPYFILE_DISABLE=1 tar -c --no-xattrs \
   --exclude=node_modules --exclude=.turbo --exclude=storybook-static \
   --exclude=coverage --exclude=dist --exclude=.git --exclude=.vitest \
-  --exclude="*-darwin.png" \
+  --exclude="*-darwin.png" $EXCLUDE_LINUX \
   . |
   docker run --rm -i --ipc=host -e CI=true "$IMAGE" sh -c "
     set -e
@@ -54,8 +59,7 @@ COPYFILE_DISABLE=1 tar -c --no-xattrs \
 status=$?
 set -e
 
-# An update rewrites every baseline: drop the host ones first, so baselines of
-# renamed or removed stories do not linger.
+# Drop the host baselines before copying the new ones back.
 if [ "$UPDATE" = true ] && [ "$status" -eq 0 ]; then
   find "$APP/src" -path '*__screenshots__*' -name '*-linux.png' -delete
 fi
