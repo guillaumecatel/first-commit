@@ -1,7 +1,10 @@
 import { defaults, modifiers } from '@first-commit/design-tokens/modifiers'
 import type { Decorator, Preview } from '@storybook/svelte-vite'
+import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
+import { addons } from 'storybook/preview-api'
 
 import '../src/styles/preview.css'
+import { ThemedDocsContainer } from './ThemedDocsContainer'
 import ThemeRoot from './ThemeRoot.svelte'
 
 const ICONS: Record<string, string> = {
@@ -57,6 +60,21 @@ const initialTheme =
 const initialMotion =
   (import.meta.env.STORYBOOK_MOTION as string | undefined) ?? defaults.motion
 
+/*
+ * The decorator themes the stories, but an MDX page without a story never runs
+ * it: apply the modifiers on <html> whenever the globals are set or change,
+ * so docs pages follow the toolbar too.
+ */
+const applyModifiers = ({ globals }: { globals: Record<string, string> }) => {
+  const root = document.documentElement
+  for (const { name, attribute } of modifiers) {
+    if (globals[name]) root.setAttribute(attribute, globals[name])
+  }
+}
+const channel = addons.getChannel()
+channel.on(SET_GLOBALS, applyModifiers)
+channel.on(GLOBALS_UPDATED, applyModifiers)
+
 const withTheme: Decorator = (_, context) => ({
   Component: ThemeRoot,
   props: {
@@ -96,6 +114,9 @@ const preview: Preview = {
   },
   decorators: [withTheme],
   parameters: {
+    docs: {
+      container: ThemedDocsContainer,
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,
