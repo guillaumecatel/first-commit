@@ -73,6 +73,7 @@
       },
       "peerDependencies": {
         "svelte": "^5.59.2",
+        "tailwindcss": "^4.3.5",
       },
     },
     "packages/design-tokens": {
