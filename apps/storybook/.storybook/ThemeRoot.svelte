@@ -1,4 +1,5 @@
 <script lang="ts">
+  import * as Locale from '@first-commit/components/locale'
   import { modifiers } from '@first-commit/design-tokens/modifiers'
   import type { Snippet } from 'svelte'
 
@@ -7,10 +8,12 @@
     contexts: Record<string, string>
     /** `single` renders the story once; `themes` once per theme, side by side. */
     layout: 'single' | 'themes'
+    /** Locale of the toolbar, already applied to Paraglide and <html>. */
+    locale: string
     children: Snippet
   }
 
-  let { contexts, layout, children }: Props = $props()
+  let { contexts, layout, locale, children }: Props = $props()
 
   const themes = modifiers.find((m) => m.name === 'theme')?.contexts ?? []
 
@@ -26,19 +29,27 @@
   })
 </script>
 
-{#if layout === 'themes'}
-  <div class="grid gap-lg md:grid-cols-3">
-    {#each themes as theme (theme)}
-      <section
-        data-theme={theme}
-        aria-label={`Theme: ${theme}`}
-        class="flex flex-col gap-md rounded-lg border border-border bg-bg-canvas p-lg text-fg"
-      >
-        <p class="text-caption text-fg-muted">{theme}</p>
-        {@render children()}
-      </section>
-    {/each}
-  </div>
-{:else}
-  {@render children()}
-{/if}
+<!-- Messages are read when the story renders: a new locale renders it again.
+     The provider gives the components their locale and text direction. -->
+{#key locale}
+  <Locale.Provider {locale}> {@render story()} </Locale.Provider>
+{/key}
+
+{#snippet story()}
+  {#if layout === 'themes'}
+    <div class="grid gap-lg md:grid-cols-3">
+      {#each themes as theme (theme)}
+        <section
+          data-theme={theme}
+          aria-label={`Theme: ${theme}`}
+          class="flex flex-col gap-md rounded-lg border border-border bg-bg-canvas p-lg text-fg"
+        >
+          <p class="text-caption text-fg-muted">{theme}</p>
+          {@render children()}
+        </section>
+      {/each}
+    </div>
+  {:else}
+    {@render children()}
+  {/if}
+{/snippet}

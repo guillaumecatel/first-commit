@@ -4,6 +4,8 @@
   import MoonIcon from '@lucide/svelte/icons/moon'
   import SunIcon from '@lucide/svelte/icons/sun'
 
+  import { m } from '../../../translations/messages.js'
+
   /**
    * Switches the page between the light and dark themes. The theme is set on
    * `<html>` like the Storybook toolbar does, so portalled content follows.
@@ -54,7 +56,7 @@
   variant="ghost"
   tone="neutral"
   iconOnly
-  aria-label="Dark theme"
+  aria-label={m.theme_toggle_label()}
   aria-pressed={dark}
   onclick={toggle}
 >

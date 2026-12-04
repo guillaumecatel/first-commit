@@ -4,8 +4,19 @@ import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { addons } from 'storybook/preview-api'
 
 import '../src/styles/preview.css'
+import {
+  baseLocale,
+  getTextDirection,
+  isLocale,
+  type Locale,
+  locales,
+  setLocale,
+} from '../src/translations/runtime.js'
 import { ThemedDocsContainer } from './ThemedDocsContainer'
 import ThemeRoot from './ThemeRoot.svelte'
+
+const languageName = (locale: string) =>
+  new Intl.DisplayNames([locale], { type: 'language' }).of(locale) ?? locale
 
 const ICONS: Record<string, string> = {
   theme: 'mirror',
@@ -36,6 +47,21 @@ const globalTypes: Preview['globalTypes'] = {
       },
     ]),
   ),
+  locale: {
+    description:
+      'Language of the stories: Paraglide messages, `lang` and text direction',
+    toolbar: {
+      title: 'Language',
+      icon: 'globe',
+      // Each language in its own name: English, Français, العربية…
+      items: locales.map((locale) => ({
+        value: locale,
+        title: languageName(locale),
+        right: locale,
+      })),
+      dynamicTitle: true,
+    },
+  },
   layout: {
     description: 'Render the story once, or once per theme side by side',
     toolbar: {
@@ -61,6 +87,19 @@ const initialMotion =
   (import.meta.env.STORYBOOK_MOTION as string | undefined) ?? defaults.motion
 
 /*
+ * Locale of the toolbar: Paraglide messages (`m.*()` read it when called), and
+ * `lang` and `dir` on <html> (`rtl` for Arabic) for the docs pages too.
+ */
+const applyLocale = (value: unknown): Locale => {
+  const locale = isLocale(value) ? value : baseLocale
+  setLocale(locale, { reload: false })
+  const root = document.documentElement
+  root.lang = locale
+  root.dir = getTextDirection(locale)
+  return locale
+}
+
+/*
  * The decorator themes the stories, but an MDX page without a story never runs
  * it: apply the modifiers on <html> whenever the globals are set or change,
  * so docs pages follow the toolbar too.
@@ -72,6 +111,7 @@ const applyModifiers = ({ globals }: { globals: Record<string, string> }) => {
   }
   // Read by the Foundations docs blocks (one column, or one per theme).
   root.setAttribute('data-docs-layout', globals.layout ?? 'single')
+  applyLocale(globals.locale)
 }
 const channel = addons.getChannel()
 channel.on(SET_GLOBALS, applyModifiers)
@@ -84,6 +124,8 @@ const withTheme: Decorator = (_, context) => ({
       modifiers.map(({ name }) => [name, context.globals[name]]),
     ),
     layout: context.globals.layout ?? 'single',
+    // Set before the story renders, so its messages are in this locale.
+    locale: applyLocale(context.globals.locale),
   },
 })
 
@@ -113,6 +155,7 @@ const preview: Preview = {
     theme: initialTheme,
     motion: initialMotion,
     layout: 'single',
+    locale: baseLocale,
   },
   decorators: [withTheme],
   parameters: {

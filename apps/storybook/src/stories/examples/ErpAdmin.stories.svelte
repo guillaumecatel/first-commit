@@ -5,7 +5,7 @@
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
-
+  import { m } from '../../translations/messages.js'
   import ErpApp from './erp/ErpApp.svelte'
 
   type Args = ComponentProps<typeof ErpApp>
@@ -125,7 +125,9 @@
   play={async ({ canvas, canvasElement, userEvent }) => {
     const html = canvasElement.ownerDocument.documentElement
     const initial = html.dataset.theme
-    const toggle = canvas.getByRole('button', { name: 'Dark theme' })
+    const toggle = canvas.getByRole('button', {
+      name: m.theme_toggle_label(),
+    })
     const dark = toggle.getAttribute('aria-pressed') === 'true'
 
     // The Swap turns the sun into a moon and the page follows.

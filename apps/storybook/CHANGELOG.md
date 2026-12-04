@@ -32,6 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lucide icons (`@lucide/svelte`) in the stories and examples, and stories
   showing icons in buttons, badges, menus, tabs and avatars
 - `Root provider` stories driving components from their Ark UI hook
+- **Language** toolbar menu: Paraglide JS messages (`translations/` at the
+  root), `lang` and text direction (`rtl` for Arabic) on `<html>`, and
+  `Locale.Provider` around every story
 
 ### Changed
 
