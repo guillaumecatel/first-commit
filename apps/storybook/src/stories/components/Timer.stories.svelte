@@ -10,6 +10,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Timer.Root>
 
   const { Story } = defineMeta({
@@ -45,16 +47,16 @@
     </Timer.Area>
     <Timer.Control>
       <Timer.ActionTrigger action="start"
-        ><PlayIcon />Start</Timer.ActionTrigger
+        ><PlayIcon />{m.timer_start()}</Timer.ActionTrigger
       >
       <Timer.ActionTrigger action="pause"
-        ><PauseIcon />Pause</Timer.ActionTrigger
+        ><PauseIcon />{m.common_pause()}</Timer.ActionTrigger
       >
       <Timer.ActionTrigger action="resume"
-        ><PlayIcon />Resume</Timer.ActionTrigger
+        ><PlayIcon />{m.timer_resume()}</Timer.ActionTrigger
       >
       <Timer.ActionTrigger action="reset"
-        ><RotateCcwIcon />Reset</Timer.ActionTrigger
+        ><RotateCcwIcon />{m.timer_reset()}</Timer.ActionTrigger
       >
     </Timer.Control>
   </Timer.Root>
@@ -63,9 +65,11 @@
 <Story
   name="Default"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Start' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.timer_start() }))
 
-    await expect(canvas.getByRole('button', { name: 'Pause' })).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: m.common_pause() }),
+    ).toBeVisible()
   }}
 />
 

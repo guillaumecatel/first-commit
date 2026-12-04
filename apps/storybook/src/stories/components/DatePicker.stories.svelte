@@ -12,6 +12,8 @@
   import { expect, fn, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof DatePicker.Root>
 
   const { Story } = defineMeta({
@@ -144,7 +146,7 @@
 
 {#snippet template(args: Args)}
   <DatePicker.Root {...args}>
-    <DatePicker.Label>Date</DatePicker.Label>
+    <DatePicker.Label>{m.common_date()}</DatePicker.Label>
     <DatePicker.Control>
       {#if args.selectionMode === 'range'}
         <DatePicker.Input index={0} />
@@ -212,7 +214,7 @@
       {...args}
       bind:open
     >
-      <DatePicker.Label>Date</DatePicker.Label>
+      <DatePicker.Label>{m.common_date()}</DatePicker.Label>
       <DatePicker.Control>
         <DatePicker.Input />
         <DatePicker.Trigger><CalendarIcon /></DatePicker.Trigger>

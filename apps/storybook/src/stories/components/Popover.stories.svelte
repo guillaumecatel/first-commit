@@ -10,6 +10,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Popover.Root>
 
   const { Story } = defineMeta({
@@ -48,11 +50,9 @@
         <Popover.Arrow>
           <Popover.ArrowTip />
         </Popover.Arrow>
-        <Popover.Title>Share</Popover.Title>
-        <Popover.Description
-          >Invite people to this project.</Popover.Description
-        >
-        <Popover.CloseTrigger aria-label="Close"
+        <Popover.Title>{m.common_share()}</Popover.Title>
+        <Popover.Description>{m.popover_description()}</Popover.Description>
+        <Popover.CloseTrigger aria-label={m.common_close()}
           ><XIcon /></Popover.CloseTrigger
         >
       </Popover.Content>
@@ -63,7 +63,7 @@
 {#snippet template(args: Args)}
   <Popover.Root {...args}>
     <Popover.Trigger>
-      Share
+      {m.common_share()}
       <Popover.Indicator aria-hidden="true"
         ><ChevronDownIcon /></Popover.Indicator
       >
@@ -78,13 +78,13 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    const trigger = canvas.getByRole('button', { name: 'Share' })
+    const trigger = canvas.getByRole('button', { name: m.common_share() })
 
     await userEvent.click(trigger)
 
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
     await expect(
-      await body.findByRole('dialog', { name: 'Share' }),
+      await body.findByRole('dialog', { name: m.common_share() }),
     ).toBeVisible()
     await expect(args.onOpenChange).toHaveBeenCalledWith({ open: true })
   }}
@@ -103,7 +103,9 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Share' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.common_share() }),
+    )
 
     await expect(canvas.getByTestId('open')).toHaveTextContent('true')
   }}
@@ -115,7 +117,7 @@
       {...args}
       bind:open
     >
-      <Popover.Trigger>Share</Popover.Trigger>
+      <Popover.Trigger>{m.common_share()}</Popover.Trigger>
       {@render content()}
     </Popover.Root>
     <output data-testid="open">{String(open)}</output>

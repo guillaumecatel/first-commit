@@ -8,6 +8,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof HoverCard.Root>
 
   const { Story } = defineMeta({
@@ -36,7 +38,7 @@
           <HoverCard.Arrow>
             <HoverCard.ArrowTip />
           </HoverCard.Arrow>
-          Headless UI components for JS frameworks.
+          {m.hover_card_content()}
         </HoverCard.Content>
       </HoverCard.Positioner>
     </Portal.Root>
@@ -52,9 +54,7 @@
 
     await userEvent.hover(canvas.getByRole('button', { name: '@ark-ui' }))
 
-    await expect(
-      await body.findByText('Headless UI components for JS frameworks.'),
-    ).toBeVisible()
+    await expect(await body.findByText(m.hover_card_content())).toBeVisible()
     await expect(args.onOpenChange).toHaveBeenCalledWith({ open: true })
   }}
 />

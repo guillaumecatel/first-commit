@@ -3,6 +3,7 @@
 // https://vite.dev/config/
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import tailwindcss from '@tailwindcss/vite'
@@ -61,7 +62,18 @@ const storybookProject = (theme: string, visual = false) => ({
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [svelte(), tailwindcss()],
+  plugins: [
+    svelte(),
+    tailwindcss(),
+    // Compiles the messages of `translations/` (same options as `bun run i18n`,
+    // which typecheck runs first). The Storybook toolbar sets the locale: no
+    // cookie, the global variable holds it.
+    paraglideVitePlugin({
+      project: '../../project.inlang',
+      outdir: './src/translations',
+      strategy: ['globalVariable', 'baseLocale'],
+    }),
+  ],
   test: {
     // Coverage of the component library by the stories' play functions.
     coverage: {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { m } from '../../../translations/messages.js'
   import { FAQ, PLANS, PRODUCT } from './data'
 
   /**
@@ -10,14 +11,14 @@
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: PRODUCT.name,
-      description: PRODUCT.description,
+      description: PRODUCT.description(),
       url: PRODUCT.url,
       image: PRODUCT.image,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       offers: PLANS.filter((plan) => plan.price).map((plan) => ({
         '@type': 'Offer',
-        name: plan.name,
+        name: plan.name(),
         price: plan.price?.monthly,
         priceCurrency: 'EUR',
       })),
@@ -34,8 +35,8 @@
       '@type': 'FAQPage',
       mainEntity: FAQ.map((item) => ({
         '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        name: item.question(),
+        acceptedAnswer: { '@type': 'Answer', text: item.answer() },
       })),
     },
   ]
@@ -47,10 +48,10 @@
 </script>
 
 <svelte:head>
-  <title>{PRODUCT.title}</title>
+  <title>{PRODUCT.title()}</title>
   <meta
     name="description"
-    content={PRODUCT.description}
+    content={PRODUCT.description()}
   >
   <link
     rel="canonical"
@@ -66,11 +67,11 @@
   >
   <meta
     property="og:title"
-    content={PRODUCT.title}
+    content={PRODUCT.title()}
   >
   <meta
     property="og:description"
-    content={PRODUCT.description}
+    content={PRODUCT.description()}
   >
   <meta
     property="og:url"

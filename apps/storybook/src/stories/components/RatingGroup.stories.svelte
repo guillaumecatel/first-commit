@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof RatingGroup.Root>
 
   const { Story } = defineMeta({
@@ -41,7 +43,7 @@
 </script>
 {#snippet template(args: Args)}
   <RatingGroup.Root {...args}>
-    <RatingGroup.Label>Rating</RatingGroup.Label>
+    <RatingGroup.Label>{m.rating_group_label()}</RatingGroup.Label>
     <RatingGroup.Control>
       <RatingGroup.Context>
         {#snippet render(ratingGroup)}

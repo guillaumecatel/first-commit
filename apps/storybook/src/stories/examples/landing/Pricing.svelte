@@ -5,12 +5,13 @@
   import { button } from '@first-commit/components/recipes'
   import * as SegmentGroup from '@first-commit/components/segment-group'
   import CheckIcon from '@lucide/svelte/icons/check'
-
+  import { m } from '../../../translations/messages.js'
+  import { getLocale } from '../../../translations/runtime.js'
   import { type Billing, PLANS } from './data'
 
   let billing = $state<Billing>('yearly')
 
-  const format = new Intl.NumberFormat('en', {
+  const format = new Intl.NumberFormat(getLocale(), {
     style: 'currency',
     currency: 'EUR',
     maximumFractionDigits: 0,
@@ -26,12 +27,12 @@
     <SegmentGroup.Label class="sr-only">Billing period</SegmentGroup.Label>
     <SegmentGroup.Indicator />
     <SegmentGroup.Item value="monthly">
-      <SegmentGroup.ItemText>Monthly</SegmentGroup.ItemText>
+      <SegmentGroup.ItemText>{m.pricing_monthly()}</SegmentGroup.ItemText>
       <SegmentGroup.ItemControl />
       <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
     <SegmentGroup.Item value="yearly">
-      <SegmentGroup.ItemText>Yearly · save 20%</SegmentGroup.ItemText>
+      <SegmentGroup.ItemText>{m.pricing_yearly()}</SegmentGroup.ItemText>
       <SegmentGroup.ItemControl />
       <SegmentGroup.ItemHiddenInput />
     </SegmentGroup.Item>
@@ -49,16 +50,16 @@
         >
           <Card.Header>
             <div class="flex items-center gap-xs">
-              <Card.Title>{plan.name}</Card.Title>
+              <Card.Title>{plan.name()}</Card.Title>
               {#if plan.featured}
                 <Badge.Root
                   tone="accent"
                   size="sm"
-                  >Most popular</Badge.Root
+                  >{m.pricing_popular()}</Badge.Root
                 >
               {/if}
             </div>
-            <Card.Description>{plan.description}</Card.Description>
+            <Card.Description>{plan.description()}</Card.Description>
           </Card.Header>
 
           <Card.Body class="flex-1">
@@ -68,11 +69,17 @@
                   >{format.format(plan.price[billing])}</span
                 >
                 <span class="text-body-sm text-fg-muted">
-                  per month{billing === 'yearly' ? ', billed yearly' : ''}
+                  {billing === 'yearly'
+                    ? m.pricing_per_month_yearly()
+                    : m.pricing_per_month()}
                 </span>
               {:else}
-                <span class="text-heading-xl text-fg">Custom</span>
-                <span class="text-body-sm text-fg-muted">tailored quote</span>
+                <span class="text-heading-xl text-fg"
+                  >{m.pricing_custom()}</span
+                >
+                <span class="text-body-sm text-fg-muted"
+                  >{m.pricing_quote()}</span
+                >
               {/if}
             </p>
             <ul class="flex flex-col gap-xs">
@@ -81,7 +88,7 @@
                   <span class="text-accent-fg"
                     ><Icon.Root size="sm"><CheckIcon /></Icon.Root></span
                   >
-                  {feature}
+                  {feature()}
                 </li>
               {/each}
             </ul>
@@ -93,8 +100,11 @@
               variant: plan.featured ? 'solid' : 'outline',
               tone: plan.featured ? 'accent' : 'neutral',
             })}
-            aria-label="{plan.cta} — {plan.name} plan"
-            >{plan.cta}</a
+            aria-label={m.pricing_cta_label({
+              cta: plan.cta(),
+              plan: plan.name(),
+            })}
+            >{plan.cta()}</a
           >
         </Card.Root>
       </li>

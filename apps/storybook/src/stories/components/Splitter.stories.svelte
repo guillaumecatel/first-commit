@@ -7,6 +7,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Splitter.Root>
 
   const { Story } = defineMeta({
@@ -54,13 +56,13 @@
         class="bg-surface-sunken"
       >
         {@render panelContent(
-          'Navigation',
-          'Drag the handle or use the arrow keys.',
+          m.splitter_navigation(),
+          m.splitter_navigation_description(),
         )}
       </Splitter.Panel>
       <Splitter.ResizeTrigger
         id="a:b"
-        aria-label="Resize panels"
+        aria-label={m.splitter_resize()}
       >
         <Splitter.ResizeTriggerIndicator />
       </Splitter.ResizeTrigger>
@@ -69,8 +71,8 @@
         class="bg-surface"
       >
         {@render panelContent(
-          'Content',
-          'This panel takes the remaining space.',
+          m.splitter_content(),
+          m.splitter_content_description(),
         )}
       </Splitter.Panel>
     </Splitter.Root>
@@ -80,7 +82,9 @@
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    const separator = canvas.getByRole('separator', { name: 'Resize panels' })
+    const separator = canvas.getByRole('separator', {
+      name: m.splitter_resize(),
+    })
 
     separator.focus()
     await userEvent.keyboard('{ArrowRight}')
@@ -94,8 +98,8 @@
   args={{ orientation: 'vertical' }}
   play={async ({ canvas }) => {
     // Both panels are laid out with a height in vertical mode.
-    await expect(canvas.getByText('Navigation')).toBeVisible()
-    await expect(canvas.getByText('Content')).toBeVisible()
+    await expect(canvas.getByText(m.splitter_navigation())).toBeVisible()
+    await expect(canvas.getByText(m.splitter_content())).toBeVisible()
   }}
 />
 

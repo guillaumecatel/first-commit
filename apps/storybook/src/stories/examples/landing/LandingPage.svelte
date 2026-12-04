@@ -11,7 +11,7 @@
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import StarIcon from '@lucide/svelte/icons/star'
-
+  import { m } from '../../../translations/messages.js'
   import CustomerLogo from './CustomerLogo.svelte'
   import {
     CUSTOMERS,
@@ -47,9 +47,9 @@
   const [spotlight, ...testimonials] = TESTIMONIALS
 
   const MATCHES = [
-    ['Bank · Cloud hosting', 'INV-2041', '€4,210'],
-    ['Card · Team offsite', 'Receipt · Hôtel du Lac', '€1,860'],
-    ['Bank · Office lease', 'INV-1987', '€12,800'],
+    [m.landing_match_hosting(), 'INV-2041', '€4,210'],
+    [m.landing_match_offsite(), m.landing_match_receipt(), '€1,860'],
+    [m.landing_match_lease(), 'INV-1987', '€12,800'],
   ] as const
 </script>
 
@@ -79,7 +79,7 @@
   <a
     href="#main"
     class="sr-only z-(--ds-z-toast) rounded-md bg-surface px-md py-xs text-label-md text-fg focus:not-sr-only focus:fixed focus:start-md focus:top-md {focusRing}"
-    >Skip to content</a
+    >{m.landing_skip()}</a
   >
 
   <SiteHeader />
@@ -115,9 +115,9 @@
               tone="accent"
               variant="solid"
               size="sm"
-              >New</Badge.Root
+              >{m.badge_new()}</Badge.Root
             >
-            Multi-entity consolidation is here
+            {m.landing_announcement()}
             <span
               class="text-fg-muted transition-layout group-hover:translate-x-3xs"
               ><Icon.Root size="sm"><ArrowRightIcon /></Icon.Root></span
@@ -127,20 +127,18 @@
             id="hero-title"
             class="max-w-layout-2xl text-heading-2xl text-balance text-fg md:text-display"
           >
-            Close your books in days,
-            <span class="text-accent-fg">not weeks</span>
+            {m.landing_hero_title()}
+            <span class="text-accent-fg">{m.landing_hero_title_accent()}</span>
           </h1>
           <p class="max-w-layout-xl text-balance {sectionLead}">
-            {PRODUCT.name} automates reconciliation, approvals and reporting, so
-            your finance team spends its time on decisions instead of
-            spreadsheets.
+            {m.landing_hero_lead({ product: PRODUCT.name })}
           </p>
           <div class="flex flex-wrap items-center justify-center gap-sm">
             <a
               href="#get-started"
               class={button({ size: 'lg' })}
             >
-              Start free trial
+              {m.landing_start_trial()}
               <ArrowRightIcon />
             </a>
             <a
@@ -150,7 +148,7 @@
                 variant: 'outline',
                 tone: 'neutral',
               })}
-              >Book a demo</a
+              >{m.landing_book_demo()}</a
             >
           </div>
           <div
@@ -169,7 +167,7 @@
             </span>
             <span class="flex items-center gap-xs">
               {@render stars()}
-              <span>Rated 4.9 out of 5 by 2,400+ finance teams</span>
+              <span>{m.landing_rating()}</span>
             </span>
           </div>
         </div>
@@ -189,12 +187,12 @@
         id="customers-title"
         class="text-label-md text-fg-muted"
       >
-        Trusted by fast-growing finance teams
+        {m.landing_customers_title()}
       </h2>
       <Marquee.Root
         pauseOnInteraction
         speed={40}
-        aria-label="Customer logos"
+        aria-label={m.landing_customer_logos()}
       >
         <Marquee.Edge side="start" />
         <Marquee.Viewport>
@@ -217,16 +215,15 @@
       class="{container} {section} flex flex-col gap-2xl"
     >
       <div class="flex max-w-layout-2xl flex-col gap-sm">
-        {@render eyebrow('Features')}
+        {@render eyebrow(m.landing_nav_features())}
         <h2
           id="features-title"
           class={sectionTitle}
         >
-          Everything your close needs, in one place
+          {m.landing_features_title()}
         </h2>
         <p class={sectionLead}>
-          Replace the patchwork of spreadsheets, email threads and exports with
-          one system your whole team trusts.
+          {m.landing_features_lead()}
         </p>
       </div>
 
@@ -244,8 +241,8 @@
               >
                 <Icon.Root><featured.icon /></Icon.Root>
               </span>
-              <Card.Title>{featured.title}</Card.Title>
-              <Card.Description>{featured.description}</Card.Description>
+              <Card.Title>{featured.title()}</Card.Title>
+              <Card.Description>{featured.description()}</Card.Description>
             </Card.Header>
             <div
               class="flex flex-col gap-xs rounded-xl bg-surface-sunken p-md"
@@ -283,8 +280,8 @@
                 <Icon.Root><feature.icon /></Icon.Root>
               </span>
               <Card.Header>
-                <Card.Title>{feature.title}</Card.Title>
-                <Card.Description>{feature.description}</Card.Description>
+                <Card.Title>{feature.title()}</Card.Title>
+                <Card.Description>{feature.description()}</Card.Description>
               </Card.Header>
             </Card.Root>
           </li>
@@ -298,12 +295,12 @@
       class="{container} flex flex-col gap-2xl pb-4xl md:pb-5xl"
     >
       <div class="flex max-w-layout-2xl flex-col gap-sm">
-        {@render eyebrow('How it works')}
+        {@render eyebrow(m.landing_steps_eyebrow())}
         <h2
           id="steps-title"
           class={sectionTitle}
         >
-          Up and running in an afternoon
+          {m.landing_steps_title()}
         </h2>
       </div>
       <ol class="grid gap-xl md:grid-cols-3">
@@ -318,8 +315,8 @@
                 ><Icon.Root><step.icon /></Icon.Root></span
               >
             </span>
-            <h3 class="text-heading-sm text-fg">{step.title}</h3>
-            <p class="text-body-md text-fg-muted">{step.description}</p>
+            <h3 class="text-heading-sm text-fg">{step.title()}</h3>
+            <p class="text-body-md text-fg-muted">{step.description()}</p>
           </li>
         {/each}
       </ol>
@@ -342,15 +339,15 @@
           id="results-title"
           class="{sectionTitle} max-w-layout-2xl text-balance"
         >
-          Results our customers measure, not promises
+          {m.landing_results_title()}
         </h2>
         <dl class="grid w-full gap-md sm:grid-cols-3">
           {#each STATS as stat (stat.label)}
             <div
               class="flex flex-col-reverse gap-xs rounded-2xl border border-border bg-surface p-xl"
             >
-              <dt class="text-body-md text-fg-muted">{stat.label}</dt>
-              <dd class="text-display text-fg">{stat.value}</dd>
+              <dt class="text-body-md text-fg-muted">{stat.label()}</dt>
+              <dd class="text-display text-fg">{stat.value()}</dd>
             </div>
           {/each}
         </dl>
@@ -364,12 +361,12 @@
       class="{container} {section} flex flex-col gap-2xl"
     >
       <div class="flex max-w-layout-2xl flex-col gap-sm">
-        {@render eyebrow('Customers')}
+        {@render eyebrow(m.landing_nav_customers())}
         <h2
           id="testimonials-title"
           class={sectionTitle}
         >
-          Finance teams love the close they get back
+          {m.landing_testimonials_title()}
         </h2>
       </div>
       <div class="grid gap-md lg:grid-cols-5">
@@ -381,7 +378,7 @@
           <figure class="flex h-full flex-col justify-between gap-xl">
             {@render stars()}
             <blockquote class="text-heading-md text-balance text-fg">
-              <p>“{spotlight.quote}”</p>
+              <p>{m.landing_quote({ quote: spotlight.quote() })}</p>
             </blockquote>
             <figcaption class="flex items-center gap-sm">
               <Avatar.Root
@@ -392,7 +389,9 @@
               </Avatar.Root>
               <span class="flex flex-col">
                 <span class="text-label-lg text-fg">{spotlight.name}</span>
-                <span class="text-body-sm text-fg-muted">{spotlight.role}</span>
+                <span class="text-body-sm text-fg-muted"
+                  >{spotlight.role()}</span
+                >
               </span>
             </figcaption>
           </figure>
@@ -402,7 +401,7 @@
             <Card.Root class="flex-1">
               <figure class="flex h-full flex-col justify-between gap-lg">
                 <blockquote class="text-body-lg text-fg">
-                  <p>“{testimonial.quote}”</p>
+                  <p>{m.landing_quote({ quote: testimonial.quote() })}</p>
                 </blockquote>
                 <figcaption class="flex items-center gap-sm">
                   <Avatar.Root
@@ -416,7 +415,7 @@
                       >{testimonial.name}</span
                     >
                     <span class="text-body-sm text-fg-muted"
-                      >{testimonial.role}</span
+                      >{testimonial.role()}</span
                     >
                   </span>
                 </figcaption>
@@ -446,16 +445,16 @@
           <Badge.Root
             tone="accent"
             variant="outline"
-            >Pricing</Badge.Root
+            >{m.landing_nav_pricing()}</Badge.Root
           >
           <h2
             id="pricing-title"
             class={sectionTitle}
           >
-            Simple pricing that scales with you
+            {m.landing_pricing_title()}
           </h2>
           <p class={sectionLead}>
-            Every plan includes unlimited transactions, bank feeds and support.
+            {m.landing_pricing_lead()}
           </p>
         </div>
         <Pricing />
@@ -469,19 +468,19 @@
       class="{container} {section} grid gap-2xl lg:grid-cols-3"
     >
       <div class="flex flex-col gap-sm">
-        {@render eyebrow('FAQ')}
+        {@render eyebrow(m.landing_nav_faq())}
         <h2
           id="faq-title"
           class={sectionTitle}
         >
-          Questions, answered
+          {m.landing_faq_title()}
         </h2>
         <p class={sectionLead}>
-          Something else?
+          {m.landing_faq_other()}
           <a
             href="#contact-sales"
             class="rounded-sm text-accent-fg underline underline-offset-2 {focusRing}"
-            >Talk to our team</a
+            >{m.landing_talk_to_team()}</a
           >.
         </p>
       </div>
@@ -492,13 +491,13 @@
         {#each FAQ as item (item.value)}
           <Accordion.Item value={item.value}>
             <Accordion.ItemTrigger>
-              {item.question}
+              {item.question()}
               <Accordion.ItemIndicator>
                 <ChevronDownIcon />
               </Accordion.ItemIndicator>
             </Accordion.ItemTrigger>
             <Accordion.ItemContent>
-              <p class="pb-md">{item.answer}</p>
+              <p class="pb-md">{item.answer()}</p>
             </Accordion.ItemContent>
           </Accordion.Item>
         {/each}
@@ -535,10 +534,10 @@
             id="cta-title"
             class="{sectionTitle} max-w-layout-2xl text-balance"
           >
-            Start your faster close today
+            {m.landing_cta_title()}
           </h2>
           <p class="max-w-layout-xl {sectionLead}">
-            Set up in an afternoon. Our team migrates your data for free.
+            {m.landing_cta_lead()}
           </p>
           <SignupForm labelledby="cta-title" />
         </div>
@@ -556,25 +555,24 @@
           {PRODUCT.name}
         </p>
         <p class="max-w-layout-sm text-body-sm text-fg-muted">
-          The finance operations platform for modern finance teams. Built in
-          Europe, hosted in the EU.
+          {m.landing_footer_tagline()}
         </p>
       </div>
-      {#each FOOTER as column (column.title)}
-        <nav aria-labelledby="footer-{column.title.toLowerCase()}">
+      {#each FOOTER as column (column.id)}
+        <nav aria-labelledby="footer-{column.id}">
           <h2
-            id="footer-{column.title.toLowerCase()}"
+            id="footer-{column.id}"
             class="mb-sm text-label-md text-fg"
           >
-            {column.title}
+            {column.title()}
           </h2>
           <ul class="flex flex-col gap-xs">
-            {#each column.links as link (link)}
+            {#each column.links as link (link.id)}
               <li>
                 <a
-                  href="#{link.toLowerCase()}"
+                  href="#{link.id}"
                   class={footerLink}
-                  >{link}</a
+                  >{link.label()}</a
                 >
               </li>
             {/each}
@@ -586,14 +584,18 @@
       <div
         class="{container} flex flex-col gap-sm py-md text-body-sm text-fg-muted sm:flex-row sm:items-center sm:justify-between"
       >
-        <p>© 2026 {PRODUCT.name} SAS. All rights reserved.</p>
+        <p>{m.landing_copyright({ product: PRODUCT.name })}</p>
         <ul class="flex gap-md">
-          {#each ['Privacy', 'Terms', 'Cookies'] as link (link)}
+          {#each [
+            { id: 'privacy', label: m.landing_legal_privacy },
+            { id: 'terms', label: m.landing_legal_terms },
+            { id: 'cookies', label: m.landing_legal_cookies },
+          ] as link (link.id)}
             <li>
               <a
-                href="#{link.toLowerCase()}"
+                href="#{link.id}"
                 class={footerLink}
-                >{link}</a
+                >{link.label()}</a
               >
             </li>
           {/each}

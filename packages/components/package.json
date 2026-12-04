@@ -134,6 +134,11 @@
       "svelte": "./src/listbox/index.ts",
       "default": "./src/listbox/index.ts"
     },
+    "./locale": {
+      "types": "./src/locale/index.ts",
+      "svelte": "./src/locale/index.ts",
+      "default": "./src/locale/index.ts"
+    },
     "./marquee": {
       "types": "./src/marquee/index.ts",
       "svelte": "./src/marquee/index.ts",

@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Marquee.Root>
 
   const brands = [
@@ -93,7 +95,9 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Pause' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.common_pause() }),
+    )
 
     await expect(canvas.getByTestId('paused')).toHaveTextContent('true')
   }}
@@ -105,7 +109,7 @@
       type="button"
       onclick={() => (paused = !paused)}
     >
-      {paused ? 'Play' : 'Pause'}
+      {paused ? m.common_play() : m.common_pause()}
     </Button.Root>
     <Marquee.Root
       {...args}

@@ -10,6 +10,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Badge.Root>
 
   const TONES = [
@@ -45,13 +47,13 @@
 </script>
 
 {#snippet template(args: Args)}
-  <Badge.Root {...args}>Beta</Badge.Root>
+  <Badge.Root {...args}>{m.badge_beta()}</Badge.Root>
 {/snippet}
 
 <Story
   name="Default"
   play={async ({ canvas }) => {
-    await expect(canvas.getByText('Beta')).toBeVisible()
+    await expect(canvas.getByText(m.badge_beta())).toBeVisible()
   }}
 />
 
@@ -77,7 +79,7 @@
 <Story
   name="With icon"
   play={async ({ canvas }) => {
-    await expect(canvas.getByText('Paid')).toBeVisible()
+    await expect(canvas.getByText(m.badge_paid())).toBeVisible()
   }}
 >
   {#snippet template(args)}
@@ -85,18 +87,18 @@
       <Badge.Root
         {...args}
         tone="accent"
-        ><SparklesIcon />New</Badge.Root
+        ><SparklesIcon />{m.badge_new()}</Badge.Root
       >
       <Badge.Root
         {...args}
         tone="success"
-        ><CircleCheckIcon />Paid</Badge.Root
+        ><CircleCheckIcon />{m.badge_paid()}</Badge.Root
       >
       <Badge.Root
         {...args}
         tone="danger"
         size="sm"
-        ><CircleAlertIcon />Overdue</Badge.Root
+        ><CircleAlertIcon />{m.badge_overdue()}</Badge.Root
       >
     </div>
   {/snippet}

@@ -9,6 +9,8 @@
   import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Toast.Root>
 
   const toaster = Toast.createToaster({
@@ -37,12 +39,12 @@
     type="button"
     onclick={() =>
       toaster.create({
-        title: 'Changes saved',
-        description: 'Your profile has been updated.',
+        title: m.toast_saved(),
+        description: m.toast_saved_description(),
         type: 'success',
       })}
   >
-    Show toast
+    {m.toast_show()}
   </Button.Root>
   <Toast.Toaster {toaster}>
     {#snippet children(toast)}
@@ -58,9 +60,9 @@
 <Story
   name="Default"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Show toast' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.toast_show() }))
 
-    await waitFor(() => expect(canvas.getByText('Changes saved')).toBeVisible())
+    await waitFor(() => expect(canvas.getByText(m.toast_saved())).toBeVisible())
   }}
 />
 
@@ -70,12 +72,12 @@
       type="button"
       onclick={() =>
         toaster.create({
-          title: 'File deleted',
+          title: m.toast_file_deleted(),
           type: 'info',
-          action: { label: 'Undo', onClick: () => {} },
+          action: { label: m.common_undo(), onClick: () => {} },
         })}
     >
-      Delete file
+      {m.toast_delete_file()}
     </Button.Root>
     <Toast.Toaster {toaster}>
       {#snippet children(toast)}

@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof TagsInput.Root>
 
   const { Story } = defineMeta({
@@ -41,7 +43,7 @@
   <TagsInput.Root {...args}>
     <TagsInput.Context>
       {#snippet render(tagsInput)}
-        <TagsInput.Label>Frameworks</TagsInput.Label>
+        <TagsInput.Label>{m.combobox_frameworks()}</TagsInput.Label>
         <TagsInput.Control>
           {#each tagsInput().value as value, index (value)}
             <TagsInput.Item
@@ -57,8 +59,8 @@
               <TagsInput.ItemInput />
             </TagsInput.Item>
           {/each}
-          <TagsInput.Input placeholder="Add a framework" />
-          <TagsInput.ClearTrigger>Clear</TagsInput.ClearTrigger>
+          <TagsInput.Input placeholder={m.tags_input_add()} />
+          <TagsInput.ClearTrigger>{m.common_clear()}</TagsInput.ClearTrigger>
         </TagsInput.Control>
         <TagsInput.HiddenInput />
       {/snippet}
@@ -71,7 +73,7 @@
   args={{ defaultValue: ['Svelte'] }}
   play={async ({ args, canvas, userEvent }) => {
     await userEvent.type(
-      canvas.getByPlaceholderText('Add a framework'),
+      canvas.getByPlaceholderText(m.tags_input_add()),
       'Vue{Enter}',
     )
 
@@ -101,7 +103,7 @@
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
     await userEvent.type(
-      canvas.getByPlaceholderText('Add a framework'),
+      canvas.getByPlaceholderText(m.tags_input_add()),
       'Solid{Enter}',
     )
 
@@ -115,7 +117,7 @@
       {...args}
       bind:value
     >
-      <TagsInput.Label>Frameworks</TagsInput.Label>
+      <TagsInput.Label>{m.combobox_frameworks()}</TagsInput.Label>
       <TagsInput.Control>
         {#each value as tag, index (tag)}
           <TagsInput.Item
@@ -127,7 +129,7 @@
             </TagsInput.ItemPreview>
           </TagsInput.Item>
         {/each}
-        <TagsInput.Input placeholder="Add a framework" />
+        <TagsInput.Input placeholder={m.tags_input_add()} />
       </TagsInput.Control>
     </TagsInput.Root>
     <output data-testid="value">{value.join(', ')}</output>

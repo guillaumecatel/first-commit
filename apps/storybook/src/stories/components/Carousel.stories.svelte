@@ -11,14 +11,16 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Carousel.Root>
 
   const images = [
-    { src: '/images/slide-1.svg', alt: 'Nature landscape' },
-    { src: '/images/slide-2.svg', alt: 'City skyline' },
-    { src: '/images/slide-3.svg', alt: 'Mountain view' },
-    { src: '/images/slide-4.svg', alt: 'Ocean sunset' },
-    { src: '/images/slide-5.svg', alt: 'Forest path' },
+    { src: '/images/slide-1.svg', alt: m.carousel_slide_nature },
+    { src: '/images/slide-2.svg', alt: m.carousel_slide_city },
+    { src: '/images/slide-3.svg', alt: m.carousel_slide_mountain },
+    { src: '/images/slide-4.svg', alt: m.carousel_slide_ocean },
+    { src: '/images/slide-5.svg', alt: m.carousel_slide_forest },
   ]
 
   const { Story } = defineMeta({
@@ -58,7 +60,7 @@
       <Carousel.Item {index}>
         <img
           src={image.src}
-          alt={image.alt}
+          alt={image.alt()}
           width="500"
           height="300"
         >
@@ -134,7 +136,9 @@
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Next slide' }))
 
-    await expect(canvas.getByTestId('page')).toHaveTextContent('Page 2')
+    await expect(canvas.getByTestId('page')).toHaveTextContent(
+      m.carousel_page({ page: 2 }),
+    )
   }}
 >
   {#snippet template(args)}
@@ -151,6 +155,6 @@
       </Carousel.Control>
       {@render indicators()}
     </Carousel.Root>
-    <output data-testid="page">Page {page + 1}</output>
+    <output data-testid="page">{m.carousel_page({ page: page + 1 })}</output>
   {/snippet}
 </Story>

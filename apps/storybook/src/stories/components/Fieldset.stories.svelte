@@ -8,6 +8,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Fieldset.Root>
 
   const { Story } = defineMeta({
@@ -35,19 +37,17 @@
 </script>
 {#snippet template(args: Args)}
   <Fieldset.Root {...args}>
-    <Fieldset.Legend>Contact details</Fieldset.Legend>
-    <Fieldset.HelperText>How can we reach you?</Fieldset.HelperText>
+    <Fieldset.Legend>{m.fieldset_legend()}</Fieldset.Legend>
+    <Fieldset.HelperText>{m.fieldset_helper()}</Fieldset.HelperText>
     <Field.Root>
-      <Field.Label>Phone</Field.Label>
+      <Field.Label>{m.common_phone()}</Field.Label>
       <Field.Input type="tel" />
     </Field.Root>
     <Field.Root>
-      <Field.Label>Email</Field.Label>
+      <Field.Label>{m.common_email()}</Field.Label>
       <Field.Input type="email" />
     </Field.Root>
-    <Fieldset.ErrorText
-      >Provide at least one contact method.</Fieldset.ErrorText
-    >
+    <Fieldset.ErrorText>{m.fieldset_error()}</Fieldset.ErrorText>
   </Fieldset.Root>
 {/snippet}
 
@@ -55,8 +55,8 @@
   name="Default"
   play={async ({ canvas }) => {
     await expect(
-      canvas.getByRole('group', { name: 'Contact details' }),
-    ).toHaveAccessibleDescription('How can we reach you?')
+      canvas.getByRole('group', { name: m.fieldset_legend() }),
+    ).toHaveAccessibleDescription(m.fieldset_helper())
   }}
 />
 
@@ -69,6 +69,8 @@
   name="Disabled"
   args={{ disabled: true }}
   play={async ({ canvas }) => {
-    await expect(canvas.getByRole('textbox', { name: 'Email' })).toBeDisabled()
+    await expect(
+      canvas.getByRole('textbox', { name: m.common_email() }),
+    ).toBeDisabled()
   }}
 />

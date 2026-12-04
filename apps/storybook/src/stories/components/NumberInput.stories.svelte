@@ -9,6 +9,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof NumberInput.Root>
 
   const { Story } = defineMeta({
@@ -35,7 +37,7 @@
 </script>
 {#snippet template(args: Args)}
   <NumberInput.Root {...args}>
-    <NumberInput.Label>Quantity</NumberInput.Label>
+    <NumberInput.Label>{m.number_input_quantity()}</NumberInput.Label>
     <NumberInput.Control>
       <NumberInput.DecrementTrigger><MinusIcon /></NumberInput.DecrementTrigger>
       <NumberInput.Input />
@@ -53,7 +55,7 @@
     )
 
     await expect(
-      canvas.getByRole('spinbutton', { name: 'Quantity' }),
+      canvas.getByRole('spinbutton', { name: m.number_input_quantity() }),
     ).toHaveValue('2')
     await expect(args.onValueChange).toHaveBeenCalledWith(
       expect.objectContaining({ value: '2' }),
@@ -105,7 +107,7 @@
       {...args}
       bind:value
     >
-      <NumberInput.Label>Quantity</NumberInput.Label>
+      <NumberInput.Label>{m.number_input_quantity()}</NumberInput.Label>
       <NumberInput.Control>
         <NumberInput.DecrementTrigger
           ><MinusIcon /></NumberInput.DecrementTrigger
@@ -137,7 +139,7 @@
     })}
 
     <NumberInput.RootProvider value={api}>
-      <NumberInput.Label>Quantity</NumberInput.Label>
+      <NumberInput.Label>{m.number_input_quantity()}</NumberInput.Label>
       <NumberInput.Control>
         <NumberInput.DecrementTrigger
           ><MinusIcon /></NumberInput.DecrementTrigger

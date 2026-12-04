@@ -8,6 +8,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Icon.Root>
 
   const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const
@@ -52,11 +54,22 @@
 
 <Story
   name="Labelled"
-  args={{ label: 'Favorite', size: 'xl' }}
+  args={{ size: 'xl' }}
   play={async ({ canvas }) => {
-    await expect(canvas.getByRole('img', { name: 'Favorite' })).toBeVisible()
+    await expect(
+      canvas.getByRole('img', { name: m.icon_favorite() }),
+    ).toBeVisible()
   }}
-/>
+>
+  {#snippet template(args)}
+    <Icon.Root
+      {...args}
+      label={m.icon_favorite()}
+    >
+      {@render star()}
+    </Icon.Root>
+  {/snippet}
+</Story>
 
 <Story name="Sizes">
   {#snippet template(args)}

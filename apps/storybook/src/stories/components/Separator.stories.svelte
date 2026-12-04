@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Separator.Root>
 
   const { Story } = defineMeta({
@@ -39,9 +41,9 @@
       ? 'h-xl items-center'
       : 'max-w-layout-sm flex-col'}"
   >
-    <span>Before</span>
+    <span>{m.separator_before()}</span>
     <Separator.Root {...args} />
-    <span>After</span>
+    <span>{m.separator_after()}</span>
   </div>
 {/snippet}
 

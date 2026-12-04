@@ -95,7 +95,8 @@ Available components:
 - **Display** — `avatar`, `carousel`, `image-cropper`, `marquee`,
   `pagination`, `progress`, `qr-code`, `splitter`, `swap`, `timer`,
   `tree-view`
-- **Utilities** — `portal`
+- **Utilities** — `portal`, `locale` (`Locale.Provider`: locale and text
+  direction of the components)
 
 Every module also exports:
 

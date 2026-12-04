@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof QrCode.Root>
 
   const { Story } = defineMeta({
@@ -39,7 +41,7 @@
       fileName="qr-code.png"
       mimeType="image/png"
     >
-      Download
+      {m.common_download()}
     </QrCode.DownloadTrigger>
   </QrCode.Root>
 {/snippet}

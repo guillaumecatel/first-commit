@@ -7,15 +7,17 @@
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Toc.Root>
 
   const sections = [
-    { value: 'introduction', title: 'Introduction', depth: 2 },
-    { value: 'installation', title: 'Installation', depth: 2 },
-    { value: 'configuration', title: 'Configuration', depth: 3 },
-    { value: 'usage', title: 'Usage', depth: 2 },
-    { value: 'theming', title: 'Theming', depth: 3 },
-    { value: 'conclusion', title: 'Conclusion', depth: 2 },
+    { value: 'introduction', title: m.toc_introduction, depth: 2 },
+    { value: 'installation', title: m.toc_installation, depth: 2 },
+    { value: 'configuration', title: m.toc_configuration, depth: 3 },
+    { value: 'usage', title: m.toc_usage, depth: 2 },
+    { value: 'theming', title: m.toc_theming, depth: 3 },
+    { value: 'conclusion', title: m.toc_conclusion, depth: 2 },
   ]
 
   const { Story } = defineMeta({
@@ -60,13 +62,11 @@
               ? 'text-heading-sm text-fg'
               : 'text-heading-xs text-fg'}
           >
-            {section.title}
+            {section.title()}
           </svelte:element>
           {#each [0, 1, 2] as paragraph (paragraph)}
             <p class="text-body-md text-fg-muted">
-              The {section.title.toLowerCase()} section explains one step of the
-              setup. Scroll the content: the table of contents follows the
-              visible headings and moves its indicator.
+              {m.toc_paragraph({ section: section.title().toLowerCase() })}
             </p>
           {/each}
         </section>
@@ -75,12 +75,12 @@
 
     <!-- The title names the navigation landmark. -->
     <Toc.Nav>
-      <Toc.Title>On this page</Toc.Title>
+      <Toc.Title>{m.toc_title()}</Toc.Title>
       <Toc.List>
         <Toc.Indicator />
         {#each sections as section (section.value)}
           <Toc.Item item={{ value: section.value, depth: section.depth }}>
-            <Toc.Link href="#{section.value}">{section.title}</Toc.Link>
+            <Toc.Link href="#{section.value}">{section.title()}</Toc.Link>
           </Toc.Item>
         {/each}
       </Toc.List>
@@ -91,10 +91,10 @@
 <Story
   name="Default"
   play={async ({ canvas, userEvent }) => {
-    const nav = canvas.getByRole('navigation', { name: 'On this page' })
+    const nav = canvas.getByRole('navigation', { name: m.toc_title() })
     await expect(nav).toBeVisible()
 
-    const link = canvas.getByRole('link', { name: 'Conclusion' })
+    const link = canvas.getByRole('link', { name: m.toc_conclusion() })
     await expect(link).toHaveAttribute('href', '#conclusion')
 
     // The link scrolls the content in place, without navigating.

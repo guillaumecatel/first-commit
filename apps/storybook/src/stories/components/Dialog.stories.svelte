@@ -9,6 +9,8 @@
   import { expect, fn, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Dialog.Root>
 
   const { Story } = defineMeta({
@@ -50,11 +52,11 @@
     <Dialog.Backdrop />
     <Dialog.Positioner>
       <Dialog.Content>
-        <Dialog.Title>Edit profile</Dialog.Title>
-        <Dialog.Description
-          >Update your name and email address.</Dialog.Description
+        <Dialog.Title>{m.dialog_title()}</Dialog.Title>
+        <Dialog.Description>{m.dialog_description()}</Dialog.Description>
+        <Dialog.CloseTrigger aria-label={m.common_close()}
+          ><XIcon /></Dialog.CloseTrigger
         >
-        <Dialog.CloseTrigger aria-label="Close"><XIcon /></Dialog.CloseTrigger>
       </Dialog.Content>
     </Dialog.Positioner>
   </Portal.Root>
@@ -62,7 +64,7 @@
 
 {#snippet template(args: Args)}
   <Dialog.Root {...args}>
-    <Dialog.Trigger>Open dialog</Dialog.Trigger>
+    <Dialog.Trigger>{m.dialog_open()}</Dialog.Trigger>
     {@render content()}
   </Dialog.Root>
 {/snippet}
@@ -73,15 +75,15 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.dialog_open() }))
 
-    const dialog = await body.findByRole('dialog', { name: 'Edit profile' })
+    const dialog = await body.findByRole('dialog', { name: m.dialog_title() })
     await expect(dialog).toHaveAccessibleDescription(
       'Update your name and email address.',
     )
     await expect(args.onOpenChange).toHaveBeenCalledWith({ open: true })
 
-    await userEvent.click(body.getByRole('button', { name: 'Close' }))
+    await userEvent.click(body.getByRole('button', { name: m.common_close() }))
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
   }}
 />
@@ -99,7 +101,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.dialog_open() }))
 
     await expect(canvas.getByTestId('open')).toHaveTextContent('true')
   }}
@@ -111,7 +113,7 @@
       {...args}
       bind:open
     >
-      <Dialog.Trigger>Open dialog</Dialog.Trigger>
+      <Dialog.Trigger>{m.dialog_open()}</Dialog.Trigger>
       {@render content()}
     </Dialog.Root>
     <output data-testid="open">{String(open)}</output>

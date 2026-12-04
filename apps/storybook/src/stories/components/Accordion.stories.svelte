@@ -8,23 +8,25 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Accordion.Root>
 
   const items = [
     {
       value: 'returns',
-      title: 'What is your return policy?',
-      content: 'Items can be returned within 30 days of delivery.',
+      title: m.accordion_returns_title,
+      content: m.accordion_returns_content,
     },
     {
       value: 'shipping',
-      title: 'How long does shipping take?',
-      content: 'Orders ship within two business days.',
+      title: m.accordion_shipping_title,
+      content: m.accordion_shipping_content,
     },
     {
       value: 'support',
-      title: 'How can I contact support?',
-      content: 'Write to us any day; we answer within a few hours.',
+      title: m.accordion_support_title,
+      content: m.accordion_support_content,
     },
   ]
 
@@ -67,10 +69,10 @@
   {#each items as item (item.value)}
     <Accordion.Item value={item.value}>
       <Accordion.ItemTrigger>
-        <span>{item.title}</span>
+        <span>{item.title()}</span>
         <Accordion.ItemIndicator><ChevronDownIcon /></Accordion.ItemIndicator>
       </Accordion.ItemTrigger>
-      <Accordion.ItemContent>{item.content}</Accordion.ItemContent>
+      <Accordion.ItemContent>{item.content()}</Accordion.ItemContent>
     </Accordion.Item>
   {/each}
 {/snippet}
@@ -85,7 +87,7 @@
     // The indicator is hidden from assistive technologies, so the trigger
     // name is the title alone.
     const trigger = canvas.getByRole('button', {
-      name: 'What is your return policy?',
+      name: m.accordion_returns_title(),
     })
 
     await userEvent.click(trigger)
@@ -131,7 +133,7 @@
   args={{ multiple: true }}
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'How long does shipping take?' }),
+      canvas.getByRole('button', { name: m.accordion_shipping_title() }),
     )
 
     await expect(canvas.getByTestId('value')).toHaveTextContent(

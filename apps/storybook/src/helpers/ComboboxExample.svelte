@@ -6,6 +6,8 @@
   import XIcon from '@lucide/svelte/icons/x'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../translations/messages.js'
+
   type Props = Omit<ComponentProps<typeof Combobox.Root>, 'collection'>
 
   let props: Props = $props()
@@ -29,18 +31,20 @@
     props.onInputValueChange?.(details)
   }}
 >
-  <Combobox.Label>Framework</Combobox.Label>
+  <Combobox.Label>{m.combobox_framework()}</Combobox.Label>
   <Combobox.Control>
-    <Combobox.Input placeholder="Search a framework" />
+    <Combobox.Input placeholder={m.combobox_search()} />
     <Combobox.Trigger><ChevronDownIcon /></Combobox.Trigger>
     <Combobox.ClearTrigger><XIcon /></Combobox.ClearTrigger>
   </Combobox.Control>
   <Portal.Root>
     <Combobox.Positioner>
       <Combobox.Content>
-        <Combobox.Empty>No framework found</Combobox.Empty>
+        <Combobox.Empty>{m.combobox_empty()}</Combobox.Empty>
         <Combobox.ItemGroup>
-          <Combobox.ItemGroupLabel>Frameworks</Combobox.ItemGroupLabel>
+          <Combobox.ItemGroupLabel
+            >{m.combobox_frameworks()}</Combobox.ItemGroupLabel
+          >
           {#each collection().items as item (item)}
             <Combobox.Item {item}>
               <Combobox.ItemText>{item}</Combobox.ItemText>

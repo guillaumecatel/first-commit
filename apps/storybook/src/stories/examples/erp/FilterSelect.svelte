@@ -3,10 +3,12 @@
   import * as Select from '@first-commit/components/select'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import { m } from '../../../translations/messages.js'
+  import type { Option } from './data'
 
   interface Props {
     label: string
-    items: { value: string; label: string }[]
+    items: Option[]
     value: string[]
     placeholder: string
     size?: 'sm' | 'md' | 'lg'
@@ -22,7 +24,12 @@
     class: className,
   }: Props = $props()
 
-  const collection = $derived(Select.createListCollection({ items }))
+  // The collection needs plain labels: read the messages in the current locale.
+  const collection = $derived(
+    Select.createListCollection({
+      items: items.map((item) => ({ value: item.value, label: item.label() })),
+    }),
+  )
 </script>
 
 <Select.Root

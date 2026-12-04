@@ -14,6 +14,7 @@
   import SettingsIcon from '@lucide/svelte/icons/settings'
   import UserIcon from '@lucide/svelte/icons/user'
   import XIcon from '@lucide/svelte/icons/x'
+  import { m } from '../../../translations/messages.js'
   import ThemeToggle from '../shared/ThemeToggle.svelte'
   import { NAVIGATION, ORDERS, type Order, type PageId } from './data'
   import Navigation from './Navigation.svelte'
@@ -51,7 +52,7 @@
 
   const pending = $derived(orders.filter((o) => o.status === 'pending').length)
   const pageLabel = $derived(
-    NAVIGATION.find((item) => item.id === page)?.label ?? '',
+    NAVIGATION.find((item) => item.id === page)?.label() ?? '',
   )
 
   function navigate(next: PageId) {
@@ -68,8 +69,10 @@
       ...orders,
     ]
     toaster.create({
-      title: `Order ${id} created`,
-      description: `${order.customer} · pending warehouse confirmation`,
+      title: m.erp_order_created({ id }),
+      description: m.erp_order_created_description({
+        customer: order.customer,
+      }),
       type: 'success',
     })
   }
@@ -84,7 +87,7 @@
         variant="ghost"
         tone="neutral"
         iconOnly
-        aria-label="Open navigation"
+        aria-label={m.erp_open_navigation()}
         onclick={() => (navOpen = true)}
       >
         <MenuIcon />
@@ -99,7 +102,7 @@
       variant="ghost"
       tone="neutral"
       iconOnly
-      aria-label="Notifications"
+      aria-label={m.erp_notifications()}
     >
       <BellIcon />
     </Button.Root>
@@ -109,10 +112,10 @@
           size="xs"
           aria-hidden="true"
         >
-          <Avatar.Fallback>CD</Avatar.Fallback>
+          <Avatar.Fallback>{m.erp_user_initials()}</Avatar.Fallback>
         </Avatar.Root>
         <!-- Visible from sm, always announced. -->
-        <span class="sr-only sm:not-sr-only">Camille Dupont</span>
+        <span class="sr-only sm:not-sr-only">{m.erp_user_name()}</span>
         <Menu.Indicator>
           <ChevronDownIcon />
         </Menu.Indicator>
@@ -121,14 +124,18 @@
         <Menu.Positioner>
           <Menu.Content>
             <Menu.ItemGroup>
-              <Menu.ItemGroupLabel>Sales manager</Menu.ItemGroupLabel>
-              <Menu.Item value="profile"><UserIcon />Profile</Menu.Item>
+              <Menu.ItemGroupLabel>{m.erp_user_role()}</Menu.ItemGroupLabel>
+              <Menu.Item value="profile"
+                ><UserIcon />{m.erp_profile()}</Menu.Item
+              >
               <Menu.Item value="preferences"
-                ><SettingsIcon />Preferences</Menu.Item
+                ><SettingsIcon />{m.erp_preferences()}</Menu.Item
               >
             </Menu.ItemGroup>
             <Menu.Separator />
-            <Menu.Item value="sign-out"><LogOutIcon />Sign out</Menu.Item>
+            <Menu.Item value="sign-out"
+              ><LogOutIcon />{m.erp_sign_out()}</Menu.Item
+            >
           </Menu.Content>
         </Menu.Positioner>
       </Portal.Root>
@@ -152,7 +159,7 @@
           <Card.Header>
             <Card.Title>{pageLabel}</Card.Title>
             <Card.Description>
-              This screen is not part of the example: open Sales orders.
+              {m.erp_placeholder_description()}
             </Card.Description>
           </Card.Header>
           <Card.Footer>
@@ -160,7 +167,7 @@
               variant="outline"
               tone="neutral"
               onclick={() => navigate('orders')}
-              >Go to sales orders</Button.Root
+              >{m.erp_go_to_orders()}</Button.Root
             >
           </Card.Footer>
         </Card.Root>
@@ -187,7 +194,7 @@
       </Splitter.Panel>
       <Splitter.ResizeTrigger
         id="navigation:workspace"
-        aria-label="Resize the navigation"
+        aria-label={m.erp_resize_navigation()}
       >
         <Splitter.ResizeTriggerIndicator />
       </Splitter.ResizeTrigger>
@@ -210,13 +217,13 @@
         <Drawer.Backdrop />
         <Drawer.Positioner>
           <Drawer.Content>
-            <Drawer.Title class="sr-only">Navigation</Drawer.Title>
+            <Drawer.Title class="sr-only">{m.erp_navigation()}</Drawer.Title>
             <Navigation
               current={page}
               onNavigate={navigate}
               {pending}
             />
-            <Drawer.CloseTrigger aria-label="Close navigation"
+            <Drawer.CloseTrigger aria-label={m.erp_close_navigation()}
               ><XIcon /></Drawer.CloseTrigger
             >
           </Drawer.Content>
@@ -230,7 +237,9 @@
       <Toast.Root>
         <Toast.Title>{toast().title}</Toast.Title>
         <Toast.Description>{toast().description}</Toast.Description>
-        <Toast.CloseTrigger aria-label="Dismiss"><XIcon /></Toast.CloseTrigger>
+        <Toast.CloseTrigger aria-label={m.common_dismiss()}
+          ><XIcon /></Toast.CloseTrigger
+        >
       </Toast.Root>
     {/snippet}
   </Toast.Toaster>

@@ -68,6 +68,48 @@ git-ignored.
 stories and fails under the thresholds of `vite.config.ts` (just under the
 current coverage). The HTML report is written to `coverage/`.
 
+## Languages
+
+The messages are translated with [Paraglide JS](https://inlang.com/m/gerre34r/library-inlang-paraglideJs):
+the inlang project (`project.inlang` at the root) lists the locales, and the
+messages live in `translations/<locale>.json` at the root. The Vite plugin
+compiles them into `src/translations` (generated, not committed);
+`bun run i18n` does the same for the typecheck. Use them in stories and
+examples with `m`:
+
+```svelte
+<script lang="ts">
+  import { m } from '../../translations/messages.js'
+</script>
+
+<Button.Root aria-label={m.theme_toggle_label()}>…</Button.Root>
+```
+
+The **Language** toolbar menu lists the locales, each in its own name. The
+decorator sets the Paraglide locale, `lang` and `dir` on `<html>` (`rtl` for
+Arabic), wraps the story in `Locale.Provider` so the components follow the
+locale and text direction, and renders the story again when the locale
+changes. A story can set its locale with `globals={{ locale: 'ar' }}`. Tests
+run in the base locale: query translated elements by their message
+(`{ name: m.theme_toggle_label() }`), so the play functions pass in every
+language.
+
+The stories, helpers and examples take their text from mock messages, so the
+docs, examples and tests can be read in every locale:
+
+- keys are flat snake_case, prefixed by the story or example that owns them
+  (`button_save_changes`, `erp_nav_dashboard`, `landing_hero_title`), or
+  `common_` when several stories share them (`common_cancel`, `common_save`);
+- the English text is the reference: tests and visual baselines run in `en`;
+- data defined at module level keeps the message function (`title:
+  m.accordion_returns_title`) and the template calls it (`{item.title()}`),
+  so the text follows the toolbar locale; numbers, currencies and dates are
+  formatted with `getLocale()` from `translations/runtime.js`;
+- story names, controls, `argTypes` descriptions and component descriptions
+  stay in English: they document the API, not the content.
+
+`bun run check:i18n` at the root lints the translations.
+
 ## Documentation pages
 
 The Foundations pages are MDX files whose token tables and samples are React
@@ -100,9 +142,10 @@ src/
 │   ├── foundations/         # Token architecture, colors, typography, spacing, motion, component tokens, themes
 │   ├── components/          # One <Component>.stories.svelte per component, and All (every component, live previews)
 │   ├── examples/            # Screens composed from the components (ERP admin, SaaS landing page)
-│   └── utilities/           # Utility stories (Portal)
-└── styles/
-    └── preview.css          # Design tokens and Tailwind sources
+│   └── utilities/           # Utility stories (Locale, Portal)
+├── styles/
+│   └── preview.css          # Design tokens and Tailwind sources
+└── translations/            # Paraglide output of ../../translations (generated, not committed)
 public/
 └── images/                  # Local images used by the stories
 scripts/

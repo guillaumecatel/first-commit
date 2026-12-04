@@ -8,6 +8,8 @@
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Avatar.Root>
 
   const { Story } = defineMeta({
@@ -33,9 +35,9 @@
   <Avatar.Root {...args}>
     <Avatar.Image
       {src}
-      alt="Jane Doe"
+      alt={m.common_user_name()}
     />
-    <Avatar.Fallback>JD</Avatar.Fallback>
+    <Avatar.Fallback>{m.common_user_initials()}</Avatar.Fallback>
   </Avatar.Root>
 {/snippet}
 
@@ -49,7 +51,9 @@
     await waitFor(() =>
       expect(args.onStatusChange).toHaveBeenCalledWith({ status: 'loaded' }),
     )
-    await expect(canvas.getByRole('img', { name: 'Jane Doe' })).toBeVisible()
+    await expect(
+      canvas.getByRole('img', { name: m.common_user_name() }),
+    ).toBeVisible()
   }}
 />
 
@@ -59,7 +63,7 @@
     await waitFor(() =>
       expect(args.onStatusChange).toHaveBeenCalledWith({ status: 'error' }),
     )
-    await expect(canvas.getByText('JD')).toBeVisible()
+    await expect(canvas.getByText(m.common_user_initials())).toBeVisible()
   }}
 >
   {#snippet template(args)}
@@ -74,18 +78,20 @@
       expect(args.onStatusChange).toHaveBeenCalledWith({ status: 'error' }),
     )
     // The icon is decorative: the fallback is named for assistive tech.
-    await expect(canvas.getByRole('img', { name: 'Jane Doe' })).toBeVisible()
+    await expect(
+      canvas.getByRole('img', { name: m.common_user_name() }),
+    ).toBeVisible()
   }}
 >
   {#snippet template(args)}
     <Avatar.Root {...args}>
       <Avatar.Image
         src="/images/missing.png"
-        alt="Jane Doe"
+        alt={m.common_user_name()}
       />
       <Avatar.Fallback
         role="img"
-        aria-label="Jane Doe"
+        aria-label={m.common_user_name()}
         ><UserIcon /></Avatar.Fallback
       >
     </Avatar.Root>
@@ -107,9 +113,9 @@
     <Avatar.RootProvider value={api}>
       <Avatar.Image
         src="/images/avatar.svg"
-        alt="Jane Doe"
+        alt={m.common_user_name()}
       />
-      <Avatar.Fallback>JD</Avatar.Fallback>
+      <Avatar.Fallback>{m.common_user_initials()}</Avatar.Fallback>
     </Avatar.RootProvider>
     <output data-testid="state">{api().loaded}</output>
   {/snippet}

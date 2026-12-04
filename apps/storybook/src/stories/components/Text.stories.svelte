@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Text.Root>
 
   const VARIANTS = [
@@ -57,15 +59,13 @@
 </script>
 
 {#snippet template(args: Args)}
-  <Text.Root {...args}>The quick brown fox jumps over the lazy dog.</Text.Root>
+  <Text.Root {...args}>{m.text_pangram()}</Text.Root>
 {/snippet}
 
 <Story
   name="Default"
   play={async ({ canvas }) => {
-    await expect(
-      canvas.getByText('The quick brown fox jumps over the lazy dog.'),
-    ).toBeVisible()
+    await expect(canvas.getByText(m.text_pangram())).toBeVisible()
   }}
 />
 
@@ -90,7 +90,7 @@
         <Text.Root
           {...args}
           {tone}
-          >Tone {tone}: meets 4.5:1 on every surface.</Text.Root
+          >{m.text_tone({ tone })}</Text.Root
         >
       {/each}
     </div>

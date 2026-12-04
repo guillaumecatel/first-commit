@@ -7,7 +7,7 @@
   import MenuIcon from '@lucide/svelte/icons/menu'
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import XIcon from '@lucide/svelte/icons/x'
-
+  import { m } from '../../../translations/messages.js'
   import ThemeToggle from '../shared/ThemeToggle.svelte'
   import { NAVIGATION, PRODUCT } from './data'
 
@@ -33,7 +33,7 @@
     </a>
 
     <nav
-      aria-label="Main"
+      aria-label={m.erp_main()}
       class="hidden md:block"
     >
       <ul class="flex items-center gap-sm">
@@ -42,7 +42,7 @@
             <a
               href={item.href}
               class="{link} py-3xs text-label-md"
-              >{item.label}</a
+              >{item.label()}</a
             >
           </li>
         {/each}
@@ -56,12 +56,12 @@
       <a
         href="#sign-in"
         class={button({ variant: 'ghost', tone: 'neutral' })}
-        >Sign in</a
+        >{m.landing_sign_in()}</a
       >
       <a
         href="#get-started"
         class={button()}
-        >Start free trial</a
+        >{m.landing_start_trial()}</a
       >
     </div>
 
@@ -70,7 +70,7 @@
       tone="neutral"
       iconOnly
       class="md:hidden"
-      aria-label="Open menu"
+      aria-label={m.landing_open_menu()}
       onclick={() => (menuOpen = true)}
     >
       <MenuIcon />
@@ -86,8 +86,8 @@
     <Drawer.Backdrop />
     <Drawer.Positioner>
       <Drawer.Content>
-        <Drawer.Title>Menu</Drawer.Title>
-        <nav aria-label="Mobile">
+        <Drawer.Title>{m.landing_menu()}</Drawer.Title>
+        <nav aria-label={m.landing_mobile()}>
           <ul class="flex flex-col gap-2xs">
             {#each NAVIGATION as item (item.href)}
               <li>
@@ -95,7 +95,7 @@
                   href={item.href}
                   class="block {link} py-xs text-label-lg"
                   onclick={() => (menuOpen = false)}
-                  >{item.label}</a
+                  >{item.label()}</a
                 >
               </li>
             {/each}
@@ -105,15 +105,15 @@
           <a
             href="#sign-in"
             class={button({ variant: 'outline', tone: 'neutral' })}
-            >Sign in</a
+            >{m.landing_sign_in()}</a
           >
           <a
             href="#get-started"
             class={button()}
-            >Start free trial</a
+            >{m.landing_start_trial()}</a
           >
         </div>
-        <Drawer.CloseTrigger aria-label="Close menu"
+        <Drawer.CloseTrigger aria-label={m.landing_close_menu()}
           ><XIcon /></Drawer.CloseTrigger
         >
       </Drawer.Content>

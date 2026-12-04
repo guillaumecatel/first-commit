@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Progress.Root>
 
   const { Story } = defineMeta({
@@ -36,7 +38,7 @@
 </script>
 {#snippet template(args: Args)}
   <Progress.Root {...args}>
-    <Progress.Label>Upload</Progress.Label>
+    <Progress.Label>{m.progress_upload()}</Progress.Label>
     <Progress.ValueText />
     <Progress.Track>
       <Progress.Range />
@@ -68,7 +70,7 @@
 >
   {#snippet template(args)}
     <Progress.Root {...args}>
-      <Progress.Label>Upload</Progress.Label>
+      <Progress.Label>{m.progress_upload()}</Progress.Label>
       <Progress.Circle>
         <Progress.CircleTrack />
         <Progress.CircleRange />
@@ -84,12 +86,12 @@
 >
   {#snippet template(args)}
     <Progress.Root {...args}>
-      <Progress.Label>Upload</Progress.Label>
+      <Progress.Label>{m.progress_upload()}</Progress.Label>
       <Progress.Track>
         <Progress.Range />
       </Progress.Track>
-      <Progress.View state="loading">Uploading…</Progress.View>
-      <Progress.View state="complete">Upload complete</Progress.View>
+      <Progress.View state="loading">{m.progress_uploading()}</Progress.View>
+      <Progress.View state="complete">{m.progress_complete()}</Progress.View>
     </Progress.Root>
   {/snippet}
 </Story>
@@ -112,7 +114,7 @@
     })}
 
     <Progress.RootProvider value={api}>
-      <Progress.Label>Upload</Progress.Label>
+      <Progress.Label>{m.progress_upload()}</Progress.Label>
       <Progress.ValueText />
       <Progress.Track>
         <Progress.Range />

@@ -7,6 +7,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Switch.Root>
 
   const { Story } = defineMeta({
@@ -39,7 +41,7 @@
     <Switch.Control>
       <Switch.Thumb />
     </Switch.Control>
-    <Switch.Label>Notifications</Switch.Label>
+    <Switch.Label>{m.switch_notifications()}</Switch.Label>
     <Switch.HiddenInput />
   </Switch.Root>
 {/snippet}
@@ -47,10 +49,10 @@
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByText('Notifications'))
+    await userEvent.click(canvas.getByText(m.switch_notifications()))
 
     await expect(
-      canvas.getByRole('checkbox', { name: 'Notifications' }),
+      canvas.getByRole('checkbox', { name: m.switch_notifications() }),
     ).toBeChecked()
     await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true })
   }}
@@ -74,7 +76,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByText('Notifications'))
+    await userEvent.click(canvas.getByText(m.switch_notifications()))
 
     await expect(canvas.getByTestId('checked')).toHaveTextContent('true')
   }}
@@ -89,7 +91,7 @@
       <Switch.Control>
         <Switch.Thumb />
       </Switch.Control>
-      <Switch.Label>Notifications</Switch.Label>
+      <Switch.Label>{m.switch_notifications()}</Switch.Label>
       <Switch.HiddenInput />
     </Switch.Root>
     <output data-testid="checked">{String(checked)}</output>
@@ -101,7 +103,7 @@
   play={async ({ canvas, userEvent }) => {
     // State lives in the hook, read outside the component.
     await userEvent.click(
-      canvas.getByRole('checkbox', { name: 'Notifications' }),
+      canvas.getByRole('checkbox', { name: m.switch_notifications() }),
     )
     await expect(canvas.getByTestId('state')).toHaveTextContent('true')
   }}
@@ -113,7 +115,7 @@
       <Switch.Control>
         <Switch.Thumb />
       </Switch.Control>
-      <Switch.Label>Notifications</Switch.Label>
+      <Switch.Label>{m.switch_notifications()}</Switch.Label>
       <Switch.HiddenInput />
     </Switch.RootProvider>
     <output data-testid="state">{api().checked}</output>

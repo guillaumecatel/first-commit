@@ -13,20 +13,24 @@ import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw'
 import ShieldCheckIcon from '@lucide/svelte/icons/shield-check'
 import ZapIcon from '@lucide/svelte/icons/zap'
 
+import { m } from '../../../translations/messages.js'
+
+/** A message, read in the current locale when called. */
+export type Message = () => string
+
 export const PRODUCT = {
   name: 'Orbitale',
   url: 'https://orbitale.example',
-  title: 'Orbitale — Close your books in days, not weeks',
-  description:
-    'Orbitale automates reconciliation, approvals and reporting for finance teams, so month-end close takes days instead of weeks.',
+  title: m.landing_meta_title,
+  description: m.landing_meta_description,
   image: 'https://orbitale.example/og-image.png',
 } as const
 
 export const NAVIGATION = [
-  { href: '#features', label: 'Features' },
-  { href: '#customers', label: 'Customers' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#features', label: m.landing_nav_features },
+  { href: '#customers', label: m.landing_nav_customers },
+  { href: '#pricing', label: m.landing_nav_pricing },
+  { href: '#faq', label: m.landing_nav_faq },
 ] as const
 
 export interface Customer {
@@ -53,82 +57,73 @@ export const CUSTOMERS: Customer[] = [
 
 export interface Feature {
   icon: LucideIcon
-  title: string
-  description: string
+  title: Message
+  description: Message
 }
 
 export const FEATURES: [Feature, ...Feature[]] = [
   {
     icon: RefreshCwIcon,
-    title: 'Automatic reconciliation',
-    description:
-      'Bank feeds, card transactions and invoices are matched as they arrive. You only review the exceptions.',
+    title: m.landing_feature_reconciliation,
+    description: m.landing_feature_reconciliation_description,
   },
   {
     icon: CheckIcon,
-    title: 'Approval workflows',
-    description:
-      'Route spend to the right approver by amount, team or vendor, with a full audit trail.',
+    title: m.landing_feature_approvals,
+    description: m.landing_feature_approvals_description,
   },
   {
     icon: ChartColumnIcon,
-    title: 'Real-time reporting',
-    description:
-      'Cash, burn and budget against actuals, always up to date. No more spreadsheets exported on the 3rd.',
+    title: m.landing_feature_reporting,
+    description: m.landing_feature_reporting_description,
   },
   {
     icon: GlobeIcon,
-    title: 'Multi-entity and currency',
-    description:
-      'Consolidate subsidiaries in 40 currencies with exchange rates applied automatically.',
+    title: m.landing_feature_entities,
+    description: m.landing_feature_entities_description,
   },
   {
     icon: PlugIcon,
-    title: '200+ integrations',
-    description:
-      'Connect your ERP, banks, payroll and CRM in minutes. Data flows both ways.',
+    title: m.landing_feature_integrations,
+    description: m.landing_feature_integrations_description,
   },
   {
     icon: ShieldCheckIcon,
-    title: 'Security first',
-    description:
-      'SOC 2 Type II, GDPR, SSO and granular roles. Your data is hosted in the EU.',
+    title: m.landing_feature_security,
+    description: m.landing_feature_security_description,
   },
 ]
 
 export const STATS = [
-  { value: '68%', label: 'faster month-end close' },
-  { value: '12 h', label: 'saved per accountant every week' },
-  { value: '2,400+', label: 'finance teams on Orbitale' },
+  { value: m.landing_stat_close_value, label: m.landing_stat_close },
+  { value: m.landing_stat_hours_value, label: m.landing_stat_hours },
+  { value: m.landing_stat_teams_value, label: m.landing_stat_teams },
 ] as const
 
 export interface Testimonial {
-  quote: string
+  quote: Message
   name: string
-  role: string
+  role: Message
   initials: string
 }
 
 export const TESTIMONIALS: [Testimonial, ...Testimonial[]] = [
   {
-    quote:
-      'We went from a twelve-day close to four. The team finally spends its time on analysis instead of chasing receipts.',
+    quote: m.landing_testimonial_ines,
     name: 'Inès Marchal',
-    role: 'CFO, Halden',
+    role: m.landing_testimonial_ines_role,
     initials: 'IM',
   },
   {
-    quote:
-      'Approvals used to live in email threads. Now every purchase has an owner, a budget and a trail our auditors love.',
+    quote: m.landing_testimonial_tomas,
     name: 'Tomás Okafor',
-    role: 'Head of Finance, Kestrel Labs',
+    role: m.landing_testimonial_tomas_role,
     initials: 'TO',
   },
   {
-    quote:
-      'Consolidating three entities in two currencies took a week. With Orbitale it is a report we open on Monday morning.',
+    quote: m.landing_testimonial_sanna,
     name: 'Sanna Lindqvist',
-    role: 'Controller, Osterby',
+    role: m.landing_testimonial_sanna_role,
     initials: 'SL',
   },
 ]
@@ -137,119 +132,133 @@ export type Billing = 'monthly' | 'yearly'
 
 export interface Plan {
   id: string
-  name: string
-  description: string
+  name: Message
+  description: Message
   /** Price per month, by billing period; `null` for a quote. */
   price: Record<Billing, number> | null
-  features: string[]
-  cta: string
+  features: Message[]
+  cta: Message
   featured?: boolean
 }
 
 export const PLANS: Plan[] = [
   {
     id: 'starter',
-    name: 'Starter',
-    description: 'For small teams getting their first close under control.',
+    name: m.landing_plan_starter,
+    description: m.landing_plan_starter_description,
     price: { monthly: 49, yearly: 39 },
     features: [
-      'Up to 3 users',
-      '1 entity',
-      'Bank and card reconciliation',
-      'Standard reports',
+      m.landing_plan_feature_users_3,
+      m.landing_plan_feature_entity_1,
+      m.landing_plan_feature_reconciliation,
+      m.landing_plan_feature_reports,
     ],
-    cta: 'Start free trial',
+    cta: m.landing_start_trial,
   },
   {
     id: 'growth',
-    name: 'Growth',
-    description: 'For scaling companies that need approvals and budgets.',
+    name: m.landing_plan_growth,
+    description: m.landing_plan_growth_description,
     price: { monthly: 149, yearly: 119 },
     features: [
-      'Up to 20 users',
-      '3 entities',
-      'Approval workflows',
-      'Budgets and forecasts',
-      'Priority support',
+      m.landing_plan_feature_users_20,
+      m.landing_plan_feature_entities_3,
+      m.landing_feature_approvals,
+      m.landing_plan_feature_budgets,
+      m.landing_plan_feature_support,
     ],
-    cta: 'Start free trial',
+    cta: m.landing_start_trial,
     featured: true,
   },
   {
     id: 'enterprise',
-    name: 'Enterprise',
-    description: 'For groups with complex structures and compliance needs.',
+    name: m.landing_plan_enterprise,
+    description: m.landing_plan_enterprise_description,
     price: null,
     features: [
-      'Unlimited users and entities',
-      'SSO and audit logs',
-      'Custom integrations',
-      'Dedicated success manager',
+      m.landing_plan_feature_unlimited,
+      m.landing_plan_feature_sso,
+      m.landing_plan_feature_custom,
+      m.landing_plan_feature_manager,
     ],
-    cta: 'Talk to sales',
+    cta: m.landing_talk_to_sales,
   },
 ]
 
 export const FAQ = [
   {
     value: 'trial',
-    question: 'How does the free trial work?',
-    answer:
-      'You get every feature of the Growth plan for 14 days. No credit card is required, and your data is kept if you subscribe.',
+    question: m.landing_faq_trial,
+    answer: m.landing_faq_trial_answer,
   },
   {
     value: 'migration',
-    question: 'Can you migrate our historical data?',
-    answer:
-      'Yes. Our team imports your chart of accounts, vendors and up to three years of transactions at no extra cost.',
+    question: m.landing_faq_migration,
+    answer: m.landing_faq_migration_answer,
   },
   {
     value: 'security',
-    question: 'Where is our data hosted?',
-    answer:
-      'In ISO 27001 certified data centers in the European Union. Data is encrypted at rest and in transit.',
+    question: m.landing_faq_security,
+    answer: m.landing_faq_security_answer,
   },
   {
     value: 'cancel',
-    question: 'Can we cancel at any time?',
-    answer:
-      'Monthly plans can be cancelled at any time. Yearly plans are billed upfront and can be cancelled at the end of the period.',
+    question: m.landing_faq_cancel,
+    answer: m.landing_faq_cancel_answer,
   },
 ] as const
 
 export const FOOTER = [
   {
-    title: 'Product',
-    links: ['Features', 'Integrations', 'Pricing', 'Changelog'],
+    id: 'product',
+    title: m.landing_footer_product,
+    links: [
+      { id: 'features', label: m.landing_nav_features },
+      { id: 'integrations', label: m.nav_integrations },
+      { id: 'pricing', label: m.landing_nav_pricing },
+      { id: 'changelog', label: m.nav_changelog },
+    ],
   },
   {
-    title: 'Company',
-    links: ['About', 'Customers', 'Careers', 'Press'],
+    id: 'company',
+    title: m.landing_footer_company,
+    links: [
+      { id: 'about', label: m.nav_about },
+      { id: 'customers', label: m.landing_nav_customers },
+      { id: 'careers', label: m.nav_careers },
+      { id: 'press', label: m.nav_press },
+    ],
   },
   {
-    title: 'Resources',
-    links: ['Documentation', 'Guides', 'Security', 'Status'],
+    id: 'resources',
+    title: m.landing_footer_resources,
+    links: [
+      { id: 'documentation', label: m.landing_footer_documentation },
+      { id: 'guides', label: m.nav_guides },
+      { id: 'security', label: m.landing_footer_security },
+      { id: 'status', label: m.landing_footer_status },
+    ],
   },
 ] as const
 
-export const STEPS: { icon: LucideIcon; title: string; description: string }[] =
-  [
-    {
-      icon: LinkIcon,
-      title: 'Connect your stack',
-      description:
-        'Link your banks, cards, ERP and payroll in a few clicks. History is imported automatically.',
-    },
-    {
-      icon: ZapIcon,
-      title: 'Automate the busywork',
-      description:
-        'Rules match transactions, chase receipts and route approvals while you sleep.',
-    },
-    {
-      icon: FlagIcon,
-      title: 'Close with confidence',
-      description:
-        'Review the exceptions, sign off the checklist and share reports the same day.',
-    },
-  ]
+export const STEPS: {
+  icon: LucideIcon
+  title: Message
+  description: Message
+}[] = [
+  {
+    icon: LinkIcon,
+    title: m.landing_step_connect,
+    description: m.landing_step_connect_description,
+  },
+  {
+    icon: ZapIcon,
+    title: m.landing_step_automate,
+    description: m.landing_step_automate_description,
+  },
+  {
+    icon: FlagIcon,
+    title: m.landing_step_close,
+    description: m.landing_step_close_description,
+  },
+]

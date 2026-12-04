@@ -8,6 +8,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Card.Root>
 
   const { Story } = defineMeta({
@@ -40,17 +42,17 @@
     class="max-w-layout-sm"
   >
     <Card.Header>
-      <Card.Title>Storage</Card.Title>
-      <Card.Description>You have used 80% of your plan.</Card.Description>
+      <Card.Title>{m.card_storage_title()}</Card.Title>
+      <Card.Description>{m.card_storage_description()}</Card.Description>
     </Card.Header>
-    <Card.Body>Upgrade to keep uploading files.</Card.Body>
+    <Card.Body>{m.card_storage_body()}</Card.Body>
     <Card.Footer>
       <Button.Root
         variant="ghost"
         tone="neutral"
-        >Later</Button.Root
+        >{m.common_later()}</Button.Root
       >
-      <Button.Root>Upgrade</Button.Root>
+      <Button.Root>{m.card_upgrade()}</Button.Root>
     </Card.Footer>
   </Card.Root>
 {/snippet}
@@ -58,7 +60,9 @@
 <Story
   name="Default"
   play={async ({ canvas }) => {
-    await expect(canvas.getByRole('heading', { name: 'Storage' })).toBeVisible()
+    await expect(
+      canvas.getByRole('heading', { name: m.card_storage_title() }),
+    ).toBeVisible()
   }}
 />
 
