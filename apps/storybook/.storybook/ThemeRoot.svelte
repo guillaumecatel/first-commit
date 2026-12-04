@@ -3,6 +3,8 @@
   import { modifiers } from '@first-commit/design-tokens/modifiers'
   import type { Snippet } from 'svelte'
 
+  import { getTextDirection } from '../src/translations/runtime.js'
+
   interface Props {
     /** Selected context of every modifier, from the toolbar globals. */
     contexts: Record<string, string>
@@ -30,9 +32,19 @@
 </script>
 
 <!-- Messages are read when the story renders: a new locale renders it again.
-     The provider gives the components their locale and text direction. -->
+     The provider gives the components their locale and text direction; the
+     wrapper sets `lang` and `dir` on the story itself, because the docs pages
+     keep their own (English, left to right) around it. -->
 {#key locale}
-  <Locale.Provider {locale}> {@render story()} </Locale.Provider>
+  <Locale.Provider {locale}>
+    <div
+      class="contents"
+      lang={locale}
+      dir={getTextDirection(locale)}
+    >
+      {@render story()}
+    </div>
+  </Locale.Provider>
 {/key}
 
 {#snippet story()}

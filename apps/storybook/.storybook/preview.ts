@@ -88,7 +88,9 @@ const initialMotion =
 
 /*
  * Locale of the toolbar: Paraglide messages (`m.*()` read it when called), and
- * `lang` and `dir` on <html> (`rtl` for Arabic) for the docs pages too.
+ * `lang` and `dir` on <html> (`rtl` for Arabic) for the stories and their
+ * portalled content. The docs container keeps the docs pages in English, left
+ * to right.
  */
 const applyLocale = (value: unknown): Locale => {
   const locale = isLocale(value) ? value : baseLocale
