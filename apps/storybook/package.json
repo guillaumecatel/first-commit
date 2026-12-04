@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@first-commit/components": "workspace:*",
-    "@first-commit/design-tokens": "workspace:*"
+    "@first-commit/design-tokens": "workspace:*",
+    "@first-commit/fonts": "workspace:*"
   },
   "devDependencies": {
     "@first-commit/tsconfigs": "workspace:*",

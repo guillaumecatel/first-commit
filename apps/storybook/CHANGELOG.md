@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Locale.Provider` around every story
 - Mock messages in English, French and Arabic for the text of every story,
   helper and example; play functions query elements by their message
+- Satoshi and Geist Mono from `@first-commit/fonts`; visual tests wait for the
+  web fonts before taking a screenshot
 
 ### Changed
 
