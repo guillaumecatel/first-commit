@@ -38,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependabot for npm dependencies and GitHub Actions, grouped by ecosystem
 - `@first-commit/tsconfigs` presets `bun`, `node` and `svelte`, used by every
   workspace and the root
+- `@first-commit/fonts`: font files, `@font-face` stylesheets and a typed
+  manifest of the families
 - Unit tests of the build scripts and of the generators with coverage
   thresholds; root `typecheck:root` and `test:root` scripts
 

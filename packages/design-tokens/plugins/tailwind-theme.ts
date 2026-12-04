@@ -42,6 +42,11 @@ export interface TailwindThemeOptions {
   template: string
   /** Comment replaced by the generated theme variables. */
   placeholder?: string
+  /**
+   * Comment, outside `@theme`, replaced by the utilities completing the
+   * composite tokens (the font family of the typography styles).
+   */
+  utilitiesPlaceholder?: string
   /** Output filename, relative to `outDir`. */
   filename: string
   /** Resolver input used to read the transformed values. */
@@ -83,22 +88,27 @@ function themeKey(id: string, strip = ''): string {
 
 export default function tailwindTheme(options: TailwindThemeOptions): Plugin {
   const placeholder = options.placeholder ?? '/* @tz-theme */'
+  const utilitiesPlaceholder =
+    options.utilitiesPlaceholder ?? '/* @tz-utilities */'
 
   return {
     name: 'first-commit:tailwind-theme',
     enforce: 'post',
     async build({ getTransforms, outputFile, context: { logger } }) {
       const template = readFileSync(options.template, 'utf8')
-      if (!template.includes(placeholder)) {
-        logger.error({
-          group: 'plugin',
-          label: 'tailwind-theme',
-          message: `${options.template}: missing the ${placeholder} placeholder.`,
-        })
+      for (const expected of [placeholder, utilitiesPlaceholder]) {
+        if (!template.includes(expected)) {
+          logger.error({
+            group: 'plugin',
+            label: 'tailwind-theme',
+            message: `${options.template}: missing the ${expected} placeholder.`,
+          })
+        }
       }
 
       const transforms = getTransforms({ format: 'css', input: options.input })
       const lines: string[] = []
+      const utilities: string[] = []
 
       for (const {
         namespace,
@@ -144,6 +154,14 @@ export default function tailwindTheme(options: TailwindThemeOptions): Plugin {
             if (sub in t.value)
               lines.push(`  ${name}${suffix}: var(${localID}-${sub});`)
           }
+          // Tailwind has no `--text-*--font-family`: the font family is added to
+          // the same utility (`text-label-md`), which Tailwind merges with the
+          // one generated from the theme.
+          if ('font-family' in t.value) {
+            utilities.push(
+              `@utility ${name.slice(2)} {\n  font-family: var(${localID}-font-family);\n}`,
+            )
+          }
         }
       }
 
@@ -156,7 +174,9 @@ export default function tailwindTheme(options: TailwindThemeOptions): Plugin {
 
       outputFile(
         options.filename,
-        `${header}\n\n${template.replace(placeholder, lines.join('\n').trimStart())}`,
+        `${header}\n\n${template
+          .replace(placeholder, lines.join('\n').trimStart())
+          .replace(utilitiesPlaceholder, utilities.join('\n\n'))}`,
       )
     },
   }

@@ -16,5 +16,7 @@ declare global {
 const theme = (import.meta.env.STORYBOOK_THEME as string | undefined) ?? 'light'
 
 globalThis.__matchScreenshot = async (element, storyId) => {
+  // Screenshots are taken once the web fonts are loaded, not in a fallback.
+  await document.fonts.ready
   await expect.element(element).toMatchScreenshot(`${storyId}--${theme}`)
 }

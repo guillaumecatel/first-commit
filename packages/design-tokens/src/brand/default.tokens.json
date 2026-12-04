@@ -128,6 +128,7 @@
     "$type": "fontFamily",
     "sans": {
       "$value": [
+        "Satoshi",
         "ui-sans-serif",
         "system-ui",
         "-apple-system",
@@ -141,6 +142,7 @@
     },
     "display": {
       "$value": [
+        "Satoshi",
         "ui-sans-serif",
         "system-ui",
         "-apple-system",
@@ -154,6 +156,7 @@
     },
     "mono": {
       "$value": [
+        "Geist Mono",
         "ui-monospace",
         "SFMono-Regular",
         "Menlo",
@@ -161,7 +164,7 @@
         "Liberation Mono",
         "monospace"
       ],
-      "$description": "Code and tabular data."
+      "$description": "Labels, code and tabular data."
     }
   }
 }

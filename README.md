@@ -19,6 +19,10 @@ The goal: run one command to scaffold a new package or application, with everyth
   Tailwind v4 theme and a typed resolver — primitives, semantic and component
   layers; light, dark and high-contrast themes, brands, densities and reduced
   motion; WCAG 2.2 AA contrast checked at build time
+- **Fonts** (`@first-commit/fonts`): `woff2` and `ttf` files, generated
+  `@font-face` stylesheets for the variable and static faces, and a typed
+  manifest of the families for other tools (Astro, p5). Satoshi for headings
+  and running text, Geist Mono for labels and code
 - **Svelte 5 component library** (`@first-commit/components`, internal: consumed
   from source, not published) wrapping the [Ark UI](https://ark-ui.com)
   headless components, styled only with design tokens through
@@ -42,6 +46,7 @@ The goal: run one command to scaffold a new package or application, with everyth
 ├── packages/
 │   ├── components/          # Svelte 5 component library built on Ark UI (internal)
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
+│   ├── fonts/               # Font files, @font-face stylesheets and manifest
 │   └── tsconfigs/           # Shared TypeScript configurations
 ├── turbo/
 │   └── generators/          # Turborepo generators and Handlebars templates
@@ -106,7 +111,7 @@ by the root:
 | ------------------------------------- | --------------------------------------------------------------- |
 | `@first-commit/tsconfigs/base`        | Strict baseline extended by every other preset                  |
 | `@first-commit/tsconfigs/bun`         | Bun scripts and packages (`design-tokens`)                      |
-| `@first-commit/tsconfigs/bun-library` | Libraries built for the Bun runtime (generator)                 |
+| `@first-commit/tsconfigs/bun-library` | Libraries built for the Bun runtime (`fonts`, generator)        |
 | `@first-commit/tsconfigs/node`        | Node tooling: root configs, Vite config, generators             |
 | `@first-commit/tsconfigs/svelte`      | Svelte code checked by `svelte-check` (`components`, Storybook) |
 
@@ -148,6 +153,7 @@ All scripts are run from the repository root.
 | `packages/*`: `bun test`                       | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
 | `packages/design-tokens`: `bun run check`      | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
 | `packages/components`: `bun run check:styles`  | Classes compile against the token theme and only use tokens              |
+| `packages/fonts`: `bun test`                   | Declared font files exist, weight axes match the files, CSS generation   |
 | `apps/storybook`: `bun run test`               | Play functions and axe checks of every story in every theme, coverage    |
 | `apps/storybook`: `bun run test:visual:docker` | Screenshots against the Linux baselines, in the CI's Playwright image    |
 

@@ -26,6 +26,13 @@
   /* @tz-theme */
 }
 
+/*
+ * Typography styles: Tailwind's `--text-*` theme sets the size, line height,
+ * letter spacing and weight; these utilities add the font family of the style,
+ * so `text-label-md` uses the label font of the brand.
+ */
+/* @tz-utilities */
+
 /* Theme variants, for the rare styles a semantic token cannot express. */
 @custom-variant dark {
   &:where([data-theme="dark"], [data-theme="dark"] *) {
