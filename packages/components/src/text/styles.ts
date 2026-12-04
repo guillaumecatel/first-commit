@@ -11,8 +11,8 @@ export const styles = tv({
       'label-md': 'text-label-md',
       'label-sm': 'text-label-sm',
       caption: 'text-caption',
-      'code-md': 'text-code-md font-mono',
-      'code-sm': 'text-code-sm font-mono',
+      'code-md': 'text-code-md',
+      'code-sm': 'text-code-sm',
     },
     tone: {
       default: 'text-fg',

@@ -48,6 +48,11 @@ Tailwind's default palette, spacing scale, radii and shadows are removed, so
 | `leading-*`, `tracking-*`, `ease-*` | `line-height.*`, `letter-spacing.*`, `easing.*`                                       |
 | `sm:`, `md:`…                       | `breakpoint.*`                                                                        |
 
+A `text-<style>` utility applies the whole style, font family included
+(Tailwind's `--text-*` theme has no font family: the Tailwind theme plugin adds
+it in a `@utility` of the same name). Do not pair it with a `font-<family>`
+utility: the style sets the family.
+
 Every other token is available as a CSS variable, through Tailwind's
 `(--var)` syntax: `h-(--ds-button-height-md)`, `z-(--ds-z-modal)`,
 `duration-(--ds-duration-fast)`.

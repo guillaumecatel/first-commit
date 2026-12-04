@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants/lite'
 
 export const styles = tv({
-  base: 'font-display text-fg text-balance',
+  base: 'text-fg text-balance',
   variants: {
     size: {
       display: 'text-display',

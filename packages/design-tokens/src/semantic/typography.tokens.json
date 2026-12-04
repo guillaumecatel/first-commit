@@ -104,7 +104,7 @@
     "label": {
       "lg": {
         "$value": {
-          "fontFamily": "{font-family.sans}",
+          "fontFamily": "{font-family.mono}",
           "fontSize": "{font-size.md}",
           "fontWeight": "{font-weight.medium}",
           "lineHeight": "{line-height.snug}",
@@ -113,7 +113,7 @@
       },
       "md": {
         "$value": {
-          "fontFamily": "{font-family.sans}",
+          "fontFamily": "{font-family.mono}",
           "fontSize": "{font-size.sm}",
           "fontWeight": "{font-weight.medium}",
           "lineHeight": "{line-height.snug}",
@@ -123,7 +123,7 @@
       },
       "sm": {
         "$value": {
-          "fontFamily": "{font-family.sans}",
+          "fontFamily": "{font-family.mono}",
           "fontSize": "{font-size.xs}",
           "fontWeight": "{font-weight.medium}",
           "lineHeight": "{line-height.snug}",
