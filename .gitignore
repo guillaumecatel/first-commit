@@ -150,3 +150,8 @@ results/
 # Visual baselines: only the Linux ones (CI, `test:visual:docker`) are versioned.
 **/__screenshots__/**/*-darwin.png
 **/__screenshots__/**/*-win32.png
+
+# --- Agent skills ---
+
+# Data files of the third-party skills (pinned in skills-lock.json).
+!.agents/skills/**/*.csv

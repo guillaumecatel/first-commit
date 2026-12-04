@@ -17,7 +17,9 @@
       "!**/node_modules",
       "!**/*.min.js",
       "!**/coverage",
-      "!.changeset/*.md"
+      "!.changeset/*.md",
+      "!.agents",
+      "!.claude/skills"
     ],
     "maxSize": 3000000
   },
