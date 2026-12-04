@@ -41,6 +41,8 @@ The goal: run one command to scaffold a new package or application, with everyth
 
 ```
 .
+├── .agents/skills/          # Third-party agent skills, pinned in skills-lock.json
+├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
 │   └── storybook/           # Token and component documentation, tests in every theme
 ├── packages/
@@ -54,6 +56,7 @@ The goal: run one command to scaffold a new package or application, with everyth
 │       └── templates/
 │           ├── shared/              # Files common to every workspace (README, LICENSE, CHANGELOG)
 │           └── typescript-package/  # TypeScript package template
+├── AGENTS.md                # Instructions for AI coding agents (imported by CLAUDE.md)
 ├── biome.json               # Linter / formatter configuration
 ├── commitlint.config.ts     # Conventional Commits rules
 ├── lefthook.yml             # Git hooks
@@ -191,6 +194,21 @@ be updated together):
 - **`pre-commit`**: runs Biome on staged files (with auto-fix) and Syncpack (format and lint) when a `package.json` changes
 - **`commit-msg`**: Commitlint enforces [Conventional Commits](https://www.conventionalcommits.org), e.g. `feat(tsconfigs): add bun-library preset`
 - **Changesets**: add one with `bun run changeset` for every change to a package. Removing or renaming a design token is a breaking change (major); the CI posts a token diff on every pull request
+
+## AI agents
+
+[`AGENTS.md`](./AGENTS.md) gives coding agents the conventions of the
+repository; `CLAUDE.md` imports it for Claude Code. Agent skills for the stack
+(Svelte, Tailwind, Vite, Storybook, Vitest, Turborepo, Biome, Changesets,
+Paraglide, Astro, accessibility, review) live in `.agents/skills`, pinned by
+commit and hash in `skills-lock.json`. Biome ignores them; when one disagrees
+with the repository conventions, the repository wins.
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md), the
+[Code of Conduct](./CODE_OF_CONDUCT.md) and the
+[security policy](./SECURITY.md).
 
 ## Roadmap
 

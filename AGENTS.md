@@ -1,0 +1,106 @@
+# AGENTS.md
+
+Instructions for AI coding agents working in this repository. Humans: see
+[README.md](./README.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Project
+
+First Commit is a GitHub template to bootstrap large projects, starting with a
+token-driven design system. It is a Bun + Turborepo monorepo:
+
+| Workspace                | What it is                                                                           |
+| ------------------------ | ------------------------------------------------------------------------------------ |
+| `packages/design-tokens` | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
+| `packages/components`    | Svelte 5 components wrapping Ark UI, styled only with tokens (`tailwind-variants`)   |
+| `packages/fonts`         | Font files, generated `@font-face` stylesheets and a typed manifest                  |
+| `packages/tsconfigs`     | Shared TypeScript presets                                                            |
+| `apps/storybook`         | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
+| `turbo/generators`       | `typescript-package` and `svelte-component` generators                               |
+
+Each workspace has a README with the details: read it before changing that
+workspace.
+
+## Commands
+
+Run from the root unless stated otherwise. Bun is the only package manager
+(`npm`, `yarn` and `pnpm` fail on purpose).
+
+| Command                                             | Use                                                           |
+| --------------------------------------------------- | ------------------------------------------------------------- |
+| `bun install`                                       | Install, build the tokens and fonts, set up the git hooks     |
+| `bun run typecheck`                                 | Every workspace, then the root configs and generators         |
+| `bun run test`                                      | Unit tests, token and style checks, every story in 3 themes   |
+| `bun run build`                                     | Build every workspace                                         |
+| `bun biome ci .`                                    | Lint and format check (as in the CI)                          |
+| `bun run check:i18n`                                | Lint the translations                                         |
+| `bun run gen`                                       | Scaffold a package or an Ark UI component                     |
+| `bun run changeset`                                 | Describe a package change                                     |
+| `apps/storybook`: `bun run test:visual:docker [-u]` | Visual tests in the CI's Linux image (`-u` updates baselines) |
+
+Before handing work back, run the checks the CI runs: `bun biome ci .`,
+`bun syncpack format --check && bun syncpack lint`, `bun run typecheck`,
+`bun run test`, `bun run build`, and the visual tests when the rendering may
+have changed.
+
+## Rules
+
+### Design tokens and styles
+
+- Components are styled with design tokens only: semantic utilities
+  (`bg-surface`, `text-fg-muted`, `p-md`, `text-label-md`) and `--ds-*` CSS
+  variables. No raw colors, lengths, numeric utilities or Tailwind palette;
+  `packages/components`: `bun run check:styles` enforces it.
+- A `text-<style>` utility sets the font family of its typography style: do not
+  pair it with `font-sans`, `font-mono` or `font-display`.
+- Change the look through tokens, not component classes. Removing or renaming
+  a token is a breaking change.
+- Accessibility target: WCAG 2.2 AA. New color pairs go in
+  `packages/design-tokens/contrast.config.ts`.
+
+### Components
+
+- Follow the wrapper conventions of `packages/components/README.md` (props
+  extending Ark UI, bindable `ref` and state, `styles.ts` slots, context).
+  Create new components with `bun run gen` → `svelte-component`.
+- Components are icon-agnostic: they never import an icon set. Stories and
+  examples use Lucide (`@lucide/svelte`).
+
+### Storybook
+
+- One stories file per component, titled `Components/<Name>`: never group
+  components in one story. Compositions go to `src/stories/examples`
+  (`Examples/<Name>`).
+- Story text comes from the Paraglide messages (`translations/<locale>.json`,
+  `import { m } from '…/translations/messages.js'`): flat snake_case keys
+  prefixed by the story (`button_save_changes`), `common_*` when shared. Add
+  every message in `en`, `fr` and `ar`. English is the reference: tests run in
+  `en`, and play functions query elements by message (`{ name: m.key() }`).
+- Story names, controls and API descriptions stay in English.
+- `src/translations` is generated (`bun run i18n`): never edit or commit it.
+- After an intended visual change, update the baselines with
+  `bun run test:visual:docker -u`, never with a host-OS run.
+
+### Fonts
+
+- Satoshi is under the ITF Free Font License, which forbids redistribution:
+  the repository and `@first-commit/fonts` must stay private while it ships.
+- Add a family by following "Adding a family" in `packages/fonts/README.md`.
+
+### Git and releases
+
+- Commit or push only when asked. Commits follow Conventional Commits
+  (enforced by commitlint); never add AI attribution (`Co-Authored-By`,
+  "Generated with…") to commits or pull requests.
+- Every package change gets a changeset (`.changeset/*.md`). `main` works like
+  a git-flow `develop` branch and releases are cut from a tag: never run
+  `bun run version-packages` (`changeset version`) before a merge.
+- Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
+  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook (ignored by
+  Changesets).
+
+### Agent skills
+
+- `.agents/skills` (linked as `.claude/skills`) holds third-party skills,
+  pinned in `skills-lock.json`. Do not edit them by hand; Biome ignores them.
+- When a skill disagrees with this file or a workspace README (package manager,
+  linter, naming), this repository wins: Bun, Biome, `@first-commit/*`.

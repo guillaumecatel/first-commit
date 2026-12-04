@@ -40,6 +40,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   workspace and the root
 - `@first-commit/fonts`: font files, `@font-face` stylesheets and a typed
   manifest of the families
+- AI agent support: `AGENTS.md` (imported by `CLAUDE.md`) and agent skills for
+  the stack in `.agents/skills`, pinned in `skills-lock.json` and ignored by
+  Biome
+- `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) and
+  `SECURITY.md`
 - Unit tests of the build scripts and of the generators with coverage
   thresholds; root `typecheck:root` and `test:root` scripts
 
