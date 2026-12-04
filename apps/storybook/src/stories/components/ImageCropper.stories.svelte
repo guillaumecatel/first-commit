@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof ImageCropper.Root>
 
   const { Story } = defineMeta({
@@ -40,7 +42,7 @@
     <ImageCropper.Viewport>
       <ImageCropper.Image
         src="/images/slide-3.svg"
-        alt="Mountain view"
+        alt={m.carousel_slide_mountain()}
       />
       <ImageCropper.Selection>
         {#each [
@@ -86,7 +88,9 @@
 <Story
   name="Controlled zoom"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.image_cropper_zoom_in() }),
+    )
 
     await expect(canvas.getByTestId('zoom')).toHaveTextContent('1.5')
   }}
@@ -98,7 +102,7 @@
       type="button"
       onclick={() => (zoom += 0.5)}
     >
-      Zoom in
+      {m.image_cropper_zoom_in()}
     </Button.Root>
     <ImageCropper.Root
       {...args}
@@ -107,7 +111,7 @@
       <ImageCropper.Viewport>
         <ImageCropper.Image
           src="/images/slide-3.svg"
-          alt="Mountain view"
+          alt={m.carousel_slide_mountain()}
         />
         <ImageCropper.Selection />
       </ImageCropper.Viewport>

@@ -49,7 +49,7 @@
 
     // The navigation pane can be resized with the keyboard.
     const handle = canvas.getByRole('separator', {
-      name: 'Resize the navigation',
+      name: m.erp_resize_navigation(),
     })
     const before = handle.getAttribute('aria-valuenow')
     handle.focus()
@@ -60,7 +60,7 @@
 
     // Search filters the orders.
     await userEvent.type(
-      canvas.getByRole('searchbox', { name: 'Search' }),
+      canvas.getByRole('searchbox', { name: m.common_search() }),
       'Bellevue',
     )
     const table = canvas.getByRole('table')
@@ -71,15 +71,23 @@
     }
 
     // A new order is added at the top of the list.
-    await userEvent.clear(canvas.getByRole('searchbox', { name: 'Search' }))
-    await userEvent.click(canvas.getByRole('button', { name: 'New order' }))
-    const dialog = await body.findByRole('dialog', { name: 'New sales order' })
+    await userEvent.clear(
+      canvas.getByRole('searchbox', { name: m.common_search() }),
+    )
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.erp_new_order() }),
+    )
+    const dialog = await body.findByRole('dialog', {
+      name: m.erp_new_order_title(),
+    })
     await userEvent.type(
-      within(dialog).getByRole('textbox', { name: /Customer/ }),
+      within(dialog).getByRole('textbox', {
+        name: new RegExp(m.erp_customer()),
+      }),
       'Fromagerie Laurent',
     )
     await userEvent.click(
-      within(dialog).getByRole('button', { name: 'Create order' }),
+      within(dialog).getByRole('button', { name: m.erp_create_order() }),
     )
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
     await expect(
@@ -91,11 +99,15 @@
     )
 
     // Navigation changes the page.
-    await userEvent.click(canvas.getByRole('button', { name: 'Inventory' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.erp_nav_inventory() }),
+    )
     await expect(
-      canvas.getByRole('button', { name: 'Inventory' }),
+      canvas.getByRole('button', { name: m.erp_nav_inventory() }),
     ).toHaveAttribute('aria-current', 'page')
-    await expect(canvas.getByRole('main', { name: 'Inventory' })).toBeVisible()
+    await expect(
+      canvas.getByRole('main', { name: m.erp_nav_inventory() }),
+    ).toBeVisible()
   }}
 />
 
@@ -106,16 +118,20 @@
     const body = within(canvasElement.ownerDocument.body)
 
     // The navigation lives in a drawer.
-    await expect(canvas.queryByRole('navigation', { name: 'Main' })).toBeNull()
+    await expect(
+      canvas.queryByRole('navigation', { name: m.erp_main() }),
+    ).toBeNull()
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Open navigation' }),
+      canvas.getByRole('button', { name: m.erp_open_navigation() }),
     )
-    const drawer = await body.findByRole('dialog', { name: 'Navigation' })
+    const drawer = await body.findByRole('dialog', { name: m.erp_navigation() })
     await userEvent.click(
-      within(drawer).getByRole('button', { name: 'Customers' }),
+      within(drawer).getByRole('button', { name: m.erp_nav_customers() }),
     )
     await waitFor(() => expect(body.queryByRole('dialog')).toBeNull())
-    await expect(canvas.getByRole('main', { name: 'Customers' })).toBeVisible()
+    await expect(
+      canvas.getByRole('main', { name: m.erp_nav_customers() }),
+    ).toBeVisible()
   }}
 />
 

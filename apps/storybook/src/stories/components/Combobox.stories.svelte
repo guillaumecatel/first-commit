@@ -8,6 +8,8 @@
   import type { ComponentProps } from 'svelte'
   import ComboboxExample from '../../helpers/ComboboxExample.svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Combobox.Root>
 
   const { Story } = defineMeta({
@@ -52,7 +54,7 @@
     const body = within(canvasElement.ownerDocument.body)
 
     await userEvent.type(
-      canvas.getByRole('combobox', { name: 'Framework' }),
+      canvas.getByRole('combobox', { name: m.combobox_framework() }),
       'sv',
     )
 

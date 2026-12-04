@@ -9,23 +9,29 @@
   import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw'
   import UsersIcon from '@lucide/svelte/icons/users'
 
+  import { m } from '../../../translations/messages.js'
+
   // Illustration only: one image for assistive technologies.
   const NAVIGATION: { icon: LucideIcon; label: string; active?: boolean }[] = [
-    { icon: HouseIcon, label: 'Overview', active: true },
-    { icon: RefreshCwIcon, label: 'Reconciliation' },
-    { icon: CheckIcon, label: 'Approvals' },
-    { icon: FileTextIcon, label: 'Reports' },
-    { icon: UsersIcon, label: 'Vendors' },
+    { icon: HouseIcon, label: m.preview_overview(), active: true },
+    { icon: RefreshCwIcon, label: m.preview_reconciliation() },
+    { icon: CheckIcon, label: m.collapsible_tag_approvals() },
+    { icon: FileTextIcon, label: m.collapsible_tag_reports() },
+    { icon: UsersIcon, label: m.preview_vendors() },
   ]
   const KPIS = [
-    { label: 'Cash balance', value: '€2.48M', trend: '+4.2%' },
-    { label: 'Monthly burn', value: '€182k', trend: '−6.1%' },
-    { label: 'Runway', value: '22 months', trend: '+2 mo' },
+    { label: m.preview_cash(), value: '€2.48M', trend: '+4.2%' },
+    { label: m.preview_burn(), value: '€182k', trend: '−6.1%' },
+    {
+      label: m.preview_runway(),
+      value: m.preview_months(),
+      trend: m.preview_months_trend(),
+    },
   ]
   const TRANSACTIONS = [
-    { vendor: 'Cloud hosting', amount: '€4,210', matched: true },
-    { vendor: 'Office lease', amount: '€12,800', matched: true },
-    { vendor: 'Design agency', amount: '€6,450', matched: false },
+    { vendor: m.preview_cloud_hosting(), amount: '€4,210', matched: true },
+    { vendor: m.preview_office_lease(), amount: '€12,800', matched: true },
+    { vendor: m.preview_design_agency(), amount: '€6,450', matched: false },
   ]
 
   // Revenue over twelve months, drawn in a 300×100 box.
@@ -39,7 +45,7 @@
 
 <div
   role="img"
-  aria-label="The Orbitale dashboard: cash balance, burn and runway, revenue rising over twelve months, and transactions matched automatically. A notification says 128 transactions were matched, and an approval is waiting for a design agency invoice."
+  aria-label={m.preview_label()}
   class="relative"
 >
   <div
@@ -78,10 +84,10 @@
       <!-- Content -->
       <div class="flex min-w-0 flex-1 flex-col gap-md p-md md:p-lg">
         <div class="flex items-center justify-between gap-sm">
-          <span class="text-heading-xs text-fg">Overview</span>
+          <span class="text-heading-xs text-fg">{m.preview_overview()}</span>
           <span
             class="rounded-full border border-border px-sm py-3xs text-caption text-fg-muted"
-            >Last 12 months</span
+            >{m.preview_last_12_months()}</span
           >
         </div>
 
@@ -127,7 +133,9 @@
               <Badge.Root
                 size="sm"
                 tone={transaction.matched ? 'success' : 'warning'}
-                >{transaction.matched ? 'Matched' : 'Review'}</Badge.Root
+                >{transaction.matched
+                  ? m.preview_matched()
+                  : m.preview_review()}</Badge.Root
               >
             </li>
           {/each}
@@ -145,8 +153,8 @@
       ><Icon.Root size="sm"><CheckIcon /></Icon.Root></span
     >
     <span class="flex flex-col">
-      <span class="text-label-sm text-fg">128 transactions matched</span>
-      <span class="text-caption text-fg-muted">Just now · Bank feed</span>
+      <span class="text-label-sm text-fg">{m.preview_matched_count()}</span>
+      <span class="text-caption text-fg-muted">{m.preview_just_now()}</span>
     </span>
   </div>
 
@@ -157,17 +165,17 @@
       <span class="text-warning-fg"
         ><Icon.Root size="sm"><FlagIcon /></Icon.Root></span
       >
-      Approval needed
+      {m.preview_approval_needed()}
     </span>
-    <span class="text-body-sm text-fg-muted">Design agency · €6,450</span>
+    <span class="text-body-sm text-fg-muted">{m.preview_design_invoice()}</span>
     <span class="flex gap-xs">
       <span
         class="rounded-full bg-accent-solid px-sm py-3xs text-label-sm text-accent-on-solid"
-        >Approve</span
+        >{m.preview_approve()}</span
       >
       <span
         class="rounded-full border border-border px-sm py-3xs text-label-sm text-fg"
-        >Review</span
+        >{m.preview_review()}</span
       >
     </span>
   </div>

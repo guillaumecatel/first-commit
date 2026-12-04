@@ -9,6 +9,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof PasswordInput.Root>
 
   const { Story } = defineMeta({
@@ -36,7 +38,7 @@
 </script>
 {#snippet template(args: Args)}
   <PasswordInput.Root {...args}>
-    <PasswordInput.Label>Password</PasswordInput.Label>
+    <PasswordInput.Label>{m.common_password()}</PasswordInput.Label>
     <PasswordInput.Control>
       <PasswordInput.Input />
       <PasswordInput.VisibilityTrigger>
@@ -54,7 +56,7 @@
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    const input = canvas.getByLabelText('Password')
+    const input = canvas.getByLabelText(m.common_password())
 
     await expect(input).toHaveAttribute('type', 'password')
     await userEvent.click(canvas.getByRole('button'))
@@ -79,7 +81,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.type(canvas.getByLabelText('Password'), 'secret')
+    await userEvent.type(canvas.getByLabelText(m.common_password()), 'secret')
 
     await expect(canvas.getByTestId('length')).toHaveTextContent('6')
   }}
@@ -88,7 +90,7 @@
     {let value = $state('')}
 
     <PasswordInput.Root {...args}>
-      <PasswordInput.Label>Password</PasswordInput.Label>
+      <PasswordInput.Label>{m.common_password()}</PasswordInput.Label>
       <PasswordInput.Control>
         <PasswordInput.Input bind:value />
         <PasswordInput.VisibilityTrigger>
@@ -119,7 +121,7 @@
     })}
 
     <PasswordInput.RootProvider value={api}>
-      <PasswordInput.Label>Password</PasswordInput.Label>
+      <PasswordInput.Label>{m.common_password()}</PasswordInput.Label>
       <PasswordInput.Control>
         <PasswordInput.Input />
         <PasswordInput.VisibilityTrigger>

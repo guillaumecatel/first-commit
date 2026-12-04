@@ -16,27 +16,29 @@
   import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Swap.Root>
 
   // A toggle button per effect: its name stays the same, `aria-pressed` tells the state.
   const DEMOS = {
     fade: {
-      label: 'Favorite',
+      label: m.swap_favorite,
       on: CheckIcon,
       off: XIcon,
     },
     scale: {
-      label: 'Mute',
+      label: m.swap_mute,
       on: VolumeXIcon,
       off: Volume2Icon,
     },
     rotate: {
-      label: 'Dark mode',
+      label: m.swap_dark_mode,
       on: MoonIcon,
       off: SunIcon,
     },
     flip: {
-      label: 'Pause',
+      label: m.common_pause,
       on: PauseIcon,
       off: PlayIcon,
     },
@@ -78,7 +80,7 @@
     variant="outline"
     tone="neutral"
     iconOnly
-    aria-label={demo.label}
+    aria-label={demo.label()}
     aria-pressed={args.swap ?? pressed}
     onclick={() => (pressed = !pressed)}
   >
@@ -99,7 +101,7 @@
 <Story
   name="Fade"
   play={async ({ canvas, canvasElement, userEvent }) => {
-    const button = canvas.getByRole('button', { name: 'Favorite' })
+    const button = canvas.getByRole('button', { name: m.swap_favorite() })
     const indicator = (type: string) =>
       canvasElement.querySelector(
         `[data-part="indicator"][data-type="${type}"]`,
@@ -141,7 +143,7 @@
 <Story
   name="Root provider"
   play={async ({ canvas, userEvent }) => {
-    const button = canvas.getByRole('button', { name: 'Mute' })
+    const button = canvas.getByRole('button', { name: m.swap_mute() })
     await userEvent.click(button)
     // The hook outside the component exposes its state.
     await expect(canvas.getByTestId('swap')).toHaveTextContent('true')
@@ -157,7 +159,7 @@
       variant="outline"
       tone="neutral"
       iconOnly
-      aria-label="Mute"
+      aria-label={m.swap_mute()}
       aria-pressed={pressed}
       onclick={() => (pressed = !pressed)}
     >

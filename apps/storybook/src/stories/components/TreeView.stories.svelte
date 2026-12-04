@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof TreeView.Root<Node>>
 
   interface Node {
@@ -98,7 +100,7 @@
     {...args}
     {collection}
   >
-    <TreeView.Label>Files</TreeView.Label>
+    <TreeView.Label>{m.tree_view_files()}</TreeView.Label>
     <TreeView.Tree>
       {#each collection.rootNode.children ?? [] as node, index (node.id)}
         {@render treeNode(node, [index])}

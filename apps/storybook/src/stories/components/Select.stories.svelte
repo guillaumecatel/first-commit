@@ -11,6 +11,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Select.Root>
 
   const collection = Select.createListCollection({
@@ -56,7 +58,9 @@
     <Select.Positioner>
       <Select.Content>
         <Select.ItemGroup>
-          <Select.ItemGroupLabel>Frameworks</Select.ItemGroupLabel>
+          <Select.ItemGroupLabel
+            >{m.combobox_frameworks()}</Select.ItemGroupLabel
+          >
           {#each collection.items as item (item.value)}
             <Select.Item {item}>
               <Select.ItemText>{item.label}</Select.ItemText>
@@ -76,10 +80,10 @@
     {...args}
     {collection}
   >
-    <Select.Label>Framework</Select.Label>
+    <Select.Label>{m.combobox_framework()}</Select.Label>
     <Select.Control>
       <Select.Trigger>
-        <Select.ValueText placeholder="Select a framework" />
+        <Select.ValueText placeholder={m.select_placeholder()} />
         <Select.Indicator aria-hidden="true"
           ><ChevronDownIcon /></Select.Indicator
         >
@@ -97,7 +101,9 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('combobox', { name: 'Framework' }))
+    await userEvent.click(
+      canvas.getByRole('combobox', { name: m.combobox_framework() }),
+    )
     await userEvent.click(await body.findByRole('option', { name: 'Svelte' }))
 
     await expect(args.onValueChange).toHaveBeenCalledWith(
@@ -132,7 +138,9 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('combobox', { name: 'Framework' }))
+    await userEvent.click(
+      canvas.getByRole('combobox', { name: m.combobox_framework() }),
+    )
     await userEvent.click(await body.findByRole('option', { name: 'React' }))
 
     await expect(canvas.getByTestId('value')).toHaveTextContent('react')
@@ -146,10 +154,10 @@
       {collection}
       bind:value
     >
-      <Select.Label>Framework</Select.Label>
+      <Select.Label>{m.combobox_framework()}</Select.Label>
       <Select.Control>
         <Select.Trigger>
-          <Select.ValueText placeholder="Select a framework" />
+          <Select.ValueText placeholder={m.select_placeholder()} />
         </Select.Trigger>
       </Select.Control>
       {@render options()}

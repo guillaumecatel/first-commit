@@ -7,6 +7,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Slider.Root>
 
   const { Story } = defineMeta({
@@ -38,7 +40,7 @@
 </script>
 {#snippet template(args: Args)}
   <Slider.Root {...args}>
-    <Slider.Label>Volume</Slider.Label>
+    <Slider.Label>{m.slider_volume()}</Slider.Label>
     <Slider.ValueText />
     <Slider.Control>
       <Slider.Track>
@@ -66,7 +68,7 @@
   name="Default"
   args={{ defaultValue: [40] }}
   play={async ({ args, canvas, userEvent }) => {
-    const thumb = canvas.getByRole('slider', { name: 'Volume' })
+    const thumb = canvas.getByRole('slider', { name: m.slider_volume() })
 
     thumb.focus()
     await userEvent.keyboard('{ArrowRight}')
@@ -101,7 +103,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    canvas.getByRole('slider', { name: 'Volume' }).focus()
+    canvas.getByRole('slider', { name: m.slider_volume() }).focus()
     await userEvent.keyboard('{End}')
 
     await expect(canvas.getByTestId('value')).toHaveTextContent('100')
@@ -114,7 +116,7 @@
       {...args}
       bind:value
     >
-      <Slider.Label>Volume</Slider.Label>
+      <Slider.Label>{m.slider_volume()}</Slider.Label>
       <Slider.Control>
         <Slider.Track>
           <Slider.Range />

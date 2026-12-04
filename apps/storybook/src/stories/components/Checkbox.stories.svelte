@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Checkbox.Root>
 
   const { Story } = defineMeta({
@@ -46,15 +48,15 @@
 {/snippet}
 
 {#snippet template(args: Args)}
-  {@render checkbox(args, 'Label')}
+  {@render checkbox(args, m.checkbox_label())}
 {/snippet}
 
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    const input = canvas.getByRole('checkbox', { name: 'Label' })
+    const input = canvas.getByRole('checkbox', { name: m.checkbox_label() })
 
-    await userEvent.click(canvas.getByText('Label'))
+    await userEvent.click(canvas.getByText(m.checkbox_label()))
 
     await expect(input).toBeChecked()
     await expect(args.onCheckedChange).toHaveBeenCalledWith({ checked: true })
@@ -89,7 +91,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByText('Label'))
+    await userEvent.click(canvas.getByText(m.checkbox_label()))
 
     await expect(canvas.getByTestId('checked')).toHaveTextContent('false')
   }}
@@ -106,7 +108,7 @@
           ><CheckIcon /></Checkbox.Indicator
         >
       </Checkbox.Control>
-      <Checkbox.Label>Label</Checkbox.Label>
+      <Checkbox.Label>{m.checkbox_label()}</Checkbox.Label>
       <Checkbox.HiddenInput />
     </Checkbox.Root>
     <output data-testid="checked">{String(checked)}</output>
@@ -144,7 +146,7 @@
   play={async ({ canvas, userEvent }) => {
     // State lives in the hook, read outside the component.
     await userEvent.click(
-      canvas.getByRole('checkbox', { name: 'Accept terms' }),
+      canvas.getByRole('checkbox', { name: m.checkbox_accept_terms() }),
     )
     await expect(canvas.getByTestId('state')).toHaveTextContent('true')
   }}
@@ -158,7 +160,7 @@
           ><CheckIcon /></Checkbox.Indicator
         >
       </Checkbox.Control>
-      <Checkbox.Label>Accept terms</Checkbox.Label>
+      <Checkbox.Label>{m.checkbox_accept_terms()}</Checkbox.Label>
       <Checkbox.HiddenInput />
     </Checkbox.RootProvider>
     <output data-testid="state">{api().checked}</output>

@@ -7,6 +7,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof RadioGroup.Root>
 
   const { Story } = defineMeta({
@@ -37,7 +39,7 @@
 </script>
 {#snippet group(args: Args)}
   <RadioGroup.Root {...args}>
-    <RadioGroup.Label>Framework</RadioGroup.Label>
+    <RadioGroup.Label>{m.combobox_framework()}</RadioGroup.Label>
     <RadioGroup.Indicator />
     {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
       <RadioGroup.Item value={framework.toLowerCase()}>
@@ -93,7 +95,7 @@
       {...args}
       bind:value
     >
-      <RadioGroup.Label>Framework</RadioGroup.Label>
+      <RadioGroup.Label>{m.combobox_framework()}</RadioGroup.Label>
       {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
         <RadioGroup.Item value={framework.toLowerCase()}>
           <RadioGroup.ItemText>{framework}</RadioGroup.ItemText>
@@ -118,7 +120,7 @@
     {const api = RadioGroup.useRadioGroup({ id: 'radio-group-provider' })}
 
     <RadioGroup.RootProvider value={api}>
-      <RadioGroup.Label>Framework</RadioGroup.Label>
+      <RadioGroup.Label>{m.combobox_framework()}</RadioGroup.Label>
       <RadioGroup.Indicator />
       {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
         <RadioGroup.Item value={framework.toLowerCase()}>

@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Toggle.Root>
 
   const { Story } = defineMeta({
@@ -34,7 +36,7 @@
 </script>
 {#snippet template(args: Args)}
   <Toggle.Root
-    aria-label="Bold"
+    aria-label={m.toggle_bold()}
     {...args}
   >
     <LetterBIcon />
@@ -44,7 +46,7 @@
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    const toggle = canvas.getByRole('button', { name: 'Bold' })
+    const toggle = canvas.getByRole('button', { name: m.toggle_bold() })
 
     await userEvent.click(toggle)
 
@@ -66,7 +68,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Bold' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.toggle_bold() }))
 
     await expect(canvas.getByTestId('pressed')).toHaveTextContent('true')
   }}
@@ -75,7 +77,7 @@
     {let pressed = $state(false)}
 
     <Toggle.Root
-      aria-label="Bold"
+      aria-label={m.toggle_bold()}
       {...args}
       bind:pressed
     >

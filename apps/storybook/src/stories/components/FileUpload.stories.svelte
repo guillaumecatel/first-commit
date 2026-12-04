@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof FileUpload.Root>
 
   const { Story } = defineMeta({
@@ -36,12 +38,12 @@
 </script>
 {#snippet template(args: Args)}
   <FileUpload.Root
-    translations={{ dropzone: 'Drag and drop files here' }}
+    translations={{ dropzone: m.file_upload_dropzone() }}
     {...args}
   >
-    <FileUpload.Label>Attachments</FileUpload.Label>
-    <FileUpload.Dropzone>Drag and drop files here</FileUpload.Dropzone>
-    <FileUpload.Trigger>Choose files</FileUpload.Trigger>
+    <FileUpload.Label>{m.file_upload_label()}</FileUpload.Label>
+    <FileUpload.Dropzone>{m.file_upload_dropzone()}</FileUpload.Dropzone>
+    <FileUpload.Trigger>{m.file_upload_choose()}</FileUpload.Trigger>
     <FileUpload.ItemGroup>
       <FileUpload.Context>
         {#snippet render(fileUpload)}
@@ -60,7 +62,7 @@
         {/snippet}
       </FileUpload.Context>
     </FileUpload.ItemGroup>
-    <FileUpload.ClearTrigger>Clear</FileUpload.ClearTrigger>
+    <FileUpload.ClearTrigger>{m.common_clear()}</FileUpload.ClearTrigger>
     <FileUpload.HiddenInput />
   </FileUpload.Root>
 {/snippet}

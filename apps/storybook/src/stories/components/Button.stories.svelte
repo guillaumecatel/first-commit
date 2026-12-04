@@ -11,6 +11,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Button.Root>
 
   const VARIANTS = ['solid', 'outline', 'subtle', 'ghost'] as const
@@ -62,13 +64,15 @@
 </script>
 
 {#snippet template(args: Args)}
-  <Button.Root {...args}>Save changes</Button.Root>
+  <Button.Root {...args}>{m.button_save_changes()}</Button.Root>
 {/snippet}
 
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.button_save_changes() }),
+    )
     await expect(args.onclick).toHaveBeenCalledOnce()
   }}
 />
@@ -116,13 +120,13 @@
         <Button.Root
           {...args}
           {size}
-          >Size {size}</Button.Root
+          >{m.common_size({ size })}</Button.Root
         >
       {/each}
       <Button.Root
         {...args}
         iconOnly
-        aria-label="Add item"
+        aria-label={m.button_add_item()}
       >
         <PlusIcon aria-hidden="true" />
       </Button.Root>
@@ -136,26 +140,30 @@
     // Icons are decorative: icon-only buttons are named by aria-label.
     for (const size of ['sm', 'md', 'lg']) {
       await expect(
-        canvas.getByRole('button', { name: `Add item (${size})` }),
+        canvas.getByRole('button', { name: m.button_add_item_size({ size }) }),
       ).toBeVisible()
     }
-    await expect(canvas.getByRole('button', { name: 'Download' })).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: m.common_download() }),
+    ).toBeVisible()
   }}
 >
   {#snippet template(args)}
     <div class="flex flex-col gap-md">
       <div class="flex flex-wrap items-center gap-sm">
-        <Button.Root {...args}><DownloadIcon />Download</Button.Root>
+        <Button.Root {...args}
+          ><DownloadIcon />{m.common_download()}</Button.Root
+        >
         <Button.Root
           {...args}
           variant="outline"
-          >Continue<ArrowRightIcon /></Button.Root
+          >{m.common_continue()}<ArrowRightIcon /></Button.Root
         >
         <Button.Root
           {...args}
           variant="subtle"
           tone="danger"
-          ><Trash2Icon />Delete</Button.Root
+          ><Trash2Icon />{m.common_delete()}</Button.Root
         >
       </div>
       <div class="flex flex-wrap items-center gap-sm">
@@ -164,7 +172,7 @@
             {...args}
             {size}
             iconOnly
-            aria-label="Add item ({size})"
+            aria-label={m.button_add_item_size({ size })}
           >
             <PlusIcon />
           </Button.Root>

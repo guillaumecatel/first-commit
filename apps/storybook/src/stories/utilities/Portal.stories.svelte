@@ -7,6 +7,8 @@
   import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = Omit<ComponentProps<typeof Portal.Root>, 'children'>
 
   const { Story } = defineMeta({
@@ -29,7 +31,7 @@
 </script>
 
 {#snippet template(args: Args)}
-  <Portal.Root {...args}>I'm inside the portal content.</Portal.Root>
+  <Portal.Root {...args}>{m.portal_content()}</Portal.Root>
 {/snippet}
 
 <Story
@@ -39,11 +41,9 @@
 
     // The content is mounted in document.body, outside the story canvas.
     await waitFor(() =>
-      expect(body.getByText("I'm inside the portal content.")).toBeVisible(),
+      expect(body.getByText(m.portal_content())).toBeVisible(),
     )
-    await expect(
-      canvas.queryByText("I'm inside the portal content."),
-    ).not.toBeInTheDocument()
+    await expect(canvas.queryByText(m.portal_content())).not.toBeInTheDocument()
   }}
 />
 
@@ -52,8 +52,6 @@
   args={{ disabled: true }}
   play={async ({ canvas }) => {
     // When disabled, the content is rendered in place.
-    await expect(
-      canvas.getByText("I'm inside the portal content."),
-    ).toBeVisible()
+    await expect(canvas.getByText(m.portal_content())).toBeVisible()
   }}
 />

@@ -35,6 +35,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Language** toolbar menu: Paraglide JS messages (`translations/` at the
   root), `lang` and text direction (`rtl` for Arabic) on `<html>`, and
   `Locale.Provider` around every story
+- Mock messages in English, French and Arabic for the text of every story,
+  helper and example; play functions query elements by their message
 
 ### Changed
 

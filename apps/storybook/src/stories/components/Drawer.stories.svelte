@@ -9,6 +9,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Drawer.Root>
 
   const { Story } = defineMeta({
@@ -42,9 +44,11 @@
         <Drawer.Grabber>
           <Drawer.GrabberIndicator />
         </Drawer.Grabber>
-        <Drawer.Title>Filters</Drawer.Title>
-        <Drawer.Description>Narrow down the results.</Drawer.Description>
-        <Drawer.CloseTrigger aria-label="Close"><XIcon /></Drawer.CloseTrigger>
+        <Drawer.Title>{m.drawer_title()}</Drawer.Title>
+        <Drawer.Description>{m.drawer_description()}</Drawer.Description>
+        <Drawer.CloseTrigger aria-label={m.common_close()}
+          ><XIcon /></Drawer.CloseTrigger
+        >
       </Drawer.Content>
     </Drawer.Positioner>
   </Portal.Root>
@@ -52,7 +56,7 @@
 
 {#snippet template(args: Args)}
   <Drawer.Root {...args}>
-    <Drawer.Trigger>Open drawer</Drawer.Trigger>
+    <Drawer.Trigger>{m.drawer_open()}</Drawer.Trigger>
     {@render content()}
   </Drawer.Root>
 {/snippet}
@@ -63,10 +67,10 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Open drawer' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.drawer_open() }))
 
     await expect(
-      await body.findByRole('dialog', { name: 'Filters' }),
+      await body.findByRole('dialog', { name: m.drawer_title() }),
     ).toBeVisible()
     await expect(args.onOpenChange).toHaveBeenCalledWith(
       expect.objectContaining({ open: true }),
@@ -82,7 +86,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Open drawer' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.drawer_open() }))
 
     await expect(canvas.getByTestId('open')).toHaveTextContent('true')
   }}
@@ -94,7 +98,7 @@
       {...args}
       bind:open
     >
-      <Drawer.Trigger>Open drawer</Drawer.Trigger>
+      <Drawer.Trigger>{m.drawer_open()}</Drawer.Trigger>
       {@render content()}
     </Drawer.Root>
     <output data-testid="open">{String(open)}</output>

@@ -7,6 +7,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof PinInput.Root>
 
   const { Story } = defineMeta({
@@ -42,7 +44,7 @@
 </script>
 {#snippet template(args: Args)}
   <PinInput.Root {...args}>
-    <PinInput.Label>Verification code</PinInput.Label>
+    <PinInput.Label>{m.pin_input_label()}</PinInput.Label>
     <PinInput.Control>
       {#each [0, 1, 2, 3] as index (index)}
         <PinInput.Input {index} />
@@ -92,7 +94,7 @@
     {const api = PinInput.usePinInput({ id: 'pin-input-provider' })}
 
     <PinInput.RootProvider value={api}>
-      <PinInput.Label>Verification code</PinInput.Label>
+      <PinInput.Label>{m.pin_input_label()}</PinInput.Label>
       <PinInput.Control>
         {#each [0, 1, 2, 3] as index (index)}
           <PinInput.Input {index} />

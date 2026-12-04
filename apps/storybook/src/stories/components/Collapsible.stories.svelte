@@ -8,6 +8,8 @@
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Collapsible.Root>
 
   const { Story } = defineMeta({
@@ -32,23 +34,14 @@
 
 {#snippet content()}
   <Collapsible.Trigger>
-    <span>Toggle details</span>
+    <span>{m.collapsible_toggle_details()}</span>
     <Collapsible.Indicator><ChevronDownIcon /></Collapsible.Indicator>
   </Collapsible.Trigger>
   <Collapsible.Content>
     <div class="flex w-layout-sm max-w-full flex-col gap-xs">
-      <p>
-        Orbitale reconciles your bank feeds every night and flags the
-        transactions it cannot match.
-      </p>
-      <p>
-        Invoices above your approval threshold wait for a reviewer before they
-        are paid, and every decision is kept in the audit trail.
-      </p>
-      <p>
-        Exports follow your chart of accounts, so month-end closing takes
-        minutes instead of days.
-      </p>
+      <p>{m.collapsible_details_bank()}</p>
+      <p>{m.collapsible_details_approvals()}</p>
+      <p>{m.collapsible_details_exports()}</p>
     </div>
   </Collapsible.Content>
 {/snippet}
@@ -62,7 +55,9 @@
   play={async ({ args, canvas, userEvent }) => {
     // The indicator is hidden from assistive technologies, so the trigger
     // name is its label alone.
-    const trigger = canvas.getByRole('button', { name: 'Toggle details' })
+    const trigger = canvas.getByRole('button', {
+      name: m.collapsible_toggle_details(),
+    })
 
     await userEvent.click(trigger)
 
@@ -98,7 +93,7 @@
     await expect(content?.getBoundingClientRect().height).toBe(64)
 
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle details' }),
+      canvas.getByRole('button', { name: m.collapsible_toggle_details() }),
     )
 
     await waitFor(() =>
@@ -113,15 +108,15 @@
 >
   {#snippet template(args)}
     <Collapsible.Root {...args}>
-      <Collapsible.Trigger>Toggle tags</Collapsible.Trigger>
+      <Collapsible.Trigger>{m.collapsible_toggle_tags()}</Collapsible.Trigger>
       <Collapsible.Content>
         <ul class="flex w-max gap-xs">
           {#each [
-            'Finance',
-            'Approvals',
-            'Bank feeds',
-            'Reports',
-            'Audit',
+            m.collapsible_tag_finance(),
+            m.collapsible_tag_approvals(),
+            m.collapsible_tag_bank_feeds(),
+            m.collapsible_tag_reports(),
+            m.collapsible_tag_audit(),
           ] as tag (tag)}
             <li
               class="rounded-full border border-border px-sm py-3xs text-label-sm text-fg"
@@ -139,7 +134,7 @@
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(
-      canvas.getByRole('button', { name: 'Toggle details' }),
+      canvas.getByRole('button', { name: m.collapsible_toggle_details() }),
     )
 
     await expect(canvas.getByTestId('open')).toHaveTextContent('true')

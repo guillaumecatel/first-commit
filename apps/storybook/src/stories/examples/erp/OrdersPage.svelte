@@ -14,13 +14,13 @@
   import MinusIcon from '@lucide/svelte/icons/minus'
   import PlusIcon from '@lucide/svelte/icons/plus'
   import XIcon from '@lucide/svelte/icons/x'
-
+  import { m } from '../../../translations/messages.js'
   import {
-    currency,
+    formatCurrency,
+    formatShortDate,
     type Order,
     STATUS_TONE,
     STATUSES,
-    shortDate,
     WAREHOUSES,
   } from './data'
   import FilterSelect from './FilterSelect.svelte'
@@ -76,9 +76,9 @@
   )
 
   const statusLabel = (value: string) =>
-    STATUSES.find((s) => s.value === value)?.label ?? value
+    STATUSES.find((s) => s.value === value)?.label() ?? value
   const warehouseLabel = (value: string) =>
-    WAREHOUSES.find((w) => w.value === value)?.label ?? value
+    WAREHOUSES.find((w) => w.value === value)?.label() ?? value
 
   // ---------------------------------------------------------------- new order
 
@@ -104,22 +104,22 @@
   <!-- Page header -->
   <div class="flex flex-wrap items-end justify-between gap-md">
     <div class="flex flex-col gap-3xs">
-      <p class="text-label-sm text-fg-muted">Sales</p>
-      <h1 class="text-heading-lg text-fg">Sales orders</h1>
+      <p class="text-label-sm text-fg-muted">{m.erp_sales()}</p>
+      <h1 class="text-heading-lg text-fg">{m.erp_nav_orders()}</h1>
     </div>
 
     <Button.Root onclick={() => (dialogOpen = true)}>
       <PlusIcon />
-      New order
+      {m.erp_new_order()}
     </Button.Root>
     <Dialog.Root bind:open={dialogOpen}>
       <Portal.Root>
         <Dialog.Backdrop />
         <Dialog.Positioner>
           <Dialog.Content>
-            <Dialog.Title>New sales order</Dialog.Title>
+            <Dialog.Title>{m.erp_new_order_title()}</Dialog.Title>
             <Dialog.Description>
-              The order is created as pending until the warehouse confirms it.
+              {m.erp_new_order_description()}
             </Dialog.Description>
             <form
               class="flex flex-col gap-md"
@@ -127,7 +127,7 @@
             >
               <Field.Root required>
                 <Field.Label>
-                  Customer
+                  {m.erp_customer()}
                   <Field.RequiredIndicator />
                 </Field.Label>
                 <Field.Input
@@ -137,10 +137,10 @@
               </Field.Root>
               <div class="grid gap-md sm:grid-cols-2">
                 <FilterSelect
-                  label="Warehouse"
+                  label={m.erp_warehouse()}
                   items={WAREHOUSES}
                   bind:value={newWarehouse}
-                  placeholder="Choose a warehouse"
+                  placeholder={m.erp_choose_warehouse()}
                   size="md"
                 />
                 <NumberInput.Root
@@ -148,13 +148,15 @@
                   min={0}
                   step={10}
                 >
-                  <NumberInput.Label>Amount (EUR)</NumberInput.Label>
+                  <NumberInput.Label>{m.erp_amount()}</NumberInput.Label>
                   <NumberInput.Control>
-                    <NumberInput.DecrementTrigger aria-label="Decrease amount"
+                    <NumberInput.DecrementTrigger
+                      aria-label={m.erp_decrease_amount()}
                       ><MinusIcon /></NumberInput.DecrementTrigger
                     >
                     <NumberInput.Input />
-                    <NumberInput.IncrementTrigger aria-label="Increase amount"
+                    <NumberInput.IncrementTrigger
+                      aria-label={m.erp_increase_amount()}
                       ><PlusIcon /></NumberInput.IncrementTrigger
                     >
                   </NumberInput.Control>
@@ -165,12 +167,12 @@
                   variant="ghost"
                   tone="neutral"
                   onclick={() => (dialogOpen = false)}
-                  >Cancel</Button.Root
+                  >{m.common_cancel()}</Button.Root
                 >
-                <Button.Root type="submit">Create order</Button.Root>
+                <Button.Root type="submit">{m.erp_create_order()}</Button.Root>
               </div>
             </form>
-            <Dialog.CloseTrigger aria-label="Close"
+            <Dialog.CloseTrigger aria-label={m.common_close()}
               ><XIcon /></Dialog.CloseTrigger
             >
           </Dialog.Content>
@@ -181,43 +183,43 @@
 
   <!-- Key figures -->
   <ul
-    aria-label="Key figures"
+    aria-label={m.erp_key_figures()}
     class="grid gap-md sm:grid-cols-2 xl:grid-cols-4"
   >
     <li>
       <Card.Root class="h-full">
-        <Card.Description>Revenue (November)</Card.Description>
+        <Card.Description>{m.erp_revenue()}</Card.Description>
         <p class="text-heading-lg text-fg tabular-nums">
-          {currency.format(revenue)}
+          {formatCurrency(revenue)}
         </p>
         <Badge.Root
           tone="success"
           size="sm"
-          >+12.4% vs October</Badge.Root
+          >{m.erp_revenue_trend()}</Badge.Root
         >
       </Card.Root>
     </li>
     <li>
       <Card.Root class="h-full">
-        <Card.Description>Orders</Card.Description>
+        <Card.Description>{m.erp_orders()}</Card.Description>
         <p class="text-heading-lg text-fg tabular-nums">{orders.length}</p>
         <Badge.Root
           tone="info"
           size="sm"
-          >{pending} pending</Badge.Root
+          >{m.erp_pending_count({ count: pending })}</Badge.Root
         >
       </Card.Root>
     </li>
     <li>
       <Card.Root class="h-full">
-        <Card.Description>Average basket</Card.Description>
+        <Card.Description>{m.erp_average_basket()}</Card.Description>
         <p class="text-heading-lg text-fg tabular-nums">
-          {currency.format(revenue / Math.max(1, orders.length))}
+          {formatCurrency(revenue / Math.max(1, orders.length))}
         </p>
         <Badge.Root
           tone="danger"
           size="sm"
-          >−3.1% vs October</Badge.Root
+          >{m.erp_basket_trend()}</Badge.Root
         >
       </Card.Root>
     </li>
@@ -227,14 +229,14 @@
           value={Math.round((delivered / Math.max(1, orders.length)) * 100)}
           tone="success"
         >
-          <Progress.Label>Delivered</Progress.Label>
+          <Progress.Label>{m.erp_status_delivered()}</Progress.Label>
           <Progress.ValueText />
           <Progress.Track>
             <Progress.Range />
           </Progress.Track>
         </Progress.Root>
         <p class="text-caption text-fg-muted">
-          {delivered} of {orders.length} orders
+          {m.erp_delivered_of({ delivered, total: orders.length })}
         </p>
       </Card.Root>
     </li>
@@ -250,34 +252,34 @@
         id="orders-title"
         class="me-auto text-heading-sm text-fg"
       >
-        Orders
+        {m.erp_orders()}
       </h2>
       <div class="flex w-full flex-col gap-2xs sm:w-auto">
         <label
           for="orders-search"
           class="text-label-md text-fg"
-          >Search</label
+          >{m.common_search()}</label
         >
         <Input.Root
           id="orders-search"
           type="search"
           size="sm"
-          placeholder="Order or customer"
+          placeholder={m.erp_search_placeholder()}
           bind:value={query}
         />
       </div>
       <FilterSelect
-        label="Status"
+        label={m.erp_status()}
         items={STATUSES}
         bind:value={status}
-        placeholder="All statuses"
+        placeholder={m.erp_all_statuses()}
         class="w-full sm:w-layout-xs"
       />
       <FilterSelect
-        label="Warehouse"
+        label={m.erp_warehouse()}
         items={WAREHOUSES}
         bind:value={warehouse}
-        placeholder="All warehouses"
+        placeholder={m.erp_all_warehouses()}
         class="w-full sm:w-layout-xs"
       />
     </div>
@@ -285,7 +287,7 @@
     <div class="overflow-x-auto rounded-lg border border-border bg-surface">
       <table class="w-full border-collapse text-body-sm">
         <caption class="sr-only">
-          Sales orders, {filtered.length} results
+          {m.erp_table_caption({ count: filtered.length })}
         </caption>
         <thead class="bg-bg-subtle text-label-sm text-fg-muted">
           <tr class="border-b border-border">
@@ -293,37 +295,37 @@
               scope="col"
               class="px-md py-sm text-start font-medium"
             >
-              Order
+              {m.erp_order()}
             </th>
             <th
               scope="col"
               class="px-md py-sm text-start font-medium"
             >
-              Customer
+              {m.erp_customer()}
             </th>
             <th
               scope="col"
               class="hidden px-md py-sm text-start font-medium md:table-cell"
             >
-              Date
+              {m.common_date()}
             </th>
             <th
               scope="col"
               class="hidden px-md py-sm text-start font-medium lg:table-cell"
             >
-              Warehouse
+              {m.erp_warehouse()}
             </th>
             <th
               scope="col"
               class="px-md py-sm text-start font-medium"
             >
-              Status
+              {m.erp_status()}
             </th>
             <th
               scope="col"
               class="px-md py-sm text-end font-medium"
             >
-              Total
+              {m.erp_total()}
             </th>
           </tr>
         </thead>
@@ -342,7 +344,7 @@
               <td
                 class="hidden px-md py-sm whitespace-nowrap text-fg-muted md:table-cell"
               >
-                {shortDate.format(new Date(order.date))}
+                {formatShortDate(new Date(order.date))}
               </td>
               <td class="hidden px-md py-sm text-fg-muted lg:table-cell">
                 {warehouseLabel(order.warehouse)}
@@ -358,7 +360,7 @@
               <td
                 class="px-md py-sm text-end whitespace-nowrap text-fg tabular-nums"
               >
-                {currency.format(order.total)}
+                {formatCurrency(order.total)}
               </td>
             </tr>
           {:else}
@@ -367,7 +369,7 @@
                 colspan="6"
                 class="px-md py-xl text-center text-fg-muted"
               >
-                No order matches these filters.
+                {m.erp_no_results()}
               </td>
             </tr>
           {/each}
@@ -382,9 +384,9 @@
         bind:page
         size="sm"
         class="justify-end"
-        aria-label="Orders pages"
+        aria-label={m.erp_orders_pages()}
       >
-        <Pagination.PrevTrigger aria-label="Previous page"
+        <Pagination.PrevTrigger aria-label={m.common_previous_page()}
           ><ChevronLeftIcon /></Pagination.PrevTrigger
         >
         <Pagination.Context>
@@ -398,7 +400,7 @@
             {/each}
           {/snippet}
         </Pagination.Context>
-        <Pagination.NextTrigger aria-label="Next page"
+        <Pagination.NextTrigger aria-label={m.common_next_page()}
           ><ChevronRightIcon /></Pagination.NextTrigger
         >
       </Pagination.Root>

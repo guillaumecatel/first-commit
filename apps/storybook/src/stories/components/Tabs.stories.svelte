@@ -10,6 +10,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Tabs.Root>
 
   const { Story } = defineMeta({
@@ -43,20 +45,20 @@
 </script>
 {#snippet tabs(args: Args)}
   <Tabs.Root {...args}>
-    <Tabs.List aria-label="Account settings">
-      <Tabs.Trigger value="account">Account</Tabs.Trigger>
-      <Tabs.Trigger value="password">Password</Tabs.Trigger>
+    <Tabs.List aria-label={m.tabs_account_settings()}>
+      <Tabs.Trigger value="account">{m.tabs_account()}</Tabs.Trigger>
+      <Tabs.Trigger value="password">{m.common_password()}</Tabs.Trigger>
       <Tabs.Trigger
         value="billing"
         disabled
       >
-        Billing
+        {m.tabs_billing()}
       </Tabs.Trigger>
       <Tabs.Indicator />
     </Tabs.List>
-    <Tabs.Content value="account">Manage your account details.</Tabs.Content>
-    <Tabs.Content value="password">Change your password.</Tabs.Content>
-    <Tabs.Content value="billing">Review your invoices.</Tabs.Content>
+    <Tabs.Content value="account">{m.tabs_account_content()}</Tabs.Content>
+    <Tabs.Content value="password">{m.tabs_password_content()}</Tabs.Content>
+    <Tabs.Content value="billing">{m.tabs_billing_content()}</Tabs.Content>
   </Tabs.Root>
 {/snippet}
 
@@ -68,7 +70,7 @@
   name="Default"
   args={{ defaultValue: 'account' }}
   play={async ({ args, canvas, userEvent }) => {
-    const password = canvas.getByRole('tab', { name: 'Password' })
+    const password = canvas.getByRole('tab', { name: m.common_password() })
 
     await userEvent.click(password)
 
@@ -76,8 +78,8 @@
     // Panels are labelled by their tab; the previous one may still be
     // exposed while its presence exits.
     await expect(
-      canvas.getByRole('tabpanel', { name: 'Password' }),
-    ).toHaveTextContent('Change your password.')
+      canvas.getByRole('tabpanel', { name: m.common_password() }),
+    ).toHaveTextContent(m.tabs_password_content())
     await expect(args.onValueChange).toHaveBeenCalledWith({ value: 'password' })
   }}
 />
@@ -95,7 +97,9 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('tab', { name: 'Password' }))
+    await userEvent.click(
+      canvas.getByRole('tab', { name: m.common_password() }),
+    )
 
     await expect(canvas.getByTestId('value')).toHaveTextContent('password')
   }}
@@ -107,12 +111,12 @@
       {...args}
       bind:value
     >
-      <Tabs.List aria-label="Account settings">
-        <Tabs.Trigger value="account">Account</Tabs.Trigger>
-        <Tabs.Trigger value="password">Password</Tabs.Trigger>
+      <Tabs.List aria-label={m.tabs_account_settings()}>
+        <Tabs.Trigger value="account">{m.tabs_account()}</Tabs.Trigger>
+        <Tabs.Trigger value="password">{m.common_password()}</Tabs.Trigger>
       </Tabs.List>
-      <Tabs.Content value="account">Manage your account details.</Tabs.Content>
-      <Tabs.Content value="password">Change your password.</Tabs.Content>
+      <Tabs.Content value="account">{m.tabs_account_content()}</Tabs.Content>
+      <Tabs.Content value="password">{m.tabs_password_content()}</Tabs.Content>
     </Tabs.Root>
     <output data-testid="value">{value}</output>
   {/snippet}
@@ -123,22 +127,28 @@
   args={{ defaultValue: 'account' }}
   play={async ({ canvas, userEvent }) => {
     // Decorative icons leave the tab names unchanged.
-    const password = canvas.getByRole('tab', { name: 'Password' })
+    const password = canvas.getByRole('tab', { name: m.common_password() })
     await userEvent.click(password)
     await expect(password).toHaveAttribute('aria-selected', 'true')
   }}
 >
   {#snippet template(args)}
     <Tabs.Root {...args}>
-      <Tabs.List aria-label="Account settings">
-        <Tabs.Trigger value="account"><UserIcon />Account</Tabs.Trigger>
-        <Tabs.Trigger value="password"><KeyRoundIcon />Password</Tabs.Trigger>
-        <Tabs.Trigger value="billing"><CreditCardIcon />Billing</Tabs.Trigger>
+      <Tabs.List aria-label={m.tabs_account_settings()}>
+        <Tabs.Trigger value="account"
+          ><UserIcon />{m.tabs_account()}</Tabs.Trigger
+        >
+        <Tabs.Trigger value="password"
+          ><KeyRoundIcon />{m.common_password()}</Tabs.Trigger
+        >
+        <Tabs.Trigger value="billing"
+          ><CreditCardIcon />{m.tabs_billing()}</Tabs.Trigger
+        >
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Content value="account">Manage your account details.</Tabs.Content>
-      <Tabs.Content value="password">Change your password.</Tabs.Content>
-      <Tabs.Content value="billing">Review your invoices.</Tabs.Content>
+      <Tabs.Content value="account">{m.tabs_account_content()}</Tabs.Content>
+      <Tabs.Content value="password">{m.tabs_password_content()}</Tabs.Content>
+      <Tabs.Content value="billing">{m.tabs_billing_content()}</Tabs.Content>
     </Tabs.Root>
   {/snippet}
 </Story>
@@ -147,7 +157,9 @@
   name="Root provider"
   play={async ({ canvas, userEvent }) => {
     // State lives in the hook, read outside the component.
-    await userEvent.click(canvas.getByRole('tab', { name: 'Password' }))
+    await userEvent.click(
+      canvas.getByRole('tab', { name: m.common_password() }),
+    )
     await expect(canvas.getByTestId('state')).toHaveTextContent('password')
   }}
 >
@@ -155,13 +167,13 @@
     {const api = Tabs.useTabs({ id: 'tabs-provider', defaultValue: 'account' })}
 
     <Tabs.RootProvider value={api}>
-      <Tabs.List aria-label="Account settings">
-        <Tabs.Trigger value="account">Account</Tabs.Trigger>
-        <Tabs.Trigger value="password">Password</Tabs.Trigger>
+      <Tabs.List aria-label={m.tabs_account_settings()}>
+        <Tabs.Trigger value="account">{m.tabs_account()}</Tabs.Trigger>
+        <Tabs.Trigger value="password">{m.common_password()}</Tabs.Trigger>
         <Tabs.Indicator />
       </Tabs.List>
-      <Tabs.Content value="account">Manage your account details.</Tabs.Content>
-      <Tabs.Content value="password">Change your password.</Tabs.Content>
+      <Tabs.Content value="account">{m.tabs_account_content()}</Tabs.Content>
+      <Tabs.Content value="password">{m.tabs_password_content()}</Tabs.Content>
     </Tabs.RootProvider>
     <output data-testid="state">{api().value}</output>
   {/snippet}

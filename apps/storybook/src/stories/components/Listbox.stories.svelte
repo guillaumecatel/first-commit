@@ -8,6 +8,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Listbox.Root>
 
   const collection = Listbox.createListCollection({
@@ -55,7 +57,7 @@
     {...args}
     {collection}
   >
-    <Listbox.Label>Framework</Listbox.Label>
+    <Listbox.Label>{m.combobox_framework()}</Listbox.Label>
     <Listbox.Content>
       {#each collection.items as item (item.value)}
         <Listbox.Item {item}>

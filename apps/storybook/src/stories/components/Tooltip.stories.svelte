@@ -8,6 +8,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Tooltip.Root>
 
   const { Story } = defineMeta({
@@ -37,14 +39,14 @@
 </script>
 {#snippet template(args: Args)}
   <Tooltip.Root {...args}>
-    <Tooltip.Trigger>Save</Tooltip.Trigger>
+    <Tooltip.Trigger>{m.common_save()}</Tooltip.Trigger>
     <Portal.Root>
       <Tooltip.Positioner>
         <Tooltip.Content>
           <Tooltip.Arrow>
             <Tooltip.ArrowTip />
           </Tooltip.Arrow>
-          Save your changes
+          {m.tooltip_save()}
         </Tooltip.Content>
       </Tooltip.Positioner>
     </Portal.Root>
@@ -58,14 +60,14 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    const trigger = canvas.getByRole('button', { name: 'Save' })
+    const trigger = canvas.getByRole('button', { name: m.common_save() })
 
     await userEvent.hover(trigger)
 
     await expect(await body.findByRole('tooltip')).toHaveTextContent(
-      'Save your changes',
+      m.tooltip_save(),
     )
-    await expect(trigger).toHaveAccessibleDescription('Save your changes')
+    await expect(trigger).toHaveAccessibleDescription(m.tooltip_save())
     await expect(args.onOpenChange).toHaveBeenCalledWith({ open: true })
   }}
 />

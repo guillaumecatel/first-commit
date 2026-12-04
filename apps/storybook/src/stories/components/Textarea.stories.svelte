@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Textarea.Root>
 
   const { Story } = defineMeta({
@@ -50,7 +52,7 @@
     <label
       for="textarea-message"
       class="text-label-md text-fg"
-      >Message</label
+      >{m.field_message()}</label
     >
     <Textarea.Root
       id="textarea-message"
@@ -62,7 +64,7 @@
 <Story
   name="Default"
   play={async ({ canvas, userEvent }) => {
-    const textarea = canvas.getByRole('textbox', { name: 'Message' })
+    const textarea = canvas.getByRole('textbox', { name: m.field_message() })
     await userEvent.type(textarea, 'Hello{Enter}World')
     // Enter inserts a line break instead of submitting.
     await expect(textarea).toHaveValue('Hello\nWorld')
@@ -92,8 +94,8 @@
         <Textarea.Root
           {...args}
           {size}
-          aria-label={`Size ${size}`}
-          placeholder={`Size ${size}`}
+          aria-label={m.common_size({ size })}
+          placeholder={m.common_size({ size })}
         />
       {/each}
     </div>

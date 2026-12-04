@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Input.Root>
 
   const { Story } = defineMeta({
@@ -50,7 +52,7 @@
     <label
       for="input-email"
       class="text-label-md text-fg"
-      >Email</label
+      >{m.common_email()}</label
     >
     <Input.Root
       id="input-email"
@@ -63,7 +65,7 @@
 <Story
   name="Default"
   play={async ({ canvas, userEvent }) => {
-    const input = canvas.getByRole('textbox', { name: 'Email' })
+    const input = canvas.getByRole('textbox', { name: m.common_email() })
     await userEvent.type(input, 'ada@example.com')
     await expect(input).toHaveValue('ada@example.com')
   }}
@@ -89,8 +91,8 @@
         <Input.Root
           {...args}
           {size}
-          aria-label={`Size ${size}`}
-          placeholder={`Size ${size}`}
+          aria-label={m.common_size({ size })}
+          placeholder={m.common_size({ size })}
         />
       {/each}
     </div>

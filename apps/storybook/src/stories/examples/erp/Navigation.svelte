@@ -2,7 +2,7 @@
   import * as Badge from '@first-commit/components/badge'
   import * as Icon from '@first-commit/components/icon'
   import { listItem } from '@first-commit/components/recipes'
-
+  import { m } from '../../../translations/messages.js'
   import { NAVIGATION, type PageId } from './data'
 
   interface Props {
@@ -16,7 +16,7 @@
 </script>
 
 <nav
-  aria-label="Main"
+  aria-label={m.erp_main()}
   class="flex h-full w-full flex-col gap-lg bg-bg-subtle p-sm"
 >
   <div class="flex items-center gap-xs px-sm pt-xs">
@@ -38,7 +38,7 @@
           onclick={() => onNavigate(item.id)}
         >
           <Icon.Root size="sm"><item.icon /></Icon.Root>
-          <span class="flex-1 truncate text-start">{item.label}</span>
+          <span class="flex-1 truncate text-start">{item.label()}</span>
           {#if item.id === 'orders' && pending}
             <Badge.Root
               size="sm"
@@ -53,6 +53,6 @@
   </ul>
 
   <p class="mt-auto px-sm text-caption text-fg-muted">
-    Warehouse sync: 2 min ago
+    {m.erp_warehouse_sync()}
   </p>
 </nav>

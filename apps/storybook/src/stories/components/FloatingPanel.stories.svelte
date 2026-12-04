@@ -12,6 +12,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof FloatingPanel.Root>
 
   const { Story } = defineMeta({
@@ -44,39 +46,41 @@
 </script>
 {#snippet template(args: Args)}
   <FloatingPanel.Root {...args}>
-    <FloatingPanel.Trigger>Open panel</FloatingPanel.Trigger>
+    <FloatingPanel.Trigger>{m.floating_panel_open()}</FloatingPanel.Trigger>
     <Portal.Root>
       <FloatingPanel.Positioner>
         <FloatingPanel.Content>
           <FloatingPanel.DragTrigger>
             <FloatingPanel.Header>
-              <FloatingPanel.Title>Inspector</FloatingPanel.Title>
+              <FloatingPanel.Title
+                >{m.floating_panel_title()}</FloatingPanel.Title
+              >
               <FloatingPanel.Control>
                 <FloatingPanel.StageTrigger
                   stage="minimized"
-                  aria-label="Minimize"
+                  aria-label={m.floating_panel_minimize()}
                 >
                   <MinusIcon />
                 </FloatingPanel.StageTrigger>
                 <FloatingPanel.StageTrigger
                   stage="maximized"
-                  aria-label="Maximize"
+                  aria-label={m.floating_panel_maximize()}
                 >
                   <Maximize2Icon />
                 </FloatingPanel.StageTrigger>
                 <FloatingPanel.StageTrigger
                   stage="default"
-                  aria-label="Restore"
+                  aria-label={m.floating_panel_restore()}
                 >
                   <RotateCcwIcon />
                 </FloatingPanel.StageTrigger>
-                <FloatingPanel.CloseTrigger aria-label="Close"
+                <FloatingPanel.CloseTrigger aria-label={m.common_close()}
                   ><XIcon /></FloatingPanel.CloseTrigger
                 >
               </FloatingPanel.Control>
             </FloatingPanel.Header>
           </FloatingPanel.DragTrigger>
-          <FloatingPanel.Body>Panel content</FloatingPanel.Body>
+          <FloatingPanel.Body>{m.floating_panel_body()}</FloatingPanel.Body>
           {#each [
             'n',
             'e',
@@ -101,9 +105,11 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Open panel' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.floating_panel_open() }),
+    )
 
-    await expect(await body.findByText('Panel content')).toBeVisible()
+    await expect(await body.findByText(m.floating_panel_body())).toBeVisible()
     await expect(args.onOpenChange).toHaveBeenCalledWith({ open: true })
   }}
 />

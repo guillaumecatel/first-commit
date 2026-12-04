@@ -5,6 +5,8 @@
   import * as Tour from '@first-commit/components/tour'
   import XIcon from '@lucide/svelte/icons/x'
 
+  import { m } from '../translations/messages.js'
+
   // useTour must run during component initialization, hence this example
   // component instead of an inline story snippet.
   const tour = Tour.useTour({
@@ -12,19 +14,19 @@
       {
         id: 'welcome',
         type: 'dialog',
-        title: 'Welcome',
-        description: 'Let us show you around.',
-        actions: [{ label: 'Next', action: 'next' }],
+        title: m.tour_welcome(),
+        description: m.tour_welcome_description(),
+        actions: [{ label: m.common_next(), action: 'next' }],
       },
       {
         id: 'search',
         type: 'tooltip',
-        title: 'Search',
-        description: 'Find anything from here.',
+        title: m.common_search(),
+        description: m.tour_search_description(),
         target: () => document.querySelector<HTMLElement>('#tour-search'),
         actions: [
-          { label: 'Back', action: 'prev' },
-          { label: 'Finish', action: 'dismiss' },
+          { label: m.common_back(), action: 'prev' },
+          { label: m.tour_finish(), action: 'dismiss' },
         ],
       },
     ],
@@ -35,12 +37,12 @@
   type="button"
   onclick={() => tour().start()}
 >
-  Start tour
+  {m.tour_start()}
 </Button.Root>
 <Input.Root
   id="tour-search"
   type="search"
-  aria-label="Search"
+  aria-label={m.common_search()}
   class="mt-sm max-w-layout-xs"
 />
 
@@ -56,7 +58,9 @@
         <Tour.Title />
         <Tour.Description />
         <Tour.ProgressText />
-        <Tour.CloseTrigger aria-label="Close tour"><XIcon /></Tour.CloseTrigger>
+        <Tour.CloseTrigger aria-label={m.tour_close()}
+          ><XIcon /></Tour.CloseTrigger
+        >
         <Tour.Control>
           <Tour.Actions>
             {#snippet children(actions)}

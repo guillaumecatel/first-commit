@@ -7,6 +7,8 @@ import PackageIcon from '@lucide/svelte/icons/package'
 import SettingsIcon from '@lucide/svelte/icons/settings'
 import ShoppingCartIcon from '@lucide/svelte/icons/shopping-cart'
 import UsersIcon from '@lucide/svelte/icons/users'
+import { m } from '../../../translations/messages.js'
+import { getLocale } from '../../../translations/runtime.js'
 
 export type OrderStatus =
   | 'pending'
@@ -24,12 +26,18 @@ export interface Order {
   total: number
 }
 
-export const STATUSES: { value: OrderStatus; label: string }[] = [
-  { value: 'pending', label: 'Pending' },
-  { value: 'processing', label: 'Processing' },
-  { value: 'shipped', label: 'Shipped' },
-  { value: 'delivered', label: 'Delivered' },
-  { value: 'cancelled', label: 'Cancelled' },
+/** An option whose label is a message, read in the current locale. */
+export interface Option<T extends string = string> {
+  value: T
+  label: () => string
+}
+
+export const STATUSES: Option<OrderStatus>[] = [
+  { value: 'pending', label: m.erp_status_pending },
+  { value: 'processing', label: m.erp_status_processing },
+  { value: 'shipped', label: m.erp_status_shipped },
+  { value: 'delivered', label: m.erp_status_delivered },
+  { value: 'cancelled', label: m.erp_status_cancelled },
 ]
 
 /** Badge tone of each status. */
@@ -41,10 +49,10 @@ export const STATUS_TONE = {
   cancelled: 'danger',
 } as const
 
-export const WAREHOUSES = [
-  { value: 'lyon', label: 'Lyon' },
-  { value: 'lille', label: 'Lille' },
-  { value: 'nantes', label: 'Nantes' },
+export const WAREHOUSES: Option[] = [
+  { value: 'lyon', label: m.erp_warehouse_lyon },
+  { value: 'lille', label: m.erp_warehouse_lille },
+  { value: 'nantes', label: m.erp_warehouse_nantes },
 ]
 
 const CUSTOMERS = [
@@ -77,23 +85,28 @@ export const ORDERS: Order[] = Array.from({ length: 26 }, (_, i) => {
 })
 
 export const NAVIGATION = [
-  { id: 'dashboard', label: 'Dashboard', icon: HouseIcon },
-  { id: 'orders', label: 'Sales orders', icon: ShoppingCartIcon },
-  { id: 'inventory', label: 'Inventory', icon: PackageIcon },
-  { id: 'customers', label: 'Customers', icon: UsersIcon },
-  { id: 'invoices', label: 'Invoices', icon: FileTextIcon },
-  { id: 'reports', label: 'Reports', icon: ChartColumnIcon },
-  { id: 'settings', label: 'Settings', icon: SettingsIcon },
+  { id: 'dashboard', label: m.erp_nav_dashboard, icon: HouseIcon },
+  { id: 'orders', label: m.erp_nav_orders, icon: ShoppingCartIcon },
+  { id: 'inventory', label: m.erp_nav_inventory, icon: PackageIcon },
+  { id: 'customers', label: m.erp_nav_customers, icon: UsersIcon },
+  { id: 'invoices', label: m.erp_nav_invoices, icon: FileTextIcon },
+  { id: 'reports', label: m.erp_nav_reports, icon: ChartColumnIcon },
+  { id: 'settings', label: m.erp_nav_settings, icon: SettingsIcon },
 ] as const
 
 export type PageId = (typeof NAVIGATION)[number]['id']
 
-export const currency = new Intl.NumberFormat('en-GB', {
-  style: 'currency',
-  currency: 'EUR',
-})
+/** Locale of the formats: the message locale, British formats in English. */
+const formatLocale = () => (getLocale() === 'en' ? 'en-GB' : getLocale())
 
-export const shortDate = new Intl.DateTimeFormat('en-GB', {
-  day: '2-digit',
-  month: 'short',
-})
+export const formatCurrency = (value: number) =>
+  new Intl.NumberFormat(formatLocale(), {
+    style: 'currency',
+    currency: 'EUR',
+  }).format(value)
+
+export const formatShortDate = (date: Date) =>
+  new Intl.DateTimeFormat(formatLocale(), {
+    day: '2-digit',
+    month: 'short',
+  }).format(date)

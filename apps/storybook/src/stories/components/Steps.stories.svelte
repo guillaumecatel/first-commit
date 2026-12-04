@@ -7,12 +7,14 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Steps.Root>
 
   const steps = [
-    { title: 'Account', description: 'Create your account.' },
-    { title: 'Plan', description: 'Choose your plan.' },
-    { title: 'Payment', description: 'Add a payment method.' },
+    { title: m.steps_account, description: m.steps_account_description },
+    { title: m.steps_plan, description: m.steps_plan_description },
+    { title: m.steps_payment, description: m.steps_payment_description },
   ]
 
   const { Story } = defineMeta({
@@ -51,29 +53,29 @@
         <Steps.Item {index}>
           <Steps.Trigger>
             <Steps.Indicator>{index + 1}</Steps.Indicator>
-            <span>{step.title}</span>
+            <span>{step.title()}</span>
           </Steps.Trigger>
           <Steps.Separator />
         </Steps.Item>
       {/each}
     </Steps.List>
-    <Steps.Progress aria-label="Steps progress" />
+    <Steps.Progress aria-label={m.steps_progress()} />
     {#each steps as step, index (step.title)}
-      <Steps.Content {index}>{step.description}</Steps.Content>
+      <Steps.Content {index}>{step.description()}</Steps.Content>
     {/each}
-    <Steps.CompletedContent>All steps are complete.</Steps.CompletedContent>
-    <Steps.PrevTrigger>Back</Steps.PrevTrigger>
-    <Steps.NextTrigger>Next</Steps.NextTrigger>
+    <Steps.CompletedContent>{m.steps_complete()}</Steps.CompletedContent>
+    <Steps.PrevTrigger>{m.common_back()}</Steps.PrevTrigger>
+    <Steps.NextTrigger>{m.common_next()}</Steps.NextTrigger>
   </Steps.Root>
 {/snippet}
 
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Next' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.common_next() }))
 
     await expect(args.onStepChange).toHaveBeenCalledWith({ step: 1 })
-    await expect(canvas.getByText('Choose your plan.')).toBeVisible()
+    await expect(canvas.getByText(m.steps_plan_description())).toBeVisible()
   }}
 />
 
@@ -90,7 +92,7 @@
 <Story
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Next' }))
+    await userEvent.click(canvas.getByRole('button', { name: m.common_next() }))
 
     await expect(canvas.getByTestId('step')).toHaveTextContent('2')
   }}
@@ -112,7 +114,7 @@
       {#each steps as item, index (item.title)}
         <Steps.Content {index}>{item.description}</Steps.Content>
       {/each}
-      <Steps.NextTrigger>Next</Steps.NextTrigger>
+      <Steps.NextTrigger>{m.common_next()}</Steps.NextTrigger>
     </Steps.Root>
     <output data-testid="step">{step}</output>
   {/snippet}

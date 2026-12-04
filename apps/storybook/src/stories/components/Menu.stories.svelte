@@ -14,6 +14,8 @@
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Menu.Root>
 
   const { Story } = defineMeta({
@@ -47,21 +49,25 @@
 {#snippet template(args: Args)}
   <Menu.Root {...args}>
     <Menu.Trigger>
-      Actions
+      {m.menu_actions()}
       <Menu.Indicator aria-hidden="true"><ChevronDownIcon /></Menu.Indicator>
     </Menu.Trigger>
     <Portal.Root>
       <Menu.Positioner>
         <Menu.Content>
           <Menu.ItemGroup>
-            <Menu.ItemGroupLabel>File</Menu.ItemGroupLabel>
-            <Menu.Item value="new"><FilePlusIcon />New file</Menu.Item>
-            <Menu.Item value="open"><FolderOpenIcon />Open…</Menu.Item>
+            <Menu.ItemGroupLabel>{m.menu_file()}</Menu.ItemGroupLabel>
+            <Menu.Item value="new"
+              ><FilePlusIcon />{m.menu_new_file()}</Menu.Item
+            >
+            <Menu.Item value="open"
+              ><FolderOpenIcon />{m.menu_open()}</Menu.Item
+            >
             <Menu.Item
               value="delete"
               disabled
             >
-              <Trash2Icon />Delete
+              <Trash2Icon />{m.common_delete()}
             </Menu.Item>
           </Menu.ItemGroup>
           <Menu.Separator />
@@ -72,17 +78,21 @@
             <Menu.ItemIndicator aria-hidden="true"
               ><CheckIcon /></Menu.ItemIndicator
             >
-            <Menu.ItemText>Word wrap</Menu.ItemText>
+            <Menu.ItemText>{m.menu_word_wrap()}</Menu.ItemText>
           </Menu.CheckboxItem>
           <Menu.Separator />
           <Menu.RadioItemGroup value="light">
-            <Menu.ItemGroupLabel>Theme</Menu.ItemGroupLabel>
+            <Menu.ItemGroupLabel>{m.menu_theme()}</Menu.ItemGroupLabel>
             {#each ['light', 'dark'] as theme (theme)}
               <Menu.RadioItem value={theme}>
                 <Menu.ItemIndicator aria-hidden="true"
                   ><CircleSmallIcon fill="currentColor" /></Menu.ItemIndicator
                 >
-                <Menu.ItemText>{theme}</Menu.ItemText>
+                <Menu.ItemText
+                  >{theme === 'light'
+                    ? m.menu_theme_light()
+                    : m.menu_theme_dark()}</Menu.ItemText
+                >
               </Menu.RadioItem>
             {/each}
           </Menu.RadioItemGroup>
@@ -98,10 +108,14 @@
     // The content is rendered in a portal, outside the story canvas.
     const body = within(canvasElement.ownerDocument.body)
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Actions' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.menu_actions() }),
+    )
 
     await expect(await body.findByRole('menu')).toBeVisible()
-    await userEvent.click(body.getByRole('menuitem', { name: 'New file' }))
+    await userEvent.click(
+      body.getByRole('menuitem', { name: m.menu_new_file() }),
+    )
 
     await expect(args.onSelect).toHaveBeenCalledWith(
       expect.objectContaining({ value: 'new' }),
@@ -122,18 +136,18 @@
 <Story name="Nested">
   {#snippet template(args)}
     <Menu.Root {...args}>
-      <Menu.Trigger>Actions</Menu.Trigger>
+      <Menu.Trigger>{m.menu_actions()}</Menu.Trigger>
       <Portal.Root>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.Item value="new">New file</Menu.Item>
+            <Menu.Item value="new">{m.menu_new_file()}</Menu.Item>
             <Menu.Root>
-              <Menu.TriggerItem>Share</Menu.TriggerItem>
+              <Menu.TriggerItem>{m.common_share()}</Menu.TriggerItem>
               <Portal.Root>
                 <Menu.Positioner>
                   <Menu.Content>
-                    <Menu.Item value="email">Email</Menu.Item>
-                    <Menu.Item value="link">Copy link</Menu.Item>
+                    <Menu.Item value="email">{m.common_email()}</Menu.Item>
+                    <Menu.Item value="link">{m.menu_copy_link()}</Menu.Item>
                   </Menu.Content>
                 </Menu.Positioner>
               </Portal.Root>
@@ -148,12 +162,12 @@
 <Story name="Context menu">
   {#snippet template(args)}
     <Menu.Root {...args}>
-      <Menu.ContextTrigger>Right click here</Menu.ContextTrigger>
+      <Menu.ContextTrigger>{m.menu_right_click()}</Menu.ContextTrigger>
       <Portal.Root>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.Item value="copy">Copy</Menu.Item>
-            <Menu.Item value="paste">Paste</Menu.Item>
+            <Menu.Item value="copy">{m.common_copy()}</Menu.Item>
+            <Menu.Item value="paste">{m.common_paste()}</Menu.Item>
           </Menu.Content>
         </Menu.Positioner>
       </Portal.Root>

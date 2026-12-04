@@ -8,6 +8,8 @@
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof NavigationMenu.Root>
 
   const { Story } = defineMeta({
@@ -56,43 +58,47 @@
     <NavigationMenu.List>
       <NavigationMenu.Item value="products">
         <NavigationMenu.Trigger>
-          Products
+          {m.nav_products()}
           {@render chevron()}
         </NavigationMenu.Trigger>
         <NavigationMenu.Content>
           {@render richLink(
             '#analytics',
-            'Analytics',
-            'Dashboards and reports',
+            m.nav_analytics(),
+            m.nav_analytics_description(),
           )}
           {@render richLink(
             '#automation',
-            'Automation',
-            'Workflows that run themselves',
+            m.nav_automation(),
+            m.nav_automation_description(),
           )}
           {@render richLink(
             '#integrations',
-            'Integrations',
-            'Connect the tools you use',
+            m.nav_integrations(),
+            m.nav_integrations_description(),
           )}
         </NavigationMenu.Content>
       </NavigationMenu.Item>
       <NavigationMenu.Item value="resources">
         <NavigationMenu.Trigger>
-          Resources
+          {m.nav_resources()}
           {@render chevron()}
         </NavigationMenu.Trigger>
         <NavigationMenu.Content>
-          {@render richLink('#guides', 'Guides', 'Step-by-step tutorials')}
+          {@render richLink(
+            '#guides',
+            m.nav_guides(),
+            m.nav_guides_description(),
+          )}
           {@render richLink(
             '#changelog',
-            'Changelog',
-            'What shipped this month',
+            m.nav_changelog(),
+            m.nav_changelog_description(),
           )}
         </NavigationMenu.Content>
       </NavigationMenu.Item>
       <NavigationMenu.Item value="docs">
-        <NavigationMenu.Link href="#docs">Docs</NavigationMenu.Link>
+        <NavigationMenu.Link href="#docs">{m.nav_docs()}</NavigationMenu.Link>
       </NavigationMenu.Item>
       <NavigationMenu.Indicator />
     </NavigationMenu.List>
@@ -102,7 +108,7 @@
 <Story
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
-    const trigger = canvas.getByRole('button', { name: 'Products' })
+    const trigger = canvas.getByRole('button', { name: m.nav_products() })
 
     await userEvent.click(trigger)
 
@@ -120,31 +126,43 @@
       <NavigationMenu.List>
         <NavigationMenu.Item value="products">
           <NavigationMenu.Trigger>
-            Products
+            {m.nav_products()}
             {@render chevron()}
           </NavigationMenu.Trigger>
           <NavigationMenu.Content>
             {@render richLink(
               '#analytics',
-              'Analytics',
-              'Dashboards and reports',
+              m.nav_analytics(),
+              m.nav_analytics_description(),
             )}
             {@render richLink(
               '#automation',
-              'Automation',
-              'Workflows that run themselves',
+              m.nav_automation(),
+              m.nav_automation_description(),
             )}
           </NavigationMenu.Content>
         </NavigationMenu.Item>
         <NavigationMenu.Item value="company">
           <NavigationMenu.Trigger>
-            Company
+            {m.nav_company()}
             {@render chevron()}
           </NavigationMenu.Trigger>
           <NavigationMenu.Content>
-            {@render richLink('#about', 'About', 'Our story and team')}
-            {@render richLink('#careers', 'Careers', 'Open positions')}
-            {@render richLink('#press', 'Press', 'News and media kit')}
+            {@render richLink(
+              '#about',
+              m.nav_about(),
+              m.nav_about_description(),
+            )}
+            {@render richLink(
+              '#careers',
+              m.nav_careers(),
+              m.nav_careers_description(),
+            )}
+            {@render richLink(
+              '#press',
+              m.nav_press(),
+              m.nav_press_description(),
+            )}
           </NavigationMenu.Content>
         </NavigationMenu.Item>
         <NavigationMenu.Indicator />

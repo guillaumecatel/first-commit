@@ -10,6 +10,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof ToggleGroup.Root>
 
   const { Story } = defineMeta({
@@ -44,22 +46,22 @@
 </script>
 {#snippet template(args: Args)}
   <ToggleGroup.Root
-    aria-label="Text alignment"
+    aria-label={m.toggle_group_alignment()}
     {...args}
   >
     <ToggleGroup.Item
       value="left"
-      aria-label="Left"
+      aria-label={m.toggle_group_left()}
       ><TextAlignStartIcon /></ToggleGroup.Item
     >
     <ToggleGroup.Item
       value="center"
-      aria-label="Center"
+      aria-label={m.toggle_group_center()}
       ><TextAlignCenterIcon /></ToggleGroup.Item
     >
     <ToggleGroup.Item
       value="right"
-      aria-label="Right"
+      aria-label={m.toggle_group_right()}
       ><TextAlignEndIcon /></ToggleGroup.Item
     >
   </ToggleGroup.Root>
@@ -69,7 +71,7 @@
   name="Default"
   play={async ({ args, canvas, userEvent }) => {
     // In single selection mode, items are exposed as radios.
-    const center = canvas.getByRole('radio', { name: 'Center' })
+    const center = canvas.getByRole('radio', { name: m.toggle_group_center() })
 
     await userEvent.click(center)
 
@@ -97,7 +99,9 @@
   name="Controlled"
   args={{ multiple: true }}
   play={async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Right' }))
+    await userEvent.click(
+      canvas.getByRole('button', { name: m.toggle_group_right() }),
+    )
 
     await expect(canvas.getByTestId('value')).toHaveTextContent('left, right')
   }}
@@ -106,23 +110,23 @@
     {let value = $state(['left'])}
 
     <ToggleGroup.Root
-      aria-label="Text alignment"
+      aria-label={m.toggle_group_alignment()}
       {...args}
       bind:value
     >
       <ToggleGroup.Item
         value="left"
-        aria-label="Left"
+        aria-label={m.toggle_group_left()}
         ><TextAlignStartIcon /></ToggleGroup.Item
       >
       <ToggleGroup.Item
         value="center"
-        aria-label="Center"
+        aria-label={m.toggle_group_center()}
         ><TextAlignCenterIcon /></ToggleGroup.Item
       >
       <ToggleGroup.Item
         value="right"
-        aria-label="Right"
+        aria-label={m.toggle_group_right()}
         ><TextAlignEndIcon /></ToggleGroup.Item
       >
     </ToggleGroup.Root>
@@ -134,7 +138,9 @@
   name="Root provider"
   play={async ({ canvas, userEvent }) => {
     // State lives in the hook, read outside the component.
-    await userEvent.click(canvas.getByRole('radio', { name: 'Center' }))
+    await userEvent.click(
+      canvas.getByRole('radio', { name: m.toggle_group_center() }),
+    )
     await expect(canvas.getByTestId('state')).toHaveTextContent('center')
   }}
 >
@@ -143,21 +149,21 @@
 
     <ToggleGroup.RootProvider
       value={api}
-      aria-label="Text alignment"
+      aria-label={m.toggle_group_alignment()}
     >
       <ToggleGroup.Item
         value="left"
-        aria-label="Left"
+        aria-label={m.toggle_group_left()}
         ><TextAlignStartIcon /></ToggleGroup.Item
       >
       <ToggleGroup.Item
         value="center"
-        aria-label="Center"
+        aria-label={m.toggle_group_center()}
         ><TextAlignCenterIcon /></ToggleGroup.Item
       >
       <ToggleGroup.Item
         value="right"
-        aria-label="Right"
+        aria-label={m.toggle_group_right()}
         ><TextAlignEndIcon /></ToggleGroup.Item
       >
     </ToggleGroup.RootProvider>

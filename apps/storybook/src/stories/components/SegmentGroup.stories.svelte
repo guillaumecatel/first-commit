@@ -7,6 +7,8 @@
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof SegmentGroup.Root>
 
   const { Story } = defineMeta({
@@ -37,7 +39,7 @@
 </script>
 {#snippet group(args: Args)}
   <SegmentGroup.Root {...args}>
-    <SegmentGroup.Label>Framework</SegmentGroup.Label>
+    <SegmentGroup.Label>{m.combobox_framework()}</SegmentGroup.Label>
     <SegmentGroup.Indicator />
     {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
       <SegmentGroup.Item value={framework.toLowerCase()}>
@@ -93,7 +95,7 @@
       {...args}
       bind:value
     >
-      <SegmentGroup.Label>Framework</SegmentGroup.Label>
+      <SegmentGroup.Label>{m.combobox_framework()}</SegmentGroup.Label>
       {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
         <SegmentGroup.Item value={framework.toLowerCase()}>
           <SegmentGroup.ItemText>{framework}</SegmentGroup.ItemText>
@@ -118,7 +120,7 @@
     {const api = SegmentGroup.useSegmentGroup({ id: 'segment-group-provider' })}
 
     <SegmentGroup.RootProvider value={api}>
-      <SegmentGroup.Label>Framework</SegmentGroup.Label>
+      <SegmentGroup.Label>{m.combobox_framework()}</SegmentGroup.Label>
       <SegmentGroup.Indicator />
       {#each ['React', 'Svelte', 'Vue'] as framework (framework)}
         <SegmentGroup.Item value={framework.toLowerCase()}>

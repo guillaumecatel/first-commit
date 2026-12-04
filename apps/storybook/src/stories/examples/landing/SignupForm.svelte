@@ -2,6 +2,8 @@
   import * as Button from '@first-commit/components/button'
   import * as Field from '@first-commit/components/field'
 
+  import { m } from '../../../translations/messages.js'
+
   interface Props {
     /** Id of the heading that names the form. */
     labelledby: string
@@ -40,24 +42,22 @@
       required
       class="flex-1"
     >
-      <Field.Label class="sr-only">Work email</Field.Label>
+      <Field.Label class="sr-only">{m.signup_email()}</Field.Label>
       <Field.Input
         bind:ref={input}
         bind:value={email}
         type="email"
         name="email"
         autocomplete="email"
-        placeholder="you@company.com"
+        placeholder={m.signup_placeholder()}
         oninput={() => (invalid = false)}
       />
-      <Field.ErrorText
-        >Enter a valid work email, like you@company.com.</Field.ErrorText
-      >
+      <Field.ErrorText>{m.signup_error()}</Field.ErrorText>
     </Field.Root>
     <Button.Root
       type="submit"
       size="md"
-      >Start free trial</Button.Root
+      >{m.landing_start_trial()}</Button.Root
     >
   </div>
   <p
@@ -65,9 +65,9 @@
     role="status"
   >
     {#if submitted}
-      Check {submitted}: your trial invitation is on its way.
+      {m.signup_success({ email: submitted })}
     {:else}
-      14-day free trial. No credit card required.
+      {m.signup_note()}
     {/if}
   </p>
 </form>

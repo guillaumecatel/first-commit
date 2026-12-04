@@ -7,6 +7,8 @@
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Heading.Root>
 
   const LEVELS = [1, 2, 3, 4, 5, 6] as const
@@ -34,14 +36,14 @@
 </script>
 
 {#snippet template(args: Args)}
-  <Heading.Root {...args}>Heading</Heading.Root>
+  <Heading.Root {...args}>{m.heading_default()}</Heading.Root>
 {/snippet}
 
 <Story
   name="Default"
   play={async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 2 })).toHaveTextContent(
-      'Heading',
+      m.heading_default(),
     )
   }}
 />
@@ -58,7 +60,7 @@
         <Heading.Root
           {...args}
           {level}
-          >Heading level {level}</Heading.Root
+          >{m.heading_level({ level })}</Heading.Root
         >
       {/each}
     </div>
@@ -69,7 +71,7 @@
   name="Size independent from level"
   play={async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Level 1, size sm',
+      m.heading_level_size(),
     )
   }}
 >
@@ -78,7 +80,7 @@
       {...args}
       level={1}
       size="sm"
-      >Level 1, size sm</Heading.Root
+      >{m.heading_level_size()}</Heading.Root
     >
   {/snippet}
 </Story>

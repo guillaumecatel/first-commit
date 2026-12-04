@@ -10,6 +10,8 @@
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
+  import { m } from '../../translations/messages.js'
+
   type Args = ComponentProps<typeof Editable.Root>
 
   const { Story } = defineMeta({
@@ -47,7 +49,7 @@
 </script>
 {#snippet template(args: Args)}
   <Editable.Root {...args}>
-    <Editable.Label>Title</Editable.Label>
+    <Editable.Label>{m.editable_title()}</Editable.Label>
     <Editable.Area>
       <Editable.Input />
       <Editable.Preview />
@@ -56,10 +58,16 @@
       {#snippet render(editable)}
         <Editable.Control>
           {#if editable().editing}
-            <Editable.SubmitTrigger><CheckIcon />Submit</Editable.SubmitTrigger>
-            <Editable.CancelTrigger><XIcon />Cancel</Editable.CancelTrigger>
+            <Editable.SubmitTrigger
+              ><CheckIcon />{m.common_submit()}</Editable.SubmitTrigger
+            >
+            <Editable.CancelTrigger
+              ><XIcon />{m.common_cancel()}</Editable.CancelTrigger
+            >
           {:else}
-            <Editable.EditTrigger><PencilIcon />Edit</Editable.EditTrigger>
+            <Editable.EditTrigger
+              ><PencilIcon />{m.common_edit()}</Editable.EditTrigger
+            >
           {/if}
         </Editable.Control>
       {/snippet}
@@ -73,7 +81,7 @@
   play={async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'edit' }))
 
-    const input = canvas.getByRole('textbox', { name: 'Title' })
+    const input = canvas.getByRole('textbox', { name: m.editable_title() })
     // zag focuses and selects the input once editing starts.
     await waitFor(() => expect(input).toHaveFocus())
     await userEvent.clear(input)
@@ -98,7 +106,7 @@
   name="Controlled"
   play={async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'edit' }))
-    const input = canvas.getByRole('textbox', { name: 'Title' })
+    const input = canvas.getByRole('textbox', { name: m.editable_title() })
     await waitFor(() => expect(input).toHaveFocus())
     await userEvent.type(input, '!')
 
@@ -112,13 +120,15 @@
       {...args}
       bind:value
     >
-      <Editable.Label>Title</Editable.Label>
+      <Editable.Label>{m.editable_title()}</Editable.Label>
       <Editable.Area>
         <Editable.Input />
         <Editable.Preview />
       </Editable.Area>
       <Editable.Control>
-        <Editable.EditTrigger><PencilIcon />Edit</Editable.EditTrigger>
+        <Editable.EditTrigger
+          ><PencilIcon />{m.common_edit()}</Editable.EditTrigger
+        >
       </Editable.Control>
     </Editable.Root>
     <output data-testid="value">{value}</output>
