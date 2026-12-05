@@ -12,7 +12,17 @@
   type Args = ComponentProps<typeof Heading.Root>
 
   const LEVELS = [1, 2, 3, 4, 5, 6] as const
-  const SIZES = ['display', '2xl', 'xl', 'lg', 'md', 'sm', 'xs'] as const
+  const SIZES = [
+    'display-xl',
+    'display-lg',
+    'display',
+    '2xl',
+    'xl',
+    'lg',
+    'md',
+    'sm',
+    'xs',
+  ] as const
 
   const { Story } = defineMeta({
     title: 'Components/Heading',
@@ -21,7 +31,7 @@
       docs: {
         description: {
           component:
-            'Decouples the document level (`level`) from the visual size (`size`). Without `size`, the level picks its size.',
+            "Decouples the document level (`level`) from the visual size (`size`). Without `size`, the level picks its size. The size can change with the screen, mobile first, at the `breakpoint.*` tokens: `size={{ base: 'lg', md: 'display' }}`.",
         },
       },
     },
@@ -81,6 +91,25 @@
       level={1}
       size="sm"
       >{m.heading_level_size()}</Heading.Root
+    >
+  {/snippet}
+</Story>
+
+<Story
+  name="Responsive size"
+  play={async ({ canvas }) => {
+    // The test viewport is 1024px wide: the `lg` size applies.
+    await expect(canvas.getByRole('heading', { level: 1 })).toHaveClass(
+      'lg:text-display-lg',
+    )
+  }}
+>
+  {#snippet template(args)}
+    <Heading.Root
+      {...args}
+      level={1}
+      size={{ base: 'lg', md: 'display', lg: 'display-lg' }}
+      >{m.heading_responsive()}</Heading.Root
     >
   {/snippet}
 </Story>

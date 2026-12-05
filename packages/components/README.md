@@ -135,6 +135,34 @@ Sizes follow the density (`data-density`), tones follow the theme.
 >
 ```
 
+Building blocks also take:
+
+| Prop       | Component               | Effect                                                                 |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- |
+| `truncate` | `text`                  | One line, cut with an ellipsis                                         |
+| `numeric`  | `text`                  | Digits of equal width (`tabular-nums`), for times, counts and prices   |
+| `mirror`   | `icon`                  | Mirrored in right-to-left text, for directional icons                  |
+| `href`     | `button`                | Renders a link (`<a>`) that looks like a button; `disabled` removes it |
+| `level`    | `heading`, `Card.Title` | Heading level, independent from the size                               |
+
+## Responsive props
+
+Some props take one value per breakpoint, mobile first, at the
+`breakpoint.*` tokens (`sm`, `md`, `lg`, `xl`, `2xl`):
+
+```svelte
+<Heading.Root
+  level={1}
+  size={{ base: 'display', md: 'display-lg' }}
+  >Low Tides</Heading.Root
+>
+```
+
+Tailwind only generates the classes written out in full in the sources: the
+component lists the class of every value at every breakpoint in its
+`styles.ts` (a `ResponsiveClasses` map) and resolves it with `responsive()`
+(`src/utils/responsive.ts`). Responsive props so far: `Heading.Root` `size`.
+
 ## Styling rules
 
 - Styles only use design tokens: semantic utilities (`bg-surface-raised`,
@@ -215,6 +243,12 @@ Every part follows the same contract, so new components should too:
 - **Parts outside the root** — parts rendered outside of their root
   (`Checkbox.Group`, `Drawer.Indent`, `Toast.Toaster`…) cannot read the styles
   context: they resolve their own slots with `styles()`.
+- **Parts without root** — an Astro page renders each component on its own,
+  so a part written in an `.astro` file never sees its root's context. Parts
+  whose styles do not depend on the root's variants fall back to the default
+  styles (`hasContext`): `Card.Header`, `Card.Title`… work in Astro. Parts
+  that need their root's state (every Ark UI component) belong to a Svelte
+  island.
 - **Children** — parts that render a void element or their own content
   (`HiddenInput`, `MonthSelect`…) take no children. Parts whose children take
   parameters, or that render default content without children (`ValueText`,

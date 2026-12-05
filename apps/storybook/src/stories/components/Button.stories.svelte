@@ -25,7 +25,7 @@
       docs: {
         description: {
           component:
-            'Native `<button>` styled with the `button` recipe, shared by every action trigger of the components. Sizes follow the density; colors follow the tone.',
+            'Native `<button>` styled with the `button` recipe, shared by every action trigger of the components. With an `href`, it renders a link (`<a>`) that looks like a button: use it to navigate. Sizes follow the density; colors follow the tone.',
         },
       },
     },
@@ -40,6 +40,7 @@
       variant: { control: 'inline-radio', options: VARIANTS },
       tone: { control: 'inline-radio', options: TONES },
       size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+      href: { control: 'text' },
       // Native attributes of <button>, not documented by the docgen.
       disabled: {
         control: 'boolean',
@@ -178,6 +179,39 @@
           </Button.Root>
         {/each}
       </div>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Link"
+  play={async ({ canvas }) => {
+    const links = canvas.getAllByRole('link', { name: m.button_read_docs() })
+    await expect(links[0]).toHaveAttribute('href', '#docs')
+    // A disabled link loses its href: it cannot be focused nor followed.
+    await expect(links[1]).toHaveAttribute('aria-disabled', 'true')
+    await expect(links[1]).not.toHaveAttribute('href')
+  }}
+>
+  {#snippet template(args)}
+    <div class="flex flex-wrap items-center gap-sm">
+      <Button.Root
+        size={args.size}
+        href="#docs"
+        variant="outline"
+        tone="neutral"
+        >{m.button_read_docs()}<ArrowRightIcon
+          class="rtl:-scale-x-100"
+        /></Button.Root
+      >
+      <Button.Root
+        size={args.size}
+        href="#docs"
+        variant="outline"
+        tone="neutral"
+        disabled
+        >{m.button_read_docs()}</Button.Root
+      >
     </div>
   {/snippet}
 </Story>

@@ -1,8 +1,8 @@
 telemetry = false
 
 [test]
-# Unit tests of the scripts' rules (`scripts/lib`).
-root = "scripts"
+# Unit tests of the scripts' rules (`scripts/lib`) and of the helpers (`src/utils`).
+root = "."
 coverage = true
 coverageThreshold = { lines = 0.9, functions = 0.9 }
 coverageSkipTestFiles = true

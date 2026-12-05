@@ -44,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   each with a play function and a `Mobile` story
 - Shared example helpers: `Artwork` (seeded generative monochrome artwork
   standing in for images), `NewsletterForm` and locale-aware formatters
+- Stories for the new building block props: `Text` (`Truncate`, `Numeric`,
+  `overline`), `Heading` (`Responsive size`, display sizes), `Button`
+  (`Link`), `Icon` (`Mirrored`) and `Card` (`Parts without root`)
 
 ### Changed
 
