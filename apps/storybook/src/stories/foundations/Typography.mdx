@@ -16,7 +16,9 @@ overlines, Geist Mono for code).
 
 The scale goes from dense interface text to poster headlines: `display`,
 `display-lg` and `display-xl` are set solid (`line-height.compressed`) and
-tracked tighter as they grow.
+tracked tighter as they grow. They are fluid: each grows with the viewport
+from a smaller font size at `breakpoint.sm` to its own at `breakpoint.xl`
+(a `clamp()` keeping a `rem` part, so the browser zoom still enlarges them).
 
 Two styles for interface text, not to be swapped:
 

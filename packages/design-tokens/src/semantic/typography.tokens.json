@@ -11,7 +11,12 @@
         "lineHeight": "{line-height.compressed}",
         "letterSpacing": "{letter-spacing.compressed}"
       },
-      "$description": "Poster headlines: one word or a short line across the page."
+      "$description": "Poster headlines: one word or a short line across the page. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
+      "$extensions": {
+        "dev.first-commit.fluid": {
+          "min": "{font-size.6xl}"
+        }
+      }
     },
     "display-lg": {
       "$value": {
@@ -21,7 +26,12 @@
         "lineHeight": "{line-height.compressed}",
         "letterSpacing": "{letter-spacing.compressed}"
       },
-      "$description": "Hero headlines of editorial and marketing pages."
+      "$description": "Hero headlines of editorial and marketing pages. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
+      "$extensions": {
+        "dev.first-commit.fluid": {
+          "min": "{font-size.5xl}"
+        }
+      }
     },
     "display": {
       "$value": {
@@ -31,7 +41,12 @@
         "lineHeight": "{line-height.compressed}",
         "letterSpacing": "{letter-spacing.tightest}"
       },
-      "$description": "Hero and marketing headlines."
+      "$description": "Hero and marketing headlines. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
+      "$extensions": {
+        "dev.first-commit.fluid": {
+          "min": "{font-size.4xl}"
+        }
+      }
     },
     "heading": {
       "2xl": {
