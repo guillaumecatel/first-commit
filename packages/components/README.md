@@ -82,6 +82,11 @@ component anatomy:
 
 Available components:
 
+- **Layout** — `app-shell`, `box`, `stack`, `inline`, `grid`, `container`,
+  `show`
+- **Navigation** — `nav`
+- **Content** — `link`, `image`, `item`, `media-card`, `page-header`,
+  `table`, `visually-hidden`
 - **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
   `heading`, `icon`, `spinner`, `separator`
 
@@ -134,6 +139,96 @@ Sizes follow the density (`data-density`), tones follow the theme.
   >Delete</Button.Root
 >
 ```
+
+Building blocks also take:
+
+| Prop       | Component               | Effect                                                                 |
+| ---------- | ----------------------- | ---------------------------------------------------------------------- |
+| `truncate` | `text`                  | One line, cut with an ellipsis                                         |
+| `numeric`  | `text`                  | Digits of equal width (`tabular-nums`), for times, counts and prices   |
+| `mirror`   | `icon`                  | Mirrored in right-to-left text, for directional icons                  |
+| `href`     | `button`                | Renders a link (`<a>`) that looks like a button; `disabled` removes it |
+| `level`    | `heading`, `Card.Title` | Heading level, independent from the size                               |
+
+## Layout
+
+Pages are composed without markup nor classes from the layout components:
+
+| Component   | Role                                                                   | Responsive props                       |
+| ----------- | ---------------------------------------------------------------------- | -------------------------------------- |
+| `box`       | Generic block: element, surface, border, padding, `container`          | `padding`, `paddingX`, `paddingY`      |
+| `stack`     | Column (or row) of items with a gap                                    | `direction`, `gap`, `align`, `justify` |
+| `inline`    | Row of items that wraps to new lines (a `stack` with other defaults)   | same as `stack`                        |
+| `grid`      | Equal columns: as many as fit (`minItemWidth`) or a fixed count        | `columns`, `gap`                       |
+| `container` | Page width and gutters                                                 | —                                      |
+| `show`      | Shows its content `above` or `below` a breakpoint, in CSS only         | —                                      |
+| `app-shell` | App frame: `Header`, `Body` (`Sidebar` from `lg` up, `Main`), `Footer` | —                                      |
+
+Responsive design, from the most to the least preferred:
+
+1. **No breakpoint** — intrinsic layouts adapt by themselves: `Grid` with
+   `minItemWidth`, `Inline` wrapping, fluid `display-*` typography.
+2. **Container queries** — a component adapts to the room it is given, not to
+   the screen: `Box container` on the parent, `@xs:`…`@xl:` variants
+   (`container-query.*` tokens) inside the component's styles.
+3. **Breakpoints** — what depends on the device: page structure, gutters,
+   `Show`. Breakpoint props take one value per breakpoint, mobile first:
+
+```svelte
+<Stack.Root
+  direction={{ base: 'column', md: 'row' }}
+  gap={{ base: 'sm', lg: 'xl' }}
+  >…</Stack.Root
+>
+```
+
+Everything is CSS: no `matchMedia`, so server-rendered pages (Astro) never
+flash.
+
+`app-shell` `Sidebar` takes `resizable`: a handle resizes it with the pointer
+or the keyboard (arrows, Home collapses, End widens, Enter toggles). Below
+`minSize` it narrows to icons (`collapsedSize`): there `Label` hides its text
+visually (still read by assistive technologies) and `Expanded` hides its
+content, through a container query on the sidebar. Bind `size` (rem) to keep
+the width; the sidebar is interactive, so an Astro page hydrates it in an
+island.
+
+Tailwind only generates the classes written out in full in the sources, so a
+responsive prop has one of two shapes (`src/utils/responsive.ts`):
+
+- **One CSS property** (`gap`, padding, alignment, columns): one fixed class
+  per breakpoint reads a CSS variable (`md:gap-(--layout-gap-md)`, listed in
+  `src/recipes/layout.ts`) that the component sets inline
+  (`--layout-gap-md: var(--ds-space-lg)`): `responsiveVariable()`.
+- **A bundle of properties** (`Heading` `size`, a typography style): the
+  component lists the class of every value at every breakpoint in its
+  `styles.ts` (a `ResponsiveClasses` map): `responsive()`.
+
+## Navigation
+
+`nav` links the pages of an app: `Root` (a `<nav>` named by `label`), `List`,
+`Item` and `Link` (an icon and a label; `current` sets
+`aria-current="page"`). `layout="vertical"` is a sidebar list,
+`layout="tabs"` a bottom tab bar (equal columns, icon above label); give the
+same `layout` to the list and its links. With `app-shell`, a sidebar holds the
+vertical list and, below `lg`, the footer holds the tabs in a `Show`.
+
+## Content
+
+| Component         | Parts                                                                          |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `link`            | `Root` (`current`, `overlay`: the whole card or row is clickable)              |
+| `image`           | `Root` (`ratio`, thumbnail `size`, `shape`, `bordered`; `alt` required)        |
+| `item`            | `Root`, `Media`, `Content`, `Title`, `Description`, `Actions`                  |
+| `media-card`      | `Root`, `Media`, `Action`, `Content`, `Title`, `Description`                   |
+| `page-header`     | `Root`, `Media`, `Content`, `Eyebrow`, `Title`, `Meta`, `Actions`              |
+| `table`           | `Root`, `Caption`, `Header`, `Body`, `Row`, `HeaderCell`, `Cell` (`hideBelow`) |
+| `visually-hidden` | `Root`                                                                         |
+
+Their parts need no context: each resolves its own slot of `styles.ts`, so
+they also compose in an `.astro` file, where each component renders on its
+own. Clickable cards and rows use one overlay `Link` (in the title) instead of
+nesting links; actions sit above it (`z-(--ds-z-raised)`).
 
 ## Styling rules
 
@@ -215,6 +310,12 @@ Every part follows the same contract, so new components should too:
 - **Parts outside the root** — parts rendered outside of their root
   (`Checkbox.Group`, `Drawer.Indent`, `Toast.Toaster`…) cannot read the styles
   context: they resolve their own slots with `styles()`.
+- **Parts without root** — an Astro page renders each component on its own,
+  so a part written in an `.astro` file never sees its root's context. Parts
+  whose styles do not depend on the root's variants fall back to the default
+  styles (`hasContext`): `Card.Header`, `Card.Title`… work in Astro. Parts
+  that need their root's state (every Ark UI component) belong to a Svelte
+  island.
 - **Children** — parts that render a void element or their own content
   (`HiddenInput`, `MonthSelect`…) take no children. Parts whose children take
   parameters, or that render default content without children (`ValueText`,

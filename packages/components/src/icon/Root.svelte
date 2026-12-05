@@ -19,6 +19,7 @@
   let {
     ref = $bindable(null),
     size,
+    mirror,
     label,
     children,
     class: className,
@@ -31,7 +32,7 @@
     bind:this={ref}
     role="img"
     aria-label={label}
-    class={cx(styles({ size }), className)}
+    class={cx(styles({ size, mirror }), className)}
     {...props}
   >
     {@render children?.()}
@@ -40,7 +41,7 @@
   <span
     bind:this={ref}
     aria-hidden="true"
-    class={cx(styles({ size }), className)}
+    class={cx(styles({ size, mirror }), className)}
     {...props}
   >
     {@render children?.()}

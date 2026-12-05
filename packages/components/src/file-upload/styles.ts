@@ -18,7 +18,7 @@ export const styles = tv({
     item: 'flex w-full items-center gap-sm rounded-(--ds-surface-radius) border border-border bg-surface p-sm',
     itemDeleteTrigger: `${iconTrigger} ms-auto`,
     itemGroup: 'flex w-full flex-col gap-xs empty:hidden',
-    itemName: 'min-w-0 flex-1 truncate text-label-md text-fg',
+    itemName: 'min-w-0 flex-1 truncate text-action-md text-fg',
     itemPreview: 'shrink-0',
     itemPreviewImage:
       'size-(--ds-file-upload-preview-size) rounded-(--ds-radius-sm) object-cover',

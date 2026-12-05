@@ -141,7 +141,7 @@ src/
 │   ├── Welcome.mdx
 │   ├── foundations/         # Token architecture, colors, typography, spacing, motion, component tokens, themes
 │   ├── components/          # One <Component>.stories.svelte per component, and All (every component, live previews)
-│   ├── examples/            # Screens composed from the components (ERP admin, SaaS landing page)
+│   ├── examples/            # Screens composed from the components (ERP admin, landing, studio sites and apps)
 │   └── utilities/           # Utility stories (Locale, Portal)
 ├── styles/
 │   └── preview.css          # Design tokens and Tailwind sources

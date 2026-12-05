@@ -24,16 +24,16 @@ export const styles = tv({
   variants: {
     size: {
       sm: {
-        control: 'size-(--ds-checkbox-size-sm) text-label-sm',
-        label: 'text-label-sm',
+        control: 'size-(--ds-checkbox-size-sm) text-action-sm',
+        label: 'text-action-sm',
       },
       md: {
-        control: 'size-(--ds-checkbox-size-md) text-label-sm',
-        label: 'text-label-md',
+        control: 'size-(--ds-checkbox-size-md) text-action-sm',
+        label: 'text-action-md',
       },
       lg: {
-        control: 'size-(--ds-checkbox-size-lg) text-label-md',
-        label: 'text-label-lg',
+        control: 'size-(--ds-checkbox-size-lg) text-action-md',
+        label: 'text-action-lg',
       },
     },
   },

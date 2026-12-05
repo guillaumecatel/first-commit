@@ -6,5 +6,5 @@
   "commit": false,
   "updateInternalDependencies": "patch",
   "privatePackages": { "version": true, "tag": false },
-  "ignore": ["@first-commit/storybook"]
+  "ignore": ["@first-commit/music-streaming-service", "@first-commit/storybook"]
 }

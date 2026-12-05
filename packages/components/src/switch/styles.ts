@@ -27,15 +27,15 @@ export const styles = tv({
     size: {
       sm: {
         root: '[--thumb-size:var(--ds-switch-thumb-size-sm)]',
-        label: 'text-label-sm',
+        label: 'text-action-sm',
       },
       md: {
         root: '[--thumb-size:var(--ds-switch-thumb-size-md)]',
-        label: 'text-label-md',
+        label: 'text-action-md',
       },
       lg: {
         root: '[--thumb-size:var(--ds-switch-thumb-size-lg)]',
-        label: 'text-label-lg',
+        label: 'text-action-lg',
       },
     },
   },

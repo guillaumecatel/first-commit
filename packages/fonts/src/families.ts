@@ -71,6 +71,17 @@ export const satoshi = {
   variable: { weight: [300, 900] },
 } as const satisfies FontFamily
 
+export const geist = {
+  name: 'Geist',
+  slug: 'geist',
+  prefix: 'Geist',
+  fallback: 'sans-serif',
+  license: 'SIL Open Font License 1.1',
+  styles: ['normal', 'italic'],
+  weights: [100, 300, 400, 500, 600, 700, 900],
+  variable: { weight: [100, 900] },
+} as const satisfies FontFamily
+
 export const geistMono = {
   name: 'Geist Mono',
   slug: 'geist-mono',
@@ -82,7 +93,7 @@ export const geistMono = {
   variable: { weight: [100, 900] },
 } as const satisfies FontFamily
 
-export const families: readonly FontFamily[] = [satoshi, geistMono]
+export const families: readonly FontFamily[] = [satoshi, geist, geistMono]
 
 const staticFile = (
   family: FontFamily,

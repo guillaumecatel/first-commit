@@ -7,10 +7,14 @@ export const styles = tv({
       'body-lg': 'text-body-lg',
       'body-md': 'text-body-md',
       'body-sm': 'text-body-sm',
+      'action-lg': 'text-action-lg',
+      'action-md': 'text-action-md',
+      'action-sm': 'text-action-sm',
       'label-lg': 'text-label-lg',
       'label-md': 'text-label-md',
       'label-sm': 'text-label-sm',
       caption: 'text-caption',
+      overline: 'text-overline',
       'code-md': 'text-code-md',
       'code-sm': 'text-code-sm',
     },
@@ -24,6 +28,21 @@ export const styles = tv({
       success: 'text-success-fg',
       info: 'text-info-fg',
     },
+    /** One line, cut with an ellipsis. */
+    truncate: {
+      true: 'block min-w-0 truncate',
+      false: '',
+    },
+    /** Digits of equal width, so numbers line up (times, counts, prices). */
+    numeric: {
+      true: 'tabular-nums',
+      false: '',
+    },
   },
-  defaultVariants: { variant: 'body-md', tone: 'default' },
+  defaultVariants: {
+    variant: 'body-md',
+    tone: 'default',
+    truncate: false,
+    numeric: false,
+  },
 })

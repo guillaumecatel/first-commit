@@ -1,0 +1,130 @@
+<script
+  lang="ts"
+  module
+>
+  import * as Button from '@first-commit/components/button'
+  import * as Image from '@first-commit/components/image'
+  import * as Item from '@first-commit/components/item'
+  import * as Link from '@first-commit/components/link'
+  import * as Stack from '@first-commit/components/stack'
+  import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
+  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { expect } from 'storybook/test'
+  import type { ComponentProps } from 'svelte'
+
+  import { m } from '../../translations/messages.js'
+
+  type Args = ComponentProps<typeof Item.Root>
+
+  const { Story } = defineMeta({
+    title: 'Components/Item',
+    component: Item.Root,
+    parameters: {
+      docs: {
+        description: {
+          component:
+            'Media object: a thumbnail (`Media`), a title and a description (`Content`) and actions (`Actions`), for lists of playlists, tracks, people or files. An overlay `Link` in the title makes the whole row clickable; actions stay above it. The parts need no context, so they also work in an Astro page.',
+        },
+      },
+    },
+    args: { interactive: true, current: false, padding: 'sm' },
+    argTypes: {
+      as: { control: 'inline-radio', options: ['div', 'li', 'article'] },
+      interactive: { control: 'boolean' },
+      current: { control: 'boolean' },
+      padding: { control: 'inline-radio', options: ['none', 'sm', 'md'] },
+    },
+    render: template,
+    tags: ['autodocs', 'visual'],
+  })
+</script>
+
+{#snippet template(args: Args)}
+  <Item.Root
+    {...args}
+    class="max-w-layout-sm"
+  >
+    <Item.Media>
+      <Image.Root
+        src="/images/slide-2.svg"
+        alt=""
+        size="md"
+        ratio="square"
+        loading="eager"
+        bordered
+      />
+    </Item.Media>
+    <Item.Content>
+      <Item.Title>
+        <Link.Root
+          href="#mix"
+          underline="none"
+          overlay
+          >{m.item_title()}</Link.Root
+        >
+      </Item.Title>
+      <Item.Description>{m.item_description()}</Item.Description>
+    </Item.Content>
+    <Item.Actions>
+      <Button.Root
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        iconOnly
+        aria-label={m.item_more()}
+      >
+        <EllipsisIcon />
+      </Button.Root>
+    </Item.Actions>
+  </Item.Root>
+{/snippet}
+
+<Story
+  name="Default"
+  play={async ({ canvas, userEvent }) => {
+    await expect(
+      canvas.getByRole('link', { name: m.item_title() }),
+    ).toHaveAttribute('href', '#mix')
+    // The action stays clickable above the overlay link.
+    const more = canvas.getByRole('button', { name: m.item_more() })
+    await userEvent.click(more)
+    await expect(more).toBeVisible()
+  }}
+/>
+
+<Story
+  name="Current"
+  args={{ current: true }}
+/>
+
+<Story name="List">
+  {#snippet template(args)}
+    <Stack.Root
+      as="ul"
+      gap="2xs"
+      class="max-w-layout-sm"
+    >
+      {#each ['slide-3', 'slide-4', 'slide-5'] as image (image)}
+        <Item.Root
+          {...args}
+          as="li"
+        >
+          <Item.Media>
+            <Image.Root
+              src="/images/{image}.svg"
+              alt=""
+              size="md"
+              ratio="square"
+              loading="eager"
+              bordered
+            />
+          </Item.Media>
+          <Item.Content>
+            <Item.Title>{m.item_title()}</Item.Title>
+            <Item.Description>{m.item_description()}</Item.Description>
+          </Item.Content>
+        </Item.Root>
+      {/each}
+    </Stack.Root>
+  {/snippet}
+</Story>

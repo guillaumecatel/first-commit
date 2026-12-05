@@ -18,6 +18,8 @@
     as = 'p',
     variant,
     tone,
+    truncate,
+    numeric,
     children,
     class: className,
     ...props
@@ -27,7 +29,7 @@
 <svelte:element
   this={as}
   bind:this={ref}
-  class={cx(styles({ variant, tone }), className)}
+  class={cx(styles({ variant, tone, truncate, numeric }), className)}
   {...props}
 >
   {@render children?.()}

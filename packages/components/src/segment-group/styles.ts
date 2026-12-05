@@ -27,13 +27,13 @@ export const styles = tv({
   variants: {
     size: {
       sm: {
-        item: 'h-[calc(var(--ds-segment-group-height-sm)-var(--ds-segment-group-padding)*2)] px-(--ds-segment-group-padding-x-sm) text-label-sm',
+        item: 'h-[calc(var(--ds-segment-group-height-sm)-var(--ds-segment-group-padding)*2)] px-(--ds-segment-group-padding-x-sm) text-action-sm',
       },
       md: {
-        item: 'h-[calc(var(--ds-segment-group-height-md)-var(--ds-segment-group-padding)*2)] px-(--ds-segment-group-padding-x-md)',
+        item: 'h-[calc(var(--ds-segment-group-height-md)-var(--ds-segment-group-padding)*2)] px-(--ds-segment-group-padding-x-md) text-action-md',
       },
       lg: {
-        item: 'h-[calc(var(--ds-segment-group-height-lg)-var(--ds-segment-group-padding)*2)] px-(--ds-segment-group-padding-x-lg) text-label-lg',
+        item: 'h-[calc(var(--ds-segment-group-height-lg)-var(--ds-segment-group-padding)*2)] px-(--ds-segment-group-padding-x-lg) text-action-lg',
       },
     },
   },

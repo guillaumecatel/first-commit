@@ -26,15 +26,15 @@ export const styles = tv({
     size: {
       sm: {
         trigger:
-          'h-(--ds-tabs-height-sm) px-(--ds-tabs-padding-x-sm) text-label-sm',
+          'h-(--ds-tabs-height-sm) px-(--ds-tabs-padding-x-sm) text-action-sm',
       },
       md: {
         trigger:
-          'h-(--ds-tabs-height-md) px-(--ds-tabs-padding-x-md) text-label-md',
+          'h-(--ds-tabs-height-md) px-(--ds-tabs-padding-x-md) text-action-md',
       },
       lg: {
         trigger:
-          'h-(--ds-tabs-height-lg) px-(--ds-tabs-padding-x-lg) text-label-lg',
+          'h-(--ds-tabs-height-lg) px-(--ds-tabs-padding-x-lg) text-action-lg',
       },
     },
   },

@@ -1,0 +1,46 @@
+---
+import * as Heading from '@first-commit/components/heading'
+import * as Stack from '@first-commit/components/stack'
+import { ALBUMS, PLAYLISTS } from '../data/catalog'
+import CollectionGrid from '../islands/CollectionGrid.svelte'
+import Layout from '../layouts/Layout.astro'
+
+const SECTIONS = [
+  { id: 'home-recent', title: 'Recently played', collections: ALBUMS },
+  { id: 'home-made', title: 'Made for you', collections: PLAYLISTS },
+]
+---
+
+<Layout
+  title="Home"
+  description="Recently played albums and playlists made for you on Tonal."
+  section="home"
+>
+  <Stack.Root gap="2xl">
+    <Heading.Root
+      level={1}
+      size="display-lg"
+    >
+      Good evening
+    </Heading.Root>
+    {SECTIONS.map((section, index) => (
+      <Stack.Root
+        as="section"
+        gap="md"
+        aria-labelledby={section.id}
+      >
+        <Heading.Root
+          id={section.id}
+          size="md"
+        >
+          {section.title}
+        </Heading.Root>
+        <CollectionGrid
+          client:visible
+          ids={section.collections.map((collection) => collection.id)}
+          eager={index === 0}
+        />
+      </Stack.Root>
+    ))}
+  </Stack.Root>
+</Layout>

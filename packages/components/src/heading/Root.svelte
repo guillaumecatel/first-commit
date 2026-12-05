@@ -1,18 +1,20 @@
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements'
-  import type { VariantProps } from 'tailwind-variants/lite'
   import { cx } from 'tailwind-variants/utils'
 
-  import { styles } from './styles'
-
-  type Size = NonNullable<VariantProps<typeof styles>['size']>
+  import { type Responsive, responsive } from '../utils/responsive'
+  import type { Size } from './size'
+  import { sizes, styles } from './styles'
 
   interface Props extends HTMLAttributes<HTMLHeadingElement> {
     ref?: HTMLHeadingElement | null
     /** Heading level, for the document outline. */
     level?: 1 | 2 | 3 | 4 | 5 | 6
-    /** Visual size, independent from the level. Defaults to the level's size. */
-    size?: Size
+    /**
+     * Visual size, independent from the level. Defaults to the level's size.
+     * Takes one size per breakpoint: `{ base: 'display', md: 'display-lg' }`.
+     */
+    size?: Responsive<Size>
   }
 
   const SIZE_BY_LEVEL: Record<number, Size> = {
@@ -37,7 +39,7 @@
 <svelte:element
   this={`h${level}`}
   bind:this={ref}
-  class={cx(styles({ size: size ?? SIZE_BY_LEVEL[level] }), className)}
+  class={cx(styles(), responsive(size, sizes, SIZE_BY_LEVEL[level]), className)}
   {...props}
 >
   {@render children?.()}

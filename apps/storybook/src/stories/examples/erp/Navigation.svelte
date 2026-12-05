@@ -22,7 +22,7 @@
   <div class="flex items-center gap-xs px-sm pt-xs">
     <span
       aria-hidden="true"
-      class="inline-flex size-xl items-center justify-center rounded-md bg-accent-solid text-label-md text-accent-on-solid"
+      class="inline-flex size-xl items-center justify-center rounded-md bg-accent-solid text-action-md text-accent-on-solid"
       >A</span
     >
     <span class="text-heading-xs text-fg">Acme ERP</span>

@@ -27,15 +27,15 @@ export const styles = tv({
     size: {
       sm: {
         itemControl: 'size-(--ds-radio-size-sm)',
-        itemText: 'text-label-sm',
+        itemText: 'text-action-sm',
       },
       md: {
         itemControl: 'size-(--ds-radio-size-md)',
-        itemText: 'text-label-md',
+        itemText: 'text-action-md',
       },
       lg: {
         itemControl: 'size-(--ds-radio-size-lg)',
-        itemText: 'text-label-lg',
+        itemText: 'text-action-lg',
       },
     },
   },

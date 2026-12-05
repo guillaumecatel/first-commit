@@ -1,0 +1,25 @@
+---
+import * as Heading from '@first-commit/components/heading'
+import * as Stack from '@first-commit/components/stack'
+import SearchView from '../islands/SearchView.svelte'
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout
+  title="Search"
+  description="Search albums, playlists and tracks on Tonal."
+  section="search"
+>
+  <Stack.Root gap="xl">
+    <Heading.Root
+      level={1}
+      size="display-lg"
+    >
+      Search
+    </Heading.Root>
+    <SearchView
+      client:load
+      query={Astro.url.searchParams.get('q') ?? ''}
+    />
+  </Stack.Root>
+</Layout>

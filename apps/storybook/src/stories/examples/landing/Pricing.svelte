@@ -45,7 +45,7 @@
           variant={plan.featured ? 'elevated' : 'outline'}
           size="lg"
           class="w-full {plan.featured
-            ? 'shadow-xl outline-(length:--ds-border-width-md) outline-accent-solid lg:-translate-y-sm'
+            ? 'outline-(length:--ds-border-width-md) outline-accent-solid'
             : ''}"
         >
           <Card.Header>

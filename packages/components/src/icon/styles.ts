@@ -10,6 +10,11 @@ export const styles = tv({
       lg: 'size-icon-lg',
       xl: 'size-icon-xl',
     },
+    /** Mirrored in right-to-left text: arrows, chevrons, other directional icons. */
+    mirror: {
+      true: 'rtl:-scale-x-100',
+      false: '',
+    },
   },
-  defaultVariants: { size: 'md' },
+  defaultVariants: { size: 'md', mirror: false },
 })

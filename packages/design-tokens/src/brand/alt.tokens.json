@@ -158,7 +158,18 @@
         "Liberation Mono",
         "monospace"
       ],
-      "$description": "Labels, code and tabular data."
+      "$description": "Code and tabular data."
+    },
+    "label": {
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
+      ],
+      "$description": "Labels and overlines: small uppercase text."
     }
   }
 }

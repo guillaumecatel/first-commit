@@ -39,8 +39,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   helper and example; play functions query elements by their message
 - Satoshi and Geist Mono from `@first-commit/fonts`; visual tests wait for the
   web fonts before taking a screenshot
+- Examples in the monochrome studio style: audio player, video platform,
+  design agency, art museum, blog, music label, music festival and e-commerce,
+  each with a play function and a `Mobile` story
+- Shared example helpers: `Artwork` (seeded generative monochrome artwork
+  standing in for images), `NewsletterForm` and locale-aware formatters
+- Stories for the new building block props: `Text` (`Truncate`, `Numeric`,
+  `overline`), `Heading` (`Responsive size`, display sizes), `Button`
+  (`Link`), `Icon` (`Mirrored`) and `Card` (`Parts without root`)
+- Stories of the layout components: `Box`, `Stack`, `Inline`, `Grid`,
+  `Container` and `Show`
+- Stories of the content components: `Link`, `Image`, `Item`, `MediaCard`,
+  `PageHeader`, `Table` and `VisuallyHidden`
+- Stories of the `AppShell` (with a resizable sidebar) and `Nav` components
 
 ### Changed
 
+- SaaS landing page restyled to the studio look: left-aligned display hero,
+  numbered section overlines, hairline stats, no decorative grid or glow
+- Typography foundation page documents the fluid display styles
+- Typography foundation page documents the font families, the display
+  scale, `action`, `label` and `overline`; visual baselines updated for the monochrome default brand
 - One stories file per component (Textarea no longer lives in Input)
 - Components are described without referring to Ark UI

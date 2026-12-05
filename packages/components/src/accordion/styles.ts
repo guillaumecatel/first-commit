@@ -12,7 +12,7 @@ export const styles = tv({
     ],
     itemTrigger: [
       'flex cursor-pointer items-center justify-between gap-(--ds-accordion-gap) py-(--ds-accordion-padding-y) px-(--ds-accordion-padding-x)',
-      'text-start text-label-lg text-fg outline-none transition-control hover:text-accent-fg focus-visible:focus-ring',
+      'text-start text-action-lg text-fg outline-none transition-control hover:text-accent-fg focus-visible:focus-ring',
       'disabled:cursor-not-allowed disabled:text-fg-disabled',
     ],
     itemIndicator:

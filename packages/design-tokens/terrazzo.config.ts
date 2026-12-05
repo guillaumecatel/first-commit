@@ -2,6 +2,7 @@ import { defineConfig } from '@terrazzo/cli'
 import css, { type Permutation } from '@terrazzo/plugin-css'
 import js from '@terrazzo/plugin-js'
 
+import { fluidTransform } from './lib/fluid'
 import { DEFAULT_INPUT, modifiers, owners, VAR_PREFIX } from './lib/resolver'
 import modifiersPlugin from './plugins/modifiers'
 import tailwindTheme from './plugins/tailwind-theme'
@@ -41,6 +42,9 @@ const SCHEMES: Record<string, string> = {
   dark: 'dark',
   'high-contrast': 'light',
 }
+
+const variableName = (id: string) =>
+  `--${VAR_PREFIX}-${id.replaceAll('.', '-')}`
 
 const permutations: Permutation[] = [
   {
@@ -115,8 +119,9 @@ export default defineConfig({
   plugins: [
     css({
       filename: 'tokens.css',
-      variableName: (token) =>
-        `--${VAR_PREFIX}-${token.id.replaceAll('.', '-')}`,
+      variableName: (token) => variableName(token.id),
+      // Fluid typography: `clamp()` font sizes (lib/fluid.ts).
+      transform: fluidTransform(variableName),
       permutations,
     }),
     tailwindTheme({
@@ -164,6 +169,13 @@ export default defineConfig({
           strip: 'letter-spacing.',
         },
         { namespace: 'ease', tokens: ['easing.*'], strip: 'easing.' },
+        // Container queries: `@container` on a parent, `@md:` on its children.
+        {
+          namespace: 'container',
+          tokens: ['container-query.*'],
+          strip: 'container-query.',
+          literal: true,
+        },
         {
           namespace: 'breakpoint',
           tokens: ['breakpoint.*'],

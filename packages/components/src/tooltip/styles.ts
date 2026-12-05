@@ -10,7 +10,7 @@ export const styles = tv({
     arrowTip: '',
     content: [
       'z-(--ds-z-tooltip) max-w-(--ds-tooltip-max-width) rounded-(--ds-tooltip-radius) bg-(--ds-tooltip-bg) px-(--ds-tooltip-padding-x) py-(--ds-tooltip-padding-y)',
-      'text-label-sm text-(--ds-tooltip-fg)',
+      'text-action-sm text-(--ds-tooltip-fg)',
       'data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out',
     ],
     positioner: '',

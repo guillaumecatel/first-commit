@@ -1,0 +1,52 @@
+---
+import * as Heading from '@first-commit/components/heading'
+import * as Stack from '@first-commit/components/stack'
+import LibraryList from '../islands/LibraryList.svelte'
+import TrackList from '../islands/TrackList.svelte'
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout
+  title="Library"
+  description="Your saved albums and playlists, and the tracks you like."
+  section="library"
+>
+  <Stack.Root gap="2xl">
+    <Heading.Root
+      level={1}
+      size="display-lg"
+    >
+      Your library
+    </Heading.Root>
+    <Stack.Root
+      as="section"
+      gap="md"
+      aria-labelledby="library-saved"
+    >
+      <Heading.Root
+        id="library-saved"
+        size="md"
+      >
+        Albums and playlists
+      </Heading.Root>
+      <LibraryList client:load />
+    </Stack.Root>
+    <Stack.Root
+      as="section"
+      gap="md"
+      aria-labelledby="library-liked"
+    >
+      <Heading.Root
+        id="library-liked"
+        size="md"
+      >
+        Liked tracks
+      </Heading.Root>
+      <TrackList
+        client:load
+        liked
+        label="Liked tracks"
+      />
+    </Stack.Root>
+  </Stack.Root>
+</Layout>

@@ -8,14 +8,15 @@ Instructions for AI coding agents working in this repository. Humans: see
 First Commit is a GitHub template to bootstrap large projects, starting with a
 token-driven design system. It is a Bun + Turborepo monorepo:
 
-| Workspace                | What it is                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| `packages/design-tokens` | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
-| `packages/components`    | Svelte 5 components wrapping Ark UI, styled only with tokens (`tailwind-variants`)   |
-| `packages/fonts`         | Font files, generated `@font-face` stylesheets and a typed manifest                  |
-| `packages/tsconfigs`     | Shared TypeScript presets                                                            |
-| `apps/storybook`         | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
-| `turbo/generators`       | `typescript-package` and `svelte-component` generators                               |
+| Workspace                      | What it is                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------ |
+| `packages/design-tokens`       | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
+| `packages/components`          | Svelte 5 components wrapping Ark UI, styled only with tokens (`tailwind-variants`)   |
+| `packages/fonts`               | Font files, generated `@font-face` stylesheets and a typed manifest                  |
+| `packages/tsconfigs`           | Shared TypeScript presets                                                            |
+| `apps/storybook`               | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
+| `apps/music-streaming-service` | Astro app composed only from the design system components                            |
+| `turbo/generators`             | `typescript-package` and `svelte-component` generators                               |
 
 Each workspace has a README with the details: read it before changing that
 workspace.
@@ -80,6 +81,15 @@ have changed.
 - After an intended visual change, update the baselines with
   `bun run test:visual:docker -u`, never with a host-OS run.
 
+### Astro app
+
+- `apps/music-streaming-service` pages are written with design system
+  components only: no HTML markup nor Tailwind classes outside the document
+  shell (`src/layouts/Layout.astro`).
+- An `.astro` file renders each component on its own: a part never sees its
+  root's context. Compose context-based components (Ark UI, compound
+  components) in a Svelte island (`client:*`).
+
 ### Fonts
 
 - Satoshi is under the ITF Free Font License, which forbids redistribution:
@@ -95,8 +105,9 @@ have changed.
   a git-flow `develop` branch and releases are cut from a tag: never run
   `bun run version-packages` (`changeset version`) before a merge.
 - Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
-  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook (ignored by
-  Changesets).
+  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook and
+  `apps/music-streaming-service/CHANGELOG.md` for the Astro app (both ignored
+  by Changesets).
 
 ### Agent skills
 

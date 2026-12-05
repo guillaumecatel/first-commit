@@ -47,6 +47,7 @@ Tailwind's default palette, spacing scale, radii and shadows are removed, so
 | `font-*`                            | `font-family.*`, `font-weight.*`                                                      |
 | `leading-*`, `tracking-*`, `ease-*` | `line-height.*`, `letter-spacing.*`, `easing.*`                                       |
 | `sm:`, `md:`…                       | `breakpoint.*`                                                                        |
+| `@xs:`, `@md:`… (container queries) | `container-query.*`, under an `@container` parent                                     |
 
 A `text-<style>` utility applies the whole style, font family included
 (Tailwind's `--text-*` theme has no font family: the Tailwind theme plugin adds
@@ -130,6 +131,30 @@ The three layers:
 3. **Component** (`components/`) — `button.height.md → {control.height.md}`.
    Override one to restyle a component family only.
 
+## Fluid typography
+
+A typography token with the `dev.first-commit.fluid` extension grows with the
+viewport, from its `min` font size at `breakpoint.sm` to its own font size at
+`breakpoint.xl`:
+
+```json
+"display": {
+  "$value": { "fontSize": "{font-size.6xl}", "…": "…" },
+  "$extensions": { "dev.first-commit.fluid": { "min": "{font-size.4xl}" } }
+}
+```
+
+```css
+--ds-typography-display-font-size: clamp(
+  var(--ds-font-size-4xl), calc(0.5rem + 4.375vw), var(--ds-font-size-6xl)
+);
+```
+
+The preferred value keeps a `rem` part, so the text still follows the browser
+zoom and text size (WCAG 1.4.4), and the build fails when the largest size is
+more than 2.5 times the smallest. `display`, `display-lg` and `display-xl`
+are fluid; the headings and the interface text keep fixed sizes.
+
 ## Rules
 
 `bun run build` (and `bun run check`) validates, on top of Terrazzo's lint:
@@ -169,6 +194,8 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
   variables in `@theme inline`, so utilities follow nested theme roots
   (`@terrazzo/plugin-tailwind` writes resolved values instead).
 - `plugins/modifiers.ts` — emits `modifiers.js`.
+- `lib/fluid.ts` — `transform` of the CSS plugin turning fluid font sizes into
+  `clamp()`, unit tested with `bun test`.
 - `scripts/check-tokens.ts`, `scripts/diff-tokens.ts` — validation and diff;
   their rules live in `scripts/lib` (`token-rules.ts`, `token-diff.ts`), unit
   tested with `bun test`.

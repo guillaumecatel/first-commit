@@ -8,7 +8,7 @@ export const styles = tv({
     control:
       'relative col-span-2 flex items-center data-[orientation=vertical]:h-full data-[orientation=vertical]:flex-col',
     draggingIndicator:
-      'rounded-(--ds-tooltip-radius) bg-(--ds-tooltip-bg) px-(--ds-tooltip-padding-x) py-(--ds-tooltip-padding-y) text-label-sm text-(--ds-tooltip-fg)',
+      'rounded-(--ds-tooltip-radius) bg-(--ds-tooltip-bg) px-(--ds-tooltip-padding-x) py-(--ds-tooltip-padding-y) text-action-sm text-(--ds-tooltip-fg)',
     hiddenInput: '',
     label,
     marker: 'text-caption text-fg-muted',

@@ -93,7 +93,7 @@
         <MenuIcon />
       </Button.Root>
     {/if}
-    <p class="me-auto truncate text-label-md text-fg-muted">
+    <p class="me-auto truncate text-action-md text-fg-muted">
       Acme ERP <span aria-hidden="true">/</span>
       <span class="text-fg">{pageLabel}</span>
     </p>

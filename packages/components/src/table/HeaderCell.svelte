@@ -1,0 +1,36 @@
+<script lang="ts">
+  import type { HTMLThAttributes } from 'svelte/elements'
+  import type { VariantProps } from 'tailwind-variants/lite'
+  import { cx } from 'tailwind-variants/utils'
+
+  import { styles } from './styles'
+
+  interface Props
+    extends Omit<HTMLThAttributes, 'align'>,
+      Pick<VariantProps<typeof styles>, 'align' | 'hideBelow'> {
+    ref?: HTMLTableCellElement | null
+  }
+
+  let {
+    ref = $bindable(null),
+    align,
+    hideBelow,
+    scope = 'col',
+    children,
+    class: className,
+    ...props
+  }: Props = $props()
+
+  const classes = $derived(
+    cx(styles({ align, hideBelow }).headerCell(), className),
+  )
+</script>
+
+<th
+  bind:this={ref}
+  class={classes}
+  {scope}
+  {...props}
+>
+  {@render children?.()}
+</th>

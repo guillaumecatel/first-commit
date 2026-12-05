@@ -1,0 +1,36 @@
+import { tv } from 'tailwind-variants/lite'
+
+import { focusRing } from '../recipes'
+
+/**
+ * Navigation between the pages of an app: a vertical list (a sidebar) or a
+ * row of tabs (a bottom tab bar), with an icon and a label per link. Each part
+ * resolves its own slot, so the parts also work in an Astro page.
+ */
+export const styles = tv({
+  slots: {
+    root: '',
+    list: '',
+    item: 'flex',
+    link: [
+      'flex w-full text-fg-muted transition-control hover:text-fg',
+      'aria-[current=page]:text-fg',
+      focusRing,
+    ],
+  },
+  variants: {
+    /** `vertical`: one link per line; `tabs`: equal columns, icon above label. */
+    layout: {
+      vertical: {
+        list: 'flex flex-col gap-3xs',
+        // In a sidebar narrowed to icons, the icon centers.
+        link: 'items-center gap-sm rounded-full px-sm py-xs text-action-md hover:bg-neutral-subtle aria-[current=page]:bg-neutral-subtle @max-xs/sidebar:justify-center [&_svg]:size-icon-sm',
+      },
+      tabs: {
+        list: 'grid grid-flow-col auto-cols-fr',
+        link: 'flex-col items-center gap-3xs py-xs text-action-sm [&_svg]:size-icon-md',
+      },
+    },
+  },
+  defaultVariants: { layout: 'vertical' },
+})

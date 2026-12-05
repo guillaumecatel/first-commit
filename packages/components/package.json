@@ -24,6 +24,11 @@
       "svelte": "./src/accordion/index.ts",
       "default": "./src/accordion/index.ts"
     },
+    "./app-shell": {
+      "types": "./src/app-shell/index.ts",
+      "svelte": "./src/app-shell/index.ts",
+      "default": "./src/app-shell/index.ts"
+    },
     "./avatar": {
       "types": "./src/avatar/index.ts",
       "svelte": "./src/avatar/index.ts",
@@ -33,6 +38,11 @@
       "types": "./src/badge/index.ts",
       "svelte": "./src/badge/index.ts",
       "default": "./src/badge/index.ts"
+    },
+    "./box": {
+      "types": "./src/box/index.ts",
+      "svelte": "./src/box/index.ts",
+      "default": "./src/box/index.ts"
     },
     "./button": {
       "types": "./src/button/index.ts",
@@ -63,6 +73,11 @@
       "types": "./src/combobox/index.ts",
       "svelte": "./src/combobox/index.ts",
       "default": "./src/combobox/index.ts"
+    },
+    "./container": {
+      "types": "./src/container/index.ts",
+      "svelte": "./src/container/index.ts",
+      "default": "./src/container/index.ts"
     },
     "./date-picker": {
       "types": "./src/date-picker/index.ts",
@@ -104,6 +119,11 @@
       "svelte": "./src/floating-panel/index.ts",
       "default": "./src/floating-panel/index.ts"
     },
+    "./grid": {
+      "types": "./src/grid/index.ts",
+      "svelte": "./src/grid/index.ts",
+      "default": "./src/grid/index.ts"
+    },
     "./heading": {
       "types": "./src/heading/index.ts",
       "svelte": "./src/heading/index.ts",
@@ -119,15 +139,35 @@
       "svelte": "./src/icon/index.ts",
       "default": "./src/icon/index.ts"
     },
+    "./image": {
+      "types": "./src/image/index.ts",
+      "svelte": "./src/image/index.ts",
+      "default": "./src/image/index.ts"
+    },
     "./image-cropper": {
       "types": "./src/image-cropper/index.ts",
       "svelte": "./src/image-cropper/index.ts",
       "default": "./src/image-cropper/index.ts"
     },
+    "./inline": {
+      "types": "./src/inline/index.ts",
+      "svelte": "./src/inline/index.ts",
+      "default": "./src/inline/index.ts"
+    },
     "./input": {
       "types": "./src/input/index.ts",
       "svelte": "./src/input/index.ts",
       "default": "./src/input/index.ts"
+    },
+    "./item": {
+      "types": "./src/item/index.ts",
+      "svelte": "./src/item/index.ts",
+      "default": "./src/item/index.ts"
+    },
+    "./link": {
+      "types": "./src/link/index.ts",
+      "svelte": "./src/link/index.ts",
+      "default": "./src/link/index.ts"
     },
     "./listbox": {
       "types": "./src/listbox/index.ts",
@@ -144,10 +184,20 @@
       "svelte": "./src/marquee/index.ts",
       "default": "./src/marquee/index.ts"
     },
+    "./media-card": {
+      "types": "./src/media-card/index.ts",
+      "svelte": "./src/media-card/index.ts",
+      "default": "./src/media-card/index.ts"
+    },
     "./menu": {
       "types": "./src/menu/index.ts",
       "svelte": "./src/menu/index.ts",
       "default": "./src/menu/index.ts"
+    },
+    "./nav": {
+      "types": "./src/nav/index.ts",
+      "svelte": "./src/nav/index.ts",
+      "default": "./src/nav/index.ts"
     },
     "./navigation-menu": {
       "types": "./src/navigation-menu/index.ts",
@@ -160,6 +210,11 @@
       "default": "./src/number-input/index.ts"
     },
     "./package.json": "./package.json",
+    "./page-header": {
+      "types": "./src/page-header/index.ts",
+      "svelte": "./src/page-header/index.ts",
+      "default": "./src/page-header/index.ts"
+    },
     "./pagination": {
       "types": "./src/pagination/index.ts",
       "svelte": "./src/pagination/index.ts",
@@ -225,6 +280,11 @@
       "svelte": "./src/separator/index.ts",
       "default": "./src/separator/index.ts"
     },
+    "./show": {
+      "types": "./src/show/index.ts",
+      "svelte": "./src/show/index.ts",
+      "default": "./src/show/index.ts"
+    },
     "./slider": {
       "types": "./src/slider/index.ts",
       "svelte": "./src/slider/index.ts",
@@ -240,6 +300,11 @@
       "svelte": "./src/splitter/index.ts",
       "default": "./src/splitter/index.ts"
     },
+    "./stack": {
+      "types": "./src/stack/index.ts",
+      "svelte": "./src/stack/index.ts",
+      "default": "./src/stack/index.ts"
+    },
     "./steps": {
       "types": "./src/steps/index.ts",
       "svelte": "./src/steps/index.ts",
@@ -254,6 +319,11 @@
       "types": "./src/switch/index.ts",
       "svelte": "./src/switch/index.ts",
       "default": "./src/switch/index.ts"
+    },
+    "./table": {
+      "types": "./src/table/index.ts",
+      "svelte": "./src/table/index.ts",
+      "default": "./src/table/index.ts"
     },
     "./tabs": {
       "types": "./src/tabs/index.ts",
@@ -314,6 +384,11 @@
       "types": "./src/tree-view/index.ts",
       "svelte": "./src/tree-view/index.ts",
       "default": "./src/tree-view/index.ts"
+    },
+    "./visually-hidden": {
+      "types": "./src/visually-hidden/index.ts",
+      "svelte": "./src/visually-hidden/index.ts",
+      "default": "./src/visually-hidden/index.ts"
     }
   },
   "scripts": {

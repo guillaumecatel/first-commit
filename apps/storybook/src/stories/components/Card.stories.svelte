@@ -19,7 +19,7 @@
       docs: {
         description: {
           component:
-            'Contained surface. Its padding follows the density (`inset.*` tokens).',
+            'Contained surface. Its padding follows the density (`inset.*` tokens). `Card.Title` is an `h3` by default: set its `level` to fit the outline. Parts rendered without their root (an Astro page renders each component on its own) keep their default styles.',
         },
       },
     },
@@ -75,3 +75,22 @@
   name="Filled"
   args={{ variant: 'filled' }}
 />
+
+<Story
+  name="Parts without root"
+  play={async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('heading', { level: 2, name: m.card_storage_title() }),
+    ).toHaveClass('text-heading-sm')
+  }}
+>
+  {#snippet template()}
+    <div class="flex max-w-layout-sm flex-col gap-(--ds-card-gap)">
+      <Card.Header>
+        <Card.Title level={2}>{m.card_storage_title()}</Card.Title>
+        <Card.Description>{m.card_storage_description()}</Card.Description>
+      </Card.Header>
+      <Card.Body>{m.card_storage_body()}</Card.Body>
+    </div>
+  {/snippet}
+</Story>

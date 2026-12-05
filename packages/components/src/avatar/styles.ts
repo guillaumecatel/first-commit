@@ -10,9 +10,9 @@ export const styles = tv({
   variants: {
     size: {
       xs: { root: 'size-(--ds-avatar-size-xs)', fallback: 'text-caption' },
-      sm: { root: 'size-(--ds-avatar-size-sm)', fallback: 'text-label-sm' },
-      md: { root: 'size-(--ds-avatar-size-md)', fallback: 'text-label-md' },
-      lg: { root: 'size-(--ds-avatar-size-lg)', fallback: 'text-label-lg' },
+      sm: { root: 'size-(--ds-avatar-size-sm)', fallback: 'text-action-sm' },
+      md: { root: 'size-(--ds-avatar-size-md)', fallback: 'text-action-md' },
+      lg: { root: 'size-(--ds-avatar-size-lg)', fallback: 'text-action-lg' },
       xl: { root: 'size-(--ds-avatar-size-xl)', fallback: 'text-heading-sm' },
     },
   },

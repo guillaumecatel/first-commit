@@ -36,7 +36,7 @@ export const styles = tv({
       `${listItem} no-underline hover:bg-neutral-subtle focus-visible:focus-ring`,
       'data-current:text-accent-fg',
       // A top-level link (direct child of an item) matches the triggers.
-      '[[data-part=item]>&]:h-(--ds-navigation-menu-height) [[data-part=item]>&]:px-(--ds-navigation-menu-padding-x) [[data-part=item]>&]:text-label-md',
+      '[[data-part=item]>&]:h-(--ds-navigation-menu-height) [[data-part=item]>&]:px-(--ds-navigation-menu-padding-x) [[data-part=item]>&]:text-action-md',
     ],
     list: [
       'relative flex gap-3xs',
@@ -44,7 +44,7 @@ export const styles = tv({
     ],
     trigger: [
       'inline-flex h-(--ds-navigation-menu-height) w-full cursor-pointer items-center justify-between gap-2xs rounded-(--ds-navigation-menu-radius) px-(--ds-navigation-menu-padding-x)',
-      'text-label-md text-fg outline-none transition-control hover:bg-neutral-subtle focus-visible:focus-ring data-[state=open]:bg-neutral-subtle',
+      'text-action-md text-fg outline-none transition-control hover:bg-neutral-subtle focus-visible:focus-ring data-[state=open]:bg-neutral-subtle',
     ],
     viewport: `${popover} relative h-(--viewport-height) w-(--viewport-width) overflow-hidden transition-layout`,
     viewportPositioner: 'absolute top-full start-0 z-(--ds-z-dropdown) pt-2xs',

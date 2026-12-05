@@ -4,11 +4,11 @@
     "$type": "color",
     "bg": {
       "canvas": {
-        "$value": "{palette.neutral.100}",
+        "$value": "{palette.white}",
         "$description": "Background of the page."
       },
       "subtle": {
-        "$value": "{palette.neutral.100}",
+        "$value": "{palette.neutral.50}",
         "$description": "Background of secondary page areas."
       }
     },
@@ -288,7 +288,7 @@
     "backdrop": {
       "$value": {
         "colorSpace": "oklch",
-        "components": [0.145, 0.012, 260],
+        "components": [0.145, 0, 0],
         "alpha": 0.5
       },
       "$description": "Backdrop behind modal surfaces."
@@ -311,7 +311,7 @@
       "$value": {
         "color": {
           "colorSpace": "oklch",
-          "components": [0.2, 0.02, 260],
+          "components": [0.145, 0, 0],
           "alpha": 0.06
         },
         "offsetX": {
@@ -337,7 +337,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.1
           },
           "offsetX": {
@@ -360,7 +360,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.06
           },
           "offsetX": {
@@ -387,7 +387,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.1
           },
           "offsetX": {
@@ -410,7 +410,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.06
           },
           "offsetX": {
@@ -437,7 +437,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.1
           },
           "offsetX": {
@@ -460,7 +460,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.06
           },
           "offsetX": {
@@ -487,7 +487,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.1
           },
           "offsetX": {
@@ -510,7 +510,7 @@
         {
           "color": {
             "colorSpace": "oklch",
-            "components": [0.2, 0.02, 260],
+            "components": [0.145, 0, 0],
             "alpha": 0.06
           },
           "offsetX": {
