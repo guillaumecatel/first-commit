@@ -2,35 +2,33 @@
 import * as Box from '@first-commit/components/box'
 import * as Button from '@first-commit/components/button'
 import * as Container from '@first-commit/components/container'
-import * as Grid from '@first-commit/components/grid'
-import * as Heading from '@first-commit/components/heading'
-import * as Inline from '@first-commit/components/inline'
-import * as Stack from '@first-commit/components/stack'
-import * as Text from '@first-commit/components/text'
+import * as Link from '@first-commit/components/link'
+import * as PageHeader from '@first-commit/components/page-header'
+import * as Table from '@first-commit/components/table'
 import Layout from '../layouts/Layout.astro'
 
-const albums = ['Low Tides', 'Field Notes', 'Overpass', 'Lantern', 'Ebb']
+const tracks = [
+  { title: 'Harbour Lights', plays: 1204331, length: '4:12' },
+  { title: 'Ebb', plays: 884120, length: '3:47' },
+  { title: 'Lantern', plays: 412009, length: '5:03' },
+]
+const number = new Intl.NumberFormat('en')
 ---
 
-<Layout title="Music streaming service">
+<Layout title="Low Tides · Music streaming service">
   <Container.Root
     as="main"
     width="2xl"
   >
     <Box.Root paddingY="2xl">
-      <Stack.Root gap={{ base: 'xl', lg: '3xl' }}>
-        <Stack.Root gap="md">
-          <Text.Root
-            variant="overline"
-            tone="muted"
-            >Album</Text.Root
+      <PageHeader.Root>
+        <PageHeader.Content>
+          <PageHeader.Eyebrow>Album</PageHeader.Eyebrow>
+          <PageHeader.Title>Low Tides</PageHeader.Title>
+          <PageHeader.Meta
+            >Mira Aalto · 2026 · 9 tracks, 38 min</PageHeader.Meta
           >
-          <Heading.Root
-            level={1}
-            size="display-lg"
-            >Low Tides</Heading.Root
-          >
-          <Inline.Root>
+          <PageHeader.Actions>
             <Button.Root size="lg">Play</Button.Root>
             <Button.Root
               size="lg"
@@ -38,24 +36,53 @@ const albums = ['Low Tides', 'Field Notes', 'Overpass', 'Lantern', 'Ebb']
               tone="neutral"
               >Save</Button.Root
             >
-          </Inline.Root>
-        </Stack.Root>
-        <Grid.Root
-          as="ul"
-          minItemWidth="7xl"
-          gap="lg"
-        >
-          {albums.map((album) => (
-            <Box.Root
-              as="li"
-              surface="sunken"
-              padding="lg"
-            >
-              <Text.Root truncate>{album}</Text.Root>
-            </Box.Root>
-          ))}
-        </Grid.Root>
-      </Stack.Root>
+          </PageHeader.Actions>
+        </PageHeader.Content>
+      </PageHeader.Root>
     </Box.Root>
+    <Table.Root>
+      <Table.Caption captionHidden>Tracklist</Table.Caption>
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>#</Table.HeaderCell>
+          <Table.HeaderCell>Title</Table.HeaderCell>
+          <Table.HeaderCell
+            align="end"
+            hideBelow="md"
+            >Plays</Table.HeaderCell
+          >
+          <Table.HeaderCell align="end">Duration</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {tracks.map((track, index) => (
+          <Table.Row interactive>
+            <Table.Cell numeric>{index + 1}</Table.Cell>
+            <Table.Cell>
+              <Link.Root
+                href={`#${index + 1}`}
+                underline="hover"
+                overlay
+              >
+                {track.title}
+              </Link.Root>
+            </Table.Cell>
+            <Table.Cell
+              align="end"
+              numeric
+              hideBelow="md"
+            >
+              {number.format(track.plays)}
+            </Table.Cell>
+            <Table.Cell
+              align="end"
+              numeric
+            >
+              {track.length}
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Root>
   </Container.Root>
 </Layout>

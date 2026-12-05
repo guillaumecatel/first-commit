@@ -13,3 +13,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   theme, the fonts and the components
 - Home page sketch composed only from the layout and building block
   components (no markup, no classes)
+- Album header and tracklist on the home page, with the page header, table
+  and link components
