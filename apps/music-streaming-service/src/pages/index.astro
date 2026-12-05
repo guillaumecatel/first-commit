@@ -1,10 +1,61 @@
 ---
+import * as Box from '@first-commit/components/box'
 import * as Button from '@first-commit/components/button'
+import * as Container from '@first-commit/components/container'
+import * as Grid from '@first-commit/components/grid'
 import * as Heading from '@first-commit/components/heading'
+import * as Inline from '@first-commit/components/inline'
+import * as Stack from '@first-commit/components/stack'
+import * as Text from '@first-commit/components/text'
 import Layout from '../layouts/Layout.astro'
+
+const albums = ['Low Tides', 'Field Notes', 'Overpass', 'Lantern', 'Ebb']
 ---
 
 <Layout title="Music streaming service">
-  <Heading.Root level={1}>Music streaming service</Heading.Root>
-  <Button.Root>Play</Button.Root>
+  <Container.Root
+    as="main"
+    width="2xl"
+  >
+    <Box.Root paddingY="2xl">
+      <Stack.Root gap={{ base: 'xl', lg: '3xl' }}>
+        <Stack.Root gap="md">
+          <Text.Root
+            variant="overline"
+            tone="muted"
+            >Album</Text.Root
+          >
+          <Heading.Root
+            level={1}
+            size="display-lg"
+            >Low Tides</Heading.Root
+          >
+          <Inline.Root>
+            <Button.Root size="lg">Play</Button.Root>
+            <Button.Root
+              size="lg"
+              variant="ghost"
+              tone="neutral"
+              >Save</Button.Root
+            >
+          </Inline.Root>
+        </Stack.Root>
+        <Grid.Root
+          as="ul"
+          minItemWidth="7xl"
+          gap="lg"
+        >
+          {albums.map((album) => (
+            <Box.Root
+              as="li"
+              surface="sunken"
+              padding="lg"
+            >
+              <Text.Root truncate>{album}</Text.Root>
+            </Box.Root>
+          ))}
+        </Grid.Root>
+      </Stack.Root>
+    </Box.Root>
+  </Container.Root>
 </Layout>

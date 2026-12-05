@@ -11,3 +11,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Astro 7 app with the Svelte integration, Tailwind CSS v4, the design tokens
   theme, the fonts and the components
+- Home page sketch composed only from the layout and building block
+  components (no markup, no classes)
