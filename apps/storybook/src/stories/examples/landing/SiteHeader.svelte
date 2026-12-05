@@ -41,7 +41,7 @@
           <li>
             <a
               href={item.href}
-              class="{link} py-3xs text-label-md"
+              class="{link} py-3xs text-action-md"
               >{item.label()}</a
             >
           </li>
@@ -93,7 +93,7 @@
               <li>
                 <a
                   href={item.href}
-                  class="block {link} py-xs text-label-lg"
+                  class="block {link} py-xs text-action-lg"
                   onclick={() => (menuOpen = false)}
                   >{item.label()}</a
                 >

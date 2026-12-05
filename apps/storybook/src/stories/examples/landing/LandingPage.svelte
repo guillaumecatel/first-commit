@@ -12,6 +12,7 @@
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import StarIcon from '@lucide/svelte/icons/star'
   import { m } from '../../../translations/messages.js'
+  import { pad } from '../shared/format'
   import CustomerLogo from './CustomerLogo.svelte'
   import {
     CUSTOMERS,
@@ -32,16 +33,9 @@
   /** Page width and gutters shared by every section. */
   const container = 'mx-auto w-full max-w-(--breakpoint-xl) px-md md:px-xl'
   const section = 'scroll-mt-5xl py-4xl md:py-5xl'
-  const sectionTitle = 'text-heading-xl md:text-heading-2xl text-fg'
+  const sectionTitle = 'text-heading-2xl text-balance text-fg md:text-display'
   const sectionLead = 'text-body-lg text-fg-muted'
   const footerLink = `rounded-sm text-body-sm text-fg-muted transition-control hover:text-fg ${focusRing}`
-
-  /** Decorative grid drawn with the border color, faded out from the top. */
-  const grid =
-    'pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--ds-color-border)_var(--ds-border-width-sm),transparent_var(--ds-border-width-sm)),linear-gradient(to_bottom,var(--ds-color-border)_var(--ds-border-width-sm),transparent_var(--ds-border-width-sm))] bg-size-[var(--ds-space-4xl)_var(--ds-space-4xl)] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]'
-  /** Decorative accent glow. */
-  const glow =
-    'pointer-events-none absolute inset-x-0 top-0 h-full bg-radial-[ellipse_at_top] from-accent-subtle to-transparent to-60%'
 
   const [featured, ...features] = FEATURES
   const [spotlight, ...testimonials] = TESTIMONIALS
@@ -55,18 +49,16 @@
 
 <Seo />
 
-{#snippet eyebrow(label: string)}
-  <Badge.Root
-    tone="accent"
-    variant="outline"
-    class="self-start"
-    >{label}</Badge.Root
-  >
+{#snippet eyebrow(label: string, index: number)}
+  <p class="flex gap-sm text-overline text-fg-muted">
+    <span>({pad(index, 2)})</span>
+    <span>{label}</span>
+  </p>
 {/snippet}
 
 {#snippet stars()}
   <span
-    class="flex gap-3xs text-warning-fg"
+    class="flex gap-3xs text-fg"
     aria-hidden="true"
   >
     {#each [0, 1, 2, 3, 4] as star (star)}
@@ -78,7 +70,7 @@
 <div class="flex min-h-dvh flex-col bg-bg-canvas text-fg">
   <a
     href="#main"
-    class="sr-only z-(--ds-z-toast) rounded-md bg-surface px-md py-xs text-label-md text-fg focus:not-sr-only focus:fixed focus:start-md focus:top-md {focusRing}"
+    class="sr-only z-(--ds-z-toast) rounded-md bg-surface px-md py-xs text-action-md text-fg focus:not-sr-only focus:fixed focus:start-md focus:top-md {focusRing}"
     >{m.landing_skip()}</a
   >
 
@@ -92,24 +84,13 @@
     <!-- Hero -->
     <section
       aria-labelledby="hero-title"
-      class="relative overflow-hidden"
+      class="border-b border-border"
     >
-      <div
-        class={grid}
-        aria-hidden="true"
-      ></div>
-      <div
-        class={glow}
-        aria-hidden="true"
-      ></div>
-
-      <div
-        class="{container} relative flex flex-col items-center gap-3xl pt-4xl pb-3xl text-center md:pt-5xl"
-      >
-        <div class="flex flex-col items-center gap-lg">
+      <div class="{container} flex flex-col gap-3xl pt-3xl pb-3xl md:pt-4xl">
+        <div class="flex flex-col gap-xl">
           <a
             href="#features"
-            class="group flex items-center gap-xs rounded-full border border-border bg-surface py-3xs ps-3xs pe-sm text-label-sm text-fg shadow-xs transition-control hover:border-border-strong {focusRing}"
+            class="group flex items-center gap-xs self-start rounded-full border border-border py-3xs ps-3xs pe-sm text-action-sm text-fg transition-control hover:border-border-strong {focusRing}"
           >
             <Badge.Root
               tone="accent"
@@ -125,34 +106,38 @@
           </a>
           <h1
             id="hero-title"
-            class="max-w-layout-2xl text-heading-2xl text-balance text-fg md:text-display"
+            class="text-display text-balance text-fg lg:text-display-lg"
           >
             {m.landing_hero_title()}
-            <span class="text-accent-fg">{m.landing_hero_title_accent()}</span>
+            <span class="text-fg-muted">{m.landing_hero_title_accent()}</span>
           </h1>
-          <p class="max-w-layout-xl text-balance {sectionLead}">
-            {m.landing_hero_lead({ product: PRODUCT.name })}
-          </p>
-          <div class="flex flex-wrap items-center justify-center gap-sm">
-            <a
-              href="#get-started"
-              class={button({ size: 'lg' })}
-            >
-              {m.landing_start_trial()}
-              <ArrowRightIcon />
-            </a>
-            <a
-              href="#demo"
-              class={button({
-                size: 'lg',
-                variant: 'outline',
-                tone: 'neutral',
-              })}
-              >{m.landing_book_demo()}</a
-            >
+          <div
+            class="grid gap-lg border-t border-border pt-lg md:grid-cols-2 md:items-end"
+          >
+            <p class="max-w-layout-lg text-balance {sectionLead}">
+              {m.landing_hero_lead({ product: PRODUCT.name })}
+            </p>
+            <div class="flex flex-wrap items-center gap-sm md:justify-end">
+              <a
+                href="#get-started"
+                class={button({ size: 'lg' })}
+              >
+                {m.landing_start_trial()}
+                <ArrowRightIcon />
+              </a>
+              <a
+                href="#demo"
+                class={button({
+                  size: 'lg',
+                  variant: 'outline',
+                  tone: 'neutral',
+                })}
+                >{m.landing_book_demo()}</a
+              >
+            </div>
           </div>
           <div
-            class="flex flex-wrap items-center justify-center gap-sm text-body-sm text-fg-muted"
+            class="flex flex-wrap items-center gap-sm text-body-sm text-fg-muted"
           >
             <span class="flex -space-x-xs">
               {#each TESTIMONIALS as person (person.name)}
@@ -172,7 +157,7 @@
           </div>
         </div>
 
-        <div class="w-full max-w-(--breakpoint-lg) text-start">
+        <div class="w-full lg:px-3xl">
           <ProductPreview />
         </div>
       </div>
@@ -181,11 +166,11 @@
     <!-- Customers -->
     <section
       aria-labelledby="customers-title"
-      class="{container} flex flex-col items-center gap-lg py-2xl"
+      class="{container} flex flex-col gap-lg py-2xl"
     >
       <h2
         id="customers-title"
-        class="text-label-md text-fg-muted"
+        class="text-overline text-fg-muted"
       >
         {m.landing_customers_title()}
       </h2>
@@ -215,7 +200,7 @@
       class="{container} {section} flex flex-col gap-2xl"
     >
       <div class="flex max-w-layout-2xl flex-col gap-sm">
-        {@render eyebrow(m.landing_nav_features())}
+        {@render eyebrow(m.landing_nav_features(), 1)}
         <h2
           id="features-title"
           class={sectionTitle}
@@ -295,7 +280,7 @@
       class="{container} flex flex-col gap-2xl pb-4xl md:pb-5xl"
     >
       <div class="flex max-w-layout-2xl flex-col gap-sm">
-        {@render eyebrow(m.landing_steps_eyebrow())}
+        {@render eyebrow(m.landing_steps_eyebrow(), 2)}
         <h2
           id="steps-title"
           class={sectionTitle}
@@ -305,13 +290,12 @@
       </div>
       <ol class="grid gap-xl md:grid-cols-3">
         {#each STEPS as step, index (step.title)}
-          <li class="flex flex-col gap-sm border-t-2 border-border pt-lg">
+          <li class="flex flex-col gap-sm border-t border-border-strong pt-lg">
             <span class="flex items-center gap-sm">
-              <span
-                class="inline-flex size-avatar-sm items-center justify-center rounded-full bg-accent-solid text-label-md text-accent-on-solid"
-                >{index + 1}</span
+              <span class="text-code-sm text-fg-subtle"
+                >{pad(index + 1, 2)}</span
               >
-              <span class="text-accent-fg"
+              <span class="text-fg"
                 ><Icon.Root><step.icon /></Icon.Root></span
               >
             </span>
@@ -326,28 +310,24 @@
     <section
       aria-labelledby="results-title"
       data-theme="dark"
-      class="relative overflow-hidden bg-bg-canvas text-fg"
+      class="bg-bg-canvas text-fg"
     >
-      <div
-        class={glow}
-        aria-hidden="true"
-      ></div>
-      <div
-        class="{container} {section} relative flex flex-col items-center gap-2xl text-center"
-      >
+      <div class="{container} {section} flex flex-col gap-2xl">
         <h2
           id="results-title"
-          class="{sectionTitle} max-w-layout-2xl text-balance"
+          class="{sectionTitle} max-w-layout-2xl"
         >
           {m.landing_results_title()}
         </h2>
-        <dl class="grid w-full gap-md sm:grid-cols-3">
+        <dl class="grid w-full gap-xl sm:grid-cols-3">
           {#each STATS as stat (stat.label)}
             <div
-              class="flex flex-col-reverse gap-xs rounded-2xl border border-border bg-surface p-xl"
+              class="flex flex-col-reverse gap-xs border-t border-border pt-md"
             >
               <dt class="text-body-md text-fg-muted">{stat.label()}</dt>
-              <dd class="text-display text-fg">{stat.value()}</dd>
+              <dd class="text-display text-fg lg:text-display-lg">
+                {stat.value()}
+              </dd>
             </div>
           {/each}
         </dl>
@@ -361,7 +341,7 @@
       class="{container} {section} flex flex-col gap-2xl"
     >
       <div class="flex max-w-layout-2xl flex-col gap-sm">
-        {@render eyebrow(m.landing_nav_customers())}
+        {@render eyebrow(m.landing_nav_customers(), 3)}
         <h2
           id="testimonials-title"
           class={sectionTitle}
@@ -388,7 +368,7 @@
                 <Avatar.Fallback>{spotlight.initials}</Avatar.Fallback>
               </Avatar.Root>
               <span class="flex flex-col">
-                <span class="text-label-lg text-fg">{spotlight.name}</span>
+                <span class="text-action-lg text-fg">{spotlight.name}</span>
                 <span class="text-body-sm text-fg-muted"
                   >{spotlight.role()}</span
                 >
@@ -411,7 +391,7 @@
                     <Avatar.Fallback>{testimonial.initials}</Avatar.Fallback>
                   </Avatar.Root>
                   <span class="flex flex-col">
-                    <span class="text-label-md text-fg"
+                    <span class="text-action-md text-fg"
                       >{testimonial.name}</span
                     >
                     <span class="text-body-sm text-fg-muted"
@@ -430,23 +410,11 @@
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      class="relative overflow-hidden border-t border-border"
+      class="border-t border-border"
     >
-      <div
-        class={grid}
-        aria-hidden="true"
-      ></div>
-      <div
-        class="{container} {section} relative flex flex-col items-center gap-2xl"
-      >
-        <div
-          class="flex max-w-layout-2xl flex-col items-center gap-sm text-center"
-        >
-          <Badge.Root
-            tone="accent"
-            variant="outline"
-            >{m.landing_nav_pricing()}</Badge.Root
-          >
+      <div class="{container} {section} flex flex-col gap-2xl">
+        <div class="flex max-w-layout-2xl flex-col gap-sm">
+          {@render eyebrow(m.landing_nav_pricing(), 4)}
           <h2
             id="pricing-title"
             class={sectionTitle}
@@ -468,7 +436,7 @@
       class="{container} {section} grid gap-2xl lg:grid-cols-3"
     >
       <div class="flex flex-col gap-sm">
-        {@render eyebrow(m.landing_nav_faq())}
+        {@render eyebrow(m.landing_nav_faq(), 5)}
         <h2
           id="faq-title"
           class={sectionTitle}
@@ -479,7 +447,7 @@
           {m.landing_faq_other()}
           <a
             href="#contact-sales"
-            class="rounded-sm text-accent-fg underline underline-offset-2 {focusRing}"
+            class="rounded-sm text-fg underline underline-offset-2 {focusRing}"
             >{m.landing_talk_to_team()}</a
           >.
         </p>
@@ -512,27 +480,12 @@
     >
       <div
         data-theme="dark"
-        class="relative overflow-hidden rounded-2xl bg-bg-canvas text-fg shadow-xl"
+        class="bg-bg-canvas text-fg"
       >
-        <div
-          class={grid}
-          aria-hidden="true"
-        ></div>
-        <div
-          class={glow}
-          aria-hidden="true"
-        ></div>
-        <div
-          class="relative flex flex-col items-center gap-lg px-md py-4xl text-center md:px-3xl"
-        >
-          <span
-            class="inline-flex size-avatar-lg items-center justify-center rounded-2xl bg-accent-solid text-accent-on-solid shadow-lg"
-          >
-            <Icon.Root size="lg"><OrbitIcon /></Icon.Root>
-          </span>
+        <div class="flex flex-col gap-lg px-md py-4xl md:px-3xl">
           <h2
             id="cta-title"
-            class="{sectionTitle} max-w-layout-2xl text-balance"
+            class="{sectionTitle} max-w-layout-2xl"
           >
             {m.landing_cta_title()}
           </h2>
@@ -549,7 +502,7 @@
     <div class="{container} grid gap-2xl py-3xl md:grid-cols-5">
       <div class="flex flex-col gap-sm md:col-span-2">
         <p class="flex items-center gap-xs text-heading-sm text-fg">
-          <span class="text-accent-fg"
+          <span class="text-fg"
             ><Icon.Root><OrbitIcon /></Icon.Root></span
           >
           {PRODUCT.name}
