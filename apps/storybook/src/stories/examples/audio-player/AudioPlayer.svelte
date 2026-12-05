@@ -873,9 +873,12 @@
     <button
       type="button"
       class="flex min-w-0 items-center gap-sm text-start md:col-start-1 md:row-span-2 md:row-start-1 {focusRing}"
-      aria-label={m.audio_open_playing({ title: playingFrom.title })}
       onclick={() => go({ name: 'collection', id: playingFrom.id })}
     >
+      <!-- The accessible name keeps the visible text (WCAG 2.5.3). -->
+      <span class="sr-only"
+        >{m.audio_open_playing({ title: playingFrom.title })}</span
+      >
       <Artwork
         seed={playingFrom.seed}
         kind={playingFrom.kind}
