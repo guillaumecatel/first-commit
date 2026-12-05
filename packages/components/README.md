@@ -82,7 +82,9 @@ component anatomy:
 
 Available components:
 
-- **Layout** — `box`, `stack`, `inline`, `grid`, `container`, `show`
+- **Layout** — `app-shell`, `box`, `stack`, `inline`, `grid`, `container`,
+  `show`
+- **Navigation** — `nav`
 - **Content** — `link`, `image`, `item`, `media-card`, `page-header`,
   `table`, `visually-hidden`
 - **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
@@ -152,14 +154,15 @@ Building blocks also take:
 
 Pages are composed without markup nor classes from the layout components:
 
-| Component   | Role                                                                 | Responsive props                       |
-| ----------- | -------------------------------------------------------------------- | -------------------------------------- |
-| `box`       | Generic block: element, surface, border, padding, `container`        | `padding`, `paddingX`, `paddingY`      |
-| `stack`     | Column (or row) of items with a gap                                  | `direction`, `gap`, `align`, `justify` |
-| `inline`    | Row of items that wraps to new lines (a `stack` with other defaults) | same as `stack`                        |
-| `grid`      | Equal columns: as many as fit (`minItemWidth`) or a fixed count      | `columns`, `gap`                       |
-| `container` | Page width and gutters                                               | —                                      |
-| `show`      | Shows its content `above` or `below` a breakpoint, in CSS only       | —                                      |
+| Component   | Role                                                                   | Responsive props                       |
+| ----------- | ---------------------------------------------------------------------- | -------------------------------------- |
+| `box`       | Generic block: element, surface, border, padding, `container`          | `padding`, `paddingX`, `paddingY`      |
+| `stack`     | Column (or row) of items with a gap                                    | `direction`, `gap`, `align`, `justify` |
+| `inline`    | Row of items that wraps to new lines (a `stack` with other defaults)   | same as `stack`                        |
+| `grid`      | Equal columns: as many as fit (`minItemWidth`) or a fixed count        | `columns`, `gap`                       |
+| `container` | Page width and gutters                                                 | —                                      |
+| `show`      | Shows its content `above` or `below` a breakpoint, in CSS only         | —                                      |
+| `app-shell` | App frame: `Header`, `Body` (`Sidebar` from `lg` up, `Main`), `Footer` | —                                      |
 
 Responsive design, from the most to the least preferred:
 
@@ -182,6 +185,14 @@ Responsive design, from the most to the least preferred:
 Everything is CSS: no `matchMedia`, so server-rendered pages (Astro) never
 flash.
 
+`app-shell` `Sidebar` takes `resizable`: a handle resizes it with the pointer
+or the keyboard (arrows, Home collapses, End widens, Enter toggles). Below
+`minSize` it narrows to icons (`collapsedSize`): there `Label` hides its text
+visually (still read by assistive technologies) and `Expanded` hides its
+content, through a container query on the sidebar. Bind `size` (rem) to keep
+the width; the sidebar is interactive, so an Astro page hydrates it in an
+island.
+
 Tailwind only generates the classes written out in full in the sources, so a
 responsive prop has one of two shapes (`src/utils/responsive.ts`):
 
@@ -192,6 +203,15 @@ responsive prop has one of two shapes (`src/utils/responsive.ts`):
 - **A bundle of properties** (`Heading` `size`, a typography style): the
   component lists the class of every value at every breakpoint in its
   `styles.ts` (a `ResponsiveClasses` map): `responsive()`.
+
+## Navigation
+
+`nav` links the pages of an app: `Root` (a `<nav>` named by `label`), `List`,
+`Item` and `Link` (an icon and a label; `current` sets
+`aria-current="page"`). `layout="vertical"` is a sidebar list,
+`layout="tabs"` a bottom tab bar (equal columns, icon above label); give the
+same `layout` to the list and its links. With `app-shell`, a sidebar holds the
+vertical list and, below `lg`, the footer holds the tabs in a `Show`.
 
 ## Content
 

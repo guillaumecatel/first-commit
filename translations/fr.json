@@ -765,5 +765,16 @@
   "table_col_title": "Titre",
   "table_col_plays": "Écoutes",
   "table_col_duration": "Durée",
-  "visually_hidden_hint": "Le bouton ci-dessous est nommé par un texte masqué plutôt qu’un aria-label."
+  "visually_hidden_hint": "Le bouton ci-dessous est nommé par un texte masqué plutôt qu’un aria-label.",
+  "app_shell_brand": "Studio",
+  "app_shell_sidebar": "Barre latérale",
+  "app_shell_resize": "Redimensionner la barre latérale",
+  "app_shell_title": "Projets",
+  "app_shell_body": "La zone principale défile seule : la barre latérale et le pied restent visibles.",
+  "app_shell_footer": "Pied : un lecteur, une barre d’état ou une barre d’onglets.",
+  "nav_label": "Principale",
+  "nav_home": "Accueil",
+  "nav_search": "Recherche",
+  "nav_library": "Bibliothèque",
+  "nav_settings": "Réglages"
 }

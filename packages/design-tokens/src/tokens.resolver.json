@@ -65,6 +65,9 @@
           "$ref": "components/accordion.tokens.json"
         },
         {
+          "$ref": "components/app-shell.tokens.json"
+        },
+        {
           "$ref": "components/avatar.tokens.json"
         },
         {

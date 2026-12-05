@@ -765,5 +765,16 @@
   "table_col_title": "العنوان",
   "table_col_plays": "مرات الاستماع",
   "table_col_duration": "المدة",
-  "visually_hidden_hint": "يُسمّى الزر أدناه بنص مخفي بدلًا من aria-label."
+  "visually_hidden_hint": "يُسمّى الزر أدناه بنص مخفي بدلًا من aria-label.",
+  "app_shell_brand": "الاستوديو",
+  "app_shell_sidebar": "الشريط الجانبي",
+  "app_shell_resize": "تغيير حجم الشريط الجانبي",
+  "app_shell_title": "المشاريع",
+  "app_shell_body": "تتمرر المنطقة الرئيسية وحدها: يبقى الشريط الجانبي والتذييل ظاهرين.",
+  "app_shell_footer": "التذييل: مشغل أو شريط حالة أو شريط تبويبات.",
+  "nav_label": "الرئيسية",
+  "nav_home": "الرئيسية",
+  "nav_search": "بحث",
+  "nav_library": "المكتبة",
+  "nav_settings": "الإعدادات"
 }

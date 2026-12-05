@@ -765,5 +765,16 @@
   "table_col_title": "Title",
   "table_col_plays": "Plays",
   "table_col_duration": "Duration",
-  "visually_hidden_hint": "The button below is named by hidden text instead of an aria-label."
+  "visually_hidden_hint": "The button below is named by hidden text instead of an aria-label.",
+  "app_shell_brand": "Studio",
+  "app_shell_sidebar": "Sidebar",
+  "app_shell_resize": "Resize the sidebar",
+  "app_shell_title": "Projects",
+  "app_shell_body": "The main area scrolls on its own: the sidebar and the footer stay in view.",
+  "app_shell_footer": "Footer: a player, a status bar or a tab bar.",
+  "nav_label": "Main",
+  "nav_home": "Home",
+  "nav_search": "Search",
+  "nav_library": "Library",
+  "nav_settings": "Settings"
 }

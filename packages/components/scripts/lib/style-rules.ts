@@ -16,6 +16,8 @@ export const RUNTIME_VARS = [
   /^--tour-z-index$/,
   // Responsive values of the layout components, set inline (`--layout-gap-md`).
   /^--layout-[a-z]+(-[a-z]+)*(-(sm|md|lg|xl|2xl))?$/,
+  // Width of a resized `AppShell.Sidebar`, set inline (or early by the app).
+  /^--app-shell-sidebar-size$/,
   // Parameters of the template animations (`animate-swap-in`…).
   /^--swap-(scale|rotate-from|rotate-to)$/,
 ]

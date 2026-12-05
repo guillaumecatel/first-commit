@@ -24,6 +24,11 @@
       "svelte": "./src/accordion/index.ts",
       "default": "./src/accordion/index.ts"
     },
+    "./app-shell": {
+      "types": "./src/app-shell/index.ts",
+      "svelte": "./src/app-shell/index.ts",
+      "default": "./src/app-shell/index.ts"
+    },
     "./avatar": {
       "types": "./src/avatar/index.ts",
       "svelte": "./src/avatar/index.ts",
@@ -188,6 +193,11 @@
       "types": "./src/menu/index.ts",
       "svelte": "./src/menu/index.ts",
       "default": "./src/menu/index.ts"
+    },
+    "./nav": {
+      "types": "./src/nav/index.ts",
+      "svelte": "./src/nav/index.ts",
+      "default": "./src/nav/index.ts"
     },
     "./navigation-menu": {
       "types": "./src/navigation-menu/index.ts",

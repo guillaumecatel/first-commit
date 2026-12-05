@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Container` and `Show`
 - Stories of the content components: `Link`, `Image`, `Item`, `MediaCard`,
   `PageHeader`, `Table` and `VisuallyHidden`
+- Stories of the `AppShell` (with a resizable sidebar) and `Nav` components
 
 ### Changed
 

@@ -21,9 +21,14 @@ export const styles = tv({
       true: { caption: 'sr-only' },
       false: {},
     },
-    /** Highlights on hover: give a cell an overlay `Link`. */
+    /**
+     * Highlights on hover: give a cell an overlay `Link`, or handle the
+     * row's click (keep a button in it for the keyboard).
+     */
     interactive: {
-      true: { row: 'transition-control hover:bg-neutral-subtle' },
+      true: {
+        row: 'cursor-pointer transition-control hover:bg-neutral-subtle',
+      },
       false: {},
     },
     /** The row is the current one (the open page, the playing track). */
