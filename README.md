@@ -44,6 +44,7 @@ The goal: run one command to scaffold a new package or application, with everyth
 ├── .agents/skills/          # Third-party agent skills, pinned in skills-lock.json
 ├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
+│   ├── music-streaming-service/ # Astro app built only from the design system components
 │   └── storybook/           # Token and component documentation, tests in every theme
 ├── packages/
 │   ├── components/          # Svelte 5 component library built on Ark UI (internal)
