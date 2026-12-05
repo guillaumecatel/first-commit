@@ -1,0 +1,59 @@
+---
+import * as PageHeader from '@first-commit/components/page-header'
+import * as Stack from '@first-commit/components/stack'
+import Cover from '../../components/Cover.svelte'
+import {
+  findCollection,
+  minutes,
+  subtitle,
+  typeLabel,
+} from '../../data/catalog'
+import CollectionActions from '../../islands/CollectionActions.svelte'
+import TrackList from '../../islands/TrackList.svelte'
+import Layout from '../../layouts/Layout.astro'
+
+const collection = findCollection(Astro.params.id ?? '')
+if (!collection) return new Response(null, { status: 404 })
+---
+
+<Layout
+  title={collection.title}
+  description={collection.description ??
+    `${collection.title}, ${subtitle(collection)}, on Tonal.`}
+  collection={collection.id}
+>
+  <Stack.Root gap="2xl">
+    <PageHeader.Root>
+      <PageHeader.Media>
+        <Cover
+          collection={collection}
+          labelled
+          loading="eager"
+        />
+      </PageHeader.Media>
+      <PageHeader.Content>
+        <PageHeader.Eyebrow>{typeLabel(collection)}</PageHeader.Eyebrow>
+        <PageHeader.Title>{collection.title}</PageHeader.Title>
+        {collection.description && (
+          <PageHeader.Meta>{collection.description}</PageHeader.Meta>
+        )}
+        <PageHeader.Meta>
+          {collection.artist} · {collection.year} · {collection.tracks.length}
+          tracks, {minutes(collection)} min
+        </PageHeader.Meta>
+        <PageHeader.Actions>
+          <CollectionActions
+            client:load
+            id={collection.id}
+          />
+        </PageHeader.Actions>
+      </PageHeader.Content>
+    </PageHeader.Root>
+    <TrackList
+      client:load
+      collection={collection.id}
+      label="Tracklist"
+      plays={collection.type === 'album'}
+    />
+  </Stack.Root>
+</Layout>

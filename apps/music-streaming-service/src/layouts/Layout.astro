@@ -1,11 +1,37 @@
 ---
+import { ClientRouter } from 'astro:transitions'
+import * as AppShell from '@first-commit/components/app-shell'
+import * as Box from '@first-commit/components/box'
+import * as Container from '@first-commit/components/container'
+import * as Inline from '@first-commit/components/inline'
+import * as Nav from '@first-commit/components/nav'
+import * as Show from '@first-commit/components/show'
+import * as Stack from '@first-commit/components/stack'
+import * as Text from '@first-commit/components/text'
 import '../styles/global.css'
+import NavIcon from '../components/NavIcon.svelte'
+import { APP, NAVIGATION, type Section } from '../data/catalog'
+import BackButton from '../islands/BackButton.svelte'
+import PlayerBar from '../islands/PlayerBar.svelte'
+import Sidebar from '../islands/Sidebar.svelte'
+import ThemeToggle from '../islands/ThemeToggle.svelte'
 
 interface Props {
   title: string
+  /** Summary of the page, for search engines and link previews. */
+  description?: string
+  /** Section of the navigation the page belongs to. */
+  section?: Section
+  /** Id of the collection the page shows. */
+  collection?: string
 }
 
-const { title } = Astro.props
+const {
+  title,
+  description = `${APP.name}, a music streaming service.`,
+  section,
+  collection,
+} = Astro.props
 ---
 
 <!doctype html>
@@ -26,13 +52,103 @@ const { title } = Astro.props
       href="/favicon.ico"
     >
     <meta
+      name="description"
+      content={description}
+    >
+    <meta
       name="generator"
       content={Astro.generator}
     >
-    <title>{title}</title>
+    <title>{title} · {APP.name}</title>
+    <!-- The theme and the sidebar width chosen, before the first paint. -->
+    <script is:inline>
+      const theme = localStorage.getItem('tonal:theme')
+      if (theme) document.documentElement.dataset.theme = theme
+      // The width the sidebar was resized to.
+      const sidebar = Number(localStorage.getItem('tonal:sidebar'))
+      if (sidebar > 0) {
+        document.documentElement.style.setProperty(
+          '--app-shell-sidebar-size',
+          `${sidebar}rem`,
+        )
+      }
+    </script>
+    <!-- Pages swap without a reload, so the player keeps playing. -->
+    <ClientRouter />
   </head>
   <!-- The document shell is the only markup outside the design system components. -->
-  <body class="bg-bg-canvas text-fg">
-    <slot />
+  <body>
+    <AppShell.Root>
+      <Show.Root below="lg">
+        <AppShell.Header>
+          <Box.Root
+            paddingX="lg"
+            paddingY="xs"
+          >
+            <Inline.Root
+              justify="between"
+              wrap={false}
+            >
+              <Text.Root variant="label-lg">{APP.name}</Text.Root>
+              <ThemeToggle client:load />
+            </Inline.Root>
+          </Box.Root>
+        </AppShell.Header>
+      </Show.Root>
+
+      <AppShell.Body>
+        <Sidebar
+          client:load
+          transition:persist
+          section={section}
+          collection={collection}
+        />
+
+        <AppShell.Main>
+          <Container.Root width="2xl">
+            <Box.Root paddingY="lg">
+              <Stack.Root gap="lg">
+                {section !== 'home' && (
+                  <Inline.Root>
+                    <BackButton client:load />
+                  </Inline.Root>
+                )}
+                <slot />
+              </Stack.Root>
+            </Box.Root>
+          </Container.Root>
+        </AppShell.Main>
+      </AppShell.Body>
+
+      <AppShell.Footer>
+        <PlayerBar
+          client:load
+          transition:persist
+        />
+        <Show.Root below="lg">
+          <Box.Root
+            surface="default"
+            border="top"
+          >
+            <Nav.Root label="Main">
+              <Nav.List layout="tabs">
+                {NAVIGATION.map((item) => (
+                  <Nav.Item>
+                    <Nav.Link
+                      href={item.href}
+                      layout="tabs"
+                      current={section === item.id}
+                    >
+                      <NavIcon section={item.id} />
+                      {item.label}
+                    </Nav.Link>
+                  </Nav.Item>
+                ))}
+              </Nav.List>
+            </Nav.Root>
+          </Box.Root>
+        </Show.Root>
+      </AppShell.Footer>
+    </AppShell.Root>
   </body>
 </html>
