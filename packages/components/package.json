@@ -134,6 +134,11 @@
       "svelte": "./src/icon/index.ts",
       "default": "./src/icon/index.ts"
     },
+    "./image": {
+      "types": "./src/image/index.ts",
+      "svelte": "./src/image/index.ts",
+      "default": "./src/image/index.ts"
+    },
     "./image-cropper": {
       "types": "./src/image-cropper/index.ts",
       "svelte": "./src/image-cropper/index.ts",
@@ -149,6 +154,16 @@
       "svelte": "./src/input/index.ts",
       "default": "./src/input/index.ts"
     },
+    "./item": {
+      "types": "./src/item/index.ts",
+      "svelte": "./src/item/index.ts",
+      "default": "./src/item/index.ts"
+    },
+    "./link": {
+      "types": "./src/link/index.ts",
+      "svelte": "./src/link/index.ts",
+      "default": "./src/link/index.ts"
+    },
     "./listbox": {
       "types": "./src/listbox/index.ts",
       "svelte": "./src/listbox/index.ts",
@@ -163,6 +178,11 @@
       "types": "./src/marquee/index.ts",
       "svelte": "./src/marquee/index.ts",
       "default": "./src/marquee/index.ts"
+    },
+    "./media-card": {
+      "types": "./src/media-card/index.ts",
+      "svelte": "./src/media-card/index.ts",
+      "default": "./src/media-card/index.ts"
     },
     "./menu": {
       "types": "./src/menu/index.ts",
@@ -180,6 +200,11 @@
       "default": "./src/number-input/index.ts"
     },
     "./package.json": "./package.json",
+    "./page-header": {
+      "types": "./src/page-header/index.ts",
+      "svelte": "./src/page-header/index.ts",
+      "default": "./src/page-header/index.ts"
+    },
     "./pagination": {
       "types": "./src/pagination/index.ts",
       "svelte": "./src/pagination/index.ts",
@@ -285,6 +310,11 @@
       "svelte": "./src/switch/index.ts",
       "default": "./src/switch/index.ts"
     },
+    "./table": {
+      "types": "./src/table/index.ts",
+      "svelte": "./src/table/index.ts",
+      "default": "./src/table/index.ts"
+    },
     "./tabs": {
       "types": "./src/tabs/index.ts",
       "svelte": "./src/tabs/index.ts",
@@ -344,6 +374,11 @@
       "types": "./src/tree-view/index.ts",
       "svelte": "./src/tree-view/index.ts",
       "default": "./src/tree-view/index.ts"
+    },
+    "./visually-hidden": {
+      "types": "./src/visually-hidden/index.ts",
+      "svelte": "./src/visually-hidden/index.ts",
+      "default": "./src/visually-hidden/index.ts"
     }
   },
   "scripts": {

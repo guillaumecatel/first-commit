@@ -83,6 +83,8 @@ component anatomy:
 Available components:
 
 - **Layout** — `box`, `stack`, `inline`, `grid`, `container`, `show`
+- **Content** — `link`, `image`, `item`, `media-card`, `page-header`,
+  `table`, `visually-hidden`
 - **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
   `heading`, `icon`, `spinner`, `separator`
 
@@ -190,6 +192,23 @@ responsive prop has one of two shapes (`src/utils/responsive.ts`):
 - **A bundle of properties** (`Heading` `size`, a typography style): the
   component lists the class of every value at every breakpoint in its
   `styles.ts` (a `ResponsiveClasses` map): `responsive()`.
+
+## Content
+
+| Component         | Parts                                                                          |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `link`            | `Root` (`current`, `overlay`: the whole card or row is clickable)              |
+| `image`           | `Root` (`ratio`, thumbnail `size`, `shape`, `bordered`; `alt` required)        |
+| `item`            | `Root`, `Media`, `Content`, `Title`, `Description`, `Actions`                  |
+| `media-card`      | `Root`, `Media`, `Action`, `Content`, `Title`, `Description`                   |
+| `page-header`     | `Root`, `Media`, `Content`, `Eyebrow`, `Title`, `Meta`, `Actions`              |
+| `table`           | `Root`, `Caption`, `Header`, `Body`, `Row`, `HeaderCell`, `Cell` (`hideBelow`) |
+| `visually-hidden` | `Root`                                                                         |
+
+Their parts need no context: each resolves its own slot of `styles.ts`, so
+they also compose in an `.astro` file, where each component renders on its
+own. Clickable cards and rows use one overlay `Link` (in the title) instead of
+nesting links; actions sit above it (`z-(--ds-z-raised)`).
 
 ## Styling rules
 
