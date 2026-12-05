@@ -17,9 +17,9 @@ export const styles = tv({
   },
   variants: {
     size: {
-      sm: { root: '[&>*]:size-(--ds-pagination-size-sm) [&>*]:text-label-sm' },
+      sm: { root: '[&>*]:size-(--ds-pagination-size-sm) [&>*]:text-action-sm' },
       md: { root: '[&>*]:size-(--ds-pagination-size-md)' },
-      lg: { root: '[&>*]:size-(--ds-pagination-size-lg) [&>*]:text-label-lg' },
+      lg: { root: '[&>*]:size-(--ds-pagination-size-lg) [&>*]:text-action-lg' },
     },
   },
   defaultVariants: { size: 'md' },

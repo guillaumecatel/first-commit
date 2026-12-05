@@ -9,7 +9,7 @@ export const styles = tv({
     indicator: 'inline-flex items-center [&_svg]:size-icon-sm',
     input: bareInput,
     label,
-    visibilityTrigger: `${inputAddon} px-xs text-label-sm`,
+    visibilityTrigger: `${inputAddon} px-xs text-action-sm`,
   },
   variants: {
     size: {

@@ -74,6 +74,18 @@
         "value": 6,
         "unit": "rem"
       }
+    },
+    "6xl": {
+      "$value": {
+        "value": 8,
+        "unit": "rem"
+      }
+    },
+    "7xl": {
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      }
     }
   },
   "size": {

@@ -17,7 +17,7 @@ export const styles = tv({
     actionTrigger: `${button({ variant: 'outline', tone: 'neutral', size: 'sm' })} col-start-1 justify-self-start`,
     closeTrigger: `${iconTrigger} col-start-2 row-start-1 -me-2xs -mt-2xs`,
     description: 'col-start-1 text-body-sm text-fg-muted',
-    title: 'col-start-1 text-label-md text-fg',
+    title: 'col-start-1 text-action-md text-fg',
     toaster: 'z-(--ds-z-toast)',
   },
   variants: {},

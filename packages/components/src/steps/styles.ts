@@ -25,7 +25,7 @@ export const styles = tv({
       'data-complete:bg-(--ds-steps-separator-complete)',
     ],
     trigger: [
-      'inline-flex cursor-pointer items-center gap-(--ds-steps-gap) rounded-(--ds-control-radius) text-start text-label-md text-fg-muted outline-none transition-control',
+      'inline-flex cursor-pointer items-center gap-(--ds-steps-gap) rounded-(--ds-control-radius) text-start text-action-md text-fg-muted outline-none transition-control',
       'focus-visible:focus-ring data-current:text-fg data-complete:text-fg',
       'disabled:cursor-not-allowed',
     ],

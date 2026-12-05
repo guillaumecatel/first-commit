@@ -21,8 +21,8 @@ The goal: run one command to scaffold a new package or application, with everyth
   motion; WCAG 2.2 AA contrast checked at build time
 - **Fonts** (`@first-commit/fonts`): `woff2` and `ttf` files, generated
   `@font-face` stylesheets for the variable and static faces, and a typed
-  manifest of the families for other tools (Astro, p5). Satoshi for headings
-  and running text, Geist Mono for labels and code
+  manifest of the families for other tools (Astro, p5). Satoshi for headings,
+  running text and buttons, Geist for labels, Geist Mono for code
 - **Svelte 5 component library** (`@first-commit/components`, internal: consumed
   from source, not published) wrapping the [Ark UI](https://ark-ui.com)
   headless components, styled only with design tokens through

@@ -56,6 +56,8 @@ export const contrastPairs: ContrastPair[] = [
     'color.neutral.subtle-hover',
   ]),
   ...text('color.fg.muted', ['color.neutral.subtle']),
+  // Index numbers and metadata on hovered and selected rows.
+  ...text('color.fg.subtle', ['color.neutral.subtle']),
 
   // Focus indicator, drawn outside the element.
   ...ui('color.focus-ring', SURFACES),

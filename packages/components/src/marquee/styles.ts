@@ -13,7 +13,7 @@ export const styles = tv({
       'data-[side=start]:start-0 data-[side=start]:bg-linear-to-r data-[side=start]:from-(--ds-marquee-edge) data-[side=start]:to-transparent',
       'data-[side=end]:end-0 data-[side=end]:bg-linear-to-l data-[side=end]:from-(--ds-marquee-edge) data-[side=end]:to-transparent',
     ],
-    item: 'shrink-0 text-label-lg text-fg-muted',
+    item: 'shrink-0 text-action-lg text-fg-muted',
     viewport: 'flex overflow-hidden',
   },
   variants: {},

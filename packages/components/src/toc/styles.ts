@@ -18,7 +18,7 @@ export const styles = tv({
     ],
     list: 'relative flex flex-col border-s border-border',
     nav: 'flex shrink-0 flex-col gap-md',
-    title: 'text-label-sm text-fg-muted uppercase tracking-wide',
+    title: 'text-label-sm text-fg-muted',
   },
   variants: {},
   defaultVariants: {},

@@ -41,9 +41,9 @@ export const button = tv({
       danger: '',
     },
     size: {
-      sm: 'h-(--ds-button-height-sm) gap-(--ds-button-gap-sm) text-label-sm [&_svg]:size-(--ds-button-icon-size-sm)',
-      md: 'h-(--ds-button-height-md) gap-(--ds-button-gap-md) text-label-md [&_svg]:size-(--ds-button-icon-size-md)',
-      lg: 'h-(--ds-button-height-lg) gap-(--ds-button-gap-lg) text-label-lg [&_svg]:size-(--ds-button-icon-size-lg)',
+      sm: 'h-(--ds-button-height-sm) gap-(--ds-button-gap-sm) text-action-sm [&_svg]:size-(--ds-button-icon-size-sm)',
+      md: 'h-(--ds-button-height-md) gap-(--ds-button-gap-md) text-action-md [&_svg]:size-(--ds-button-icon-size-md)',
+      lg: 'h-(--ds-button-height-lg) gap-(--ds-button-gap-lg) text-action-lg [&_svg]:size-(--ds-button-icon-size-lg)',
     },
     /** `corner`: pinned to the top end corner of its surface (close buttons). */
     placement: {

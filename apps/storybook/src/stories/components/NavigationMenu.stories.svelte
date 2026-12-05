@@ -47,7 +47,7 @@
     class="py-xs"
   >
     <span class="flex flex-col gap-3xs">
-      <span class="text-label-md text-fg">{title}</span>
+      <span class="text-action-md text-fg">{title}</span>
       <span class="text-body-sm text-fg-muted">{description}</span>
     </span>
   </NavigationMenu.Link>

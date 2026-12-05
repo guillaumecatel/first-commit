@@ -36,7 +36,7 @@ export const styles = tv({
     positioner: '',
     presetTrigger: button({ variant: 'ghost', tone: 'neutral', size: 'sm' }),
     prevTrigger: iconTrigger,
-    rangeText: 'text-label-md text-fg',
+    rangeText: 'text-action-md text-fg',
     table: 'w-full border-separate border-spacing-y-3xs',
     tableBody: '',
     tableCell: 'p-0 text-center',
