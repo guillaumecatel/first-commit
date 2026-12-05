@@ -738,5 +738,11 @@
   "audio_next_in_queue": "التالي في القائمة",
   "audio_clear_queue": "مسح",
   "audio_next_from": "التالي من {title}",
-  "audio_search_clear": "مسح البحث"
+  "audio_search_clear": "مسح البحث",
+  "common_item": "العنصر {number}",
+  "box_content": "محتوى الصندوق",
+  "box_container_hint": "قلّص الصندوق: تصطف العناصر متى اتسع بما يكفي، أيًّا كانت الشاشة.",
+  "container_content": "تُوسّط الحاوية المحتوى وتضيف هوامش الصفحة.",
+  "show_above": "مرئي ابتداءً من نقطة التوقف md",
+  "show_below": "مرئي تحت نقطة التوقف md"
 }

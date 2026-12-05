@@ -738,5 +738,11 @@
   "audio_next_in_queue": "Ensuite dans la file",
   "audio_clear_queue": "Vider",
   "audio_next_from": "À suivre dans {title}",
-  "audio_search_clear": "Effacer la recherche"
+  "audio_search_clear": "Effacer la recherche",
+  "common_item": "Élément {number}",
+  "box_content": "Contenu de la boîte",
+  "box_container_hint": "Rétrécissez la boîte : les éléments s’alignent dès qu’elle est assez large, quel que soit l’écran.",
+  "container_content": "Le conteneur centre le contenu et ajoute les gouttières de la page.",
+  "show_above": "Visible à partir du breakpoint md",
+  "show_below": "Visible sous le breakpoint md"
 }

@@ -82,6 +82,7 @@ component anatomy:
 
 Available components:
 
+- **Layout** — `box`, `stack`, `inline`, `grid`, `container`, `show`
 - **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
   `heading`, `icon`, `spinner`, `separator`
 
@@ -145,23 +146,50 @@ Building blocks also take:
 | `href`     | `button`                | Renders a link (`<a>`) that looks like a button; `disabled` removes it |
 | `level`    | `heading`, `Card.Title` | Heading level, independent from the size                               |
 
-## Responsive props
+## Layout
 
-Some props take one value per breakpoint, mobile first, at the
-`breakpoint.*` tokens (`sm`, `md`, `lg`, `xl`, `2xl`):
+Pages are composed without markup nor classes from the layout components:
+
+| Component   | Role                                                                 | Responsive props                       |
+| ----------- | -------------------------------------------------------------------- | -------------------------------------- |
+| `box`       | Generic block: element, surface, border, padding, `container`        | `padding`, `paddingX`, `paddingY`      |
+| `stack`     | Column (or row) of items with a gap                                  | `direction`, `gap`, `align`, `justify` |
+| `inline`    | Row of items that wraps to new lines (a `stack` with other defaults) | same as `stack`                        |
+| `grid`      | Equal columns: as many as fit (`minItemWidth`) or a fixed count      | `columns`, `gap`                       |
+| `container` | Page width and gutters                                               | —                                      |
+| `show`      | Shows its content `above` or `below` a breakpoint, in CSS only       | —                                      |
+
+Responsive design, from the most to the least preferred:
+
+1. **No breakpoint** — intrinsic layouts adapt by themselves: `Grid` with
+   `minItemWidth`, `Inline` wrapping, fluid `display-*` typography.
+2. **Container queries** — a component adapts to the room it is given, not to
+   the screen: `Box container` on the parent, `@xs:`…`@xl:` variants
+   (`container-query.*` tokens) inside the component's styles.
+3. **Breakpoints** — what depends on the device: page structure, gutters,
+   `Show`. Breakpoint props take one value per breakpoint, mobile first:
 
 ```svelte
-<Heading.Root
-  level={1}
-  size={{ base: 'display', md: 'display-lg' }}
-  >Low Tides</Heading.Root
+<Stack.Root
+  direction={{ base: 'column', md: 'row' }}
+  gap={{ base: 'sm', lg: 'xl' }}
+  >…</Stack.Root
 >
 ```
 
-Tailwind only generates the classes written out in full in the sources: the
-component lists the class of every value at every breakpoint in its
-`styles.ts` (a `ResponsiveClasses` map) and resolves it with `responsive()`
-(`src/utils/responsive.ts`). Responsive props so far: `Heading.Root` `size`.
+Everything is CSS: no `matchMedia`, so server-rendered pages (Astro) never
+flash.
+
+Tailwind only generates the classes written out in full in the sources, so a
+responsive prop has one of two shapes (`src/utils/responsive.ts`):
+
+- **One CSS property** (`gap`, padding, alignment, columns): one fixed class
+  per breakpoint reads a CSS variable (`md:gap-(--layout-gap-md)`, listed in
+  `src/recipes/layout.ts`) that the component sets inline
+  (`--layout-gap-md: var(--ds-space-lg)`): `responsiveVariable()`.
+- **A bundle of properties** (`Heading` `size`, a typography style): the
+  component lists the class of every value at every breakpoint in its
+  `styles.ts` (a `ResponsiveClasses` map): `responsive()`.
 
 ## Styling rules
 

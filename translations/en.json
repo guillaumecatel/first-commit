@@ -738,5 +738,11 @@
   "audio_next_in_queue": "Next in queue",
   "audio_clear_queue": "Clear",
   "audio_next_from": "Next from {title}",
-  "audio_search_clear": "Clear the search"
+  "audio_search_clear": "Clear the search",
+  "common_item": "Item {number}",
+  "box_content": "Content of the box",
+  "box_container_hint": "Narrow the box: the items line up once it is wide enough, whatever the screen.",
+  "container_content": "The container centres the content and adds the page gutters.",
+  "show_above": "Visible from the md breakpoint up",
+  "show_below": "Visible below the md breakpoint"
 }

@@ -34,6 +34,11 @@
       "svelte": "./src/badge/index.ts",
       "default": "./src/badge/index.ts"
     },
+    "./box": {
+      "types": "./src/box/index.ts",
+      "svelte": "./src/box/index.ts",
+      "default": "./src/box/index.ts"
+    },
     "./button": {
       "types": "./src/button/index.ts",
       "svelte": "./src/button/index.ts",
@@ -63,6 +68,11 @@
       "types": "./src/combobox/index.ts",
       "svelte": "./src/combobox/index.ts",
       "default": "./src/combobox/index.ts"
+    },
+    "./container": {
+      "types": "./src/container/index.ts",
+      "svelte": "./src/container/index.ts",
+      "default": "./src/container/index.ts"
     },
     "./date-picker": {
       "types": "./src/date-picker/index.ts",
@@ -104,6 +114,11 @@
       "svelte": "./src/floating-panel/index.ts",
       "default": "./src/floating-panel/index.ts"
     },
+    "./grid": {
+      "types": "./src/grid/index.ts",
+      "svelte": "./src/grid/index.ts",
+      "default": "./src/grid/index.ts"
+    },
     "./heading": {
       "types": "./src/heading/index.ts",
       "svelte": "./src/heading/index.ts",
@@ -123,6 +138,11 @@
       "types": "./src/image-cropper/index.ts",
       "svelte": "./src/image-cropper/index.ts",
       "default": "./src/image-cropper/index.ts"
+    },
+    "./inline": {
+      "types": "./src/inline/index.ts",
+      "svelte": "./src/inline/index.ts",
+      "default": "./src/inline/index.ts"
     },
     "./input": {
       "types": "./src/input/index.ts",
@@ -225,6 +245,11 @@
       "svelte": "./src/separator/index.ts",
       "default": "./src/separator/index.ts"
     },
+    "./show": {
+      "types": "./src/show/index.ts",
+      "svelte": "./src/show/index.ts",
+      "default": "./src/show/index.ts"
+    },
     "./slider": {
       "types": "./src/slider/index.ts",
       "svelte": "./src/slider/index.ts",
@@ -239,6 +264,11 @@
       "types": "./src/splitter/index.ts",
       "svelte": "./src/splitter/index.ts",
       "default": "./src/splitter/index.ts"
+    },
+    "./stack": {
+      "types": "./src/stack/index.ts",
+      "svelte": "./src/stack/index.ts",
+      "default": "./src/stack/index.ts"
     },
     "./steps": {
       "types": "./src/steps/index.ts",

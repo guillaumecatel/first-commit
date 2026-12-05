@@ -47,11 +47,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Stories for the new building block props: `Text` (`Truncate`, `Numeric`,
   `overline`), `Heading` (`Responsive size`, display sizes), `Button`
   (`Link`), `Icon` (`Mirrored`) and `Card` (`Parts without root`)
+- Stories of the layout components: `Box`, `Stack`, `Inline`, `Grid`,
+  `Container` and `Show`
 
 ### Changed
 
 - SaaS landing page restyled to the studio look: left-aligned display hero,
   numbered section overlines, hairline stats, no decorative grid or glow
+- Typography foundation page documents the fluid display styles
 - Typography foundation page documents the font families, the display
   scale, `action`, `label` and `overline`; visual baselines updated for the monochrome default brand
 - One stories file per component (Textarea no longer lives in Input)
