@@ -170,7 +170,7 @@
       "lg": {
         "$value": {
           "fontFamily": "{font-family.label}",
-          "fontSize": "{font-size.sm}",
+          "fontSize": "{font-size.xs}",
           "fontWeight": "{font-weight.medium}",
           "lineHeight": "{line-height.snug}",
           "letterSpacing": "{letter-spacing.wider}",
@@ -180,7 +180,7 @@
       "md": {
         "$value": {
           "fontFamily": "{font-family.label}",
-          "fontSize": "{font-size.xs}",
+          "fontSize": "{font-size.2xs}",
           "fontWeight": "{font-weight.medium}",
           "lineHeight": "{line-height.snug}",
           "letterSpacing": "{letter-spacing.wider}",
@@ -191,7 +191,7 @@
       "sm": {
         "$value": {
           "fontFamily": "{font-family.label}",
-          "fontSize": "{font-size.2xs}",
+          "fontSize": "{font-size.3xs}",
           "fontWeight": "{font-weight.medium}",
           "lineHeight": "{line-height.snug}",
           "letterSpacing": "{letter-spacing.wider}",
@@ -202,7 +202,7 @@
     "overline": {
       "$value": {
         "fontFamily": "{font-family.label}",
-        "fontSize": "{font-size.xs}",
+        "fontSize": "{font-size.2xs}",
         "fontWeight": "{font-weight.regular}",
         "lineHeight": "{line-height.snug}",
         "letterSpacing": "{letter-spacing.wider}",
@@ -221,6 +221,16 @@
       "$description": "Captions, counters and metadata."
     },
     "code": {
+      "xl": {
+        "$value": {
+          "fontFamily": "{font-family.mono}",
+          "fontSize": "{font-size.3xl}",
+          "fontWeight": "{font-weight.regular}",
+          "lineHeight": "{line-height.tight}",
+          "letterSpacing": "{letter-spacing.normal}"
+        },
+        "$description": "Large figures that change in place: a timer, a counter."
+      },
       "md": {
         "$value": {
           "fontFamily": "{font-family.mono}",

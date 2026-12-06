@@ -4,11 +4,10 @@ Font files of the First Commit monorepo, in `woff2` (web) and `ttf` (desktop,
 canvas, p5), with generated `@font-face` stylesheets for the variable and
 static faces, and a typed manifest of the families.
 
-| Family     | Use                                | Static weights | Variable axis  | License                                                 |
-| ---------- | ---------------------------------- | -------------- | -------------- | ------------------------------------------------------- |
-| Geist      | Labels and overlines               | 100–900 (7)    | `wght` 100–900 | [SIL Open Font License](./files/geist/LICENSE.txt)      |
-| Geist Mono | Code and tabular data              | 100–900 (9)    | `wght` 100–900 | [SIL Open Font License](./files/geist-mono/LICENSE.txt) |
-| Satoshi    | Headings, running text and buttons | 300–900 (5)    | `wght` 300–900 | [ITF Free Font License](./files/satoshi/LICENSE.txt)    |
+| Family     | Use                                      | Static weights | Variable axis  | License                                                 |
+| ---------- | ---------------------------------------- | -------------- | -------------- | ------------------------------------------------------- |
+| Geist Mono | Labels, overlines, code and tabular data | 100–900 (9)    | `wght` 100–900 | [SIL Open Font License](./files/geist-mono/LICENSE.txt) |
+| Satoshi    | Headings, running text and buttons       | 300–900 (5)    | `wght` 300–900 | [ITF Free Font License](./files/satoshi/LICENSE.txt)    |
 
 Every family ships normal and italic faces.
 
@@ -29,8 +28,7 @@ through the workspace protocol.
 > Satoshi is licensed under the ITF Free Font License, which forbids
 > redistributing the files (section 02), including through a public repository
 > or package registry. Keep this repository and package private, or remove
-> Satoshi before making them public. Geist and Geist Mono (OFL) can be
-> redistributed.
+> Satoshi before making them public. Geist Mono (OFL) can be redistributed.
 
 ## Stylesheets
 
@@ -50,12 +48,12 @@ through the `font-family.*` design tokens.
 @import "@first-commit/fonts/css/geist-mono-static";
 ```
 
-| Export              | Faces                                                   |
-| ------------------- | ------------------------------------------------------- |
-| `css`               | Every family, variable                                  |
-| `css/all-static`    | Every family, static                                    |
-| `css/<slug>`        | One family, variable (`geist`, `geist-mono`, `satoshi`) |
-| `css/<slug>-static` | One family, static                                      |
+| Export              | Faces                                          |
+| ------------------- | ---------------------------------------------- |
+| `css`               | Every family, variable                         |
+| `css/all-static`    | Every family, static                           |
+| `css/<slug>`        | One family, variable (`geist-mono`, `satoshi`) |
+| `css/<slug>-static` | One family, static                             |
 
 Prefer the variable faces: two files per family instead of one per weight and
 style, and any weight of the axis (`font-weight: 550`). The static faces are
@@ -71,12 +69,6 @@ The files are exported as `@first-commit/fonts/files/<slug>/<file>`:
 
 ```
 files/
-├── geist/
-│   ├── Geist-Variable.woff2 / .ttf
-│   ├── Geist-VariableItalic.woff2 / .ttf
-│   ├── Geist-<Weight>.woff2 / .ttf           # Thin, Light, Regular, Medium, SemiBold, Bold, Black
-│   ├── Geist-<Weight>Italic.woff2 / .ttf     # Geist-Italic for the regular weight
-│   └── LICENSE.txt
 ├── satoshi/
 │   ├── Satoshi-Variable.woff2 / .ttf
 │   ├── Satoshi-VariableItalic.woff2 / .ttf

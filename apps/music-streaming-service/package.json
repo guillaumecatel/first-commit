@@ -8,7 +8,7 @@
     "build": "astro build",
     "clean": "shx rm -rf {node_modules,dist,.astro,.turbo}",
     "dev": "astro dev",
-    "preview": "node server.mjs",
+    "preview": "astro preview",
     "start": "node server.mjs",
     "test": "bun test src",
     "typecheck": "astro check"

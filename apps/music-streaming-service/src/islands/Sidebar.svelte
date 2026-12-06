@@ -5,10 +5,10 @@
   import * as Inline from '@first-commit/components/inline'
   import * as Nav from '@first-commit/components/nav'
   import * as Stack from '@first-commit/components/stack'
-  import * as Text from '@first-commit/components/text'
 
+  import Logo from '../components/Logo.svelte'
   import NavIcon from '../components/NavIcon.svelte'
-  import { APP, NAVIGATION, type Section } from '../data/catalog'
+  import { NAVIGATION, type Section } from '../data/catalog'
   import { ui } from '../lib/app'
   import LibraryList from './LibraryList.svelte'
   import ThemeToggle from './ThemeToggle.svelte'
@@ -40,9 +40,7 @@
         justify="between"
         wrap={false}
       >
-        <AppShell.Expanded>
-          <Text.Root variant="label-lg">{APP.name}</Text.Root>
-        </AppShell.Expanded>
+        <Logo collapsible />
         <ThemeToggle />
       </Inline.Root>
       <Nav.Root label="Main">

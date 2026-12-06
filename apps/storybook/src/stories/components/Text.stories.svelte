@@ -23,6 +23,7 @@
     'label-sm',
     'caption',
     'overline',
+    'code-xl',
     'code-md',
     'code-sm',
   ] as const

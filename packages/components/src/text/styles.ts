@@ -15,6 +15,7 @@ export const styles = tv({
       'label-sm': 'text-label-sm',
       caption: 'text-caption',
       overline: 'text-overline',
+      'code-xl': 'text-code-xl',
       'code-md': 'text-code-md',
       'code-sm': 'text-code-sm',
     },

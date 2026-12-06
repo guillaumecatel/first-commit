@@ -104,6 +104,12 @@
   transition-duration: var(--ds-duration-fast);
   transition-timing-function: var(--ds-easing-standard);
 }
+/* Movement of an element (lifts, scales, slides). */
+@utility transition-motion {
+  transition-property: translate, scale, rotate, transform, opacity, box-shadow;
+  transition-duration: var(--ds-duration-normal);
+  transition-timing-function: var(--ds-easing-emphasized);
+}
 @utility transition-layout {
   transition-property: width, height, translate, transform, inset;
   transition-duration: var(--ds-duration-normal);
@@ -207,6 +213,15 @@
   }
 }
 
+@keyframes ds-pop {
+  50% {
+    scale: 1.25;
+  }
+}
+/* A toggle that turns on (a like, a save) pops once. */
+@utility animate-pop {
+  animation: ds-pop var(--ds-duration-slow) var(--ds-easing-overshoot);
+}
 @utility animate-enter {
   animation: ds-scale-in var(--ds-duration-normal) var(--ds-easing-decelerate);
 }

@@ -6,6 +6,13 @@ import type { PlayerTrack } from '../lib/player/state.svelte'
 
 export const APP = { name: 'Tonal' } as const
 
+/** The member signed in: made up, like the catalog. */
+export const MEMBER = {
+  name: 'Alex Martin',
+  initials: 'AM',
+  plan: 'Premium',
+} as const
+
 export type Section = 'home' | 'search' | 'library'
 
 /** Sections of the navigation. */
@@ -242,6 +249,12 @@ export const findCollection = (id: string): Collection | undefined =>
   COLLECTIONS.find((collection) => collection.id === id)
 
 export const collectionHref = (id: string) => `/collections/${id}`
+
+export const findTrack = (id: string): Track | undefined =>
+  TRACKS.find((track) => track.id === id)
+
+/** Page of a track: the player in full when it is the one playing. */
+export const trackHref = (id: string) => `/tracks/${id}`
 
 export const coverSrc = (id: string) => `/covers/${id}.svg`
 

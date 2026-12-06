@@ -27,6 +27,9 @@ export const button = tv({
     disabled,
     'aria-disabled:cursor-not-allowed aria-disabled:opacity-(--ds-opacity-disabled)',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+    // A toggle turned on by the user pops its icon (only while focused, so
+    // the toggles already on do not pop when the page loads).
+    'aria-pressed:focus:[&_svg]:animate-pop',
   ],
   variants: {
     variant: {

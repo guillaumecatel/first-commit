@@ -55,7 +55,12 @@ export const contrastPairs: ContrastPair[] = [
     'color.neutral.subtle',
     'color.neutral.subtle-hover',
   ]),
-  ...text('color.fg.muted', ['color.neutral.subtle']),
+  // Metadata on hovered rows (subtle) and selected or pressed rows
+  // (subtle-hover).
+  ...text('color.fg.muted', [
+    'color.neutral.subtle',
+    'color.neutral.subtle-hover',
+  ]),
   // Index numbers and metadata on hovered and selected rows.
   ...text('color.fg.subtle', ['color.neutral.subtle']),
 

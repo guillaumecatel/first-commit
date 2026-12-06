@@ -22,10 +22,11 @@ export const styles = tv({
     },
     /**
      * Stretches the link over its closest positioned ancestor: the whole card
-     * or row is clickable, with a single link to announce.
+     * or row is clickable, with a single link to announce. The focus ring
+     * surrounds that whole area, not the text.
      */
     overlay: {
-      true: 'after:absolute after:inset-0',
+      true: 'after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:focus-ring',
       false: '',
     },
   },

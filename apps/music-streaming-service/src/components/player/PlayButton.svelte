@@ -43,6 +43,7 @@
     }
     return player.isPlaying(tracks[index], source)
   })
+
   const name = $derived(
     pauseLabel !== undefined && playing ? pauseLabel : label,
   )

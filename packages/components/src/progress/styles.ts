@@ -12,7 +12,7 @@ export const styles = tv({
     range: 'h-full rounded-full bg-(--range) transition-layout',
     track:
       'col-span-2 w-full overflow-hidden rounded-(--ds-progress-radius) bg-control-track',
-    valueText: 'justify-self-end text-body-sm text-fg-muted tabular-nums',
+    valueText: 'justify-self-end text-code-sm text-fg-muted tabular-nums',
     view: 'col-span-2 text-body-sm text-fg-muted',
   },
   variants: {

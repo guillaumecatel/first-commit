@@ -38,7 +38,7 @@
     {#each saved as collection (collection.id)}
       <Item.Root
         as="li"
-        padding="sm"
+        padding="md"
         interactive
         current={collection.id === current}
       >
@@ -61,7 +61,8 @@
             >
           </Item.Title>
           <AppShell.Label as="div">
-            <Item.Description>
+            <!-- A block, so its line is as high as its own text, not the label's. -->
+            <Item.Description as="p">
               {player.isPlayingSource(collection.id)
                 ? 'Playing'
                 : subtitle(collection)}

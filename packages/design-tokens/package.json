@@ -23,6 +23,10 @@
       "default": "./dist/tokens.js"
     },
     "./css": "./dist/tokens.css",
+    "./figma": {
+      "types": "./dist/figma.d.ts",
+      "default": "./dist/figma.js"
+    },
     "./js": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"

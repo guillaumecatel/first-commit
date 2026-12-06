@@ -2,6 +2,7 @@
   import * as Image from '@first-commit/components/image'
 
   import { type Collection, coverSrc } from '../data/catalog'
+  import { coverTransition } from '../lib/transitions'
 
   /** Cover of an album or a playlist. */
   interface Props {
@@ -11,6 +12,8 @@
     /** Names the cover; it is decorative next to its title otherwise. */
     labelled?: boolean
     loading?: 'lazy' | 'eager'
+    /** Morphs into the cover of the next page (one per page). */
+    transition?: boolean
   }
 
   let {
@@ -18,6 +21,7 @@
     size = 'full',
     labelled = false,
     loading = 'lazy',
+    transition = false,
   }: Props = $props()
 </script>
 
@@ -27,5 +31,6 @@
   ratio="square"
   {size}
   {loading}
+  style={transition ? coverTransition(collection.id) : undefined}
   bordered
 />

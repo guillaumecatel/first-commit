@@ -85,6 +85,22 @@ tokens['color.accent.solid'].$value // { colorSpace: 'oklch', components: [...] 
 modifiers // [{ name: 'theme', attribute: 'data-theme', contexts: ['light', 'dark', 'high-contrast'], default: 'light' }, …]
 ```
 
+### Figma
+
+`@first-commit/design-tokens/figma` exports the tokens as Figma variables, text
+styles and effect styles, read by the Figma plugin (`apps/figma-plugin`):
+
+| Figma                | Tokens                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variable collections | One per set and modifier: `Primitives`, `Theme`, `Brand`, `Density`, `Motion`, `Semantic`, `Components`                                            |
+| Modes                | The contexts of a modifier: `Theme` has `light`, `dark` and `high-contrast`                                                                        |
+| Variables            | Colors (sRGB), dimensions (px, `1rem = 16px`), numbers, durations (ms), font families and weights. An alias keeps the token it references directly |
+| Text styles          | `typography.*`, bound to their font family, size, weight and letter spacing variables (the line height stays a percentage)                         |
+| Effect styles        | `shadow.*`, with one color variable per layer in the `Theme` collection                                                                            |
+
+Easings (`cubicBezier`) have no Figma equivalent. A fluid font size uses its
+largest size.
+
 ## Theming
 
 Four orthogonal modifiers, each applied with a data attribute:
@@ -194,6 +210,9 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
   variables in `@theme inline`, so utilities follow nested theme roots
   (`@terrazzo/plugin-tailwind` writes resolved values instead).
 - `plugins/modifiers.ts` — emits `modifiers.js`.
+- `plugins/figma.ts` — emits `figma.js`, the tokens as Figma variables and
+  styles; its conversions live in `lib/figma.ts` (unit tested) and its format
+  in `lib/figma-format.ts` (copied as `figma.d.ts`).
 - `lib/fluid.ts` — `transform` of the CSS plugin turning fluid font sizes into
   `clamp()`, unit tested with `bun test`.
 - `scripts/check-tokens.ts`, `scripts/diff-tokens.ts` — validation and diff;

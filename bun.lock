@@ -21,6 +21,18 @@
         "typescript": "7.0.2",
       },
     },
+    "apps/figma-plugin": {
+      "name": "@first-commit/figma-plugin",
+      "version": "0.0.0",
+      "devDependencies": {
+        "@figma/plugin-typings": "1.143.0",
+        "@first-commit/components": "workspace:*",
+        "@first-commit/design-tokens": "workspace:*",
+        "@first-commit/tsconfigs": "workspace:*",
+        "@types/bun": "1.4.5",
+        "typescript": "6.0.3",
+      },
+    },
     "apps/music-streaming-service": {
       "name": "@first-commit/music-streaming-service",
       "version": "0.0.0",
@@ -421,9 +433,13 @@
 
     "@esbuild/win32-x64": ["@esbuild/win32-x64@0.28.2", "", { "os": "win32", "cpu": "x64" }, "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g=="],
 
+    "@figma/plugin-typings": ["@figma/plugin-typings@1.143.0", "", {}, "sha512-7oP0XwTiuAuQPRNmuPX4PeRP5fjLMnRZ6Ed7Ybr61JoW9Os04Eml/XqYE3kyvohcFQfYXsRK5sqCLaKzc8qnZg=="],
+
     "@first-commit/components": ["@first-commit/components@workspace:packages/components"],
 
     "@first-commit/design-tokens": ["@first-commit/design-tokens@workspace:packages/design-tokens"],
+
+    "@first-commit/figma-plugin": ["@first-commit/figma-plugin@workspace:apps/figma-plugin"],
 
     "@first-commit/fonts": ["@first-commit/fonts@workspace:packages/fonts"],
 
@@ -2104,6 +2120,8 @@
     "@first-commit/components/svelte-check": ["svelte-check@4.7.9", "", { "dependencies": { "@jridgewell/trace-mapping": "^0.3.25", "@sveltejs/load-config": "^0.2.3", "chokidar": "^4.0.1", "fdir": "^6.2.0", "picocolors": "^1.0.0", "sade": "^1.7.4" }, "peerDependencies": { "svelte": "^4.0.0 || ^5.0.0", "typescript": "^5.0.0 || ^6.0.0" }, "bin": { "svelte-check": "bin/svelte-check" } }, "sha512-hr1mKIZOdY9JSBt1KC7GoWMJbZr6x95wzdFxMOObACSf+Z8tBEr6dp+xpPuAQm3/YwTXQULUVMKDyyWqR7aPBw=="],
 
     "@first-commit/components/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
+
+    "@first-commit/figma-plugin/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "@first-commit/fonts/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 

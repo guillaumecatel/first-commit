@@ -20,11 +20,15 @@
 </script>
 
 {#if collection}
-  <MediaCard.Root {as}>
+  <MediaCard.Root
+    {as}
+    interactive
+  >
     <MediaCard.Media>
       <Cover
         {collection}
         loading={eager ? 'eager' : 'lazy'}
+        transition
       />
       <MediaCard.Action>
         <Player.PlayButton

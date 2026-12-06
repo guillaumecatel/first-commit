@@ -110,23 +110,28 @@
   }
 </script>
 
-<Table.Root>
+<Table.Root spaced>
   <Table.Caption captionHidden>{label}</Table.Caption>
   <Table.Header>
     <Table.Row>
-      <Table.HeaderCell>#</Table.HeaderCell>
+      <Table.HeaderCell fit>#</Table.HeaderCell>
       <Table.HeaderCell>Title</Table.HeaderCell>
       {#if plays}
         <Table.HeaderCell
           align="end"
+          fit
           hideBelow="md"
           >Plays</Table.HeaderCell
         >
       {/if}
-      <Table.HeaderCell
+      <Table.HeaderCell fit
         ><VisuallyHidden.Root>Saved</VisuallyHidden.Root></Table.HeaderCell
       >
-      <Table.HeaderCell align="end">Duration</Table.HeaderCell>
+      <Table.HeaderCell
+        align="end"
+        fit
+        >Duration</Table.HeaderCell
+      >
     </Table.Row>
   </Table.Header>
   <Table.Body>

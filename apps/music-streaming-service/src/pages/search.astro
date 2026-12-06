@@ -3,6 +3,7 @@ import * as Heading from '@first-commit/components/heading'
 import * as Stack from '@first-commit/components/stack'
 import SearchView from '../islands/SearchView.svelte'
 import Layout from '../layouts/Layout.astro'
+import { headingTransition } from '../lib/transitions'
 ---
 
 <Layout
@@ -13,6 +14,7 @@ import Layout from '../layouts/Layout.astro'
   <Stack.Root gap="xl">
     <Heading.Root
       level={1}
+      style={headingTransition('search')}
       size="display-lg"
     >
       Search

@@ -4,6 +4,7 @@ import * as Stack from '@first-commit/components/stack'
 import LibraryList from '../islands/LibraryList.svelte'
 import TrackList from '../islands/TrackList.svelte'
 import Layout from '../layouts/Layout.astro'
+import { blockTransition, headingTransition } from '../lib/transitions'
 ---
 
 <Layout
@@ -14,6 +15,7 @@ import Layout from '../layouts/Layout.astro'
   <Stack.Root gap="2xl">
     <Heading.Root
       level={1}
+      style={headingTransition('library')}
       size="display-lg"
     >
       Your library
@@ -22,6 +24,7 @@ import Layout from '../layouts/Layout.astro'
       as="section"
       gap="md"
       aria-labelledby="library-saved"
+      style={blockTransition('header')}
     >
       <Heading.Root
         id="library-saved"
@@ -35,6 +38,7 @@ import Layout from '../layouts/Layout.astro'
       as="section"
       gap="md"
       aria-labelledby="library-liked"
+      style={blockTransition('content')}
     >
       <Heading.Root
         id="library-liked"

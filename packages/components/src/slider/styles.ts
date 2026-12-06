@@ -22,7 +22,7 @@ export const styles = tv({
     ],
     track:
       'relative flex-1 overflow-hidden rounded-full bg-(--ds-slider-track)',
-    valueText: 'justify-self-end text-body-sm text-fg-muted tabular-nums',
+    valueText: 'justify-self-end text-code-sm text-fg-muted tabular-nums',
   },
   variants: {
     size: {

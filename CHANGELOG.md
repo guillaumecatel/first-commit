@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `@first-commit/components`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
 - Storybook app documenting every component, with interaction tests and blocking accessibility checks
 - Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
+- `apps/figma-plugin` workspace: a Figma plugin syncing the design tokens into variables and styles, and generating components bound to them
 
 - Token-driven design system:
   - `@first-commit/design-tokens`: primitive, semantic and component tokens; theme (light, dark, high contrast), brand, density and motion modifiers applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script

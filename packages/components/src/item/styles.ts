@@ -16,23 +16,48 @@ export const styles = tv({
     actions: 'relative z-(--ds-z-raised) flex shrink-0 items-center gap-xs',
   },
   variants: {
-    /** Highlights on hover: give the title an overlay `Link`. */
+    /**
+     * Highlights on hover, and while its link has the keyboard focus (with
+     * its focus ring); darker while pressed and when `current`. Give the
+     * title an overlay `Link`. Its corners are the `item.radius` token;
+     * give it a `padding`, so the highlight leaves a margin around the
+     * thumbnail.
+     */
     interactive: {
       true: {
-        root: 'rounded-sm transition-control hover:bg-neutral-subtle',
+        root: [
+          'rounded-(--ds-item-radius) transition-control',
+          // The focus ring of the overlay link follows the row's corners.
+          '[&_a]:after:rounded-(--ds-item-radius)',
+        ],
       },
       false: {},
     },
-    /** The item is the current one (the open page, the playing track). */
+    /**
+     * The item is the current one (the open page, the playing track): a
+     * darker highlight, that stays on hover.
+     */
     current: {
-      true: { root: 'bg-neutral-subtle' },
+      true: {
+        root: 'bg-neutral-subtle-hover',
+      },
       false: {},
     },
     padding: {
       none: {},
       sm: { root: 'p-3xs' },
-      md: { root: 'p-xs' },
+      md: { root: 'p-2xs' },
     },
   },
+  compoundVariants: [
+    // The highlight of an item that is not the current one.
+    {
+      interactive: true,
+      current: false,
+      class: {
+        root: 'hover:bg-neutral-subtle has-focus-visible:bg-neutral-subtle active:bg-neutral-subtle-hover',
+      },
+    },
+  ],
   defaultVariants: { interactive: false, current: false, padding: 'none' },
 })

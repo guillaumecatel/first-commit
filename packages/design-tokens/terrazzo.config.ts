@@ -4,6 +4,7 @@ import js from '@terrazzo/plugin-js'
 
 import { fluidTransform } from './lib/fluid'
 import { DEFAULT_INPUT, modifiers, owners, VAR_PREFIX } from './lib/resolver'
+import figmaPlugin from './plugins/figma'
 import modifiersPlugin from './plugins/modifiers'
 import tailwindTheme from './plugins/tailwind-theme'
 
@@ -185,6 +186,7 @@ export default defineConfig({
       ],
     }),
     modifiersPlugin({ filename: 'modifiers.js' }),
+    figmaPlugin({ filename: 'figma.js' }),
     js({
       filename: 'tokens.js',
       // `aliasOf` lets the documentation show which token each one references.

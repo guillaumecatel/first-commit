@@ -16,6 +16,7 @@ token-driven design system. It is a Bun + Turborepo monorepo:
 | `packages/tsconfigs`           | Shared TypeScript presets                                                            |
 | `apps/storybook`               | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
 | `apps/music-streaming-service` | Astro app composed only from the design system components                            |
+| `apps/figma-plugin`            | Figma plugin generating the library: token variables, styles and bound components    |
 | `turbo/generators`             | `typescript-package` and `svelte-component` generators                               |
 
 Each workspace has a README with the details: read it before changing that
@@ -105,9 +106,10 @@ have changed.
   a git-flow `develop` branch and releases are cut from a tag: never run
   `bun run version-packages` (`changeset version`) before a merge.
 - Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
-  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook and
-  `apps/music-streaming-service/CHANGELOG.md` for the Astro app (both ignored
-  by Changesets).
+  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook,
+  `apps/music-streaming-service/CHANGELOG.md` for the Astro app and
+  `apps/figma-plugin/CHANGELOG.md` for the Figma plugin (all ignored by
+  Changesets).
 
 ### Agent skills
 

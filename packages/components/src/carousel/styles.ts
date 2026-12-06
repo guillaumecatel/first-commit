@@ -15,13 +15,30 @@ export const styles = tv({
     ],
     indicatorGroup:
       'flex flex-row items-center justify-center gap-(--ds-carousel-gap)',
-    item: 'min-w-0 flex-1 overflow-hidden rounded-(--ds-surface-radius) [&_img]:h-auto [&_img]:w-full [&_img]:object-cover',
-    itemGroup:
-      'flex min-w-0 flex-1 overflow-hidden scrollbar-none rounded-(--ds-surface-radius)',
+    item: 'min-w-0 flex-1',
+    itemGroup: 'flex min-w-0 flex-1 overflow-hidden scrollbar-none',
     nextTrigger: iconTrigger,
     prevTrigger: iconTrigger,
-    progressText: 'text-body-sm text-fg-muted tabular-nums',
+    progressText: 'text-code-sm text-fg-muted tabular-nums',
   },
-  variants: {},
-  defaultVariants: {},
+  variants: {
+    /**
+     * `slides`: one picture after the other, clipped to rounded corners.
+     * `cards`: a row of cards of the `carousel.card-width` token (set
+     * `autoSize`, and `slidesPerPage` to page through), whose highlight may
+     * overflow them: the row leaves it room around, while its cards stay
+     * aligned with the content around the carousel.
+     */
+    layout: {
+      slides: {
+        item: 'overflow-hidden rounded-(--ds-surface-radius) [&_img]:h-auto [&_img]:w-full [&_img]:object-cover',
+        itemGroup: 'rounded-(--ds-surface-radius)',
+      },
+      cards: {
+        item: 'w-(--ds-carousel-card-width)',
+        itemGroup: '-m-2xs scroll-p-2xs p-2xs',
+      },
+    },
+  },
+  defaultVariants: { layout: 'slides' },
 })

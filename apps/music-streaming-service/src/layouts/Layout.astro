@@ -7,14 +7,16 @@ import * as Inline from '@first-commit/components/inline'
 import * as Nav from '@first-commit/components/nav'
 import * as Show from '@first-commit/components/show'
 import * as Stack from '@first-commit/components/stack'
-import * as Text from '@first-commit/components/text'
-import '../styles/global.css'
+import Logo from '../components/Logo.svelte'
 import NavIcon from '../components/NavIcon.svelte'
 import { APP, NAVIGATION, type Section } from '../data/catalog'
 import BackButton from '../islands/BackButton.svelte'
+import MemberMenu from '../islands/MemberMenu.svelte'
 import PlayerBar from '../islands/PlayerBar.svelte'
 import Sidebar from '../islands/Sidebar.svelte'
 import ThemeToggle from '../islands/ThemeToggle.svelte'
+
+import '../styles/global.css'
 
 interface Props {
   title: string
@@ -60,16 +62,23 @@ const {
       content={Astro.generator}
     >
     <title>{title} · {APP.name}</title>
-    <!-- The theme and the sidebar width chosen, before the first paint. -->
+    <!-- The theme and the sidebar width chosen, before the first paint. The
+         client router copies the attributes of the next page's <html>, so
+         they are set on it too, before it is swapped in. -->
     <script is:inline>
-      const theme = localStorage.getItem('tonal:theme')
-      if (theme) document.documentElement.dataset.theme = theme
-      // The width the sidebar was resized to.
-      const sidebar = Number(localStorage.getItem('tonal:sidebar'))
-      if (sidebar > 0) {
-        document.documentElement.style.setProperty(
-          '--app-shell-sidebar-size',
-          `${sidebar}rem`,
+      if (!window.tonalPreferences) {
+        window.tonalPreferences = (root) => {
+          const theme = localStorage.getItem('tonal:theme')
+          if (theme) root.dataset.theme = theme
+          // The width the sidebar was resized to.
+          const sidebar = Number(localStorage.getItem('tonal:sidebar'))
+          if (sidebar > 0) {
+            root.style.setProperty('--app-shell-sidebar-size', `${sidebar}rem`)
+          }
+        }
+        window.tonalPreferences(document.documentElement)
+        document.addEventListener('astro:before-swap', (event) =>
+          window.tonalPreferences(event.newDocument.documentElement),
         )
       }
     </script>
@@ -89,7 +98,7 @@ const {
               justify="between"
               wrap={false}
             >
-              <Text.Root variant="label-lg">{APP.name}</Text.Root>
+              <Logo />
               <ThemeToggle client:load />
             </Inline.Root>
           </Box.Root>
@@ -104,15 +113,21 @@ const {
           collection={collection}
         />
 
-        <AppShell.Main>
+        <!-- Named, so the page slides while the frame stays still. -->
+        <AppShell.Main style="view-transition-name: page">
           <Container.Root width="2xl">
             <Box.Root paddingY="lg">
               <Stack.Root gap="lg">
-                {section !== 'home' && (
-                  <Inline.Root>
-                    <BackButton client:load />
-                  </Inline.Root>
-                )}
+                <!-- The bar of every page: back (but on the home page) and the
+                     member space. It stays still while the pages swap. -->
+                <Inline.Root
+                  justify={section === 'home' ? 'end' : 'between'}
+                  wrap={false}
+                  style="view-transition-name: page-bar"
+                >
+                  {section !== 'home' && <BackButton client:load />}
+                  <MemberMenu client:load />
+                </Inline.Root>
                 <slot />
               </Stack.Root>
             </Box.Root>
@@ -120,7 +135,8 @@ const {
         </AppShell.Main>
       </AppShell.Body>
 
-      <AppShell.Footer>
+      <!-- Named, so the page of a track rises from behind it. -->
+      <AppShell.Footer style="view-transition-name: footer">
         <PlayerBar
           client:load
           transition:persist
@@ -152,3 +168,9 @@ const {
     </AppShell.Root>
   </body>
 </html>
+
+<script>
+  import { trackFlights } from '../lib/transitions'
+
+  trackFlights()
+</script>

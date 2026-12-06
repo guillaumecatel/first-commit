@@ -11,6 +11,7 @@ import {
 import CollectionActions from '../../islands/CollectionActions.svelte'
 import TrackList from '../../islands/TrackList.svelte'
 import Layout from '../../layouts/Layout.astro'
+import { blockTransition, headingTransition } from '../../lib/transitions'
 
 const collection = findCollection(Astro.params.id ?? '')
 if (!collection) return new Response(null, { status: 404 })
@@ -29,11 +30,14 @@ if (!collection) return new Response(null, { status: 404 })
           collection={collection}
           labelled
           loading="eager"
+          transition
         />
       </PageHeader.Media>
-      <PageHeader.Content>
+      <PageHeader.Content style={blockTransition('header')}>
         <PageHeader.Eyebrow>{typeLabel(collection)}</PageHeader.Eyebrow>
-        <PageHeader.Title>{collection.title}</PageHeader.Title>
+        <PageHeader.Title style={headingTransition(collection.id)}
+          >{collection.title}</PageHeader.Title
+        >
         {collection.description && (
           <PageHeader.Meta>{collection.description}</PageHeader.Meta>
         )}
@@ -49,11 +53,13 @@ if (!collection) return new Response(null, { status: 404 })
         </PageHeader.Actions>
       </PageHeader.Content>
     </PageHeader.Root>
-    <TrackList
-      client:load
-      collection={collection.id}
-      label="Tracklist"
-      plays={collection.type === 'album'}
-    />
+    <Stack.Root style={blockTransition('content')}>
+      <TrackList
+        client:load
+        collection={collection.id}
+        label="Tracklist"
+        plays={collection.type === 'album'}
+      />
+    </Stack.Root>
   </Stack.Root>
 </Layout>

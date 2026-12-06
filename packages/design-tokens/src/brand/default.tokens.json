@@ -168,15 +168,13 @@
     },
     "label": {
       "$value": [
-        "Geist",
-        "ui-sans-serif",
-        "system-ui",
-        "-apple-system",
-        "Segoe UI",
-        "Roboto",
-        "Helvetica Neue",
-        "Arial",
-        "sans-serif"
+        "Geist Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Consolas",
+        "Liberation Mono",
+        "monospace"
       ],
       "$description": "Labels and overlines: small uppercase text."
     }

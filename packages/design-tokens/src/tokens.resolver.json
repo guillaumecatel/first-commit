@@ -101,6 +101,9 @@
           "$ref": "components/image-cropper.tokens.json"
         },
         {
+          "$ref": "components/item.tokens.json"
+        },
+        {
           "$ref": "components/input.tokens.json"
         },
         {
@@ -108,6 +111,9 @@
         },
         {
           "$ref": "components/marquee.tokens.json"
+        },
+        {
+          "$ref": "components/media-card.tokens.json"
         },
         {
           "$ref": "components/navigation-menu.tokens.json"
@@ -150,6 +156,9 @@
         },
         {
           "$ref": "components/switch.tokens.json"
+        },
+        {
+          "$ref": "components/table.tokens.json"
         },
         {
           "$ref": "components/tabs.tokens.json"
