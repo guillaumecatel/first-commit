@@ -1,10 +1,9 @@
 <script lang="ts">
   import * as Item from '@first-commit/components/item'
+  import { formatTime } from '@first-commit/components/patterns/audio-player'
   import * as Text from '@first-commit/components/text'
   import type { Snippet } from 'svelte'
-
   import { findCollection, type Track } from '../../data/catalog'
-  import { formatTime } from '../../lib/player/queue'
   import Cover from '../Cover.svelte'
 
   /** A track of the queue: its cover, title, artist and length. */

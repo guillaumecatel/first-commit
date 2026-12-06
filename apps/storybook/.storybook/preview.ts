@@ -194,6 +194,7 @@ const preview: Preview = {
           ],
           'Components',
           ['All', '*'],
+          'Patterns',
           'Examples',
           'Utilities',
         ],

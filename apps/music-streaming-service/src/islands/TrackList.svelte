@@ -1,5 +1,7 @@
 <script lang="ts">
   import * as Button from '@first-commit/components/button'
+  import * as AudioPlayer from '@first-commit/components/patterns/audio-player'
+  import { formatTime } from '@first-commit/components/patterns/audio-player'
   import * as Stack from '@first-commit/components/stack'
   import * as Table from '@first-commit/components/table'
   import * as Text from '@first-commit/components/text'
@@ -13,7 +15,6 @@
     type Track,
   } from '../data/catalog'
   import { library, player, ui } from '../lib/app'
-  import { formatTime } from '../lib/player/queue'
 
   /**
    * Tracks of a collection (`collection`), of search results (`trackIds`)
@@ -110,90 +111,93 @@
   }
 </script>
 
-<Table.Root spaced>
-  <Table.Caption captionHidden>{label}</Table.Caption>
-  <Table.Header>
-    <Table.Row>
-      <Table.HeaderCell fit>#</Table.HeaderCell>
-      <Table.HeaderCell>Title</Table.HeaderCell>
-      {#if plays}
+<!-- The parts of the player read the app's player. -->
+<AudioPlayer.RootProvider value={player}>
+  <Table.Root spaced>
+    <Table.Caption captionHidden>{label}</Table.Caption>
+    <Table.Header>
+      <Table.Row>
+        <Table.HeaderCell fit>#</Table.HeaderCell>
+        <Table.HeaderCell>Title</Table.HeaderCell>
+        {#if plays}
+          <Table.HeaderCell
+            align="end"
+            fit
+            hideBelow="md"
+            >Plays</Table.HeaderCell
+          >
+        {/if}
+        <Table.HeaderCell fit
+          ><VisuallyHidden.Root>Saved</VisuallyHidden.Root></Table.HeaderCell
+        >
         <Table.HeaderCell
           align="end"
           fit
-          hideBelow="md"
-          >Plays</Table.HeaderCell
+          >Duration</Table.HeaderCell
         >
-      {/if}
-      <Table.HeaderCell fit
-        ><VisuallyHidden.Root>Saved</VisuallyHidden.Root></Table.HeaderCell
-      >
-      <Table.HeaderCell
-        align="end"
-        fit
-        >Duration</Table.HeaderCell
-      >
-    </Table.Row>
-  </Table.Header>
-  <Table.Body>
-    {#each rows as row (`${row.source}:${row.track.id}`)}
-      <Table.Row
-        interactive
-        current={player.isCurrent(row.track, row.source)}
-        onclick={(event) => playRow(event, row)}
-      >
-        <Table.Cell>
-          <Player.PlayButton
-            tracks={row.tracks}
-            index={row.index}
-            source={row.source}
-            label="Play {row.track.title}"
-            variant="ghost"
-            tone="neutral"
-            size="sm"
-          />
-        </Table.Cell>
-        <Table.Cell>
-          <Stack.Root gap="none">
-            <Text.Root
-              variant="body-sm"
-              truncate
-              >{row.track.title}</Text.Root
+      </Table.Row>
+    </Table.Header>
+    <Table.Body>
+      {#each rows as row (`${row.source}:${row.track.id}`)}
+        <Table.Row
+          interactive
+          current={player.isCurrent(row.track, row.source)}
+          onclick={(event) => playRow(event, row)}
+        >
+          <Table.Cell>
+            <Player.PlayButton
+              tracks={row.tracks}
+              index={row.index}
+              source={row.source}
+              label="Play {row.track.title}"
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+            />
+          </Table.Cell>
+          <Table.Cell>
+            <Stack.Root gap="none">
+              <Text.Root
+                variant="body-sm"
+                truncate
+                >{row.track.title}</Text.Root
+              >
+              <Text.Root
+                variant="caption"
+                tone="muted"
+                truncate
+                >{row.track.artist}</Text.Root
+              >
+            </Stack.Root>
+          </Table.Cell>
+          {#if plays}
+            <Table.Cell
+              align="end"
+              numeric
+              hideBelow="md"
+              >{formatNumber(row.track.plays)}</Table.Cell
             >
-            <Text.Root
-              variant="caption"
-              tone="muted"
-              truncate
-              >{row.track.artist}</Text.Root
+          {/if}
+          <Table.Cell align="end">
+            <Button.Root
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+              iconOnly
+              aria-label="Save {row.track.title}"
+              aria-pressed={library.liked.has(row.track.id)}
+              onclick={() => like(row.track)}
             >
-          </Stack.Root>
-        </Table.Cell>
-        {#if plays}
+              <HeartIcon on={library.liked.has(row.track.id)} />
+            </Button.Root>
+          </Table.Cell>
           <Table.Cell
             align="end"
             numeric
-            hideBelow="md"
-            >{formatNumber(row.track.plays)}</Table.Cell
+            >{formatTime(row.track.duration)}</Table.Cell
           >
-        {/if}
-        <Table.Cell align="end">
-          <Button.Root
-            variant="ghost"
-            tone="neutral"
-            size="sm"
-            iconOnly
-            aria-label="Save {row.track.title}"
-            aria-pressed={library.liked.has(row.track.id)}
-            onclick={() => like(row.track)}
-          >
-            <HeartIcon on={library.liked.has(row.track.id)} />
-          </Button.Root>
-        </Table.Cell>
-        <Table.Cell
-          align="end"
-          numeric
-          >{formatTime(row.track.duration)}</Table.Cell
-        >
-      </Table.Row>
-    {/each}
-  </Table.Body>
-</Table.Root>
+        </Table.Row>
+      {/each}
+    </Table.Body>
+  </Table.Root>
+</AudioPlayer.RootProvider>

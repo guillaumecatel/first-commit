@@ -7,6 +7,8 @@
  *     "default": "./src/accordion/index.ts"
  *   }
  *
+ * and one per pattern of `src/patterns` (`./patterns/audio-player`).
+ *
  * Exports point to the sources so Storybook's docgen reads the TypeScript props
  * of the components (the args table stays empty with the compiled `dist`).
  * The package is only consumed inside the monorepo, by Vite.
@@ -24,14 +26,18 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const PACKAGE = join(ROOT, 'package.json')
 const check = process.argv.includes('--check')
 
-const modules = readdirSync(join(ROOT, 'src'), { withFileTypes: true })
-  .filter(
-    (entry) =>
-      entry.isDirectory() &&
-      existsSync(join(ROOT, 'src', entry.name, 'index.ts')),
-  )
-  .map((entry) => entry.name)
-  .sort()
+/** Modules of a folder of `src/`: its folders with an `index.ts`. */
+const modulesIn = (folder: string) =>
+  readdirSync(join(ROOT, 'src', folder), { withFileTypes: true })
+    .filter(
+      (entry) =>
+        entry.isDirectory() &&
+        existsSync(join(ROOT, 'src', folder, entry.name, 'index.ts')),
+    )
+    .map((entry) => join(folder, entry.name))
+
+// The components, then the patterns (`src/patterns/<name>`).
+const modules = [...modulesIn(''), ...modulesIn('patterns')].sort()
 
 const exports = exportsMap(modules)
 

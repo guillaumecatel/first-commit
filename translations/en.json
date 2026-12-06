@@ -776,5 +776,18 @@
   "nav_home": "Home",
   "nav_search": "Search",
   "nav_library": "Library",
-  "nav_settings": "Settings"
+  "nav_settings": "Settings",
+  "audio_player_now_playing": "Now playing",
+  "audio_player_previous": "Previous track",
+  "audio_player_next": "Next track",
+  "audio_player_shuffle": "Shuffle",
+  "audio_player_repeat_off": "Repeat: off",
+  "audio_player_repeat_all": "Repeat: list",
+  "audio_player_repeat_one": "Repeat: track",
+  "audio_player_seek": "Seek",
+  "audio_player_seek_value": "{elapsed} of {duration}",
+  "audio_player_mute": "Mute",
+  "audio_player_volume": "Volume",
+  "audio_player_bar": "Player bar",
+  "audio_player_full_view": "Full view"
 }

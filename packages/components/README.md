@@ -102,6 +102,7 @@ Available components:
   `tree-view`
 - **Utilities** — `portal`, `locale` (`Locale.Provider`: locale and text
   direction of the components)
+- **Patterns** — `patterns/audio-player` (see [Patterns](#patterns))
 
 Every module also exports:
 
@@ -229,6 +230,41 @@ Their parts need no context: each resolves its own slot of `styles.ts`, so
 they also compose in an `.astro` file, where each component renders on its
 own. Clickable cards and rows use one overlay `Link` (in the title) instead of
 nesting links; actions sit above it (`z-(--ds-z-raised)`).
+
+## Patterns
+
+A component has one purpose and imports no other component of the package.
+A **pattern** is a composition of components that answers a use case, with
+the model it needs: `src/patterns/<name>`, imported from
+`@first-commit/components/patterns/<name>`, documented in Storybook under
+`Patterns/<Name>`.
+
+- **Compound** — like a component: `Root` creates the model, `RootProvider`
+  shares one created outside (`value`), `Context` renders it, and the parts
+  read it from the context. The parts of a pattern are full components wired
+  to the model (`AudioPlayer.PlayButton` is a `Button`), not pieces of one
+  element.
+- **No styles of its own** — a pattern takes the look of the components it
+  composes; the layout is the app's.
+- **No icons** — like the components, a pattern imports no icon set: icons
+  come through the parts' children, which receive the state they depend on
+  (`{#snippet children({ playing })}`).
+- **Labels** — English defaults, replaced by props (`label`, `pauseLabel`,
+  `labels`…) to translate them.
+- **Model apart** — the logic lives in plain or `.svelte.ts` modules,
+  unit tested without a DOM.
+- **One way** — a pattern imports components; a component never imports a
+  pattern.
+
+| Pattern        | Parts                                                                                                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `audio-player` | `Root`, `RootProvider`, `Context`, `Playback`, `PlayButton`, `PreviousButton`, `NextButton`, `ShuffleToggle`, `RepeatButton`, `Progress`, `Volume` |
+
+`audio-player` exports its model, `AudioPlayerState` (the list, its order,
+the queue, repeat, volume) and `formatTime`. An Astro app shares one player
+between islands: it creates the `AudioPlayerState`, gives it to a
+`RootProvider` in each island, and renders `Playback` once. `Playback`
+advances the playback of the tracks without media (`src`), by the second.
 
 ## Styling rules
 

@@ -4,6 +4,8 @@
  * the module, so every island sees the same player and library. The client
  * router (`<ClientRouter />`) keeps the module alive from page to page.
  */
+
+import { AudioPlayerState } from '@first-commit/components/patterns/audio-player'
 import {
   DEFAULT_LIKED,
   DEFAULT_SAVED,
@@ -11,10 +13,9 @@ import {
   type Track,
 } from '../data/catalog'
 import { Library } from './library.svelte'
-import { PlayerState } from './player/state.svelte'
 import { Ui } from './ui.svelte'
 
-export const player = new PlayerState<Track>({ volume: 0.7 })
+export const player = new AudioPlayerState<Track>({ volume: 0.7 })
 export const library = new Library({
   saved: DEFAULT_SAVED,
   liked: DEFAULT_LIKED,

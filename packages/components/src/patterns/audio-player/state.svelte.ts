@@ -12,8 +12,8 @@ import {
 /** Volume of a player unmuted at 0. */
 const UNMUTED_VOLUME = 0.5
 
-/** What the player needs of a track: the app adds its own fields. */
-export interface PlayerTrack {
+/** What the player needs of a track: the app adds its own fields (title…). */
+export interface AudioPlayerTrack {
   /** Unique within the app: a track playing from two lists is the same. */
   readonly id: string
   /** In seconds. */
@@ -22,7 +22,7 @@ export interface PlayerTrack {
   readonly src?: string
 }
 
-export interface PlayerOptions {
+export interface AudioPlayerOptions {
   /** Initial volume, from 0 to 1. */
   volume?: number
   /** Previous goes back to the start of the track after this many seconds. */
@@ -42,14 +42,15 @@ export interface PlayOptions {
 }
 
 /**
- * State of a player: the list playing, its order, the tracks added by hand,
- * playback, shuffle, repeat and volume. The app creates one instance
- * (`src/lib/app.ts`) that every island imports.
+ * State of an audio player: the list playing, its order, the tracks added by
+ * hand, playback, shuffle, repeat and volume. `AudioPlayer.Root` creates one;
+ * an app that shares a player between islands creates it and hands it to
+ * each `AudioPlayer.RootProvider`.
  *
- * It plays nothing by itself: `tick()` advances the playback (the catalog
- * has no audio files yet, see `components/player/Clock.svelte`).
+ * It plays nothing by itself: `tick()` advances the playback
+ * (`AudioPlayer.Playback` calls it for the tracks without media).
  */
-export class PlayerState<T extends PlayerTrack = PlayerTrack> {
+export class AudioPlayerState<T extends AudioPlayerTrack = AudioPlayerTrack> {
   /** The list playing, in its own order. */
   tracks = $state.raw<readonly T[]>([])
   /** Id of the list playing (`PlayOptions.source`). */
@@ -83,7 +84,7 @@ export class PlayerState<T extends PlayerTrack = PlayerTrack> {
     ),
   )
 
-  constructor(options: PlayerOptions = {}) {
+  constructor(options: AudioPlayerOptions = {}) {
     this.volume = options.volume ?? 1
     this.#restartAfter = options.restartAfter ?? 3
     this.#random = options.random ?? Math.random
@@ -112,7 +113,7 @@ export class PlayerState<T extends PlayerTrack = PlayerTrack> {
   }
 
   /** `track` is loaded, from the list `source` when given. */
-  isCurrent(track: PlayerTrack | undefined, source?: string): boolean {
+  isCurrent(track: AudioPlayerTrack | undefined, source?: string): boolean {
     return (
       track !== undefined &&
       this.current?.id === track.id &&
@@ -121,7 +122,7 @@ export class PlayerState<T extends PlayerTrack = PlayerTrack> {
   }
 
   /** `track` is playing, from the list `source` when given. */
-  isPlaying(track: PlayerTrack | undefined, source?: string): boolean {
+  isPlaying(track: AudioPlayerTrack | undefined, source?: string): boolean {
     return this.playing && this.isCurrent(track, source)
   }
 

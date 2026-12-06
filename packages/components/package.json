@@ -225,6 +225,11 @@
       "svelte": "./src/password-input/index.ts",
       "default": "./src/password-input/index.ts"
     },
+    "./patterns/audio-player": {
+      "types": "./src/patterns/audio-player/index.ts",
+      "svelte": "./src/patterns/audio-player/index.ts",
+      "default": "./src/patterns/audio-player/index.ts"
+    },
     "./pin-input": {
       "types": "./src/pin-input/index.ts",
       "svelte": "./src/pin-input/index.ts",

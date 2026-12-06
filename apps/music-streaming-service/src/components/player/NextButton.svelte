@@ -1,18 +1,6 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
+  import * as AudioPlayer from '@first-commit/components/patterns/audio-player'
   import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
-
-  import { player } from '../../lib/app'
 </script>
 
-<!-- The queue first, then the rest of the list. -->
-<Button.Root
-  variant="ghost"
-  tone="neutral"
-  size="sm"
-  iconOnly
-  aria-label="Next track"
-  disabled={!player.current}
-  onclick={() => player.next()}
-  ><SkipForwardIcon /></Button.Root
->
+<AudioPlayer.NextButton size="sm"><SkipForwardIcon /></AudioPlayer.NextButton>

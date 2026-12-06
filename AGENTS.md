@@ -11,7 +11,7 @@ token-driven design system. It is a Bun + Turborepo monorepo:
 | Workspace                      | What it is                                                                           |
 | ------------------------------ | ------------------------------------------------------------------------------------ |
 | `packages/design-tokens`       | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
-| `packages/components`          | Svelte 5 components wrapping Ark UI, styled only with tokens (`tailwind-variants`)   |
+| `packages/components`          | Svelte 5 components wrapping Ark UI, styled only with tokens, and patterns           |
 | `packages/fonts`               | Font files, generated `@font-face` stylesheets and a typed manifest                  |
 | `packages/tsconfigs`           | Shared TypeScript presets                                                            |
 | `apps/storybook`               | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
@@ -66,11 +66,15 @@ have changed.
   Create new components with `bun run gen` → `svelte-component`.
 - Components are icon-agnostic: they never import an icon set. Stories and
   examples use Lucide (`@lucide/svelte`).
+- A component has one purpose and imports no other component. A composition
+  of components with its model is a pattern (`src/patterns/<name>`, see
+  "Patterns" in `packages/components/README.md`): compound, no styles of its
+  own, icons through slots, never imported by a component.
 
 ### Storybook
 
-- One stories file per component, titled `Components/<Name>`: never group
-  components in one story. Compositions go to `src/stories/examples`
+- One stories file per component, titled `Components/<Name>` (patterns:
+  `Patterns/<Name>`): never group components in one story. Compositions go to `src/stories/examples`
   (`Examples/<Name>`).
 - Story text comes from the Paraglide messages (`translations/<locale>.json`,
   `import { m } from '…/translations/messages.js'`): flat snake_case keys

@@ -776,5 +776,18 @@
   "nav_home": "Accueil",
   "nav_search": "Recherche",
   "nav_library": "Bibliothèque",
-  "nav_settings": "Réglages"
+  "nav_settings": "Réglages",
+  "audio_player_now_playing": "En cours de lecture",
+  "audio_player_previous": "Piste précédente",
+  "audio_player_next": "Piste suivante",
+  "audio_player_shuffle": "Lecture aléatoire",
+  "audio_player_repeat_off": "Répétition : désactivée",
+  "audio_player_repeat_all": "Répétition : liste",
+  "audio_player_repeat_one": "Répétition : piste",
+  "audio_player_seek": "Position de lecture",
+  "audio_player_seek_value": "{elapsed} sur {duration}",
+  "audio_player_mute": "Couper le son",
+  "audio_player_volume": "Volume",
+  "audio_player_bar": "Barre du lecteur",
+  "audio_player_full_view": "Vue complète"
 }

@@ -776,5 +776,18 @@
   "nav_home": "الرئيسية",
   "nav_search": "بحث",
   "nav_library": "المكتبة",
-  "nav_settings": "الإعدادات"
+  "nav_settings": "الإعدادات",
+  "audio_player_now_playing": "قيد التشغيل",
+  "audio_player_previous": "المقطع السابق",
+  "audio_player_next": "المقطع التالي",
+  "audio_player_shuffle": "تشغيل عشوائي",
+  "audio_player_repeat_off": "التكرار: متوقف",
+  "audio_player_repeat_all": "التكرار: القائمة",
+  "audio_player_repeat_one": "التكرار: المقطع",
+  "audio_player_seek": "موضع التشغيل",
+  "audio_player_seek_value": "{elapsed} من {duration}",
+  "audio_player_mute": "كتم الصوت",
+  "audio_player_volume": "مستوى الصوت",
+  "audio_player_bar": "شريط المشغل",
+  "audio_player_full_view": "العرض الكامل"
 }

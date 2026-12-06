@@ -1,33 +1,19 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
+  import * as AudioPlayer from '@first-commit/components/patterns/audio-player'
   import * as Swap from '@first-commit/components/swap'
   import RepeatIcon from '@lucide/svelte/icons/repeat'
   import Repeat1Icon from '@lucide/svelte/icons/repeat-1'
-
-  import { player } from '../../lib/app'
-  import type { RepeatMode } from '../../lib/player/queue'
-
-  const LABELS: Record<RepeatMode, string> = {
-    off: 'Repeat: off',
-    all: 'Repeat: all',
-    one: 'Repeat: track',
-  }
 </script>
 
-<!-- Three modes: off, the whole list, the current track. -->
-<Button.Root
-  variant={player.repeat === 'off' ? 'ghost' : 'subtle'}
-  tone="neutral"
-  size="sm"
-  iconOnly
-  aria-label={LABELS[player.repeat]}
-  onclick={() => player.cycleRepeat()}
->
-  <Swap.Root
-    swap={player.repeat === 'one'}
-    effect="flip"
-  >
-    <Swap.Indicator type="on"><Repeat1Icon /></Swap.Indicator>
-    <Swap.Indicator type="off"><RepeatIcon /></Swap.Indicator>
-  </Swap.Root>
-</Button.Root>
+<!-- The icon flips to the "track" one in that mode. -->
+<AudioPlayer.RepeatButton size="sm">
+  {#snippet children({ mode })}
+    <Swap.Root
+      swap={mode === 'one'}
+      effect="flip"
+    >
+      <Swap.Indicator type="on"><Repeat1Icon /></Swap.Indicator>
+      <Swap.Indicator type="off"><RepeatIcon /></Swap.Indicator>
+    </Swap.Root>
+  {/snippet}
+</AudioPlayer.RepeatButton>

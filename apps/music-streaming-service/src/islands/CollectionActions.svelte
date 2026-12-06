@@ -2,6 +2,7 @@
   import { navigate } from 'astro:transitions/client'
   import * as Button from '@first-commit/components/button'
   import * as Menu from '@first-commit/components/menu'
+  import * as AudioPlayer from '@first-commit/components/patterns/audio-player'
   import * as Portal from '@first-commit/components/portal'
   import * as Tooltip from '@first-commit/components/tooltip'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
@@ -51,71 +52,74 @@
   }
 </script>
 
-{#if collection}
-  <Player.PlayButton
-    tracks={collection.tracks}
-    source={collection.id}
-    label="Play"
-    pauseLabel="Pause"
-    size="lg"
-    text
-  />
-  <Tooltip.Root>
-    <Tooltip.Trigger>
-      {#snippet asChild(props)}
-        <Button.Root
-          {...props({
-            'aria-label': 'Save to your library',
-            'aria-pressed': saved,
-            onclick: save,
-          })}
-          variant={saved ? 'subtle' : 'ghost'}
-          tone="neutral"
-          size="lg"
-          iconOnly
-        >
-          <HeartIcon on={saved} />
-        </Button.Root>
-      {/snippet}
-    </Tooltip.Trigger>
-    <Portal.Root>
-      <Tooltip.Positioner>
-        <Tooltip.Content>
-          <Tooltip.Arrow>
-            <Tooltip.ArrowTip />
-          </Tooltip.Arrow>
-          {saved ? 'Remove from your library' : 'Save to your library'}
-        </Tooltip.Content>
-      </Tooltip.Positioner>
-    </Portal.Root>
-  </Tooltip.Root>
-  <Menu.Root onSelect={(details) => act(details.value)}>
-    <Menu.Trigger>
-      {#snippet asChild(props)}
-        <Button.Root
-          {...props({ 'aria-label': 'More options' })}
-          variant="ghost"
-          tone="neutral"
-          size="lg"
-          iconOnly
-        >
-          <EllipsisIcon />
-        </Button.Root>
-      {/snippet}
-    </Menu.Trigger>
-    <Portal.Root>
-      <Menu.Positioner>
-        <Menu.Content>
-          <Menu.Item value="queue"><ListPlusIcon />Add to queue</Menu.Item>
-          <Menu.Item value="artist"
-            ><UserRoundIcon />{collection.type === 'album'
-              ? 'Go to artist'
-              : 'Search the curator'}</Menu.Item
+<!-- The parts of the player read the app's player. -->
+<AudioPlayer.RootProvider value={player}>
+  {#if collection}
+    <Player.PlayButton
+      tracks={collection.tracks}
+      source={collection.id}
+      label="Play"
+      pauseLabel="Pause"
+      size="lg"
+      text
+    />
+    <Tooltip.Root>
+      <Tooltip.Trigger>
+        {#snippet asChild(props)}
+          <Button.Root
+            {...props({
+              'aria-label': 'Save to your library',
+              'aria-pressed': saved,
+              onclick: save,
+            })}
+            variant={saved ? 'subtle' : 'ghost'}
+            tone="neutral"
+            size="lg"
+            iconOnly
           >
-          <Menu.Separator />
-          <Menu.Item value="copy"><LinkIcon />Copy link</Menu.Item>
-        </Menu.Content>
-      </Menu.Positioner>
-    </Portal.Root>
-  </Menu.Root>
-{/if}
+            <HeartIcon on={saved} />
+          </Button.Root>
+        {/snippet}
+      </Tooltip.Trigger>
+      <Portal.Root>
+        <Tooltip.Positioner>
+          <Tooltip.Content>
+            <Tooltip.Arrow>
+              <Tooltip.ArrowTip />
+            </Tooltip.Arrow>
+            {saved ? 'Remove from your library' : 'Save to your library'}
+          </Tooltip.Content>
+        </Tooltip.Positioner>
+      </Portal.Root>
+    </Tooltip.Root>
+    <Menu.Root onSelect={(details) => act(details.value)}>
+      <Menu.Trigger>
+        {#snippet asChild(props)}
+          <Button.Root
+            {...props({ 'aria-label': 'More options' })}
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            iconOnly
+          >
+            <EllipsisIcon />
+          </Button.Root>
+        {/snippet}
+      </Menu.Trigger>
+      <Portal.Root>
+        <Menu.Positioner>
+          <Menu.Content>
+            <Menu.Item value="queue"><ListPlusIcon />Add to queue</Menu.Item>
+            <Menu.Item value="artist"
+              ><UserRoundIcon />{collection.type === 'album'
+                ? 'Go to artist'
+                : 'Search the curator'}</Menu.Item
+            >
+            <Menu.Separator />
+            <Menu.Item value="copy"><LinkIcon />Copy link</Menu.Item>
+          </Menu.Content>
+        </Menu.Positioner>
+      </Portal.Root>
+    </Menu.Root>
+  {/if}
+</AudioPlayer.RootProvider>

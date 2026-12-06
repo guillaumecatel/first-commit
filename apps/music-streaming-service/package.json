@@ -10,7 +10,6 @@
     "dev": "astro dev",
     "preview": "astro preview",
     "start": "node server.mjs",
-    "test": "bun test src",
     "typecheck": "astro check"
   },
   "dependencies": {

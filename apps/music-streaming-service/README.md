@@ -93,22 +93,26 @@ query (`?q=`) to its island, so the server renders the results.
 ### Shared state
 
 Islands hydrate separately, so a Svelte context cannot reach them all:
-`src/lib/app.ts` creates the app's `PlayerState`, `Library` and `Ui`, and
-every island imports them. The bundle shares the module and the client router
+`src/lib/app.ts` creates the app's player (`AudioPlayerState`), `Library` and
+`Ui`, and every island imports them. The bundle shares the module and the client router
 keeps it alive, so the bar, the play buttons and the library stay in step
 across islands and pages.
 
-- `PlayerState` (`src/lib/player`): the list playing and its order (shuffle),
-  the tracks added by hand, repeat, volume. Its play order logic is pure and
-  unit tested (`queue.test.ts`, `bun run test`).
+- The player comes from the design system's audio player pattern
+  (`@first-commit/components/patterns/audio-player`): the list playing and
+  its order (shuffle), the tracks added by hand, repeat, volume. The parts of
+  the pattern read it through a context, so each island that renders them
+  wraps itself in an `AudioPlayer.RootProvider` with the app's player.
+  `components/player` gives them the app's icons and adds the app's own
+  parts (the track playing, the queue, the up next list).
 - `Library`: saved collections and liked tracks, in `localStorage`. The server
   renders the defaults and `restore()` loads the stored library once the
   islands run, so hydration matches.
 - `Ui`: the queue drawer and the messages announced to assistive
   technologies.
 
-The catalog has no audio files yet: `components/player/Clock.svelte` advances
-the playback with `player.tick()`.
+The catalog has no audio files yet: `AudioPlayer.Playback`, rendered once in
+the player bar, advances the playback of the tracks without media.
 
 ## Fonts
 
