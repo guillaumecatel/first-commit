@@ -73,19 +73,30 @@ starts with a back button. A click on a tracklist row plays its track (the
 row handles the click; its play button keeps it reachable with the
 keyboard).
 
-| Folder                  | Content                                                         |
-| ----------------------- | --------------------------------------------------------------- |
-| `src/pages`             | Routes, written with design system components only              |
-| `src/islands`           | Svelte islands hydrated in the pages (`client:load`…)           |
-| `src/components`        | Svelte components of the app, used by the islands               |
-| `src/components/player` | The player, as parts: `Bar`, `PlayButton`, `Progress`, `Queue`… |
-| `src/lib`               | State: the player, the library, the interface (`app.ts`)        |
-| `src/data`              | Catalog and covers                                              |
+| Folder                  | Content                                                                  |
+| ----------------------- | ------------------------------------------------------------------------ |
+| `src/pages`             | Routes, written with design system components only                       |
+| `src/layouts`           | The document (`Document.astro`) and the frame of the app (`Player`)      |
+| `src/components/app`    | Parts of the frame: `Sidebar`, `Header`, `SearchField`, `TabBar`…        |
+| `src/components/media`  | Cards and rows of albums, playlists and mixes (`MediaCarousel`…)         |
+| `src/components/player` | The player: `NowPlaying` (bar and full view), its controls, one per file |
+| `src/components/icon`   | `LucideIcon`, to render a Lucide icon from an `.astro` file              |
+| `src/lib`               | State and data: the player, its route, the queues, the library, the API  |
+| `src/data`              | Catalog and covers                                                       |
 
-Islands and components follow the rule of the pages: design system components
-only, no markup nor classes. A list of cards renders in one island
-(`CollectionGrid`): an island per card would put `astro-island` elements
-between the list and its items, which screen readers then misread.
+Components are small and do one thing: a part of the frame is an `.astro`
+component when it renders on the server only (`Header`, `MainNav`), a
+Svelte component when it holds state or needs its root's context (the
+player, the menus, the carousels). They follow the rule of the pages: design
+system components only, no markup nor classes. A script that a part needs
+lives in it (`BackButton.astro`, `SearchField.astro`): Astro bundles it once.
+
+The player (`components/player`) is built in layers: `NowPlaying` holds the
+design system `MediaPlayer` and the `Drawer`, `PlayerBar` and `PlayerView`
+lay out the bar and the full view, and each control is a component of its
+own (`PlayButton`, `SeekBar`, `MuteToggle`…) reading the shared player.
+`lib/player/track-route.svelte.ts` keeps the full view in step with the URL
+of the track (`/track/:id`) and the history.
 
 Each page passes a `description` to the layout. The search page passes its
 query (`?q=`) to its island, so the server renders the results.

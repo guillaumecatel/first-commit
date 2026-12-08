@@ -1,0 +1,39 @@
+---
+/**
+ * Back to the previous page; landed straight on this one, to the home page
+ * rather than off the app.
+ */
+import * as Button from '@first-commit/svelte/components/button'
+import * as Icon from '@first-commit/svelte/components/icon'
+import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left'
+
+import LucideIcon from '#/components/icon/LucideIcon.svelte'
+import { m } from '#/messages/messages'
+---
+
+<Button.Root
+  data-action="back"
+  variant="ghost"
+  tone="neutral"
+  iconOnly
+  aria-label={m['examples.music-streaming-app.header.back']()}
+>
+  <!-- Points the other way in right-to-left languages. -->
+  <Icon.Root mirror>
+    <LucideIcon icon={ArrowLeftIcon} />
+  </Icon.Root>
+</Button.Root>
+
+<script>
+  import { navigate } from 'astro:transitions/client'
+
+  import { localizeHref } from '#/messages/runtime'
+
+  // Once for the whole visit: the client router keeps this script.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    if (!event.target.closest('[data-action="back"]')) return
+    if (history.length > 1) history.back()
+    else navigate(localizeHref('/'))
+  })
+</script>

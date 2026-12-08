@@ -1,19 +1,11 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
   import * as Carousel from '@first-commit/svelte/components/carousel'
-  import * as Image from '@first-commit/svelte/components/image'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as MediaCard from '@first-commit/svelte/components/media-card'
   import * as Section from '@first-commit/svelte/components/section'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
 
-  import { player } from '#/lib/app'
   import type { MediaItem } from '#/lib/home'
-  import { toggleSource } from '#/lib/queue/client'
-  import { m } from '#/messages/messages'
+  import MediaItemCard from './MediaItemCard.svelte'
 
   /**
    * A row of cards (albums, playlists, tracks) under a heading, with the buttons that page through
@@ -84,56 +76,10 @@
       <Carousel.ItemGroup>
         {#each items as item, index (item.id)}
           <Carousel.Item {index}>
-            <MediaCard.Root as="article">
-              {#if item.image}
-                <MediaCard.Media>
-                  <Image.Root
-                    src={item.image}
-                    alt=""
-                    ratio="square"
-                    loading={index < 6 ? 'eager' : 'lazy'}
-                    bordered
-                  />
-                  <!-- Above the link that covers the card: plays the album,
-                       the playlist or the mix, or pauses it. -->
-                  {@const playing = player.isPlayingSource(item.id)}
-                  <MediaCard.Action>
-                    <Button.Root
-                      iconOnly
-                      aria-label={m[
-                        `examples.music-streaming-app.home.${playing ? 'pause' : 'play'}`
-                      ]({
-                        title: item.title,
-                      })}
-                      onclick={() => toggleSource(item.id, item.queue)}
-                    >
-                      {#if playing}
-                        <PauseIcon fill="currentColor" />
-                      {:else}
-                        <PlayIcon fill="currentColor" />
-                      {/if}
-                    </Button.Root>
-                  </MediaCard.Action>
-                </MediaCard.Media>
-              {/if}
-              <MediaCard.Content>
-                <!-- The link covers the whole card (`overlay`). -->
-                <MediaCard.Title>
-                  <Link.Root
-                    href={item.href}
-                    underline="hover"
-                    overlay
-                    >{item.title}</Link.Root
-                  >
-                </MediaCard.Title>
-                {#if item.subtitle}
-                  <MediaCard.Description>{item.subtitle}</MediaCard.Description>
-                {/if}
-                {#if item.details}
-                  <MediaCard.Description>{item.details}</MediaCard.Description>
-                {/if}
-              </MediaCard.Content>
-            </MediaCard.Root>
+            <MediaItemCard
+              {item}
+              eager={index < 6}
+            />
           </Carousel.Item>
         {/each}
       </Carousel.ItemGroup>

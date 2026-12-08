@@ -1,0 +1,46 @@
+---
+/**
+ * The sections of the app: a list in the sidebar, tabs with their icons at
+ * the bottom of small screens.
+ */
+import * as Nav from '@first-commit/svelte/components/nav'
+import HouseIcon from '@lucide/svelte/icons/house'
+import LibraryIcon from '@lucide/svelte/icons/library'
+import SearchIcon from '@lucide/svelte/icons/search'
+
+import LucideIcon from '#/components/icon/LucideIcon.svelte'
+import { NAVIGATION, type Section } from '#/data/catalog'
+import { localizeHref } from '#/messages/runtime'
+
+interface Props {
+  /** Section of the page, marked as the current one. */
+  current?: Section
+  layout?: 'list' | 'tabs'
+}
+
+const { current, layout = 'list' } = Astro.props
+const tabs = layout === 'tabs'
+
+const ICONS = {
+  home: HouseIcon,
+  search: SearchIcon,
+  library: LibraryIcon,
+} satisfies Record<Section, unknown>
+---
+
+<Nav.Root label="Main">
+  <Nav.List layout={tabs ? 'tabs' : undefined}>
+    {NAVIGATION.map((item) => (
+      <Nav.Item>
+        <Nav.Link
+          href={localizeHref(item.href)}
+          layout={tabs ? 'tabs' : undefined}
+          current={current === item.id}
+        >
+          {tabs && <LucideIcon icon={ICONS[item.id]} />}
+          {item.label}
+        </Nav.Link>
+      </Nav.Item>
+    ))}
+  </Nav.List>
+</Nav.Root>

@@ -1,0 +1,51 @@
+---
+/**
+ * The search of the header, from `lg` up (small screens have the search
+ * tab): Enter goes to the results (`/search?q=`).
+ */
+import * as Input from '@first-commit/svelte/components/input'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Show from '@first-commit/svelte/layout/show'
+import SearchIcon from '@lucide/svelte/icons/search'
+
+import LucideIcon from '#/components/icon/LucideIcon.svelte'
+import { m } from '#/messages/messages'
+---
+
+<Show.Root above="lg">
+  <Box.Root as="search">
+    <Input.Group>
+      <Input.Addon>
+        <LucideIcon icon={SearchIcon} />
+      </Input.Addon>
+      <Input.Control
+        tone="accent"
+        variant="subtle"
+        data-action="search"
+        type="search"
+        name="q"
+        aria-label={m['examples.music-streaming-app.header.search']()}
+        placeholder={m[
+          'examples.music-streaming-app.header.search_placeholder'
+        ]()}
+        enterkeyhint="search"
+      />
+    </Input.Group>
+  </Box.Root>
+</Show.Root>
+
+<script>
+  import { navigate } from 'astro:transitions/client'
+
+  import { localizeHref } from '#/messages/runtime'
+
+  // Once for the whole visit: the client router keeps this script.
+  document.addEventListener('keydown', (event) => {
+    const input = event.target
+    if (event.key !== 'Enter' || event.isComposing) return
+    if (!(input instanceof HTMLInputElement)) return
+    if (input.dataset.action !== 'search') return
+    const query = input.value.trim()
+    if (query) navigate(localizeHref(`/search?q=${encodeURIComponent(query)}`))
+  })
+</script>

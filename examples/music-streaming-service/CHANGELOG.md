@@ -65,6 +65,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plays next
 - Logo (a T whose stem is a treble clef), in the sidebar and the header, and
   as the favicon
+### Changed
+
+- The app is split into small components: the parts of the frame
+  (`components/app`: sidebar, header, search, tab bar…), the cards
+  (`components/media`) and the player (`components/player`: bar, full view
+  and one component per control); the history of the full view moves to
+  `lib/player/track-route.svelte.ts`
+
 ### Removed
 
 - View transitions between pages, for now: the client router only swaps

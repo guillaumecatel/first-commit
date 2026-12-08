@@ -1,0 +1,34 @@
+---
+/** The actions of the header: cast, notifications and the member's menu. */
+import * as Button from '@first-commit/svelte/components/button'
+import * as Inline from '@first-commit/svelte/layout/inline'
+import BellIcon from '@lucide/svelte/icons/bell'
+import CastIcon from '@lucide/svelte/icons/cast'
+
+import LucideIcon from '#/components/icon/LucideIcon.svelte'
+import { m } from '#/messages/messages'
+import AccountMenu from './AccountMenu.svelte'
+---
+
+<Inline.Root
+  justify="end"
+  wrap={false}
+>
+  <Button.Root
+    variant="ghost"
+    tone="neutral"
+    iconOnly
+    aria-label={m['examples.music-streaming-app.header.cast']()}
+  >
+    <LucideIcon icon={CastIcon} />
+  </Button.Root>
+  <Button.Root
+    variant="ghost"
+    tone="neutral"
+    iconOnly
+    aria-label={m['examples.music-streaming-app.header.notifications']()}
+  >
+    <LucideIcon icon={BellIcon} />
+  </Button.Root>
+  <AccountMenu client:load />
+</Inline.Root>

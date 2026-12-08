@@ -1,0 +1,37 @@
+---
+/**
+ * The header of every page, in one row: back (but on the home page), the
+ * search taking the room left, then the actions.
+ */
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Inline from '@first-commit/svelte/layout/inline'
+
+import BackButton from './BackButton.astro'
+import HeaderActions from './HeaderActions.astro'
+import SearchField from './SearchField.astro'
+
+interface Props {
+  /** Shows the back button. */
+  back?: boolean
+}
+
+const { back = true } = Astro.props
+---
+
+<Box.Root
+  as="header"
+  paddingX="lg"
+  paddingY="sm"
+>
+  <Inline.Root
+    gap="md"
+    wrap={false}
+  >
+    {back && <BackButton />}
+    <!-- Fills the room up to the actions. -->
+    <Box.Root grow>
+      <SearchField />
+    </Box.Root>
+    <HeaderActions />
+  </Inline.Root>
+</Box.Root>

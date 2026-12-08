@@ -1,0 +1,34 @@
+---
+/**
+ * The sidebar, from `lg` up: the name of the app and the sections. Hydrated
+ * (`client:load`) so its handle resizes it; its content stays
+ * server-rendered HTML.
+ */
+import * as Text from '@first-commit/svelte/components/text'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Shell from '@first-commit/svelte/layout/shell'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import { APP, type Section } from '#/data/catalog'
+import MainNav from './MainNav.astro'
+
+interface Props {
+  section?: Section
+}
+
+const { section } = Astro.props
+---
+
+<Shell.Sidebar
+  client:load
+  aria-label="Sidebar"
+  resizable
+  resizeLabel="Resize the sidebar"
+>
+  <Box.Root padding="lg">
+    <Stack.Root gap="xl">
+      <Text.Root variant="label-lg">{APP.name}</Text.Root>
+      <MainNav current={section} />
+    </Stack.Root>
+  </Box.Root>
+</Shell.Sidebar>
