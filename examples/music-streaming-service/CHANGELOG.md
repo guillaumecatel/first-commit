@@ -19,11 +19,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the content end above it): 30-second Deezer previews played by the design
   system `MediaPlayer`, with shuffle, repeat, seek and volume. The play
   buttons of the cards play an album, a playlist or a mix (`/api/queue/…`).
-  A click on the bar or a swipe up from it opens it over the whole viewport,
-  in a design system `Drawer`, the page under showing at the top (it stays:
-  the client router does not swap it): that view is the page of the track
-  (`/track/:id`), with the queue to come; a swipe down, Escape or the close
-  button comes back. The audio plays on from page to page
+  A click on the bar (not a swipe) opens it in a design system `Drawer` that
+  fills the viewport, with no grabber (the page under stays: the client
+  router does not swap it): that view is the page of the track
+  (`/track/:id`), with the queue to come; a swipe down anywhere on it,
+  Escape or the close button comes back. The audio plays on from page to
+  page
 - Astro 7 app with the Svelte integration, Tailwind CSS v4, the design tokens
   theme, the fonts and the components
 - Home page sketch composed only from the layout and building block

@@ -97,23 +97,19 @@
         autoplay={player.playing}
         onended={handleEnded}
       />
-      <!-- A swipe up from the bar opens it. -->
-      <Drawer.SwipeArea>
-        <PlayerBar
-          {track}
-          bind:openButton
-          onopen={open}
-        />
-      </Drawer.SwipeArea>
+      <!-- A click on the bar opens it; a swipe does not. -->
+      <PlayerBar
+        {track}
+        bind:openButton
+        onopen={open}
+      />
     </MediaPlayer.Root>
 
-    <!-- Opened: the page of the track. A swipe down closes it. -->
+    <!-- Opened: the page of the track, over the whole viewport. A swipe
+         down anywhere on it closes it (but on its sliders). -->
     <Drawer.Backdrop />
     <Drawer.Positioner>
       <Drawer.Content aria-label={t('now_playing')}>
-        <Drawer.Grabber>
-          <Drawer.GrabberIndicator />
-        </Drawer.Grabber>
         <PlayerView
           {track}
           bind:closeButton

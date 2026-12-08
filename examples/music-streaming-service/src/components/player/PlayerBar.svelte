@@ -34,10 +34,8 @@
   const openFromBar = (event: MouseEvent) => {
     const target = event.target
     if (!(target instanceof Element)) return
-    // An Ark part (a slider…), but the swipe area wrapping the bar.
-    const control =
-      'a, button, input, label, [data-scope]:not([data-scope="drawer"])'
-    if (target.closest(control)) return
+    // An Ark part (a slider…) is a control too.
+    if (target.closest('a, button, input, label, [data-scope]')) return
     if (getSelection()?.isCollapsed === false) return
     onopen()
   }
