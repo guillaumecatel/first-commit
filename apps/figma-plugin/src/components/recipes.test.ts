@@ -1,11 +1,10 @@
 /**
  * The Figma components must follow the code: their colors are compared with
- * the compound variants of the recipes of `@first-commit/components`.
+ * the compound variants of the recipes of `@first-commit/svelte`.
  */
 import { describe, expect, test } from 'bun:test'
-
-import { button as buttonRecipe } from '@first-commit/components/recipes'
 import { figmaTokens } from '@first-commit/design-tokens/figma'
+import { button as buttonRecipe } from '@first-commit/svelte/recipes'
 
 import { BUTTON_AXES, BUTTON_COLORS, type ButtonColors } from './button'
 

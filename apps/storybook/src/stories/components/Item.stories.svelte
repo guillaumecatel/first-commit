@@ -2,11 +2,11 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/components/button'
-  import * as Image from '@first-commit/components/image'
-  import * as Item from '@first-commit/components/item'
-  import * as Link from '@first-commit/components/link'
-  import * as Stack from '@first-commit/components/stack'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Image from '@first-commit/svelte/components/image'
+  import * as Item from '@first-commit/svelte/components/item'
+  import * as Link from '@first-commit/svelte/components/link'
+  import * as Stack from '@first-commit/svelte/layout/stack'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'

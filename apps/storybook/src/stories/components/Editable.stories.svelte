@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Editable from '@first-commit/components/editable'
+  import * as Editable from '@first-commit/svelte/components/editable'
   import CheckIcon from '@lucide/svelte/icons/check'
   import PencilIcon from '@lucide/svelte/icons/pencil'
   import XIcon from '@lucide/svelte/icons/x'

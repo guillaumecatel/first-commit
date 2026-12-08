@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/components/badge'
-  import * as Icon from '@first-commit/components/icon'
-  import { listItem } from '@first-commit/components/recipes'
+  import * as Badge from '@first-commit/svelte/components/badge'
+  import * as Icon from '@first-commit/svelte/components/icon'
+  import { listItem } from '@first-commit/svelte/recipes'
   import { m } from '../../../translations/messages.js'
   import { NAVIGATION, type PageId } from './data'
 

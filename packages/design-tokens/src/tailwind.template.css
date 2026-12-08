@@ -290,6 +290,27 @@
     animation-direction: reverse;
   }
 }
+/*
+ * Dots of a typing indicator: each rises in turn (delay them with
+ * `--typing-delay`). Still with reduced motion: the text says it.
+ */
+@keyframes ds-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -40%;
+  }
+}
+@utility animate-typing {
+  animation: ds-typing 1200ms var(--ds-easing-standard) var(--typing-delay, 0ms)
+    infinite;
+}
+
 /* A spinner keeps turning with reduced motion, slower, to still signal activity. */
 @utility animate-spin {
   animation: ds-spin calc(var(--ds-duration-slow) * 2.5 + 600ms) linear infinite;

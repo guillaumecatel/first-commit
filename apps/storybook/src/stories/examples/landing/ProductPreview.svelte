@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/components/badge'
-  import * as Icon from '@first-commit/components/icon'
+  import * as Badge from '@first-commit/svelte/components/badge'
+  import * as Icon from '@first-commit/svelte/components/icon'
   import type { LucideIcon } from '@lucide/svelte'
   import CheckIcon from '@lucide/svelte/icons/check'
   import FileTextIcon from '@lucide/svelte/icons/file-text'

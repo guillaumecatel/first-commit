@@ -2,7 +2,7 @@
  * Catalog of Tonal, a fictional streaming service: every artist, album,
  * playlist and track below is made up. Tracks have no audio files yet.
  */
-import type { AudioPlayerTrack } from '@first-commit/components/patterns/audio-player'
+import type { PlayerTrack } from '../lib/player/state.svelte'
 
 export const APP = { name: 'Tonal' } as const
 
@@ -30,7 +30,7 @@ export type ArtworkKind =
   | 'waves'
   | 'sphere'
 
-export interface Track extends AudioPlayerTrack {
+export interface Track extends PlayerTrack {
   title: string
   artist: string
   plays: number

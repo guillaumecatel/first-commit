@@ -1,5 +1,5 @@
 {
-  "name": "@first-commit/music-streaming-service",
+  "name": "@first-commit/music-streaming-service-old",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -10,14 +10,15 @@
     "dev": "astro dev",
     "preview": "astro preview",
     "start": "node server.mjs",
+    "test": "bun test src",
     "typecheck": "astro check"
   },
   "dependencies": {
     "@astrojs/node": "11.1.15",
     "@astrojs/svelte": "9.1.6",
-    "@first-commit/components": "workspace:*",
     "@first-commit/design-tokens": "workspace:*",
     "@first-commit/fonts": "workspace:*",
+    "@first-commit/svelte": "workspace:*",
     "@lucide/svelte": "1.87.0",
     "astro": "7.4.12",
     "compression": "1.8.2",

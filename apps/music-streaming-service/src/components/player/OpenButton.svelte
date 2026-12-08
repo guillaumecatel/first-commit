@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
+  import * as Button from '@first-commit/svelte/components/button'
   import ChevronUpIcon from '@lucide/svelte/icons/chevron-up'
 
   import { trackHref } from '../../data/catalog'

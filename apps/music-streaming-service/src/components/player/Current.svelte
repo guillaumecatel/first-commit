@@ -14,8 +14,8 @@
 </script>
 
 <script lang="ts">
-  import * as Item from '@first-commit/components/item'
-  import * as Link from '@first-commit/components/link'
+  import * as Item from '@first-commit/svelte/components/item'
+  import * as Link from '@first-commit/svelte/components/link'
   import { flushSync } from 'svelte'
 
   import { collectionHref, findCollection } from '../../data/catalog'

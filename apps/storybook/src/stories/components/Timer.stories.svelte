@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Timer from '@first-commit/components/timer'
+  import * as Timer from '@first-commit/svelte/components/timer'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'

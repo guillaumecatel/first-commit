@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/components/button'
+  import * as Button from '@first-commit/svelte/components/button'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import DownloadIcon from '@lucide/svelte/icons/download'
   import PlusIcon from '@lucide/svelte/icons/plus'

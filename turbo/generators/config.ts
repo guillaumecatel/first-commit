@@ -42,7 +42,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
     }
   const versions = {
     typesBun: manifest('.').devDependencies['@types/bun'],
-    typescript: manifest('packages/components').devDependencies.typescript,
+    typescript: manifest('packages/svelte').devDependencies.typescript,
   }
 
   plop.setGenerator('typescript-package', {
@@ -109,7 +109,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
     },
   })
 
-  const componentsDir = join(packagesDir, 'components')
+  const componentsDir = join(packagesDir, 'svelte')
   const componentsSrcDir = join(componentsDir, 'src')
   const storiesDir = join(
     rootDir,
@@ -122,7 +122,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 
   plop.setGenerator('svelte-component', {
     description:
-      'Wrap an Ark UI component in @first-commit/components (parts, styles slots, context, index) with a Storybook story skeleton',
+      'Wrap an Ark UI component in @first-commit/svelte (parts, styles slots, context, index) with a Storybook story skeleton',
     prompts: [
       {
         type: 'list',
@@ -165,7 +165,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
           cwd: rootDir,
           stdio: 'ignore',
         })
-        return `${written.length} files written in ${relative(rootDir, join(componentsSrcDir, component))}`
+        return `${written.length} files written in ${relative(rootDir, join(componentsSrcDir, 'components', component))}`
       },
     ],
   })

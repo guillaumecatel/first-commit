@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
-  import * as Field from '@first-commit/components/field'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Field from '@first-commit/svelte/components/field'
 
   import { m } from '../../../translations/messages.js'
 

@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Combobox from '@first-commit/components/combobox'
+  import * as Combobox from '@first-commit/svelte/components/combobox'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

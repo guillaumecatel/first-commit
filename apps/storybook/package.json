@@ -14,9 +14,9 @@
     "typecheck": "bun run i18n && svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "dependencies": {
-    "@first-commit/components": "workspace:*",
     "@first-commit/design-tokens": "workspace:*",
-    "@first-commit/fonts": "workspace:*"
+    "@first-commit/fonts": "workspace:*",
+    "@first-commit/svelte": "workspace:*"
   },
   "devDependencies": {
     "@first-commit/tsconfigs": "workspace:*",

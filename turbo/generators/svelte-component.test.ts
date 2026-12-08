@@ -15,7 +15,7 @@ import {
   generateComponent,
 } from './svelte-component'
 
-const COMPONENTS = join(import.meta.dir, '../../packages/components')
+const COMPONENTS = join(import.meta.dir, '../../packages/svelte')
 const arkDir = arkComponentsDir(COMPONENTS)
 const tmp = mkdtempSync(join(tmpdir(), 'svelte-component-'))
 afterAll(() => rmSync(tmp, { recursive: true, force: true }))
@@ -24,6 +24,8 @@ describe('availableComponents', () => {
   test('lists Ark UI components that are not wrapped yet', () => {
     const available = availableComponents(arkDir, join(COMPONENTS, 'src'))
     expect(available).not.toContain('collapsible')
+    // Wrapped in a group of the library (src/utilities/portal).
+    expect(available).not.toContain('portal')
     expect(available).toEqual([...available].sort())
     // Every Ark UI component is available to an empty library.
     const all = availableComponents(arkDir, tmp)
@@ -44,7 +46,7 @@ describe('generateComponent', () => {
     storiesDir,
   })
   const read = (path: string) => readFileSync(path, 'utf8')
-  const dir = join(srcDir, 'collapsible')
+  const dir = join(srcDir, 'components', 'collapsible')
 
   test('writes one wrapper per part, the styles, context, index and story', () => {
     const names = written.map((path) => basename(path))
@@ -83,6 +85,14 @@ describe('generateComponent', () => {
     expect(root).toContain('ref = $bindable(null)')
     expect(root).toContain('bind:open')
     expect(root).toContain('setCollapsibleVariants')
+  })
+
+  test('elements are named after their part, before the props', () => {
+    const trigger = read(join(dir, 'Trigger.svelte'))
+    expect(trigger).toContain('data-component="Collapsible.Trigger"')
+    expect(trigger.indexOf('data-component')).toBeLessThan(
+      trigger.indexOf('{...props}'),
+    )
   })
 
   test('the story is titled and tested', () => {

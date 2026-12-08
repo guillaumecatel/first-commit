@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Toggle from '@first-commit/components/toggle'
+  import * as Toggle from '@first-commit/svelte/components/toggle'
   import ListMusicIcon from '@lucide/svelte/icons/list-music'
 
   import { ui } from '../../lib/app'

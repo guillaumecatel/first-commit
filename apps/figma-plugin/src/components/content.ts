@@ -715,7 +715,7 @@ export const timer: ComponentDefinition = {
 export const appShell: ComponentDefinition = {
   name: 'App shell',
   description:
-    'Layout of an app: header, sidebar and main area. Code: `<AppShell.Root>` with `AppShell.Header`, `AppShell.Sidebar`, `AppShell.Main`.',
+    'Layout of an app: header, sidebar and main area. Code: `<Shell.Root>` with `Shell.Header`, `Shell.Sidebar`, `Shell.Main`.',
   dependencies: ['Nav', 'Page header'],
   async build(draw, built) {
     const navs = dependency<ComponentSetNode>(built, 'Nav')
@@ -752,7 +752,7 @@ export const appShell: ComponentDefinition = {
       align: 'MIN',
     })
     sidebar.counterAxisSizingMode = 'FIXED'
-    draw.bind(sidebar, 'width', 'app-shell.sidebar-width')
+    draw.bind(sidebar, 'width', 'shell.sidebar-width')
     draw.padding(sidebar, { x: 'space.md', y: 'space.md' })
     draw.border(sidebar, 'color.border.default', { right: 'border-width.sm' })
     sidebar.appendChild(instanceOf(navs, { layout: 'vertical' }))

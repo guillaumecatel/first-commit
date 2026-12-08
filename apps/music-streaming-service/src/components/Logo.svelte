@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as AppShell from '@first-commit/components/app-shell'
-  import * as Icon from '@first-commit/components/icon'
-  import * as Inline from '@first-commit/components/inline'
-  import * as Text from '@first-commit/components/text'
+  import * as Icon from '@first-commit/svelte/components/icon'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Inline from '@first-commit/svelte/layout/inline'
+  import * as Shell from '@first-commit/svelte/layout/shell'
 
   import { APP } from '../data/catalog'
   import LogoMark from './LogoMark.svelte'
@@ -22,9 +22,9 @@
 >
   <Icon.Root size="md"><LogoMark /></Icon.Root>
   {#if collapsible}
-    <AppShell.Expanded>
+    <Shell.Expanded>
       <Text.Root variant="label-lg">{APP.name}</Text.Root>
-    </AppShell.Expanded>
+    </Shell.Expanded>
   {:else}
     <Text.Root variant="label-lg">{APP.name}</Text.Root>
   {/if}

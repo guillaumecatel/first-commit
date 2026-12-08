@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Menu from '@first-commit/components/menu'
-  import * as Portal from '@first-commit/components/portal'
+  import * as Menu from '@first-commit/svelte/components/menu'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import CircleSmallIcon from '@lucide/svelte/icons/circle-small'

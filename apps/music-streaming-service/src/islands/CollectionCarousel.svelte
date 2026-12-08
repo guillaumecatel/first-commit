@@ -1,7 +1,6 @@
 <script lang="ts">
-  import * as Carousel from '@first-commit/components/carousel'
-  import * as Heading from '@first-commit/components/heading'
-  import * as Inline from '@first-commit/components/inline'
+  import * as Carousel from '@first-commit/svelte/components/carousel'
+  import * as Section from '@first-commit/svelte/components/section'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
 
@@ -20,9 +19,11 @@
     ids: readonly string[]
     /** Loads the covers with the page (a row in the first screen). */
     eager?: boolean
+    /** Inline style of the section (its view transition). */
+    style?: string
   }
 
-  let { title, headingId, ids, eager = false }: Props = $props()
+  let { title, headingId, ids, eager = false, style }: Props = $props()
 
   let root = $state<HTMLElement | null>(null)
   let perPage = $state(1)
@@ -32,8 +33,15 @@
     const item = group?.querySelector<HTMLElement>('[data-part="item"]')
     if (!group || !item) return
     const measure = () => {
-      const gap = Number.parseFloat(getComputedStyle(group).columnGap) || 0
-      const fit = (group.clientWidth + gap) / (item.offsetWidth + gap)
+      const style = getComputedStyle(group)
+      const gap = Number.parseFloat(style.columnGap) || 0
+      // The row is padded by the gutters it bleeds into: count the cards
+      // that fit between them.
+      const width =
+        group.clientWidth -
+        Number.parseFloat(style.paddingLeft) -
+        Number.parseFloat(style.paddingRight)
+      const fit = (width + gap) / (item.offsetWidth + gap)
       perPage = Math.max(1, Math.floor(fit))
     }
     measure()
@@ -43,41 +51,44 @@
   })
 </script>
 
-<Carousel.Root
-  bind:ref={root}
-  layout="cards"
-  autoSize
-  slideCount={ids.length}
-  slidesPerPage={perPage}
-  spacing="var(--ds-space-lg)"
-  aria-labelledby={headingId}
+<!-- The carousel is the region named by the title: the section is a plain
+     element, and its header sits in the carousel, so its buttons reach it. -->
+<Section.Root
+  as="div"
+  {style}
 >
-  <Inline.Root
-    justify="between"
-    wrap={false}
+  <Carousel.Root
+    bind:ref={root}
+    layout="cards"
+    autoSize
+    slideCount={ids.length}
+    slidesPerPage={perPage}
+    spacing="var(--ds-space-lg)"
+    aria-labelledby={headingId}
   >
-    <Heading.Root
-      id={headingId}
-      size="md"
-      >{title}</Heading.Root
+    <Section.Header>
+      <Section.Title id={headingId}>{title}</Section.Title>
+      <Section.Actions>
+        <Carousel.PrevTrigger><ChevronLeftIcon /></Carousel.PrevTrigger>
+        <Carousel.NextTrigger><ChevronRightIcon /></Carousel.NextTrigger>
+      </Section.Actions>
+    </Section.Header>
+    <!-- The row runs into the gutters of the page and fades out over them. -->
+    <Section.Content
+      bleed
+      fade
     >
-    <Inline.Root
-      gap="2xs"
-      wrap={false}
-    >
-      <Carousel.PrevTrigger><ChevronLeftIcon /></Carousel.PrevTrigger>
-      <Carousel.NextTrigger><ChevronRightIcon /></Carousel.NextTrigger>
-    </Inline.Root>
-  </Inline.Root>
-  <Carousel.ItemGroup>
-    {#each ids as id, index (id)}
-      <Carousel.Item {index}>
-        <CollectionCard
-          {id}
-          as="article"
-          {eager}
-        />
-      </Carousel.Item>
-    {/each}
-  </Carousel.ItemGroup>
-</Carousel.Root>
+      <Carousel.ItemGroup>
+        {#each ids as id, index (id)}
+          <Carousel.Item {index}>
+            <CollectionCard
+              {id}
+              as="article"
+              {eager}
+            />
+          </Carousel.Item>
+        {/each}
+      </Carousel.ItemGroup>
+    </Section.Content>
+  </Carousel.Root>
+</Section.Root>

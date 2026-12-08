@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Listbox from '@first-commit/components/listbox'
+  import * as Listbox from '@first-commit/svelte/components/listbox'
   import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

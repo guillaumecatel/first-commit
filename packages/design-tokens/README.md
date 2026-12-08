@@ -11,7 +11,7 @@ theme and a typed JavaScript resolver.
 ## Package status
 
 This package is private: it is only consumed inside the First Commit monorepo
-(by `@first-commit/components` and the Storybook app). It is still built, so
+(by `@first-commit/svelte` and the Storybook app). It is still built, so
 the generated outputs are tested like a published package. `tailwindcss` is a
 peer dependency: `tokens.tailwind.css` imports it.
 

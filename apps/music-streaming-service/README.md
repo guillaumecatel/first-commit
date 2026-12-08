@@ -3,7 +3,7 @@
 Music streaming app built with [Astro](https://astro.build) and the First
 Commit design system.
 
-Pages are written with the components of `@first-commit/components` only: no
+Pages are written with the components of `@first-commit/svelte` only: no
 HTML markup nor Tailwind classes, except in the document shell
 (`src/layouts/Layout.astro`).
 
@@ -35,7 +35,7 @@ tokens and scans the components:
 @import "@first-commit/fonts/css";
 @import "@first-commit/design-tokens/tailwind.css";
 
-@source "../../node_modules/@first-commit/components";
+@source "../../node_modules/@first-commit/svelte";
 ```
 
 Themes follow `prefers-color-scheme` and `prefers-contrast`; set
@@ -63,7 +63,7 @@ is made up.
 | `/collections/[id]` | Album or playlist: play, save, more actions and tracklist   |
 | `/covers/[id].svg`  | Cover of a collection, drawn from its seed (`data/artwork`) |
 
-`src/layouts/Layout.astro` lays the app out with `AppShell`: a resizable
+`src/layouts/Layout.astro` lays the app out with `Shell`: a resizable
 sidebar (navigation, theme toggle, library) from `lg` up, which narrows to
 icons and keeps its width in `localStorage`, a header and a bottom tab
 bar (`Nav`) below, and the player bar in the footer. `<ClientRouter />` swaps
@@ -93,26 +93,22 @@ query (`?q=`) to its island, so the server renders the results.
 ### Shared state
 
 Islands hydrate separately, so a Svelte context cannot reach them all:
-`src/lib/app.ts` creates the app's player (`AudioPlayerState`), `Library` and
-`Ui`, and every island imports them. The bundle shares the module and the client router
+`src/lib/app.ts` creates the app's `PlayerState`, `Library` and `Ui`, and
+every island imports them. The bundle shares the module and the client router
 keeps it alive, so the bar, the play buttons and the library stay in step
 across islands and pages.
 
-- The player comes from the design system's audio player pattern
-  (`@first-commit/components/patterns/audio-player`): the list playing and
-  its order (shuffle), the tracks added by hand, repeat, volume. The parts of
-  the pattern read it through a context, so each island that renders them
-  wraps itself in an `AudioPlayer.RootProvider` with the app's player.
-  `components/player` gives them the app's icons and adds the app's own
-  parts (the track playing, the queue, the up next list).
+- `PlayerState` (`src/lib/player`): the list playing and its order (shuffle),
+  the tracks added by hand, repeat, volume. Its play order logic is pure and
+  unit tested (`queue.test.ts`, `bun run test`).
 - `Library`: saved collections and liked tracks, in `localStorage`. The server
   renders the defaults and `restore()` loads the stored library once the
   islands run, so hydration matches.
 - `Ui`: the queue drawer and the messages announced to assistive
   technologies.
 
-The catalog has no audio files yet: `AudioPlayer.Playback`, rendered once in
-the player bar, advances the playback of the tracks without media.
+The catalog has no audio files yet: `components/player/Clock.svelte` advances
+the playback with `player.tick()`.
 
 ## Fonts
 

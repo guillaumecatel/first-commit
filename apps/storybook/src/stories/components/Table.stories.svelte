@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Link from '@first-commit/components/link'
-  import * as Table from '@first-commit/components/table'
+  import * as Link from '@first-commit/svelte/components/link'
+  import * as Table from '@first-commit/svelte/components/table'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
 

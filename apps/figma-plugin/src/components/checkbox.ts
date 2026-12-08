@@ -1,5 +1,5 @@
 /**
- * Checkbox: `checkbox/styles.ts` of `@first-commit/components`.
+ * Checkbox: `checkbox/styles.ts` of `@first-commit/svelte`.
  */
 import type { Draw } from '../draw'
 import { property } from '../draw'

@@ -1,12 +1,12 @@
 ---
 import { ClientRouter } from 'astro:transitions'
-import * as AppShell from '@first-commit/components/app-shell'
-import * as Box from '@first-commit/components/box'
-import * as Container from '@first-commit/components/container'
-import * as Inline from '@first-commit/components/inline'
-import * as Nav from '@first-commit/components/nav'
-import * as Show from '@first-commit/components/show'
-import * as Stack from '@first-commit/components/stack'
+import * as Nav from '@first-commit/svelte/components/nav'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
+import * as Inline from '@first-commit/svelte/layout/inline'
+import * as Shell from '@first-commit/svelte/layout/shell'
+import * as Show from '@first-commit/svelte/layout/show'
+import * as Stack from '@first-commit/svelte/layout/stack'
 import Logo from '../components/Logo.svelte'
 import NavIcon from '../components/NavIcon.svelte'
 import { APP, NAVIGATION, type Section } from '../data/catalog'
@@ -73,7 +73,7 @@ const {
           // The width the sidebar was resized to.
           const sidebar = Number(localStorage.getItem('tonal:sidebar'))
           if (sidebar > 0) {
-            root.style.setProperty('--app-shell-sidebar-size', `${sidebar}rem`)
+            root.style.setProperty('--shell-sidebar-size', `${sidebar}rem`)
           }
         }
         window.tonalPreferences(document.documentElement)
@@ -87,9 +87,9 @@ const {
   </head>
   <!-- The document shell is the only markup outside the design system components. -->
   <body>
-    <AppShell.Root>
+    <Shell.Root>
       <Show.Root below="lg">
-        <AppShell.Header>
+        <Shell.Header>
           <Box.Root
             paddingX="lg"
             paddingY="xs"
@@ -102,10 +102,10 @@ const {
               <ThemeToggle client:load />
             </Inline.Root>
           </Box.Root>
-        </AppShell.Header>
+        </Shell.Header>
       </Show.Root>
 
-      <AppShell.Body>
+      <Shell.Body>
         <Sidebar
           client:load
           transition:persist
@@ -114,7 +114,7 @@ const {
         />
 
         <!-- Named, so the page slides while the frame stays still. -->
-        <AppShell.Main style="view-transition-name: page">
+        <Shell.Main style="view-transition-name: page">
           <Container.Root width="2xl">
             <Box.Root paddingY="lg">
               <Stack.Root gap="lg">
@@ -132,11 +132,11 @@ const {
               </Stack.Root>
             </Box.Root>
           </Container.Root>
-        </AppShell.Main>
-      </AppShell.Body>
+        </Shell.Main>
+      </Shell.Body>
 
       <!-- Named, so the page of a track rises from behind it. -->
-      <AppShell.Footer style="view-transition-name: footer">
+      <Shell.Footer style="view-transition-name: footer">
         <PlayerBar
           client:load
           transition:persist
@@ -164,8 +164,8 @@ const {
             </Nav.Root>
           </Box.Root>
         </Show.Root>
-      </AppShell.Footer>
-    </AppShell.Root>
+      </Shell.Footer>
+    </Shell.Root>
   </body>
 </html>
 

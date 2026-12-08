@@ -64,6 +64,10 @@ export const contrastPairs: ContrastPair[] = [
   // Index numbers and metadata on hovered and selected rows.
   ...text('color.fg.subtle', ['color.neutral.subtle']),
 
+  // Text and icons over pictures and videos (`color.media.*`).
+  ...text('color.media.fg', ['color.media.bg']),
+  ...text('color.media.fg-muted', ['color.media.bg']),
+
   // Focus indicator, drawn outside the element.
   ...ui('color.focus-ring', SURFACES),
 

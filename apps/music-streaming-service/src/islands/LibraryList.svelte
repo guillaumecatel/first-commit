@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as AppShell from '@first-commit/components/app-shell'
-  import * as Item from '@first-commit/components/item'
-  import * as Link from '@first-commit/components/link'
-  import * as Stack from '@first-commit/components/stack'
-  import * as Text from '@first-commit/components/text'
+  import * as Item from '@first-commit/svelte/components/item'
+  import * as Link from '@first-commit/svelte/components/link'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Shell from '@first-commit/svelte/layout/shell'
+  import * as Stack from '@first-commit/svelte/layout/stack'
 
   import Cover from '../components/Cover.svelte'
   import { COLLECTIONS, collectionHref, subtitle } from '../data/catalog'
@@ -57,17 +57,17 @@
               underline="none"
               overlay
               current={collection.id === current}
-              ><AppShell.Label>{collection.title}</AppShell.Label></Link.Root
+              ><Shell.Label>{collection.title}</Shell.Label></Link.Root
             >
           </Item.Title>
-          <AppShell.Label as="div">
+          <Shell.Label as="div">
             <!-- A block, so its line is as high as its own text, not the label's. -->
             <Item.Description as="p">
               {player.isPlayingSource(collection.id)
                 ? 'Playing'
                 : subtitle(collection)}
             </Item.Description>
-          </AppShell.Label>
+          </Shell.Label>
         </Item.Content>
       </Item.Root>
     {/each}

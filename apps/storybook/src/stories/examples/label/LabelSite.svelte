@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
-  import { button, focusRing } from '@first-commit/components/recipes'
-  import * as SegmentGroup from '@first-commit/components/segment-group'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
+  import { button, focusRing } from '@first-commit/svelte/recipes'
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'

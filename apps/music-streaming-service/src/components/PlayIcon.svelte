@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Swap from '@first-commit/components/swap'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 

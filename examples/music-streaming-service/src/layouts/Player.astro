@@ -1,0 +1,275 @@
+---
+/**
+ * Layout of the pages of the player: the document (`Document.astro`), then
+ * the frame of the app (`Shell`). From `lg` up, a resizable sidebar
+ * (navigation, theme, library); below, a tab bar. The player
+ * bar sits in the footer. The client router swaps the pages without a
+ * reload and keeps the sidebar and the player bar (`transition:persist`),
+ * so playback goes on.
+ */
+import * as Button from '@first-commit/svelte/components/button'
+import * as Icon from '@first-commit/svelte/components/icon'
+import * as Input from '@first-commit/svelte/components/input'
+import * as Nav from '@first-commit/svelte/components/nav'
+import * as Text from '@first-commit/svelte/components/text'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
+import * as Inline from '@first-commit/svelte/layout/inline'
+import * as Shell from '@first-commit/svelte/layout/shell'
+import * as Show from '@first-commit/svelte/layout/show'
+import * as Stack from '@first-commit/svelte/layout/stack'
+import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left'
+import BellIcon from '@lucide/svelte/icons/bell'
+import CastIcon from '@lucide/svelte/icons/cast'
+import HouseIcon from '@lucide/svelte/icons/house'
+import LibraryIcon from '@lucide/svelte/icons/library'
+import SearchIcon from '@lucide/svelte/icons/search'
+
+import AccountMenu from '#/components/AccountMenu.svelte'
+import LucideIcon from '#/components/LucideIcon.svelte'
+import NowPlaying from '#/components/NowPlaying.svelte'
+import { APP, NAVIGATION, type Section } from '#/data/catalog'
+import type { Queue } from '#/lib/queue/types'
+import { m } from '#/messages/messages'
+import { localizeHref } from '#/messages/runtime'
+import Document, { type Props as DocumentProps } from './Document.astro'
+
+interface Props extends DocumentProps {
+  /** Section of the navigation the page belongs to. */
+  section?: Section
+  /**
+   * The page of a track: the player opens over the whole viewport, the
+   * frame behind it inert.
+   */
+  nowPlaying?: Queue
+}
+
+const { section, nowPlaying, ...head } = Astro.props
+const expanded = nowPlaying !== undefined
+/** Icons of the sections, in the tab bar. */
+const SECTION_ICONS = {
+  home: HouseIcon,
+  search: SearchIcon,
+  library: LibraryIcon,
+} satisfies Record<Section, unknown>
+const t = (
+  key: 'back' | 'search' | 'search_placeholder' | 'cast' | 'notifications',
+) => m[`examples.music-streaming-app.header.${key}`]()
+---
+
+<Document {...head}>
+  <!--
+    The theme and the sidebar width chosen, before the first paint. The
+    client router copies the attributes of the next page's <html>, so they
+    are set on it too, before it is swapped in.
+  -->
+  <script
+    slot="head"
+    is:inline
+  >
+    if (!window.tonalPreferences) {
+      window.tonalPreferences = (root) => {
+        const theme = localStorage.getItem('tonal:theme')
+        if (theme) root.dataset.theme = theme
+        const sidebar = Number(localStorage.getItem('tonal:sidebar'))
+        if (sidebar > 0) {
+          root.style.setProperty('--shell-sidebar-size', `${sidebar}rem`)
+        }
+      }
+      window.tonalPreferences(document.documentElement)
+      document.addEventListener('astro:before-swap', (event) =>
+        window.tonalPreferences(event.newDocument.documentElement),
+      )
+    }
+  </script>
+
+  <Shell.Root>
+    <Shell.Body inert={expanded}>
+      <!--
+        Hydrated (`client:load`) so its handle resizes it; its content stays
+        server-rendered HTML.
+      -->
+      <Shell.Sidebar
+        client:load
+        aria-label="Sidebar"
+        resizable
+        resizeLabel="Resize the sidebar"
+      >
+        <Box.Root padding="lg">
+          <Stack.Root gap="xl">
+            <Text.Root variant="label-lg">{APP.name}</Text.Root>
+            <Nav.Root label="Main">
+              <Nav.List>
+                {NAVIGATION.map((item) => (
+                  <Nav.Item>
+                    <Nav.Link
+                      href={localizeHref(item.href)}
+                      current={section === item.id}
+                    >
+                      {item.label}
+                    </Nav.Link>
+                  </Nav.Item>
+                ))}
+              </Nav.List>
+            </Nav.Root>
+          </Stack.Root>
+        </Box.Root>
+      </Shell.Sidebar>
+
+      <Shell.Main>
+        <!--
+          The header of every page: back (but on the home page), the search
+          in the middle, then cast, notifications and the member's menu.
+          The script below handles back and the search.
+        -->
+        <Box.Root
+          as="header"
+          paddingX="lg"
+          paddingY="sm"
+        >
+          <!--
+            One row: back, the search taking the room left, then the
+            actions.
+          -->
+          <Inline.Root
+            gap="md"
+            wrap={false}
+          >
+            {section !== 'home' && (
+              <Button.Root
+                data-action="back"
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+                aria-label={t('back')}
+              >
+                <!-- Points the other way in right-to-left languages. -->
+                <Icon.Root mirror>
+                  <LucideIcon icon={ArrowLeftIcon} />
+                </Icon.Root>
+              </Button.Root>
+            )}
+            <!--
+              Fills the room up to the actions. Small screens have the
+              search tab instead of the field.
+            -->
+            <Box.Root grow>
+              <Show.Root above="lg">
+                <Box.Root as="search">
+                  <Input.Group>
+                    <Input.Addon>
+                      <LucideIcon icon={SearchIcon} />
+                    </Input.Addon>
+                    <Input.Control
+                      tone="accent"
+                      variant="subtle"
+                      data-action="search"
+                      type="search"
+                      name="q"
+                      aria-label={t('search')}
+                      placeholder={t('search_placeholder')}
+                      enterkeyhint="search"
+                    />
+                  </Input.Group>
+                </Box.Root>
+              </Show.Root>
+            </Box.Root>
+            <Inline.Root
+              justify="end"
+              wrap={false}
+            >
+              <Button.Root
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+                aria-label={t('cast')}
+              >
+                <LucideIcon icon={CastIcon} />
+              </Button.Root>
+              <Button.Root
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+                aria-label={t('notifications')}
+              >
+                <LucideIcon icon={BellIcon} />
+              </Button.Root>
+              <AccountMenu client:load />
+            </Inline.Root>
+          </Inline.Root>
+        </Box.Root>
+        <Container.Root width="2xl">
+          <!-- Room above the title of the page, and below the content. -->
+          <Box.Root paddingY={{ base: 'xl', md: '2xl' }}>
+            <Stack.Root gap="lg">
+              <slot />
+            </Stack.Root>
+          </Box.Root>
+        </Container.Root>
+      </Shell.Main>
+    </Shell.Body>
+
+    <!--
+      Fixed at the bottom, the body scrolling above it. The player opens in
+      full in a drawer, over the whole frame, on the page of a track.
+    -->
+    <Shell.Footer>
+      <!--
+        Kept from page to page (`transition:persist`): the audio plays on.
+      -->
+      <NowPlaying
+        client:load
+        transition:persist="now-playing"
+        {expanded}
+        initial={nowPlaying}
+      />
+      <Show.Root below="lg">
+        <Box.Root
+          surface="default"
+          border="top"
+        >
+          <Nav.Root label="Main">
+            <Nav.List layout="tabs">
+              {NAVIGATION.map((item) => (
+                <Nav.Item>
+                  <Nav.Link
+                    href={localizeHref(item.href)}
+                    layout="tabs"
+                    current={section === item.id}
+                  >
+                    <LucideIcon icon={SECTION_ICONS[item.id]} />
+                    {item.label}
+                  </Nav.Link>
+                </Nav.Item>
+              ))}
+            </Nav.List>
+          </Nav.Root>
+        </Box.Root>
+      </Show.Root>
+    </Shell.Footer>
+  </Shell.Root>
+</Document>
+
+<script>
+  import { navigate } from 'astro:transitions/client'
+
+  import { localizeHref } from '#/messages/runtime'
+
+  // Once for the whole visit: the client router keeps this script.
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    if (!event.target.closest('[data-action="back"]')) return
+    // Landed straight on this page: back goes home rather than off the app.
+    if (history.length > 1) history.back()
+    else navigate(localizeHref('/'))
+  })
+
+  document.addEventListener('keydown', (event) => {
+    const input = event.target
+    if (event.key !== 'Enter' || event.isComposing) return
+    if (!(input instanceof HTMLInputElement)) return
+    if (input.dataset.action !== 'search') return
+    const query = input.value.trim()
+    if (query) navigate(localizeHref(`/search?q=${encodeURIComponent(query)}`))
+  })
+</script>

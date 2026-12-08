@@ -9,8 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `Components/Input`: a "With icon" story (`Input.Group`, `Addon`,
+  `Control`)
+- `Components/MediaPlayer` (contained and overlay video with captions,
+  minimal audio, sizes, a narrow player), with local sample media in
+  `public/media`
+- `Components/Comment` (a thread with nested replies, replying, liking,
+  hiding the replies) and `Components/Chat` (a conversation, sending with
+  Enter, typing indicator); their demos live in `src/helpers`
 - Initial Storybook setup with Vite, Svelte and Tailwind CSS
-- Stories for every `@first-commit/components` component and the `portal`
+- Stories for every `@first-commit/svelte` component and the `portal`
   utility, with autodocs, variants and controlled (`bind:`) examples
 - Play functions testing the behavior of each component, run by Vitest in
   Chromium through `@storybook/addon-vitest`
@@ -51,10 +59,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Container` and `Show`
 - Stories of the content components: `Link`, `Image`, `Item`, `MediaCard`,
   `PageHeader`, `Table` and `VisuallyHidden`
-- Stories of the `AppShell` (with a resizable sidebar) and `Nav` components
+- Stories of the `Shell` (with a resizable sidebar, and a Workbench example:
+  fixed header, resizable sidebars at the start and at the end and a
+  resizable bottom panel) and `Nav` components
 
 ### Changed
 
+- Layout components (`Shell`, `Box`, `Container`, `Grid`, `Inline`,
+  `Show`, `Stack`) in their own `Layout` section (`src/stories/layout`), and
+  `VisuallyHidden` in `Utilities`; the visual baselines follow their new ids
+- `Layout/All`: the layout components with live previews, like
+  `Components/All`, which now shows the components only (both share
+  `src/helpers/Catalog.svelte`)
 - SaaS landing page restyled to the studio look: left-aligned display hero,
   numbered section overlines, hairline stats, no decorative grid or glow
 - Typography foundation page documents the fluid display styles

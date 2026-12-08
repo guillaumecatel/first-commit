@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/components/button'
-  import * as Toast from '@first-commit/components/toast'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Toast from '@first-commit/svelte/components/toast'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'

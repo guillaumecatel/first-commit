@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as FloatingPanel from '@first-commit/components/floating-panel'
-  import * as Portal from '@first-commit/components/portal'
+  import * as FloatingPanel from '@first-commit/svelte/components/floating-panel'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
   import MinusIcon from '@lucide/svelte/icons/minus'
   import RotateCcwIcon from '@lucide/svelte/icons/rotate-ccw'

@@ -1,5 +1,5 @@
 /**
- * Badge: `badge/styles.ts` of `@first-commit/components`.
+ * Badge: `badge/styles.ts` of `@first-commit/svelte`.
  */
 import { property } from '../draw'
 import { iconInstance } from './icon'
@@ -31,7 +31,7 @@ export function badgeColors(
 export const badge: ComponentDefinition = {
   name: 'Badge',
   description:
-    'Badge. Code: `<Badge variant tone size>` from @first-commit/components.',
+    'Badge. Code: `<Badge variant tone size>` from @first-commit/svelte.',
   dependencies: ['Icon'],
   async build(draw, built) {
     const icon = dependency<ComponentNode>(built, 'Icon')

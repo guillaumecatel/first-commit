@@ -1,5 +1,5 @@
 ---
-"@first-commit/components": minor
+"@first-commit/svelte": minor
 ---
 
 Building blocks ready for pages written without markup:

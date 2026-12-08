@@ -23,12 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that narrows to icons and keeps its width, a back button on every page but
   the home page and, on small screens, a header and a bottom tab bar; pages swap with the client router,
   so playback goes on from page to page
-- Player built on the design system's audio player pattern
-  (`src/components/player`): now playing bar, previous and next, shuffle,
-  repeat, seek, volume, mute and a queue drawer; islands share one
-  `AudioPlayerState` (`src/lib/app.ts`) through `AudioPlayer.RootProvider`,
-  and the pattern's clock stands in for the media until the catalog has audio
-  files
+- Player built from the design system components (`src/components/player`):
+  now playing bar, previous and next, shuffle, repeat, seek, volume, mute and
+  a queue drawer; islands share one `PlayerState` (`src/lib/app.ts`), and a
+  clock stands in for the media until the catalog has audio files
 - Generated monochrome covers, served as SVG files
 - Server-side rendering with the Node adapter, served by `server.mjs` with
   gzip or Brotli compression (`bun run preview`, `bun run start`)
@@ -36,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   covers of the first screen loaded with the page (Lighthouse 100 in every
   category, desktop and mobile)
 - Library and theme kept in `localStorage`
+- Unit tests of the play order (`bun run test`)
 - Track page (`/tracks/<id>`): the cover in large, the controls and what
   plays next when it is the track playing (it follows the player), a play
   button and the rest of the album otherwise; a click on the player bar
@@ -46,5 +45,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Carousels for the rows of the home page (and of search on small screens),
   a bar on every page with the back button and a member menu, hover, focus
   and current states on the cards, the library items and the tracklist rows
+- Section headers (title, actions at its end, content below) built with
+  the design system's `Section`: the rows of the home page, search, what
+  plays next; the rows of the home page run to the edges of the page and
+  fade out over its gutters
 - Logo (a T whose stem is a treble clef), in the sidebar and the header, and
   as the favicon

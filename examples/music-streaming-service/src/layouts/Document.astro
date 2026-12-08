@@ -1,0 +1,21 @@
+---
+/**
+ * Layout of every page: the HTML document, its `<head>` (see
+ * `document/Head.astro` for the props) and its body. A `head` slot adds
+ * elements to the `<head>` (a preload, a page's own script).
+ */
+import * as Document from '#/layouts/document'
+
+import '#/styles/global.css'
+
+export interface Props extends Document.HeadProps {}
+---
+
+<Document.Root>
+  <Document.Head {...Astro.props}>
+    <slot name="head" />
+  </Document.Head>
+  <Document.Body>
+    <slot />
+  </Document.Body>
+</Document.Root>

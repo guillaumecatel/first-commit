@@ -1,12 +1,14 @@
 <script lang="ts">
-  import * as AudioPlayer from '@first-commit/components/patterns/audio-player'
+  import * as Button from '@first-commit/svelte/components/button'
 
   import type { Track } from '../../data/catalog'
+  import { player } from '../../lib/app'
   import PlayIcon from '../PlayIcon.svelte'
 
   /**
-   * The play button of the pattern, with the app's icon: plays or pauses the
-   * current track, or a list (`tracks`) or one of its tracks (`index`).
+   * Plays or pauses the current track, or a list (`tracks`) or one of its
+   * tracks (`index`). With `pauseLabel`, its name follows the state; without,
+   * it keeps `label` and is pressed while it plays.
    */
   interface Props {
     tracks?: readonly Track[]
@@ -22,14 +24,48 @@
     size?: 'sm' | 'md' | 'lg'
   }
 
-  let { text = false, ...props }: Props = $props()
+  let {
+    tracks,
+    index,
+    source,
+    label = 'Play',
+    pauseLabel,
+    text = false,
+    variant,
+    tone,
+    size,
+  }: Props = $props()
+
+  const playing = $derived.by(() => {
+    if (tracks === undefined) return player.playing
+    if (index === undefined) {
+      return source !== undefined && player.isPlayingSource(source)
+    }
+    return player.isPlaying(tracks[index], source)
+  })
+
+  const name = $derived(
+    pauseLabel !== undefined && playing ? pauseLabel : label,
+  )
+
+  function onclick() {
+    if (tracks === undefined) player.toggle()
+    else player.toggleList(tracks, { index, source })
+  }
 </script>
 
-<AudioPlayer.PlayButton
+<Button.Root
+  {variant}
+  {tone}
+  {size}
   iconOnly={!text}
-  {...props}
+  aria-label={text ? undefined : name}
+  aria-pressed={pauseLabel === undefined ? playing : undefined}
+  disabled={tracks === undefined ? !player.current : tracks.length === 0}
+  {onclick}
 >
-  {#snippet children({ playing })}
-    <PlayIcon {playing} />
-  {/snippet}
-</AudioPlayer.PlayButton>
+  <PlayIcon {playing} />
+  {#if text}
+    {name}
+  {/if}
+</Button.Root>

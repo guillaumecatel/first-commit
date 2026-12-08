@@ -2,14 +2,14 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/components/button'
-  import * as Grid from '@first-commit/components/grid'
-  import * as Image from '@first-commit/components/image'
-  import * as Link from '@first-commit/components/link'
-  import * as MediaCard from '@first-commit/components/media-card'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Image from '@first-commit/svelte/components/image'
+  import * as Link from '@first-commit/svelte/components/link'
+  import * as MediaCard from '@first-commit/svelte/components/media-card'
+  import * as Grid from '@first-commit/svelte/layout/grid'
   import PlayIcon from '@lucide/svelte/icons/play'
   import { defineMeta } from '@storybook/addon-svelte-csf'
-  import { expect } from 'storybook/test'
+  import { expect, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
 
   import { m } from '../../translations/messages.js'
@@ -76,12 +76,14 @@
 <Story
   name="Default"
   play={async ({ canvas }) => {
-    await expect(
-      canvas.getByRole('link', { name: m.media_card_title() }),
-    ).toBeVisible()
-    await expect(
-      canvas.getByRole('button', { name: m.media_card_play() }),
-    ).toBeVisible()
+    const link = canvas.getByRole('link', { name: m.media_card_title() })
+    const action = canvas.getByRole('button', { name: m.media_card_play() })
+    await expect(link).toBeVisible()
+
+    // With a mouse, the action shows on hover (CSS, which synthetic events
+    // do not trigger), and on focus for the keyboard.
+    action.focus()
+    await waitFor(() => expect(action).toBeVisible())
   }}
 />
 

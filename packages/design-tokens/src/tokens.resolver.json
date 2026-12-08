@@ -65,7 +65,7 @@
           "$ref": "components/accordion.tokens.json"
         },
         {
-          "$ref": "components/app-shell.tokens.json"
+          "$ref": "components/shell.tokens.json"
         },
         {
           "$ref": "components/avatar.tokens.json"
@@ -83,7 +83,13 @@
           "$ref": "components/carousel.tokens.json"
         },
         {
+          "$ref": "components/chat.tokens.json"
+        },
+        {
           "$ref": "components/checkbox.tokens.json"
+        },
+        {
+          "$ref": "components/comment.tokens.json"
         },
         {
           "$ref": "components/date-picker.tokens.json"
@@ -116,6 +122,9 @@
           "$ref": "components/media-card.tokens.json"
         },
         {
+          "$ref": "components/media-player.tokens.json"
+        },
+        {
           "$ref": "components/navigation-menu.tokens.json"
         },
         {
@@ -135,6 +144,9 @@
         },
         {
           "$ref": "components/rating-group.tokens.json"
+        },
+        {
+          "$ref": "components/section.tokens.json"
         },
         {
           "$ref": "components/segment-group.tokens.json"

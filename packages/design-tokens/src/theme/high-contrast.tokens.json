@@ -292,6 +292,41 @@
         "alpha": 0.5
       },
       "$description": "Backdrop behind modal surfaces."
+    },
+    "media": {
+      "$description": "Behind and over pictures and videos, the same in every theme: the letterbox, the scrim under controls laid over a video, and the text and icons on them.",
+      "bg": {
+        "$value": "{palette.black}"
+      },
+      "scrim": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0, 0, 0],
+          "alpha": 0.75
+        }
+      },
+      "fg": {
+        "$value": "{palette.white}"
+      },
+      "fg-muted": {
+        "$value": "{palette.neutral.300}"
+      },
+      "track": {
+        "$description": "Unfilled part of a bar over a video.",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.35
+        }
+      },
+      "hover": {
+        "$description": "Hovered control over a video.",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [1, 0, 0],
+          "alpha": 0.16
+        }
+      }
     }
   },
   "focus-ring": {

@@ -1,9 +1,9 @@
 <script lang="ts">
   import { navigate } from 'astro:transitions/client'
-  import * as Avatar from '@first-commit/components/avatar'
-  import * as Button from '@first-commit/components/button'
-  import * as Menu from '@first-commit/components/menu'
-  import * as Portal from '@first-commit/components/portal'
+  import * as Avatar from '@first-commit/svelte/components/avatar'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Menu from '@first-commit/svelte/components/menu'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import LibraryIcon from '@lucide/svelte/icons/library'
   import LogOutIcon from '@lucide/svelte/icons/log-out'
 

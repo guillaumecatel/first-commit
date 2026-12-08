@@ -1,17 +1,15 @@
 /**
- * The music player of the app, as composable parts: the parts of the audio
- * player pattern with the app's icons, and the app's own (the track, the
- * queue). The pattern's parts read the player of the closest
- * `AudioPlayer.RootProvider`: each island that renders them wraps itself in
- * one, with the app's player (`src/lib/app.ts`).
+ * The music player of the app, as composable parts. Every part reads the
+ * app's `PlayerState` (`src/lib/app.ts`), so parts work in any island.
  */
-export { Progress } from '@first-commit/components/patterns/audio-player'
 export { default as Bar } from './Bar.svelte'
+export { default as Clock } from './Clock.svelte'
 export { default as Current } from './Current.svelte'
 export { default as NextButton } from './NextButton.svelte'
 export { default as OpenButton } from './OpenButton.svelte'
 export { default as PlayButton } from './PlayButton.svelte'
 export { default as PreviousButton } from './PreviousButton.svelte'
+export { default as Progress } from './Progress.svelte'
 export { default as Queue } from './Queue.svelte'
 export { default as QueueToggle } from './QueueToggle.svelte'
 export { default as RepeatButton } from './RepeatButton.svelte'

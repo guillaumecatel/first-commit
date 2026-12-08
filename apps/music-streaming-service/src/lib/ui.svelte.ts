@@ -8,7 +8,7 @@ export class Ui {
   status = $state('')
   /**
    * Width of the sidebar in rem, once resized; kept in `localStorage`. The
-   * layout applies it before the first paint (`--app-shell-sidebar-size`).
+   * layout applies it before the first paint (`--shell-sidebar-size`).
    */
   sidebarSize = $state<number | undefined>()
 
@@ -31,7 +31,7 @@ export class Ui {
     localStorage.setItem(SIDEBAR_KEY, String(size))
     // The early value of the layout follows, for the next pages.
     document.documentElement.style.setProperty(
-      '--app-shell-sidebar-size',
+      '--shell-sidebar-size',
       `${size}rem`,
     )
   }

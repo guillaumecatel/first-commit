@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as FileUpload from '@first-commit/components/file-upload'
+  import * as FileUpload from '@first-commit/svelte/components/file-upload'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

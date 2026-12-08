@@ -1,0 +1,10 @@
+---
+/** The page's `<body>`. Extra attributes go to it. */
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'body'>
+---
+
+<body {...Astro.props}>
+  <slot />
+</body>

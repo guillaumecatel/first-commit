@@ -1,0 +1,36 @@
+---
+/**
+ * The page of a track: the player opened over the whole viewport, the same
+ * view as when it opens from its bar. The track plays within its album.
+ */
+import Player from '#/layouts/Player.astro'
+import { DeezerError } from '#/lib/deezer'
+import { loadQueue } from '#/lib/queue/server'
+import { m } from '#/messages/messages'
+
+const id = Number(Astro.params.id)
+if (!Number.isInteger(id) || id <= 0) return Astro.rewrite('/404')
+
+let queue: Awaited<ReturnType<typeof loadQueue>>
+try {
+  queue = await loadQueue('track', id)
+} catch (error) {
+  if (error instanceof DeezerError && error.notFound) {
+    return Astro.rewrite('/404')
+  }
+  throw error
+}
+const track = queue.tracks[queue.index]
+if (!track) return Astro.rewrite('/404')
+
+const params = { title: track.title, artist: track.artist }
+---
+
+<Player
+  title={m['examples.music-streaming-app.pages.track.title'](params)}
+  description={m['examples.music-streaming-app.pages.track.description'](
+    params,
+  )}
+  ogImage={track.cover}
+  nowPlaying={queue}
+/>

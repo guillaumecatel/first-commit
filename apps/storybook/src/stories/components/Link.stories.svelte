@@ -2,9 +2,9 @@
   lang="ts"
   module
 >
-  import * as Inline from '@first-commit/components/inline'
-  import * as Link from '@first-commit/components/link'
-  import * as Text from '@first-commit/components/text'
+  import * as Link from '@first-commit/svelte/components/link'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Inline from '@first-commit/svelte/layout/inline'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

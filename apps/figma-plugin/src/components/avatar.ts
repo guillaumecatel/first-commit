@@ -1,5 +1,5 @@
 /**
- * Avatar: `avatar/styles.ts` of `@first-commit/components`, with its fallback
+ * Avatar: `avatar/styles.ts` of `@first-commit/svelte`, with its fallback
  * (initials). An image goes in the fill of the root.
  */
 import { property } from '../draw'
@@ -21,7 +21,7 @@ export const AVATAR_TEXT = {
 export const avatar: ComponentDefinition = {
   name: 'Avatar',
   description:
-    'Avatar with its initials fallback. Code: `<Avatar.Root size>` from @first-commit/components. For a photo, add an image fill to the root.',
+    'Avatar with its initials fallback. Code: `<Avatar.Root size>` from @first-commit/svelte. For a photo, add an image fill to the root.',
   async build(draw) {
     const set = await draw.variants('Avatar', AVATAR_AXES, async ({ size }) => {
       const root = draw.component({ name: 'Avatar', justify: 'CENTER' })

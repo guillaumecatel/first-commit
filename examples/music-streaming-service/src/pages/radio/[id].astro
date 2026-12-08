@@ -1,0 +1,25 @@
+---
+import * as Heading from '@first-commit/svelte/components/heading'
+import * as Text from '@first-commit/svelte/components/text'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import Player from '#/layouts/Player.astro'
+import { m } from '#/messages/messages'
+---
+
+<Player
+  title={m['examples.music-streaming-app.pages.radio.title']()}
+  description={m['examples.music-streaming-app.pages.radio.description']()}
+>
+  <Stack.Root gap="md">
+    <Heading.Root
+      level={1}
+      size="display-lg"
+    >
+      {m['examples.music-streaming-app.pages.radio.title']()}
+    </Heading.Root>
+    <Text.Root tone="muted">
+      {m['examples.music-streaming-app.pages.coming_soon']()}
+    </Text.Root>
+  </Stack.Root>
+</Player>

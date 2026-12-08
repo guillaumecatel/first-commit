@@ -206,5 +206,5 @@ jobs:
           bun packages/design-tokens/scripts/diff-tokens.ts
           "$RUNNER_TEMP/base/packages/design-tokens/dist"
           packages/design-tokens/dist
-          packages/components/src
+          packages/svelte/src
           >> "$GITHUB_STEP_SUMMARY"

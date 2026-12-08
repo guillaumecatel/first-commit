@@ -1,6 +1,14 @@
 <script lang="ts">
-  import * as AudioPlayer from '@first-commit/components/patterns/audio-player'
+  import * as Toggle from '@first-commit/svelte/components/toggle'
   import ShuffleIcon from '@lucide/svelte/icons/shuffle'
+
+  import { player } from '../../lib/app'
 </script>
 
-<AudioPlayer.ShuffleToggle size="sm"><ShuffleIcon /></AudioPlayer.ShuffleToggle>
+<!-- Shuffles the list; the current track keeps playing. -->
+<Toggle.Root
+  size="sm"
+  bind:pressed={() => player.shuffle, (on) => (player.shuffle = on ?? false)}
+  aria-label="Shuffle"
+  ><ShuffleIcon /></Toggle.Root
+>

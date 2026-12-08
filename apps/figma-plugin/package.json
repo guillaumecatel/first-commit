@@ -13,8 +13,8 @@
   },
   "devDependencies": {
     "@figma/plugin-typings": "1.143.0",
-    "@first-commit/components": "workspace:*",
     "@first-commit/design-tokens": "workspace:*",
+    "@first-commit/svelte": "workspace:*",
     "@first-commit/tsconfigs": "workspace:*",
     "@types/bun": "1.4.5",
     "typescript": "6.0.3"

@@ -1,5 +1,5 @@
 ---
-"@first-commit/components": minor
+"@first-commit/svelte": minor
 ---
 
 Component fixes and additions from the design system review.

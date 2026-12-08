@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Swap from '@first-commit/components/swap'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import Heart from '@lucide/svelte/icons/heart'
 
   /** An outlined heart that fills when saved. */

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Image from '@first-commit/components/image'
+  import * as Image from '@first-commit/svelte/components/image'
 
   import { type Collection, coverSrc } from '../data/catalog'
   import { coverTransition } from '../lib/transitions'

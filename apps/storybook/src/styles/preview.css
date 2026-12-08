@@ -1,7 +1,7 @@
 @import "@first-commit/fonts/css";
 @import "@first-commit/design-tokens/tailwind.css";
 
-@source "../../node_modules/@first-commit/components";
+@source "../../node_modules/@first-commit/svelte";
 
 /*
  * "All themes side by side" on a docs page: the Foundations blocks lay out one

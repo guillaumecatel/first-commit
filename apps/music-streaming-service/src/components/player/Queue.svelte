@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Drawer from '@first-commit/components/drawer'
-  import * as Heading from '@first-commit/components/heading'
-  import * as Stack from '@first-commit/components/stack'
+  import * as Drawer from '@first-commit/svelte/components/drawer'
+  import * as Heading from '@first-commit/svelte/components/heading'
+  import * as Stack from '@first-commit/svelte/layout/stack'
   import XIcon from '@lucide/svelte/icons/x'
 
   import { player, ui } from '../../lib/app'

@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Popover from '@first-commit/components/popover'
-  import * as Portal from '@first-commit/components/portal'
+  import * as Popover from '@first-commit/svelte/components/popover'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'

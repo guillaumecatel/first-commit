@@ -80,7 +80,7 @@ export default defineConfig({
       provider: 'v8',
       // The library lives outside this app.
       allowExternal: true,
-      include: ['../../packages/components/src/**/*.{ts,svelte}'],
+      include: ['../../packages/svelte/src/**/*.{ts,svelte}'],
       reporter: ['text-summary', 'html'],
       // Just under the current coverage: a drop fails the run.
       thresholds: { lines: 80, statements: 80, functions: 78 },

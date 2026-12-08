@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Grid from '@first-commit/components/grid'
+  import * as Grid from '@first-commit/svelte/layout/grid'
 
   import CollectionCard from './CollectionCard.svelte'
 

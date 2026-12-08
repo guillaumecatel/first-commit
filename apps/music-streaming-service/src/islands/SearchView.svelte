@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as Heading from '@first-commit/components/heading'
-  import * as Input from '@first-commit/components/input'
-  import * as Show from '@first-commit/components/show'
-  import * as Stack from '@first-commit/components/stack'
-  import * as Text from '@first-commit/components/text'
-  import * as VisuallyHidden from '@first-commit/components/visually-hidden'
+  import * as Input from '@first-commit/svelte/components/input'
+  import * as Section from '@first-commit/svelte/components/section'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Show from '@first-commit/svelte/layout/show'
+  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
 
   import { search } from '../data/catalog'
   import CollectionCarousel from './CollectionCarousel.svelte'
@@ -75,17 +75,19 @@
       >
         <!-- A grid from md up, a carousel below. -->
         <Show.Root above="md">
-          <Stack.Root gap="md">
-            <Heading.Root
-              id="search-collections"
-              size="md"
-              >Albums and playlists</Heading.Root
-            >
-            <CollectionGrid
-              {ids}
-              eager
-            />
-          </Stack.Root>
+          <Section.Root as="div">
+            <Section.Header>
+              <Section.Title id="search-collections"
+                >Albums and playlists</Section.Title
+              >
+            </Section.Header>
+            <Section.Content>
+              <CollectionGrid
+                {ids}
+                eager
+              />
+            </Section.Content>
+          </Section.Root>
         </Show.Root>
         <Show.Root below="md">
           {#key ids.join()}
@@ -100,21 +102,17 @@
       </Stack.Root>
     {/if}
     {#if results.tracks.length > 0}
-      <Stack.Root
-        as="section"
-        gap="md"
-        aria-labelledby="search-tracks"
-      >
-        <Heading.Root
-          id="search-tracks"
-          size="md"
-          >Tracks</Heading.Root
-        >
-        <TrackList
-          trackIds={results.tracks.map((track) => track.id)}
-          label="Tracks"
-        />
-      </Stack.Root>
+      <Section.Root aria-labelledby="search-tracks">
+        <Section.Header>
+          <Section.Title id="search-tracks">Tracks</Section.Title>
+        </Section.Header>
+        <Section.Content>
+          <TrackList
+            trackIds={results.tracks.map((track) => track.id)}
+            label="Tracks"
+          />
+        </Section.Content>
+      </Section.Root>
     {/if}
   {/if}
 </Stack.Root>

@@ -1,0 +1,33 @@
+---
+import * as Heading from '@first-commit/svelte/components/heading'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import MediaCarousel from '../components/MediaCarousel.svelte'
+import Player from '../layouts/Player.astro'
+import { loadHomeRows } from '../lib/home'
+
+const rows = await loadHomeRows()
+---
+
+<Player
+  title="Home"
+  description="Recently played albums and playlists made for you on Tonal."
+  section="home"
+>
+  <Stack.Root gap="2xl">
+    <Heading.Root
+      level={1}
+      size="display-lg"
+    >
+      Good evening
+    </Heading.Root>
+    {rows.map((row) => (
+      <MediaCarousel
+        client:visible
+        title={row.title}
+        headingId={row.id}
+        items={row.items}
+      />
+    ))}
+  </Stack.Root>
+</Player>

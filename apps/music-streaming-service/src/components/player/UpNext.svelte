@@ -1,9 +1,8 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
-  import * as Heading from '@first-commit/components/heading'
-  import * as Inline from '@first-commit/components/inline'
-  import * as Stack from '@first-commit/components/stack'
-  import * as Text from '@first-commit/components/text'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Section from '@first-commit/svelte/components/section'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Stack from '@first-commit/svelte/layout/stack'
 
   import { findCollection } from '../../data/catalog'
   import { player } from '../../lib/app'
@@ -30,51 +29,41 @@
 </script>
 
 {#if player.queued.length > 0}
-  <Stack.Root
-    as="section"
-    gap="xs"
-    aria-labelledby="{prefix}-manual"
-  >
-    <Inline.Root
-      justify="between"
-      wrap={false}
-    >
-      <Heading.Root
+  <Section.Root aria-labelledby="{prefix}-manual">
+    <Section.Header>
+      <Section.Title
         id="{prefix}-manual"
-        {level}
+        as="h{level}"
         size="xs"
-        >Next in queue</Heading.Root
+        >Next in queue</Section.Title
       >
-      <Button.Root
-        variant="ghost"
-        tone="neutral"
-        size="sm"
-        onclick={() => player.clearQueue()}
-        >Clear</Button.Root
-      >
-    </Inline.Root>
-    <Stack.Root
-      as="ol"
-      gap="none"
-    >
+      <Section.Actions>
+        <Button.Root
+          variant="ghost"
+          tone="neutral"
+          size="sm"
+          onclick={() => player.clearQueue()}
+          >Clear</Button.Root
+        >
+      </Section.Actions>
+    </Section.Header>
+    <Section.Content as="ol">
       {#each player.queued as track, position (`${track.id}-${position}`)}
         <TrackItem {track} />
       {/each}
-    </Stack.Root>
-  </Stack.Root>
+    </Section.Content>
+  </Section.Root>
 {/if}
 
-<Stack.Root
-  as="section"
-  gap="xs"
-  aria-labelledby="{prefix}-next"
->
-  <Heading.Root
-    id="{prefix}-next"
-    {level}
-    size="xs"
-    >Next from {from?.title ?? 'the list'}</Heading.Root
-  >
+<Section.Root aria-labelledby="{prefix}-next">
+  <Section.Header>
+    <Section.Title
+      id="{prefix}-next"
+      as="h{level}"
+      size="xs"
+      >Next from {from?.title ?? 'the list'}</Section.Title
+    >
+  </Section.Header>
   {#if player.upNext.length === 0}
     <Text.Root
       variant="body-sm"
@@ -103,4 +92,4 @@
       {/each}
     </Stack.Root>
   {/if}
-</Stack.Root>
+</Section.Root>

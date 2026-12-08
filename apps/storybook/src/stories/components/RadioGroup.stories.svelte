@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as RadioGroup from '@first-commit/components/radio-group'
+  import * as RadioGroup from '@first-commit/svelte/components/radio-group'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as AppShell from '@first-commit/components/app-shell'
-  import * as Box from '@first-commit/components/box'
-  import * as Heading from '@first-commit/components/heading'
-  import * as Inline from '@first-commit/components/inline'
-  import * as Nav from '@first-commit/components/nav'
-  import * as Stack from '@first-commit/components/stack'
+  import * as Heading from '@first-commit/svelte/components/heading'
+  import * as Nav from '@first-commit/svelte/components/nav'
+  import * as Box from '@first-commit/svelte/layout/box'
+  import * as Inline from '@first-commit/svelte/layout/inline'
+  import * as Shell from '@first-commit/svelte/layout/shell'
+  import * as Stack from '@first-commit/svelte/layout/stack'
 
   import Logo from '../components/Logo.svelte'
   import NavIcon from '../components/NavIcon.svelte'
@@ -28,7 +28,7 @@
   $effect(() => ui.restoreSidebar())
 </script>
 
-<AppShell.Sidebar
+<Shell.Sidebar
   aria-label="Sidebar"
   resizable
   resizeLabel="Resize the sidebar"
@@ -52,7 +52,7 @@
                 current={section === item.id}
               >
                 <NavIcon section={item.id} />
-                <AppShell.Label>{item.label}</AppShell.Label>
+                <Shell.Label>{item.label}</Shell.Label>
               </Nav.Link>
             </Nav.Item>
           {/each}
@@ -63,16 +63,16 @@
         gap="sm"
         aria-labelledby="sidebar-library"
       >
-        <AppShell.Label as="div">
+        <Shell.Label as="div">
           <Heading.Root
             id="sidebar-library"
             level={2}
             size="xs"
             >Your library</Heading.Root
           >
-        </AppShell.Label>
+        </Shell.Label>
         <LibraryList current={collection} />
       </Stack.Root>
     </Stack.Root>
   </Box.Root>
-</AppShell.Sidebar>
+</Shell.Sidebar>
