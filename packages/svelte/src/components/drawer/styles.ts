@@ -35,10 +35,9 @@ export const styles = tv({
   },
   variants: {
     /**
-     * `sheet`: a panel at the edge of the swipe direction. `full`: a bottom
-     * sheet on the canvas over the whole viewport but a strip at the top,
-     * where the page under shows (a player opened in full); it clears the
-     * safe areas of an installed app.
+     * `sheet`: a panel at the edge of the swipe direction. `full`: a sheet
+     * on the canvas that fills the viewport (a player opened in full); it
+     * clears the safe areas of an installed app.
      */
     size: {
       sheet: {
@@ -53,10 +52,9 @@ export const styles = tv({
         grabber: 'top-0',
       },
       full: {
-        // All but a strip at the top, where the page under shows.
         content: [
-          'h-[calc(100%-env(safe-area-inset-top)-var(--ds-space-xl))] rounded-t-(--ds-dialog-radius) bg-bg-canvas shadow-(--ds-dialog-shadow) [--slide-from:0_100%]',
-          'pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]',
+          'h-full bg-bg-canvas [--slide-from:0_100%]',
+          'pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]',
         ],
         grabber: 'top-0',
       },
