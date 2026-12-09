@@ -14,6 +14,7 @@ import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { getLibrary } from '#/lib/catalog/server'
 import { readLibrary } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
 
 const library = await getLibrary(readLibrary(Astro.cookies))
@@ -41,6 +42,7 @@ const key = 'examples.music-streaming-app.pages.library'
           <LibraryView
             client:load
             initial={library}
+            liked={readLiked(Astro.cookies)}
           />
         </Stack.Root>
       </Box.Root>

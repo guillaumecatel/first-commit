@@ -14,24 +14,29 @@
 
   import type { LibraryItem, MediaType } from '#/lib/catalog/types'
   import { initLibrary, library } from '#/lib/stores/library'
+  import { initLiked } from '#/lib/stores/liked'
   import { m } from '#/messages/messages'
   import { getLocale, localizeHref } from '#/messages/runtime'
 
+  import LikedCard from './LikedCard.svelte'
   import MediaCard from './MediaCard.svelte'
 
   /**
-   * The library page: every album, playlist and artist of the member, as
-   * cards, filtered by kind and sorted. It follows the store, so a change
+   * The library page: the liked tracks, then every album, playlist and
+   * artist of the member, as cards, filtered by kind and sorted. It follows the store, so a change
    * (an undo in a toast) shows at once.
    */
   interface Props {
     /** The library, as the server rendered it. */
     initial: LibraryItem[]
+    /** The liked tracks, as the server rendered them. */
+    liked: readonly string[]
   }
 
-  const { initial }: Props = $props()
+  const { initial, liked }: Props = $props()
 
   $effect(() => initLibrary(initial))
+  $effect(() => initLiked(liked))
   const items = $derived($library ?? initial)
 
   type Filter = 'all' | MediaType
@@ -48,6 +53,9 @@
 
   let filter = $state<Filter>('all')
   let sort = $state<Sort>('recent')
+
+  /** The liked tracks go with the playlists. */
+  const showLiked = $derived(filter === 'all' || filter === 'playlist')
 
   /** The kinds the library holds: a filter for each, beside "all". */
   const filters = $derived(
@@ -84,6 +92,12 @@
 </script>
 
 {#if items.length === 0}
+  <Grid.Root
+    minItemWidth="6xl"
+    gap="lg"
+  >
+    <LikedCard initial={liked} />
+  </Grid.Root>
   <Box.Root paddingY="2xl">
     <Stack.Root
       gap="md"
@@ -170,6 +184,9 @@
       minItemWidth="6xl"
       gap="lg"
     >
+      {#if showLiked}
+        <LikedCard initial={liked} />
+      {/if}
       {#each shown as item (`${item.type}-${item.id}`)}
         <MediaCard
           id={item.id}
