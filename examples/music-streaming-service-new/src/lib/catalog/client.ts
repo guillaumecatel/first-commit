@@ -2,11 +2,11 @@
  * The catalog from the browser: through the app's endpoints, never Deezer
  * itself (it sends no CORS headers).
  */
-import type { CollectionTrack, CollectionType, SearchResults } from './types'
+import type { CollectionTrack, MediaType, SearchResults } from './types'
 
-/** The tracks of an album or a playlist (`/api/queue/{type}/{id}`). */
+/** The tracks of an album, a playlist or an artist (`/api/queue/{type}/{id}`). */
 export const fetchTracks = async (
-  type: CollectionType,
+  type: MediaType,
   id: string,
 ): Promise<CollectionTrack[]> => {
   const response = await fetch(`/api/queue/${type}/${encodeURIComponent(id)}`)

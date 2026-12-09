@@ -910,7 +910,8 @@
         "account": "حساب {name}",
         "profile": "الملف الشخصي",
         "settings": "الإعدادات",
-        "sign_out": "تسجيل الخروج"
+        "sign_out": "تسجيل الخروج",
+        "search_artists": "الفنانون"
       },
       "pages": {
         "coming_soon": "هذه الصفحة قادمة قريبًا.",
@@ -938,6 +939,10 @@
         "track": {
           "title": "{title} · {artist}",
           "description": "استمع إلى {title} لـ{artist} على Tonal."
+        },
+        "artist": {
+          "title": "فنان",
+          "description": "فنان على Tonal: أشهر مقاطعه وألبوماته وفنانون مشابهون."
         }
       },
       "player": {
@@ -998,6 +1003,21 @@
         "title": "مكتبتك",
         "album": "ألبوم · {artist}",
         "playlist": "قائمة تشغيل · {count} مقاطع"
+      },
+      "artist": {
+        "meta": "{fans} معجب · {albums} ألبوم",
+        "popular": "الأكثر شعبية",
+        "albums": "الألبومات",
+        "singles": "أغانٍ منفردة وأسطوانات قصيرة",
+        "related": "يحبه المعجبون أيضًا",
+        "follow": "متابعة",
+        "following": "تتابعه"
+      },
+      "search": {
+        "all": "الكل",
+        "prompt": "ابحث عن فنانين وألبومات وقوائم تشغيل ومقاطع.",
+        "error": "البحث غير متاح حاليًا. حاول مجددًا بعد قليل.",
+        "see_all": "عرض الكل"
       }
     }
   },

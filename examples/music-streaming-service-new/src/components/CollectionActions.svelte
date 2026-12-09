@@ -58,8 +58,13 @@
 
   const act = (action: string) => {
     if (action === 'artist') {
+      // An album: its artist's page; a playlist: a search for its curator.
       void navigate(
-        localizeHref(`/search?q=${encodeURIComponent(collection.artist)}`),
+        localizeHref(
+          collection.artistId
+            ? `/artist/${collection.artistId}`
+            : `/search?q=${encodeURIComponent(collection.artist)}`,
+        ),
       )
     } else if (action === 'copy') {
       void navigator.clipboard?.writeText(location.href)

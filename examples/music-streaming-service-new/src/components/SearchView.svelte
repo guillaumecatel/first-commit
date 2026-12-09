@@ -1,0 +1,223 @@
+<script
+  lang="ts"
+  module
+>
+  /** A tab of the results: every kind, or one. */
+  export type SearchTab = 'all' | 'tracks' | 'artists' | 'albums' | 'playlists'
+
+  export const SEARCH_TABS: readonly SearchTab[] = [
+    'all',
+    'tracks',
+    'artists',
+    'albums',
+    'playlists',
+  ]
+</script>
+
+<script lang="ts">
+  import { navigate } from 'astro:transitions/client'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Heading from '@first-commit/svelte/components/heading'
+  import * as Input from '@first-commit/svelte/components/input'
+  import * as Section from '@first-commit/svelte/components/section'
+  import * as Tabs from '@first-commit/svelte/components/tabs'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Box from '@first-commit/svelte/layout/box'
+  import * as Grid from '@first-commit/svelte/layout/grid'
+  import * as Show from '@first-commit/svelte/layout/show'
+  import * as Stack from '@first-commit/svelte/layout/stack'
+  import SearchIcon from '@lucide/svelte/icons/search'
+
+  import type { CollectionSummary, SearchResults } from '#/lib/catalog/types'
+  import { m } from '#/messages/messages'
+  import { localizeHref } from '#/messages/runtime'
+
+  import MediaCard from './MediaCard.svelte'
+  import MediaShelf from './MediaShelf.svelte'
+  import TrackList from './TrackList.svelte'
+
+  /**
+   * The search page: a field (below `lg`, where the header has none), then
+   * the results in tabs, every kind first. The tab is in the URL
+   * (`?type=`), so a search can be shared as it shows.
+   */
+  interface Props {
+    query: string
+    tab: SearchTab
+    /** `null`: the catalog did not answer. */
+    results: SearchResults | null
+  }
+
+  const { query, tab: initialTab, results }: Props = $props()
+
+  // svelte-ignore state_referenced_locally
+  let tab = $state(initialTab)
+
+  /** Tracks shown on the "all" tab, before "see all". */
+  const TOP_TRACKS = 5
+
+  const header = 'examples.music-streaming-app.header'
+  const key = 'examples.music-streaming-app.search'
+
+  const LABELS: Record<SearchTab, () => string> = {
+    all: () => m[`${key}.all`](),
+    tracks: () => m[`${header}.search_tracks`](),
+    artists: () => m[`${header}.search_artists`](),
+    albums: () => m[`${header}.search_albums`](),
+    playlists: () => m[`${header}.search_playlists`](),
+  }
+
+  // Tracks without a preview cannot play.
+  const tracks = $derived(results?.tracks.filter((track) => track.src) ?? [])
+
+  const cards: Record<
+    Exclude<SearchTab, 'all' | 'tracks'>,
+    () => CollectionSummary[]
+  > = {
+    artists: () => results?.artists ?? [],
+    albums: () => results?.albums ?? [],
+    playlists: () => results?.playlists ?? [],
+  }
+
+  const count = (tab: SearchTab) =>
+    tab === 'all' ? 1 : tab === 'tracks' ? tracks.length : cards[tab]().length
+
+  /** The tabs with something to show. */
+  const tabs = $derived(SEARCH_TABS.filter((tab) => count(tab) > 0))
+  const empty = $derived(tabs.length === 1)
+
+  /** The tab goes in the URL, in place: a click is no navigation. */
+  const select = (value: SearchTab) => {
+    tab = value
+    const url = new URL(location.href)
+    if (value === 'all') url.searchParams.delete('type')
+    else url.searchParams.set('type', value)
+    history.replaceState(history.state, '', url)
+  }
+
+  let text = $state(query)
+
+  /** Through the client router; the form works without it too. */
+  const submit = (event: SubmitEvent) => {
+    event.preventDefault()
+    const q = text.trim()
+    if (q) void navigate(localizeHref(`/search?q=${encodeURIComponent(q)}`))
+  }
+</script>
+
+{#snippet message(text: string)}
+  <Text.Root tone="muted">{text}</Text.Root>
+{/snippet}
+
+<Stack.Root gap="xl">
+  <Show.Root below="lg">
+    <Box.Root as="search">
+      <Box.Root
+        as="form"
+        action={localizeHref('/search')}
+        method="get"
+        onsubmit={submit}
+      >
+        <Input.Group size="lg">
+          <Input.Addon><SearchIcon /></Input.Addon>
+          <Input.Control
+            bind:value={text}
+            type="search"
+            name="q"
+            aria-label={m[`${header}.search`]()}
+            placeholder={m[`${header}.search_placeholder`]()}
+            enterkeyhint="search"
+          />
+        </Input.Group>
+      </Box.Root>
+    </Box.Root>
+  </Show.Root>
+
+  {#if !query}
+    {@render message(m[`${key}.prompt`]())}
+  {:else if !results}
+    {@render message(m[`${key}.error`]())}
+  {:else if empty}
+    {@render message(m[`${header}.search_empty`]({ query }))}
+  {:else}
+    <Tabs.Root
+      value={tab}
+      onValueChange={(details) => select(details.value as SearchTab)}
+    >
+      <Tabs.List
+        aria-label={m['examples.music-streaming-app.pages.search.title']()}
+      >
+        {#each tabs as value (value)}
+          <Tabs.Trigger {value}>{LABELS[value]()}</Tabs.Trigger>
+        {/each}
+        <Tabs.Indicator />
+      </Tabs.List>
+
+      <Tabs.Content value="all">
+        <Box.Root paddingY="lg">
+          <Stack.Root gap="2xl">
+            {#if tracks.length > 0}
+              <Section.Root>
+                <Section.Header>
+                  <Section.Title as="div">
+                    <Heading.Root size="md">{LABELS.tracks()}</Heading.Root>
+                  </Section.Title>
+                  {#if tracks.length > TOP_TRACKS}
+                    <Section.Actions>
+                      <Button.Root
+                        variant="ghost"
+                        tone="neutral"
+                        size="sm"
+                        onclick={() => select('tracks')}
+                      >
+                        {m[`${key}.see_all`]()}
+                      </Button.Root>
+                    </Section.Actions>
+                  {/if}
+                </Section.Header>
+                <Section.Content>
+                  <TrackList
+                    tracks={tracks.slice(0, TOP_TRACKS)}
+                    showAlbum
+                  />
+                </Section.Content>
+              </Section.Root>
+            {/if}
+            {#each ['artists', 'albums', 'playlists'] as const as kind (kind)}
+              {#if cards[kind]().length > 0}
+                <MediaShelf
+                  title={LABELS[kind]()}
+                  items={cards[kind]()}
+                />
+              {/if}
+            {/each}
+          </Stack.Root>
+        </Box.Root>
+      </Tabs.Content>
+
+      <Tabs.Content value="tracks">
+        <Box.Root paddingY="lg">
+          <TrackList
+            {tracks}
+            showAlbum
+          />
+        </Box.Root>
+      </Tabs.Content>
+
+      {#each ['artists', 'albums', 'playlists'] as const as kind (kind)}
+        <Tabs.Content value={kind}>
+          <Box.Root paddingY="lg">
+            <Grid.Root
+              minItemWidth="6xl"
+              gap="lg"
+            >
+              {#each cards[kind]() as item (item.id)}
+                <MediaCard {...item} />
+              {/each}
+            </Grid.Root>
+          </Box.Root>
+        </Tabs.Content>
+      {/each}
+    </Tabs.Root>
+  {/if}
+</Stack.Root>

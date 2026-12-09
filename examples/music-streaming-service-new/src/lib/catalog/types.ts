@@ -1,16 +1,22 @@
 /**
- * The catalog as the app shows it: albums, playlists and their tracks, from
- * the Deezer API (`./server`). Shared by the pages and the islands.
+ * The catalog as the app shows it: albums, playlists, artists and their
+ * tracks, from the Deezer API (`./server`). Shared by the pages and the
+ * islands.
  */
 
 export type CollectionType = 'album' | 'playlist'
+
+/** What has a page and plays: a collection, or an artist (its top tracks). */
+export type MediaType = CollectionType | 'artist'
 
 export interface CollectionTrack {
   id: string
   title: string
   artist: string
+  artistId: string
   /** Album it comes from (a playlist mixes several). */
   album: string
+  albumId: string
   /** Cover of its album. */
   cover: string
   /** In seconds. */
@@ -25,6 +31,8 @@ export interface Collection {
   title: string
   /** Artist of an album, curator of a playlist. */
   artist: string
+  /** The artist of an album, for its page. */
+  artistId?: string
   cover: string
   year: number
   /** Paragraphs (playlists; albums have none). */
@@ -41,12 +49,12 @@ export interface Collection {
   tracks: CollectionTrack[]
 }
 
-/** An album or a playlist on a shelf or in the library. */
+/** An album, a playlist or an artist on a shelf or in the library. */
 export interface CollectionSummary {
   id: string
-  type: CollectionType
+  type: MediaType
   title: string
-  /** Artist of an album, curator of a playlist. */
+  /** Artist of an album (or its year, on its artist's page), curator of a playlist; none for an artist. */
   description: string
   cover: string
 }
@@ -57,8 +65,24 @@ export const minutes = (seconds: number) => Math.round(seconds / 60)
 /** What the search field shows: a few results of each kind. */
 export interface SearchResults {
   tracks: CollectionTrack[]
+  artists: CollectionSummary[]
   albums: CollectionSummary[]
   playlists: CollectionSummary[]
+}
+
+/** The page of an artist. */
+export interface ArtistPage {
+  id: string
+  name: string
+  picture: string
+  fans: number
+  albumCount: number
+  /** Its most played tracks. */
+  top: CollectionTrack[]
+  /** Its albums, then its singles and EPs, the latest first. */
+  albums: CollectionSummary[]
+  singles: CollectionSummary[]
+  related: CollectionSummary[]
 }
 
 /** The page of a track: the track, then the rest of its album. */

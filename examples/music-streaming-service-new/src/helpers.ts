@@ -9,6 +9,7 @@ export const playable = (track: CollectionTrack): Track => ({
   id: track.id,
   title: track.title,
   description: track.artist,
+  artistId: track.artistId,
   cover: track.cover,
   src: track.src,
 })

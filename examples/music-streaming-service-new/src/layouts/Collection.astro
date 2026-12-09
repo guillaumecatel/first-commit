@@ -82,7 +82,9 @@ const { type } = collection
 
           <TrackList
             client:visible
-            {collection}
+            tracks={collection.tracks}
+            source={`${type}/${collection.id}`}
+            showAlbum={type === 'playlist'}
           />
         </Stack.Root>
       </Box.Root>

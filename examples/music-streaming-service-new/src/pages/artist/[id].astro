@@ -1,0 +1,111 @@
+---
+/**
+ * Page of an artist: its header (picture, name, counts and actions), its
+ * popular tracks, its albums, its singles and EPs, then similar artists.
+ */
+import * as Heading from '@first-commit/svelte/components/heading'
+import * as Image from '@first-commit/svelte/components/image'
+import * as PageHeader from '@first-commit/svelte/components/page-header'
+import * as Section from '@first-commit/svelte/components/section'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import ArtistActions from '#/components/ArtistActions.svelte'
+import MediaShelf from '#/components/MediaShelf.svelte'
+import TrackList from '#/components/TrackList.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { getArtist } from '#/lib/catalog/server'
+import { m } from '#/messages/messages'
+import { getLocale } from '#/messages/runtime'
+
+const artist = await getArtist(Astro.params.id ?? '')
+if (!artist) return new Response(null, { status: 404 })
+
+const key = 'examples.music-streaming-app.artist'
+const compact = new Intl.NumberFormat(getLocale(), { notation: 'compact' })
+
+/** The shelves under the popular tracks, those with something to show. */
+const shelves = [
+  { title: m[`${key}.albums`](), items: artist.albums },
+  { title: m[`${key}.singles`](), items: artist.singles },
+  { title: m[`${key}.related`](), items: artist.related },
+].filter((shelf) => shelf.items.length > 0)
+---
+
+<Document
+  title={artist.name}
+  description={m['examples.music-streaming-app.pages.artist.description']()}
+  ogImage={artist.picture}
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root
+      as="main"
+      width="2xl"
+    >
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <PageHeader.Root>
+            <PageHeader.Media>
+              <Image.Root
+                src={artist.picture}
+                alt=""
+                ratio="square"
+                shape="circle"
+                loading="eager"
+                bordered
+              />
+            </PageHeader.Media>
+            <PageHeader.Content>
+              <PageHeader.Eyebrow>
+                {m['examples.music-streaming-app.pages.artist.title']()}
+              </PageHeader.Eyebrow>
+              <PageHeader.Title>{artist.name}</PageHeader.Title>
+              <PageHeader.Meta>
+                {m[`${key}.meta`]({
+                  fans: compact.format(artist.fans),
+                  albums: artist.albumCount,
+                })}
+              </PageHeader.Meta>
+              <PageHeader.Actions>
+                <ArtistActions
+                  client:load
+                  artist={{ id: artist.id, top: artist.top }}
+                />
+              </PageHeader.Actions>
+            </PageHeader.Content>
+          </PageHeader.Root>
+
+          {artist.top.length > 0 && (
+            <Section.Root>
+              <Section.Header>
+                <Section.Title as="div">
+                  <Heading.Root size="md">{m[`${key}.popular`]()}</Heading.Root>
+                </Section.Title>
+              </Section.Header>
+              <Section.Content>
+                <TrackList
+                  client:visible
+                  tracks={artist.top}
+                  source={`artist/${artist.id}`}
+                  showAlbum
+                />
+              </Section.Content>
+            </Section.Root>
+          )}
+
+          {shelves.map((shelf) => (
+            <MediaShelf
+              client:visible
+              {...shelf}
+            />
+          ))}
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

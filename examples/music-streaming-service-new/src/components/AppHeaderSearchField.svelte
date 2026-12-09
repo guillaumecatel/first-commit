@@ -20,9 +20,9 @@
   } from '#/lib/catalog/types'
   import { play } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
-  import { localizeHref } from '#/messages/runtime'
+  import { deLocalizeHref, localizeHref } from '#/messages/runtime'
 
-  type ResultType = 'track' | 'album' | 'playlist'
+  type ResultType = 'track' | 'artist' | 'album' | 'playlist'
 
   interface Result {
     /** `{type}/{id}`: unique across the groups. */
@@ -39,6 +39,7 @@
   /** Heading of each group of results. */
   const GROUP_LABELS: Record<ResultType, () => string> = {
     track: () => m['examples.music-streaming-app.header.search_tracks'](),
+    artist: () => m['examples.music-streaming-app.header.search_artists'](),
     album: () => m['examples.music-streaming-app.header.search_albums'](),
     playlist: () => m['examples.music-streaming-app.header.search_playlists'](),
   }
@@ -61,13 +62,18 @@
     type: summary.type,
     id: summary.id,
     title: summary.title,
-    subtitle: summary.description,
+    // An artist has no description: what it is.
+    subtitle:
+      summary.type === 'artist'
+        ? m['examples.music-streaming-app.pages.artist.title']()
+        : summary.description,
     cover: summary.cover,
   })
 
   const toResults = (results: SearchResults): Result[] => [
     // Tracks without a preview cannot play.
     ...results.tracks.filter((track) => track.src).map(fromTrack),
+    ...results.artists.map(fromSummary),
     ...results.albums.map(fromSummary),
     ...results.playlists.map(fromSummary),
   ]
@@ -78,7 +84,7 @@
     itemToValue: (result) => result.value,
     itemToString: (result) => result.title,
     groupBy: (result) => result.type,
-    groupSort: ['track', 'album', 'playlist'],
+    groupSort: ['track', 'artist', 'album', 'playlist'],
   })
 
   let loading = $state(false)
@@ -111,13 +117,21 @@
     }, DEBOUNCE)
   }
 
-  /** A track plays, an album or a playlist opens its page. */
+  /** A track plays, an artist, an album or a playlist opens its page. */
   const select = (result: Result) => {
     if (result.track) play(playable(result.track))
     else navigate(localizeHref(`/${result.type}/${result.id}`))
   }
 
   let inputValue = $state('')
+
+  // On the search page, the field shows its query.
+  $effect(() => {
+    const url = new URL(location.href)
+    if (deLocalizeHref(url.pathname) === '/search') {
+      inputValue = url.searchParams.get('q') ?? ''
+    }
+  })
   let highlightedValue = $state<string | null>(null)
 
   /** Enter without a highlighted result searches for the text. */
@@ -189,7 +203,7 @@
                       src={result.cover}
                       alt=""
                       size="sm"
-                      shape="rounded"
+                      shape={result.type === 'artist' ? 'circle' : 'rounded'}
                     />
                     <Stack.Root gap="none">
                       <Combobox.ItemText>{result.title}</Combobox.ItemText>

@@ -8,6 +8,7 @@ import type {
   Album,
   AlbumDetails,
   Artist,
+  ArtistDetails,
   Chart,
   ErrorBody,
   Genre,
@@ -136,7 +137,7 @@ export function createClient(options: ClientOptions = {}) {
     radioTracks: (id: number, options?: PageOptions) =>
       list<Track>(`/radio/${id}/tracks`, options),
 
-    artist: (id: number) => get<Artist>(`/artist/${id}`),
+    artist: (id: number) => get<ArtistDetails>(`/artist/${id}`),
     artistAlbums: (id: number, options?: PageOptions) =>
       list<Album>(`/artist/${id}/albums`, options),
     artistTop: (id: number, options?: PageOptions) =>
@@ -150,6 +151,8 @@ export function createClient(options: ClientOptions = {}) {
       list<Track>(`/playlist/${id}/tracks`, options),
     track: (id: number) => get<Track>(`/track/${id}`),
 
+    searchArtists: (q: string, options?: PageOptions) =>
+      get<List<ArtistDetails>>('/search/artist', { q, ...options }),
     searchAlbums: (q: string, options?: PageOptions) =>
       get<List<Album>>('/search/album', { q, ...options }),
     searchPlaylists: (q: string, options?: PageOptions) =>

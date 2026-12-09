@@ -1,6 +1,7 @@
 <script lang="ts">
   import * as Image from '@first-commit/svelte/components/image'
   import * as Item from '@first-commit/svelte/components/item'
+  import * as Link from '@first-commit/svelte/components/link'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
   import * as Swap from '@first-commit/svelte/components/swap'
   import * as Table from '@first-commit/svelte/components/table'
@@ -10,13 +11,15 @@
   import PlayIcon from '@lucide/svelte/icons/play'
 
   import { playable } from '#/helpers'
-  import type { Collection, CollectionTrack } from '#/lib/catalog/types'
+  import type { CollectionTrack } from '#/lib/catalog/types'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
+  import { localizeHref } from '#/messages/runtime'
 
   /**
-   * The tracks of an album or a playlist, one row each: the cover of the
-   * track, its title and artist, (its album in a playlist) and its length.
+   * Tracks, one row each (an album, a playlist, the top tracks of an
+   * artist, search results): the cover of the track, its title and artist
+   * (a link to its page), its album (`showAlbum`) and its length.
    *
    * A play button lies over the cover, shown while the row is hovered or
    * focused. The track playing shows audio lines there instead, swapped
@@ -24,10 +27,14 @@
    * pauses it), unless it ended a text selection.
    */
   interface Props {
-    collection: Collection
+    tracks: CollectionTrack[]
+    /** What they belong to (`{type}/{id}`), for the player. */
+    source?: string | null
+    /** Shows the album of each track (a link to its page), from `md` up. */
+    showAlbum?: boolean
   }
 
-  const { collection }: Props = $props()
+  const { tracks, source = null, showAlbum = false }: Props = $props()
 
   const key = 'examples.music-streaming-app.collection'
 
@@ -41,12 +48,8 @@
   /** Plays the track, then the rest of the list. */
   const toggle = (track: CollectionTrack) => {
     if (isCurrent(track)) return togglePlaying()
-    const index = collection.tracks.indexOf(track)
-    play(
-      playable(track),
-      collection.tracks.slice(index + 1).map(playable),
-      `${collection.type}/${collection.id}`,
-    )
+    const index = tracks.indexOf(track)
+    play(playable(track), tracks.slice(index + 1).map(playable), source)
   }
 
   const playRow = (event: MouseEvent, track: CollectionTrack) => {
@@ -67,7 +70,7 @@
   <Table.Header>
     <Table.Row>
       <Table.HeaderCell>{m[`${key}.title`]()}</Table.HeaderCell>
-      {#if collection.type === 'playlist'}
+      {#if showAlbum}
         <Table.HeaderCell hideBelow="md"
           >{m[`${key}.album`]()}</Table.HeaderCell
         >
@@ -81,7 +84,7 @@
     </Table.Row>
   </Table.Header>
   <Table.Body>
-    {#each collection.tracks as track (track.id)}
+    {#each tracks as track (track.id)}
       {@const playing = isPlaying(track)}
       {@const active = hovered === track.id}
       <Table.Row
@@ -126,18 +129,32 @@
             </Item.Media>
             <Item.Content>
               <Item.Title>{track.title}</Item.Title>
-              <Item.Description>{track.artist}</Item.Description>
+              <Item.Description>
+                <Link.Root
+                  href={localizeHref(`/artist/${track.artistId}`)}
+                  tone="muted"
+                  underline="hover"
+                >
+                  {track.artist}
+                </Link.Root>
+              </Item.Description>
             </Item.Content>
           </Item.Root>
         </Table.Cell>
-        {#if collection.type === 'playlist'}
+        {#if showAlbum}
           <Table.Cell hideBelow="md">
             <Text.Root
               variant="body-sm"
               tone="muted"
               truncate
             >
-              {track.album}
+              <Link.Root
+                href={localizeHref(`/album/${track.albumId}`)}
+                tone="muted"
+                underline="hover"
+              >
+                {track.album}
+              </Link.Root>
             </Text.Root>
           </Table.Cell>
         {/if}

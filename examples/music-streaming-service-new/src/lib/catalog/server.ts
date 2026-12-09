@@ -6,6 +6,7 @@
 import { cached, MINUTE } from '#/lib/cache'
 import {
   type Album,
+  type Artist,
   createClient,
   DeezerError,
   type Playlist,
@@ -13,6 +14,7 @@ import {
 } from '#/lib/deezer'
 
 import type {
+  ArtistPage,
   Collection,
   CollectionSummary,
   CollectionTrack,
@@ -38,7 +40,9 @@ const toTrack = (track: Track): CollectionTrack => ({
   id: String(track.id),
   title: track.title,
   artist: track.artist.name,
+  artistId: String(track.artist.id),
   album: track.album.title,
+  albumId: String(track.album.id),
   cover: track.album.cover_medium,
   duration: track.duration,
   src: track.preview,
@@ -57,6 +61,7 @@ const loadAlbum = async (id: number): Promise<Collection> => {
     type: 'album',
     title: album.title,
     artist: album.artist.name,
+    artistId: String(album.artist.id),
     cover: album.cover_xl,
     year: Number(album.release_date.slice(0, 4)),
     description: [],
@@ -68,6 +73,7 @@ const loadAlbum = async (id: number): Promise<Collection> => {
     tracks: album.tracks.data.map((track) => ({
       ...toTrack(track),
       album: album.title,
+      albumId: String(album.id),
       cover: album.cover_medium,
     })),
   }
@@ -157,6 +163,14 @@ const playlistSummary = (playlist: Playlist): CollectionSummary => ({
   cover: playlist.picture_medium,
 })
 
+const artistSummary = (artist: Artist): CollectionSummary => ({
+  id: String(artist.id),
+  type: 'artist',
+  title: artist.name,
+  description: '',
+  cover: artist.picture_medium,
+})
+
 /** The shelves of the home page. */
 export type Shelf = 'top-albums' | 'top-playlists' | 'selection'
 
@@ -184,19 +198,68 @@ export const getLibrary = async (): Promise<Collection[]> => {
 /** The longest query sent to Deezer. */
 export const MAX_QUERY_LENGTH = 100
 
-/** A few tracks, albums and playlists matching a query (3 calls). */
+/** Tracks, artists, albums and playlists matching a query (4 calls). */
 export const search = (query: string, limit = 4): Promise<SearchResults> => {
   const q = query.trim().slice(0, MAX_QUERY_LENGTH)
   return cached(`search:${q.toLowerCase()}:${limit}`, TTL, async () => {
-    const [tracks, albums, playlists] = await Promise.all([
+    const [tracks, artists, albums, playlists] = await Promise.all([
       deezer.searchTracks(q, { limit }),
+      deezer.searchArtists(q, { limit }),
       deezer.searchAlbums(q, { limit }),
       deezer.searchPlaylists(q, { limit }),
     ])
     return {
       tracks: tracks.data.map(toTrack),
+      artists: artists.data.map(artistSummary),
       albums: albums.data.map(albumSummary),
       playlists: playlists.data.map(playlistSummary),
     }
   })
+}
+
+/** Albums of an artist on its page: the year in place of the artist. */
+const discographySummary = (album: Album): CollectionSummary => ({
+  ...albumSummary(album),
+  description: album.release_date?.slice(0, 4) ?? '',
+})
+
+const isAlbum = (album: Album) =>
+  album.record_type === 'album' || album.record_type === 'compile'
+
+const loadArtist = async (id: number): Promise<ArtistPage> => {
+  const [artist, top, albums, related] = await Promise.all([
+    deezer.artist(id),
+    deezer.artistTop(id, { limit: 10 }),
+    deezer.artistAlbums(id, { limit: 100 }),
+    deezer.relatedArtists(id, { limit: 12 }),
+  ])
+  // The latest first; Deezer lists them so, but not always.
+  const releases = [...albums.data].sort((a, b) =>
+    (b.release_date ?? '').localeCompare(a.release_date ?? ''),
+  )
+  return {
+    id: String(artist.id),
+    name: artist.name,
+    picture: artist.picture_xl,
+    fans: artist.nb_fan,
+    albumCount: artist.nb_album,
+    top: top.data.map(toTrack),
+    albums: releases.filter(isAlbum).map(discographySummary),
+    singles: releases
+      .filter((album) => !isAlbum(album))
+      .map(discographySummary),
+    related: related.data.map(artistSummary),
+  }
+}
+
+/** An artist, or `null` when Deezer does not know its id. */
+export const getArtist = async (id: string): Promise<ArtistPage | null> => {
+  const number = Number(id)
+  if (!Number.isSafeInteger(number) || number <= 0) return null
+  try {
+    return await cached(`artist:${id}`, TTL, () => loadArtist(number))
+  } catch (error) {
+    if (error instanceof DeezerError && error.notFound) return null
+    throw error
+  }
 }

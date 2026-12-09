@@ -18,6 +18,12 @@ export interface Artist extends Pictures<'picture'> {
   link?: string
 }
 
+/** An artist with its counts (`/artist/{id}`, the search). */
+export interface ArtistDetails extends Artist {
+  nb_album: number
+  nb_fan: number
+}
+
 export type RecordType = 'album' | 'single' | 'ep' | 'compile' | (string & {})
 
 export interface Album extends Pictures<'cover'> {

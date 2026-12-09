@@ -13,7 +13,10 @@ import { map } from 'nanostores'
 export interface Track {
   id: string
   title: string
+  /** Its artist. */
   description: string
+  /** The page of its artist. */
+  artistId?: string
   cover: string
   /** URL of the audio. */
   src: string

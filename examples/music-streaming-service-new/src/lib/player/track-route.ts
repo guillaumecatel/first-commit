@@ -99,3 +99,17 @@ export const closePlayer = () => {
   if (over) history.back()
   else navigate(localizeHref('/'))
 }
+
+/**
+ * Leaves the opened player for another page (a link in it): over a page,
+ * back to it first, so the entry of the track does not stay in the history
+ * under the new page.
+ */
+export const navigateFromPlayer = (href: string) => {
+  if (!player.get().expanded || !over) {
+    void navigate(href)
+    return
+  }
+  addEventListener('popstate', () => void navigate(href), { once: true })
+  closePlayer()
+}

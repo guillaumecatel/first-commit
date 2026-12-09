@@ -910,7 +910,8 @@
         "account": "Account of {name}",
         "profile": "Profile",
         "settings": "Settings",
-        "sign_out": "Sign out"
+        "sign_out": "Sign out",
+        "search_artists": "Artists"
       },
       "pages": {
         "coming_soon": "This page is coming soon.",
@@ -938,6 +939,10 @@
         "track": {
           "title": "{title} · {artist}",
           "description": "Listen to {title} by {artist} on Tonal."
+        },
+        "artist": {
+          "title": "Artist",
+          "description": "An artist on Tonal: popular tracks, albums and similar artists."
         }
       },
       "player": {
@@ -998,6 +1003,21 @@
         "title": "Your library",
         "album": "Album · {artist}",
         "playlist": "Playlist · {count} tracks"
+      },
+      "artist": {
+        "meta": "{fans} fans · {albums} albums",
+        "popular": "Popular",
+        "albums": "Albums",
+        "singles": "Singles and EPs",
+        "related": "Fans also like",
+        "follow": "Follow",
+        "following": "Following"
+      },
+      "search": {
+        "all": "All",
+        "prompt": "Find artists, albums, playlists and tracks.",
+        "error": "Search is unavailable right now. Try again in a moment.",
+        "see_all": "See all"
       }
     }
   },

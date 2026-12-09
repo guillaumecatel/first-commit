@@ -2,6 +2,7 @@
   import * as Button from '@first-commit/svelte/components/button'
   import * as Heading from '@first-commit/svelte/components/heading'
   import * as Image from '@first-commit/svelte/components/image'
+  import * as Link from '@first-commit/svelte/components/link'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
   import * as Text from '@first-commit/svelte/components/text'
   import * as Box from '@first-commit/svelte/layout/box'
@@ -13,9 +14,11 @@
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 
+  import { navigateFromPlayer } from '#/lib/player/track-route'
   import type { Track } from '#/lib/stores/player'
   import { player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
+  import { localizeHref } from '#/messages/runtime'
 
   /**
    * The player opened in full: the page of its track (`/track/:id`). Used
@@ -79,7 +82,24 @@
             >
               {track.title}
             </Heading.Root>
-            <Text.Root tone="muted">{track.description}</Text.Root>
+            <Text.Root tone="muted">
+              {#if track.artistId}
+                {@const href = localizeHref(`/artist/${track.artistId}`)}
+                <Link.Root
+                  {href}
+                  tone="muted"
+                  underline="hover"
+                  onclick={(event) => {
+                    event.preventDefault()
+                    navigateFromPlayer(href)
+                  }}
+                >
+                  {track.description}
+                </Link.Root>
+              {:else}
+                {track.description}
+              {/if}
+            </Text.Root>
           </Stack.Root>
           <MediaPlayer.Controls>
             <MediaPlayer.Time />

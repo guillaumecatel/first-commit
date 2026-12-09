@@ -1,5 +1,5 @@
 /**
- * A few tracks, albums and playlists matching `?q=`, as JSON
+ * A few tracks, artists, albums and playlists matching `?q=`, as JSON
  * (`SearchResults`): the search field of the header loads them as you type.
  */
 import type { APIRoute } from 'astro'
@@ -7,7 +7,12 @@ import type { APIRoute } from 'astro'
 import { search } from '#/lib/catalog/server'
 import type { SearchResults } from '#/lib/catalog/types'
 
-const EMPTY: SearchResults = { tracks: [], albums: [], playlists: [] }
+const EMPTY: SearchResults = {
+  tracks: [],
+  artists: [],
+  albums: [],
+  playlists: [],
+}
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

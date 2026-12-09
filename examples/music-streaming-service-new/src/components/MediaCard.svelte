@@ -13,10 +13,14 @@
   import type { CollectionSummary } from '#/lib/catalog/types'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
+  import { localizeHref } from '#/messages/runtime'
 
   type Props = CollectionSummary
 
   const { id, title, description, type, cover }: Props = $props()
+
+  /** An artist: a round picture, and what it is in place of a description. */
+  const isArtist = $derived(type === 'artist')
 
   /**
    * Its album or playlist loaded in the player, its action stays shown (as
@@ -31,7 +35,7 @@
   let active = $state(false)
   let loading = $state(false)
 
-  /** Loads the tracks of the collection, then plays them from the first. */
+  /** Loads its tracks (an artist: its top ones), then plays them. */
   const playCollection = async () => {
     if (loaded) {
       togglePlaying()
@@ -64,6 +68,7 @@
       src={cover}
       alt=""
       ratio="square"
+      shape={isArtist ? 'circle' : 'square'}
       loading="eager"
       bordered
     />
@@ -95,7 +100,7 @@
   <MediaCard.Content>
     <MediaCard.Title>
       <Link.Root
-        href={`/${type}/${id}`}
+        href={localizeHref(`/${type}/${id}`)}
         underline="hover"
         overlay
       >
@@ -103,7 +108,9 @@
       </Link.Root>
     </MediaCard.Title>
     <MediaCard.Description>
-      {description}
+      {isArtist
+        ? m['examples.music-streaming-app.pages.artist.title']()
+        : description}
     </MediaCard.Description>
   </MediaCard.Content>
 </MediaCard.Root>
