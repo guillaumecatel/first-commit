@@ -6,15 +6,19 @@
   import * as Swap from '@first-commit/svelte/components/swap'
   import * as Table from '@first-commit/svelte/components/table'
   import * as Text from '@first-commit/svelte/components/text'
+  import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
   import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 
   import { playable } from '#/helpers'
   import type { CollectionTrack } from '#/lib/catalog/types'
+  import { initLiked } from '#/lib/stores/liked'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
+
+  import LikeButton from './LikeButton.svelte'
 
   /**
    * Tracks, one row each (an album, a playlist, the top tracks of an
@@ -32,9 +36,18 @@
     source?: string | null
     /** Shows the album of each track (a link to its page), from `md` up. */
     showAlbum?: boolean
+    /** The liked tracks, as the server rendered them (their cookie). */
+    liked?: readonly string[]
   }
 
-  const { tracks, source = null, showAlbum = false }: Props = $props()
+  const {
+    tracks,
+    source = null,
+    showAlbum = false,
+    liked = [],
+  }: Props = $props()
+
+  $effect(() => initLiked(liked))
 
   const key = 'examples.music-streaming-app.collection'
 
@@ -75,6 +88,11 @@
           >{m[`${key}.album`]()}</Table.HeaderCell
         >
       {/if}
+      <Table.HeaderCell fit>
+        <VisuallyHidden.Root>
+          {m['examples.music-streaming-app.liked.title']()}
+        </VisuallyHidden.Root>
+      </Table.HeaderCell>
       <Table.HeaderCell
         align="end"
         fit
@@ -158,6 +176,12 @@
             </Text.Root>
           </Table.Cell>
         {/if}
+        <Table.Cell fit>
+          <LikeButton
+            {track}
+            initial={liked}
+          />
+        </Table.Cell>
         <Table.Cell
           align="end"
           numeric

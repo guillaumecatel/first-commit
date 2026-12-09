@@ -37,6 +37,7 @@ The standalone server of `@astrojs/node` sends responses uncompressed:
 | `/`              | Shelves of the charts and the editors' picks, each loaded as a server island |
 | `/search?q=`     | Tracks, artists, albums and playlists, a tab each (`?type=`)                 |
 | `/library`       | Saved albums and playlists, followed artists: filter and sort                |
+| `/library/liked` | The liked tracks, the most recent first                                      |
 | `/album/[id]`    | An album: play, save, share, go to the artist, its tracks                    |
 | `/playlist/[id]` | A playlist, likewise                                                         |
 | `/artist/[id]`   | An artist: popular tracks, albums, singles, related artists                  |
@@ -75,8 +76,8 @@ Islands hydrate separately: they share Nano Stores (`src/lib/stores`), the
 player and the library.
 
 - The player's logic is pure and unit tested (`player.test.ts`).
-- The library and the preferences live in cookies (`library`,
-  `preferences`), so the server renders them: the sidebar with its
+- The library, the liked tracks and the preferences live in cookies
+  (`library`, `liked`, `preferences`), so the server renders them: the sidebar with its
   library, the page in its theme with no flash (`data-theme`,
   `data-density`, `data-brand` and `data-motion` on `<html>`).
 

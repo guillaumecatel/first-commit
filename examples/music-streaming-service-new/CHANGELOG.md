@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the tab in the URL
 - Library: albums and playlists saved and artists followed, kept in a
   cookie so the server renders it; filter, sort, undo
+- Liked tracks: a heart on every row and in the player, their page
+  (`/library/liked`) and an entry first in the library, kept in a cookie
 - Player: previews played by the design system `MediaPlayer`, previous and
   next, shuffle, repeat, seek, volume and the queue; the play buttons of the
   cards and rows show what plays

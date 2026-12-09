@@ -966,6 +966,10 @@
         "error": {
           "title": "Service indisponible",
           "description": "Tonal ne parvient pas à charger cette page pour le moment."
+        },
+        "liked": {
+          "title": "Titres likés",
+          "description": "Les titres que vous avez aimés sur Tonal."
         }
       },
       "player": {
@@ -1025,7 +1029,19 @@
       "library": {
         "title": "Votre bibliothèque",
         "album": "Album · {artist}",
-        "playlist": "Playlist · {count} titres",
+        "playlist": [
+          {
+            "declarations": [
+              "input count",
+              "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+              "countPlural=one": "Playlist · {count} titre",
+              "countPlural=*": "Playlist · {count} titres"
+            }
+          }
+        ],
         "artist": "Artiste",
         "added": "Ajouté à votre bibliothèque",
         "removed": "Retiré de votre bibliothèque",
@@ -1093,6 +1109,12 @@
         "hint": "Le catalogue ne répond pas pour le moment. Réessayez dans un instant.",
         "retry": "Réessayer",
         "home": "Retour à l’accueil"
+      },
+      "liked": {
+        "title": "Titres likés",
+        "like": "J’aime {title}",
+        "empty": "Aucun titre liké pour l’instant",
+        "empty_hint": "Touchez le cœur d’un titre pour le retrouver ici."
       }
     }
   },

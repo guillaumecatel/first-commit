@@ -966,6 +966,10 @@
         "error": {
           "title": "الخدمة غير متاحة",
           "description": "يتعذّر على Tonal تحميل هذه الصفحة حاليًا."
+        },
+        "liked": {
+          "title": "المقاطع المفضّلة",
+          "description": "المقاطع التي أعجبتك على Tonal."
         }
       },
       "player": {
@@ -1025,7 +1029,23 @@
       "library": {
         "title": "مكتبتك",
         "album": "ألبوم · {artist}",
-        "playlist": "قائمة تشغيل · {count} مقاطع",
+        "playlist": [
+          {
+            "declarations": [
+              "input count",
+              "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+              "countPlural=zero": "قائمة تشغيل · لا مقاطع",
+              "countPlural=one": "قائمة تشغيل · مقطع واحد",
+              "countPlural=two": "قائمة تشغيل · مقطعان",
+              "countPlural=few": "قائمة تشغيل · {count} مقاطع",
+              "countPlural=many": "قائمة تشغيل · {count} مقطعًا",
+              "countPlural=*": "قائمة تشغيل · {count} مقطع"
+            }
+          }
+        ],
         "artist": "فنان",
         "added": "تم الحفظ في مكتبتك",
         "removed": "تمت الإزالة من مكتبتك",
@@ -1093,6 +1113,12 @@
         "hint": "الكتالوج لا يستجيب حاليًا. حاول مرة أخرى بعد قليل.",
         "retry": "إعادة المحاولة",
         "home": "العودة إلى الرئيسية"
+      },
+      "liked": {
+        "title": "المقاطع المفضّلة",
+        "like": "أعجبني {title}",
+        "empty": "لا توجد مقاطع مفضّلة بعد",
+        "empty_hint": "المس القلب بجانب أي مقطع لتجده هنا."
       }
     }
   },

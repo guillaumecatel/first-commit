@@ -224,6 +224,23 @@ export const getLibrary = async (
   return items.filter((item) => item !== null)
 }
 
+/**
+ * Tracks by id, in their order (the liked tracks): one call each, kept
+ * a while; a track Deezer no longer has is left out.
+ */
+export const getTracks = async (
+  ids: readonly string[],
+): Promise<CollectionTrack[]> => {
+  const tracks = await Promise.all(
+    ids.map((id) =>
+      cached(`track:${id}`, TTL, async () =>
+        toTrack(await deezer.track(Number(id))),
+      ).catch(() => null),
+    ),
+  )
+  return tracks.filter((track) => track !== null)
+}
+
 /** The longest query sent to Deezer. */
 export const MAX_QUERY_LENGTH = 100
 

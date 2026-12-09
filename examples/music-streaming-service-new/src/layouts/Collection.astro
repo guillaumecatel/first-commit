@@ -18,6 +18,7 @@ import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { type Collection, minutes } from '#/lib/catalog/types'
 import { readLibrary, sameRef } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
 
 interface Props {
@@ -27,6 +28,7 @@ interface Props {
 const { collection } = Astro.props
 const { type } = collection
 const saved = readLibrary(Astro.cookies).some((ref) => sameRef(ref, collection))
+const liked = readLiked(Astro.cookies)
 ---
 
 <Document
@@ -85,6 +87,7 @@ const saved = readLibrary(Astro.cookies).some((ref) => sameRef(ref, collection))
             tracks={collection.tracks}
             source={`${type}/${collection.id}`}
             showAlbum={type === 'playlist'}
+            {liked}
           />
         </Stack.Root>
       </Box.Root>

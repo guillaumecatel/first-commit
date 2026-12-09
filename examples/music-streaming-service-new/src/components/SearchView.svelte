@@ -46,9 +46,11 @@
     tab: SearchTab
     /** `null`: the catalog did not answer. */
     results: SearchResults | null
+    /** The liked tracks, as the server rendered them (their cookie). */
+    liked?: readonly string[]
   }
 
-  const { query, tab: initialTab, results }: Props = $props()
+  const { query, tab: initialTab, results, liked = [] }: Props = $props()
 
   // svelte-ignore state_referenced_locally
   let tab = $state(initialTab)
@@ -181,6 +183,7 @@
                   <TrackList
                     tracks={tracks.slice(0, TOP_TRACKS)}
                     showAlbum
+                    {liked}
                   />
                 </Section.Content>
               </Section.Root>
@@ -202,6 +205,7 @@
           <TrackList
             {tracks}
             showAlbum
+            {liked}
           />
         </Box.Root>
       </Tabs.Content>

@@ -19,6 +19,7 @@ import PlayerBar from '#/components/PlayerBar.svelte'
 import { getLibrary } from '#/lib/catalog/server'
 import type { TrackPage } from '#/lib/catalog/types'
 import { readLibrary } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
 import { deLocalizeHref } from '#/messages/runtime'
 
@@ -42,6 +43,7 @@ interface Props {
 const { nowPlaying } = Astro.props
 const path = deLocalizeHref(Astro.url.pathname)
 const library = await getLibrary(readLibrary(Astro.cookies))
+const liked = readLiked(Astro.cookies)
 const current = sectionOf(path)
 ---
 
@@ -73,6 +75,7 @@ const current = sectionOf(path)
             <LibraryNav
               client:load
               initial={library}
+              {liked}
               {path}
             />
           </Stack.Root>
@@ -96,6 +99,7 @@ const current = sectionOf(path)
       />
       <PlayerBar
         initial={nowPlaying}
+        {liked}
         client:load
         transition:persist="player"
       />

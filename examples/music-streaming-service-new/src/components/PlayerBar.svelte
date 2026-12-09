@@ -16,6 +16,7 @@
   import Volume2Icon from '@lucide/svelte/icons/volume-2'
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
 
+  import LikeButton from '#/components/LikeButton.svelte'
   import Player from '#/components/Player.svelte'
   import PlayerQueue from '#/components/PlayerQueue.svelte'
   import PlayerView from '#/components/PlayerView.svelte'
@@ -29,6 +30,7 @@
     listenTrackRoute,
     openPlayer,
   } from '#/lib/player/track-route'
+  import { initLiked } from '#/lib/stores/liked'
   import { load, next, player, type Track } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
@@ -47,9 +49,13 @@
   interface Props {
     /** The page of a track, loaded into the player when nothing plays. */
     initial?: TrackPage
+    /** The liked tracks, as the server rendered them (their cookie). */
+    liked?: readonly string[]
   }
 
-  const { initial }: Props = $props()
+  const { initial, liked = [] }: Props = $props()
+
+  $effect(() => initLiked(liked))
 
   // The server renders the track of the page; the browser loads it into the
   // store (shared by every request on the server), unless something plays.
@@ -232,6 +238,10 @@
               justify="end"
               wrap={false}
             >
+              <LikeButton
+                {track}
+                initial={liked}
+              />
               <MediaPlayer.Controls>
                 <MediaPlayer.MuteTrigger children={muteIcon} />
                 <MediaPlayer.Volume />
@@ -255,6 +265,10 @@
                 gap="xs"
                 wrap={false}
               >
+                <LikeButton
+                  {track}
+                  initial={liked}
+                />
                 <MediaPlayer.PlayTrigger children={playIcon} />
                 {@render queueTrigger()}
                 {@render openTrigger()}
@@ -273,6 +287,7 @@
         <Drawer.Content aria-label={t('now_playing')}>
           <PlayerView
             {track}
+            {liked}
             bind:closeButton
             onclose={closePlayer}
           />

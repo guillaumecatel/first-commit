@@ -30,6 +30,7 @@
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
+  import LikeButton from './LikeButton.svelte'
   import Vinyl from './Vinyl.svelte'
 
   /**
@@ -46,10 +47,17 @@
     track: Track
     /** Its close button, for the drawer to focus it. */
     closeButton?: HTMLButtonElement | null
+    /** The liked tracks, as the server rendered them. */
+    liked?: readonly string[]
     onclose: () => void
   }
 
-  let { track, closeButton = $bindable(null), onclose }: Props = $props()
+  let {
+    track,
+    closeButton = $bindable(null),
+    liked = [],
+    onclose,
+  }: Props = $props()
 
   const t = (
     key:
@@ -115,6 +123,11 @@
             >
               {t('now_playing')}
             </Text.Root>
+            <LikeButton
+              {track}
+              initial={liked}
+              size="md"
+            />
           </Inline.Root>
 
           <!-- As wide as the column, but never taller than half the view. -->

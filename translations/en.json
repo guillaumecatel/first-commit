@@ -966,6 +966,10 @@
         "error": {
           "title": "Service unavailable",
           "description": "Tonal cannot load this page right now."
+        },
+        "liked": {
+          "title": "Liked tracks",
+          "description": "The tracks you liked on Tonal."
         }
       },
       "player": {
@@ -1025,7 +1029,19 @@
       "library": {
         "title": "Your library",
         "album": "Album · {artist}",
-        "playlist": "Playlist · {count} tracks",
+        "playlist": [
+          {
+            "declarations": [
+              "input count",
+              "local countPlural = count: plural"
+            ],
+            "selectors": ["countPlural"],
+            "match": {
+              "countPlural=one": "Playlist · {count} track",
+              "countPlural=*": "Playlist · {count} tracks"
+            }
+          }
+        ],
         "artist": "Artist",
         "added": "Saved to your library",
         "removed": "Removed from your library",
@@ -1093,6 +1109,12 @@
         "hint": "The catalog is not responding right now. Try again in a moment.",
         "retry": "Try again",
         "home": "Back to home"
+      },
+      "liked": {
+        "title": "Liked tracks",
+        "like": "Like {title}",
+        "empty": "No liked tracks yet",
+        "empty_hint": "Tap the heart of a track to find it here."
       }
     }
   },
