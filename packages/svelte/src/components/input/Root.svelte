@@ -15,6 +15,7 @@
     ref = $bindable(null),
     value = $bindable(),
     size,
+    variant,
     class: className,
     ...props
   }: Props = $props()
@@ -24,6 +25,6 @@
   data-component="Input.Root"
   bind:this={ref}
   bind:value
-  class={cx(styles({ size }), className)}
+  class={cx(styles({ size, variant }), className)}
   {...props}
 >

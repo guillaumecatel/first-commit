@@ -31,7 +31,7 @@ export const styles = tv({
     content: 'flex min-h-0 min-w-0 flex-1 flex-col',
     panel:
       'relative flex h-[var(--shell-panel-size,var(--ds-shell-panel-height))] shrink-0 border-t border-border',
-    panelScroll: 'min-h-0 min-w-0 flex-1 overflow-auto',
+    panelScroll: 'isolate min-h-0 min-w-0 flex-1 overflow-auto',
     // A thin hit area astride the border; its line shows on hover and focus.
     resizeHandle: [
       'absolute z-(--ds-z-raised) touch-none select-none',
@@ -41,7 +41,9 @@ export const styles = tv({
     ],
     label: '@max-xs/sidebar:sr-only',
     expanded: 'contents @max-xs/sidebar:hidden',
-    main: 'min-h-0 min-w-0 flex-1 overflow-y-auto',
+    // `isolate`: what sticks in the page (a header, `z-sticky`) stays above
+    // the page only, never above the frame's resize handles.
+    main: 'isolate min-h-0 min-w-0 flex-1 overflow-y-auto',
     footer: 'shrink-0 pb-[env(safe-area-inset-bottom)]',
   },
   variants: {

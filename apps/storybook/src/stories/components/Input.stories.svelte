@@ -23,9 +23,15 @@
         },
       },
     },
-    args: { size: 'md', placeholder: 'name@company.com', disabled: false },
+    args: {
+      size: 'md',
+      variant: 'outline',
+      placeholder: 'name@company.com',
+      disabled: false,
+    },
     argTypes: {
       size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+      variant: { control: 'inline-radio', options: ['outline', 'subtle'] },
       // Native attributes of <input>, not documented by the docgen.
       placeholder: {
         control: 'text',
@@ -117,6 +123,33 @@
   {#snippet template(args)}
     <div class="max-w-layout-sm">
       <Input.Group size={args.size}>
+        <Input.Addon><SearchIcon /></Input.Addon>
+        <Input.Control
+          type="search"
+          aria-label={m.input_search()}
+          placeholder={m.input_search_placeholder()}
+          disabled={args.disabled}
+        />
+      </Input.Group>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Subtle"
+  args={{ variant: 'subtle' }}
+  play={async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole('searchbox', { name: m.input_search() })
+    await userEvent.type(input, 'jazz')
+    await expect(input).toHaveValue('jazz')
+  }}
+>
+  {#snippet template(args)}
+    <div class="max-w-layout-sm">
+      <Input.Group
+        size={args.size}
+        variant={args.variant}
+      >
         <Input.Addon><SearchIcon /></Input.Addon>
         <Input.Control
           type="search"

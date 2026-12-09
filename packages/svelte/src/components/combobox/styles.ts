@@ -30,11 +30,17 @@ export const styles = tv({
     trigger: `${inputAddon} data-[state=open]:rotate-180`,
   },
   variants: {
-    size: {
-      sm: { control: input({ size: 'sm' }) },
-      md: { control: input({ size: 'md' }) },
-      lg: { control: input({ size: 'lg' }) },
-    },
+    size: { sm: {}, md: {}, lg: {} },
+    /** The box of the field: `outline`, or `subtle` (tinted, no border). */
+    variant: { outline: {}, subtle: {} },
   },
-  defaultVariants: { size: 'md' },
+  // The field box depends on both: one `input` recipe per size and variant.
+  compoundVariants: (['sm', 'md', 'lg'] as const).flatMap((size) =>
+    (['outline', 'subtle'] as const).map((variant) => ({
+      size,
+      variant,
+      class: { control: input({ size, variant }) },
+    })),
+  ),
+  defaultVariants: { size: 'md', variant: 'outline' },
 })

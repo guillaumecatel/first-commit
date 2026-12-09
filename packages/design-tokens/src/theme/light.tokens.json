@@ -84,6 +84,17 @@
         "$value": "{palette.neutral.500}",
         "$description": "Placeholder text (4.5:1 against the control background)."
       },
+      "subtle-bg": {
+        "$value": "{palette.neutral.100}",
+        "$description": "Background of a subtle field: no visible border, a tinted fill (a search field in a header)."
+      },
+      "subtle-bg-hover": {
+        "$value": "{palette.neutral.200}"
+      },
+      "subtle-border": {
+        "$value": "{palette.neutral.100}",
+        "$description": "Border of a subtle field: the fill itself, except in high contrast, where the field keeps a visible edge."
+      },
       "track": {
         "$value": "{palette.neutral.200}",
         "$description": "Unfilled track of sliders, progress bars and switches."

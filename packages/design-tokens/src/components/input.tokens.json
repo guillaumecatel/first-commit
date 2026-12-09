@@ -64,6 +64,21 @@
       "$type": "dimension",
       "$value": "{surface.radius}",
       "$description": "Multi-line boxes (textarea, listbox): a pill shape does not fit several lines."
+    },
+    "subtle": {
+      "$description": "The `subtle` variant: a tinted field without a visible border.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.control.subtle-bg}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.control.subtle-bg-hover}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.control.subtle-border}"
+      }
     }
   }
 }

@@ -39,6 +39,12 @@ export const contrastPairs: ContrastPair[] = [
   // Controls.
   ...text('color.fg.default', ['color.control.bg', 'color.control.bg-hover']),
   ...text('color.control.placeholder', ['color.control.bg']),
+  // Subtle fields (no border): text and placeholder on their fill.
+  ...text('color.fg.default', [
+    'color.control.subtle-bg',
+    'color.control.subtle-bg-hover',
+  ]),
+  ...text('color.control.placeholder', ['color.control.subtle-bg']),
   ...ui('color.control.border', [
     'color.control.bg',
     'color.bg.canvas',

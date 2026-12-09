@@ -95,7 +95,7 @@ Available modules:
     `section`, `comment`, `chat`,
     `table`
   - **Building blocks** — `button`, `input`, `textarea`, `badge`, `card`, `text`,
-    `heading`, `icon`, `spinner`, `separator`
+    `heading`, `icon`, `spinner`, `skeleton`, `separator`
   - **Disclosure** — `accordion`, `collapsible`, `tabs`, `steps`, `toc`
   - **Overlays** — `dialog`, `drawer`, `floating-panel`, `hover-card`, `menu`,
     `navigation-menu`, `popover`, `toast`, `tooltip`, `tour`
@@ -107,7 +107,9 @@ Available modules:
     `media-player`, `pagination`, `progress`, `qr-code`, `splitter`, `swap`, `timer`,
     `tree-view`
 - **Utilities** (`utilities/`) — `portal`, `locale` (`Locale.Provider`:
-  locale and text direction of the components), `visually-hidden`
+  locale and text direction of the components), `visually-hidden`,
+  `headroom` (a header that scrolls away with the page and comes back, stuck
+  to the top, as it scrolls up)
 
 Every module also exports:
 
@@ -256,6 +258,14 @@ scroller inside spans them with `--bleed-inset`, as the `cards` carousel does,
 so a row runs to the edges. `fade` masks its edges out, whatever the
 background (over the gutters when it bleeds, `section.fade-size` otherwise).
 
+`skeleton` stands for content that is loading: `Root` (a status announcing
+its `label`), `Block` (`ratio`, `size`, `shape`, as `image`; `size`
+`control-sm`…`control-lg` stands for an icon button) and `Text`
+(`lines` of a text `variant`, the last one `width` wide). Blocks and lines
+are hidden from assistive technologies and pulse, still with reduced motion.
+Like the content components, its parts need no context: in Astro, a server
+island's fallback composes them with the layout components.
+
 Their parts need no context: each resolves its own slot of `styles.ts`, so
 they also compose in an `.astro` file, where each component renders on its
 own. Clickable cards and rows use one overlay `Link` (in the title) instead of
@@ -283,7 +293,11 @@ import no component: avatars, buttons and fields go into their parts.
 `input` is a native `<input>` (`Input.Root`). For an icon or a button in the
 field, `Input.Group` (`size`) draws the box around a bare `Input.Control` and
 its `Input.Addon`s, in their order; a click in the box focuses the input.
-The parts need no context, so they compose in Astro pages too:
+`variant` (on `Input.Root` or `Input.Group`) is `outline` (a bordered form
+field) or `subtle`: a tinted box without a visible border (the
+`input.subtle.*` tokens), for a quiet field such as a header's search; it
+keeps an edge in high contrast. The parts need no context, so they compose in
+Astro pages too:
 
 ```svelte
 <Input.Group>
@@ -294,6 +308,22 @@ The parts need no context, so they compose in Astro pages too:
   />
 </Input.Group>
 ```
+
+## Headroom
+
+`headroom` (`Headroom.Root`, `as` a `div`, `header` or `nav`) scrolls with
+the page, then comes back as soon as the page scrolls up and stays stuck to
+the top: it is sticky, with an offset (`top`) that follows the scroll, as much
+as the page moves, from minus its height to 0. It stays in view while the
+keyboard focus is inside or one of its popups is open (a trigger with
+`aria-expanded="true"`), and comes back when the keyboard reaches it.
+`visible` is bindable; `data-state` (`visible`, `hidden`) and `data-scrolled`
+style it; `disabled` keeps it stuck to the top. It follows the scroll of its
+nearest ancestor that scrolls (`Shell.Main`), or of the page. Give its content a background
+(`Box surface="canvas"`). It listens to the scroll: in Astro, it belongs to an
+island. A popup inside it renders in place, without a portal, if the header
+persists across pages (`transition:persist`): a portal's content leaves with
+the old page.
 
 ## Media player
 

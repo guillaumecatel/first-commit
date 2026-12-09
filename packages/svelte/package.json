@@ -259,6 +259,11 @@
       "svelte": "./src/components/separator/index.ts",
       "default": "./src/components/separator/index.ts"
     },
+    "./components/skeleton": {
+      "types": "./src/components/skeleton/index.ts",
+      "svelte": "./src/components/skeleton/index.ts",
+      "default": "./src/components/skeleton/index.ts"
+    },
     "./components/slider": {
       "types": "./src/components/slider/index.ts",
       "svelte": "./src/components/slider/index.ts",
@@ -394,6 +399,11 @@
       "types": "./src/recipes/index.ts",
       "svelte": "./src/recipes/index.ts",
       "default": "./src/recipes/index.ts"
+    },
+    "./utilities/headroom": {
+      "types": "./src/utilities/headroom/index.ts",
+      "svelte": "./src/utilities/headroom/index.ts",
+      "default": "./src/utilities/headroom/index.ts"
     },
     "./utilities/locale": {
       "types": "./src/utilities/locale/index.ts",

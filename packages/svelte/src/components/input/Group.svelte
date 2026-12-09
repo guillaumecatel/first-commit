@@ -2,7 +2,7 @@
   import type { HTMLAttributes } from 'svelte/elements'
   import { cx } from 'tailwind-variants/utils'
 
-  import type { InputVariants } from '../../recipes'
+  import { type InputVariants, input } from '../../recipes'
   import { groupStyles } from './styles'
 
   /**
@@ -20,6 +20,7 @@
   let {
     ref = $bindable(null),
     size = 'md',
+    variant,
     children,
     class: className,
     onclick,
@@ -31,7 +32,7 @@
 <div
   data-component="Input.Group"
   bind:this={ref}
-  class={cx(groupStyles({ size }).group(), className)}
+  class={cx(groupStyles().group(), input({ size, variant }), className)}
   onclick={(event) => {
     onclick?.(event)
     if (event.defaultPrevented || event.target !== event.currentTarget) return

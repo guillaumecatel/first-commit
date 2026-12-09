@@ -21,10 +21,11 @@
     children,
     class: className,
     size,
+    variant,
     ...props
   }: Props = $props()
 
-  const slots = $derived(styles({ size }))
+  const slots = $derived(styles({ size, variant }))
 
   setComboboxVariants({
     get slots() {

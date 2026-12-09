@@ -155,6 +155,9 @@
           "$ref": "components/separator.tokens.json"
         },
         {
+          "$ref": "components/skeleton.tokens.json"
+        },
+        {
           "$ref": "components/slider.tokens.json"
         },
         {

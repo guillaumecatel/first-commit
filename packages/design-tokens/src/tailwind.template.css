@@ -316,6 +316,20 @@
   animation: ds-spin calc(var(--ds-duration-slow) * 2.5 + 600ms) linear infinite;
 }
 
+/*
+ * Skeleton placeholders pulse while the content loads. Still with reduced
+ * motion: the duration tokens are 0 there, so the animation never runs.
+ */
+@keyframes ds-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@utility animate-pulse {
+  animation: ds-pulse calc(var(--ds-duration-slow) * 5)
+    var(--ds-easing-standard) infinite;
+}
+
 @layer base {
   html {
     background-color: var(--ds-color-bg-canvas);

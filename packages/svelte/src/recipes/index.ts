@@ -163,20 +163,32 @@ export const iconTrigger = button({
 
 /** Base of the field box, without geometry. */
 export const inputBase = [
-  'flex min-w-0 items-center rounded-(--ds-input-radius) border-(length:--ds-input-border-width) border-control-border bg-control-bg text-fg',
+  'flex min-w-0 items-center rounded-(--ds-input-radius) border-(length:--ds-input-border-width) text-fg',
   'transition-control outline-none',
   'placeholder:text-control-placeholder',
-  'hover:border-control-border-hover',
   'focus-visible:focus-ring-inset has-[input:focus-visible]:focus-ring-inset',
   'aria-invalid:border-danger-solid data-invalid:border-danger-solid',
   'disabled:cursor-not-allowed disabled:bg-control-bg-disabled disabled:text-fg-disabled data-disabled:cursor-not-allowed data-disabled:bg-control-bg-disabled data-disabled:text-fg-disabled',
-  'read-only:bg-bg-subtle data-readonly:bg-bg-subtle',
+  // `:read-only` matches every element that is not editable, a `<div>` box
+  // too: only an input, or a box holding a read-only input, is read-only.
+  '[&:is(input):read-only]:bg-bg-subtle has-[input:read-only]:bg-bg-subtle data-readonly:bg-bg-subtle',
 ].join(' ')
 
 /** Field box: an `<input>`, a select trigger, or a control wrapping an input. */
 export const input = tv({
   base: `${inputBase} w-full`,
   variants: {
+    /**
+     * `outline`: the bordered box of a form. `subtle`: a tinted box without a
+     * visible border (the `input.subtle.*` tokens), for a field that should
+     * stay quiet, as the search of a header; high contrast keeps its edge.
+     */
+    variant: {
+      outline:
+        'border-control-border bg-control-bg hover:border-control-border-hover',
+      subtle:
+        'border-(--ds-input-subtle-border) bg-(--ds-input-subtle-bg) hover:bg-(--ds-input-subtle-bg-hover)',
+    },
     size: {
       sm: 'gap-(--ds-input-gap-sm) px-(--ds-input-padding-x-sm) text-body-sm',
       md: 'gap-(--ds-input-gap-md) px-(--ds-input-padding-x-md) text-body-md',
@@ -196,7 +208,7 @@ export const input = tv({
     { height: 'auto', size: 'md', class: 'min-h-(--ds-input-height-md)' },
     { height: 'auto', size: 'lg', class: 'min-h-(--ds-input-height-lg)' },
   ],
-  defaultVariants: { size: 'md', height: 'fixed' },
+  defaultVariants: { variant: 'outline', size: 'md', height: 'fixed' },
 })
 
 export type InputVariants = VariantProps<typeof input>
@@ -253,7 +265,7 @@ export const listContent = `${popover} min-w-(--reference-width) max-h-(--availa
 
 /** Option of a list. */
 export const listItem = [
-  'relative flex w-full cursor-pointer select-none items-center gap-(--ds-list-item-gap) min-h-(--ds-list-item-height) px-(--ds-list-item-padding-x) rounded-(--ds-list-item-radius)',
+  'relative flex w-full cursor-pointer select-none items-center gap-(--ds-list-item-gap) min-h-(--ds-list-item-height) px-(--ds-list-item-padding-x) py-(--ds-list-item-padding-y) rounded-(--ds-list-item-radius)',
   'text-body-sm text-fg outline-none transition-control [&_svg]:size-icon-sm [&_svg]:shrink-0',
   'data-highlighted:bg-neutral-subtle',
   'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled',
