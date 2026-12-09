@@ -21,6 +21,8 @@
   import PlayerView from '#/components/PlayerView.svelte'
   import { playable } from '#/helpers'
   import type { TrackPage } from '#/lib/catalog/types'
+  import { listenMediaSession } from '#/lib/player/media-session'
+  import { persistPlayer, restorePlayer } from '#/lib/player/persist'
   import { back } from '#/lib/player/position.svelte'
   import {
     closePlayer,
@@ -55,7 +57,9 @@
     $player.current ?? (initial ? playable(initial.track) : null),
   )
   $effect(() => {
-    if (initial && !player.get().current) {
+    // Nothing loaded: the page of a track, or what played before a reload.
+    if (!initial) restorePlayer()
+    else if (!player.get().current) {
       load(
         playable(initial.track),
         initial.upNext.map(playable),
@@ -64,6 +68,8 @@
     }
   })
   $effect(() => listenTrackRoute())
+  $effect(() => persistPlayer())
+  $effect(() => listenMediaSession())
 
   const t = (key: 'open' | 'now_playing' | 'queue') =>
     m[`examples.music-streaming-app.player.${key}`]()

@@ -24,3 +24,10 @@ export const searchCatalog = async (
   if (!response.ok) throw new Error(`Search unavailable (${response.status})`)
   return response.json()
 }
+
+/** A fresh preview URL for a track (`/api/preview/{id}`). */
+export const fetchPreview = async (id: string): Promise<string> => {
+  const response = await fetch(`/api/preview/${encodeURIComponent(id)}`)
+  if (!response.ok) throw new Error(`Preview unavailable (${response.status})`)
+  return ((await response.json()) as { src: string }).src
+}

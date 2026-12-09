@@ -2,8 +2,15 @@
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
   import type { Snippet } from 'svelte'
 
-  import { position } from '#/lib/player/position.svelte'
-  import { next, player, setPlaying, type Track } from '#/lib/stores/player'
+  import { fetchPreview } from '#/lib/catalog/client'
+  import { position, startOf } from '#/lib/player/position.svelte'
+  import {
+    next,
+    player,
+    replaceSource,
+    setPlaying,
+    type Track,
+  } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   /**
@@ -13,6 +20,9 @@
    * its own controls pause it. At its end, the next track of the queue
    * plays, or the same one again (`repeat: 'one'`, a loop). Its position
    * is shared (`position`), for the controls outside the player.
+   *
+   * Deezer signs the previews for 15 minutes: when one fails, a fresh URL
+   * replaces it, once per track.
    */
   interface Props {
     track: Track
@@ -23,10 +33,24 @@
 
   // A new track starts from the beginning: the position is kept by the
   // player, which the new audio element would take.
+  // Its start: where it was left (a reload), or its beginning.
   $effect.pre(() => {
-    track.id
-    position.time = 0
+    position.time = startOf(track.id)
   })
+
+  /** The tracks whose preview was refreshed already: no retry loop. */
+  const refreshed = new Set<string>()
+
+  const refresh = async () => {
+    const { id } = track
+    if (refreshed.has(id)) return
+    refreshed.add(id)
+    try {
+      replaceSource(id, await fetchPreview(id))
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   const t = (key: 'play' | 'pause' | 'seek' | 'volume' | 'mute') =>
     m[`examples.music-streaming-app.player.controls.${key}`]()
@@ -59,6 +83,7 @@
       autoplay={$player.playing}
       loop={$player.repeat === 'one'}
       onended={next}
+      onerror={refresh}
     />
   {/key}
   {@render children()}

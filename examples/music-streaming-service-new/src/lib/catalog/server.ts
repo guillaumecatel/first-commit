@@ -275,3 +275,22 @@ export const getArtist = async (id: string): Promise<ArtistPage | null> => {
     throw error
   }
 }
+
+/**
+ * A fresh preview URL for a track: Deezer signs them for 15 minutes, so a
+ * long queue, or one restored, finds some expired. Cached a minute only.
+ */
+export const getPreview = async (id: string): Promise<string | null> => {
+  const number = Number(id)
+  if (!Number.isSafeInteger(number) || number <= 0) return null
+  try {
+    return await cached(
+      `preview:${id}`,
+      MINUTE,
+      async () => (await deezer.track(number)).preview,
+    )
+  } catch (error) {
+    if (error instanceof DeezerError && error.notFound) return null
+    throw error
+  }
+}

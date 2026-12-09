@@ -186,6 +186,38 @@ export const cycleRepeat = () => {
   )
 }
 
+/**
+ * A track's new audio URL (the old one expired), wherever it is: playing,
+ * up next, or played.
+ */
+export const replaceSource = (id: string, src: string) => {
+  const state = player.get()
+  const update = (track: Track) => (track.id === id ? { ...track, src } : track)
+  player.set({
+    ...state,
+    current: state.current && update(state.current),
+    queue: state.queue.map(update),
+    history: state.history.map(update),
+    ordered: state.ordered?.map(update) ?? null,
+  })
+}
+
+/** Puts back a player saved earlier (a reload), paused. */
+export const restore = (
+  saved: Pick<
+    PlayerState,
+    | 'current'
+    | 'queue'
+    | 'history'
+    | 'source'
+    | 'shuffle'
+    | 'ordered'
+    | 'repeat'
+  >,
+) => {
+  player.set({ ...player.get(), ...saved, playing: false })
+}
+
 export const togglePlaying = () => {
   player.setKey('playing', !player.get().playing)
 }

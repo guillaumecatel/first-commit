@@ -18,3 +18,17 @@ export const back = () => {
     previous()
   }
 }
+
+/** Where a track restored (a reload) starts, instead of its beginning. */
+let resume: { id: string; time: number } | null = null
+
+export const resumeAt = (id: string, time: number) => {
+  resume = { id, time }
+}
+
+/** Where a track loaded starts: where it was left, or its beginning. */
+export const startOf = (id: string) => {
+  const time = resume?.id === id ? resume.time : 0
+  resume = null
+  return time
+}
