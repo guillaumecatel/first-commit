@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions'
 
 import { CONFIG } from '#/config'
+import { preferenceAttributes, readPreferences } from '#/lib/preferences'
 
 import {
   baseLocale,
@@ -46,6 +47,19 @@ const {
 const locale = getLocale()
 const dir = getTextDirection(locale)
 
+// The member's theme, density, brand and motion (the settings page), set
+// on `<html>` by the server: the page shows in them from its first frame.
+const preferences = readPreferences(Astro.cookies)
+const modifiers = preferenceAttributes(preferences)
+/** The browser's bar: the theme chosen, or the system's. */
+const barColors: { color: string; media?: string }[] =
+  preferences.theme === 'system'
+    ? [
+        { color: '#ffffff', media: '(prefers-color-scheme: light)' },
+        { color: '#000000', media: '(prefers-color-scheme: dark)' },
+      ]
+    : [{ color: preferences.theme === 'dark' ? '#000000' : '#ffffff' }]
+
 const pageTitle = title ? `${title} · ${CONFIG.app.name}` : CONFIG.app.name
 
 /**
@@ -69,6 +83,7 @@ const structuredData = jsonLd
 <html
   lang={locale}
   dir={dir}
+  {...modifiers}
 >
   <head>
     <meta charset="utf-8">
@@ -119,16 +134,13 @@ const structuredData = jsonLd
       rel="manifest"
       href={localizeHref('/manifest.webmanifest', { locale })}
     >
-    <meta
-      name="theme-color"
-      content="#ffffff"
-      media="(prefers-color-scheme: light)"
-    >
-    <meta
-      name="theme-color"
-      content="#000000"
-      media="(prefers-color-scheme: dark)"
-    >
+    {barColors.map(({ color, media }) => (
+      <meta
+        name="theme-color"
+        content={color}
+        media={media}
+      />
+    ))}
     <meta
       name="mobile-web-app-capable"
       content="yes"

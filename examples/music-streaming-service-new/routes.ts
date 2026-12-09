@@ -13,9 +13,9 @@ export default [
     pattern: '/:path(.*)?',
     localized: [
       // The prefixed locales first: `/:path` would match `/ar/…` too.
-      ['fr', '/:path(.*)?'],
       ['en', '/en/:path(.*)?'],
       ['ar', '/ar/:path(.*)?'],
+      ['fr', '/:path(.*)?'],
     ],
   },
 ] as Runtime['urlPatterns']

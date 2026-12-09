@@ -943,6 +943,10 @@
         "artist": {
           "title": "Artiste",
           "description": "Un artiste sur Tonal : ses titres populaires, ses albums et des artistes similaires."
+        },
+        "settings": {
+          "title": "Paramètres",
+          "description": "Vos préférences sur Tonal : thème, densité, animations et langue."
         }
       },
       "player": {
@@ -1037,6 +1041,27 @@
         "prompt": "Trouvez des artistes, des albums, des playlists et des titres.",
         "error": "La recherche est indisponible pour le moment. Réessayez dans un instant.",
         "see_all": "Tout afficher"
+      },
+      "settings": {
+        "appearance": "Apparence",
+        "theme": "Thème",
+        "theme_hint": "Suivez votre système, ou choisissez un thème.",
+        "theme_system": "Système",
+        "theme_light": "Clair",
+        "theme_dark": "Sombre",
+        "theme_high_contrast": "Contraste élevé",
+        "density": "Densité",
+        "density_hint": "La taille des contrôles et les espacements.",
+        "density_comfortable": "Confortable",
+        "density_compact": "Compacte",
+        "brand": "Style",
+        "brand_hint": "Couleur d’accent, arrondis et typographies.",
+        "brand_default": "Studio",
+        "brand_alt": "Alternatif",
+        "motion": "Réduire les animations",
+        "motion_hint": "Moins de mouvement ; désactivé, votre système décide.",
+        "language": "Langue",
+        "language_hint": "L’adresse de chaque page la suit."
       }
     }
   },

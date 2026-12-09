@@ -2,8 +2,9 @@
   /**
    * A record: a black disc with its grooves, the cover as its label, the
    * spindle hole in the middle. It turns while the track plays and stops
-   * where it is on a pause; it stays still for those who reduce motion. A
-   * light sheen lies over it, still, so the turn shows.
+   * where it is on a pause; it stays still for those who reduce motion
+   * (in the settings or the system). A light sheen lies over it, still,
+   * so the turn shows.
    *
    * An SVG (an illustration, not a layout), turned by SMIL: pausing its
    * timeline keeps the angle, which a CSS animation restarted would lose.
@@ -28,8 +29,12 @@
   $effect(() => {
     if (!svg) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    // The member's own setting (`data-motion`, see `#/lib/preferences`)
+    // or, without one, the system's.
+    const reduced = () =>
+      document.documentElement.dataset.motion === 'reduced' || reduce.matches
     const sync = () => {
-      if (playing && !reduce.matches) svg?.unpauseAnimations()
+      if (playing && !reduced()) svg?.unpauseAnimations()
       else svg?.pauseAnimations()
     }
     sync()

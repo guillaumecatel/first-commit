@@ -10,10 +10,10 @@
 import { atom } from 'nanostores'
 
 import type { LibraryItem } from '#/lib/catalog/types'
+import { setCookie } from '#/lib/cookies'
 import {
   LIBRARY_COOKIE,
   type LibraryRef,
-  libraryCookie,
   MAX_AGE,
   sameRef,
   serializeLibrary,
@@ -27,26 +27,9 @@ export const initLibrary = (items: LibraryItem[]) => {
   if (library.get() === null) library.set(items)
 }
 
-/** The Cookie Store API where there is one, `document.cookie` elsewhere. */
-const writeCookie = (items: LibraryItem[]) => {
-  if (typeof document === 'undefined') return
-  if ('cookieStore' in globalThis) {
-    void cookieStore.set({
-      name: LIBRARY_COOKIE,
-      value: encodeURIComponent(serializeLibrary(items)),
-      path: '/',
-      expires: Date.now() + MAX_AGE * 1000,
-      sameSite: 'lax',
-    })
-    return
-  }
-  // biome-ignore lint/suspicious/noDocumentCookie: the fallback of the Cookie Store API.
-  document.cookie = libraryCookie(items)
-}
-
 const write = (items: LibraryItem[]) => {
   library.set(items)
-  writeCookie(items)
+  setCookie(LIBRARY_COOKIE, serializeLibrary(items), MAX_AGE)
 }
 
 export const isSaved = (items: readonly LibraryItem[], ref: LibraryRef) =>

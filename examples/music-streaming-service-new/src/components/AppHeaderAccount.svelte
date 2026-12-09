@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { navigate } from 'astro:transitions/client'
   import * as Avatar from '@first-commit/svelte/components/avatar'
   import * as Button from '@first-commit/svelte/components/button'
   import * as Menu from '@first-commit/svelte/components/menu'
@@ -13,6 +14,7 @@
   import UserPlusIcon from '@lucide/svelte/icons/user-plus'
 
   import { m } from '#/messages/messages'
+  import { localizeHref } from '#/messages/runtime'
 
   interface Props {
     /** Shows the menus; otherwise, the log in and sign up buttons. */
@@ -28,6 +30,9 @@
   // No portal: the menus render in the header, so they persist with it
   // across pages (a portal's content leaves with the old page's body).
   const positioning = { placement: 'bottom-end' } as const
+
+  /** The account's items that lead to a page. */
+  const pages: Record<string, string> = { settings: '/settings' }
 </script>
 
 <!-- Menu's and Avatar's parts read their root's context: composed here, not in Astro. -->
@@ -95,7 +100,13 @@
       </Menu.Positioner>
     </Menu.Root>
 
-    <Menu.Root {positioning}>
+    <Menu.Root
+      {positioning}
+      onSelect={(details) => {
+        const page = pages[details.value]
+        if (page) void navigate(localizeHref(page))
+      }}
+    >
       <Menu.Trigger>
         {#snippet asChild(props)}
           <Button.Root

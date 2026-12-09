@@ -943,6 +943,10 @@
         "artist": {
           "title": "فنان",
           "description": "فنان على Tonal: أشهر مقاطعه وألبوماته وفنانون مشابهون."
+        },
+        "settings": {
+          "title": "الإعدادات",
+          "description": "تفضيلاتك على Tonal: السمة والكثافة والحركة واللغة."
         }
       },
       "player": {
@@ -1037,6 +1041,27 @@
         "prompt": "ابحث عن فنانين وألبومات وقوائم تشغيل ومقاطع.",
         "error": "البحث غير متاح حاليًا. حاول مجددًا بعد قليل.",
         "see_all": "عرض الكل"
+      },
+      "settings": {
+        "appearance": "المظهر",
+        "theme": "السمة",
+        "theme_hint": "اتبع إعدادات نظامك أو اختر سمة.",
+        "theme_system": "النظام",
+        "theme_light": "فاتحة",
+        "theme_dark": "داكنة",
+        "theme_high_contrast": "تباين عالٍ",
+        "density": "الكثافة",
+        "density_hint": "حجم عناصر التحكم والمسافات.",
+        "density_comfortable": "مريحة",
+        "density_compact": "مضغوطة",
+        "brand": "النمط",
+        "brand_hint": "لون التمييز والزوايا والخطوط.",
+        "brand_default": "استوديو",
+        "brand_alt": "بديل",
+        "motion": "تقليل الحركة",
+        "motion_hint": "حركات أقل؛ عند الإيقاف يقرر نظامك.",
+        "language": "اللغة",
+        "language_hint": "يتبعها عنوان كل صفحة."
       }
     }
   },
