@@ -1,14 +1,16 @@
 ---
 /**
- * Frame of the app: from `lg` up, the main menu in a resizable sidebar,
- * beside the page; below, the same menu as tabs at the bottom. The page
+ * Frame of the app: from `lg` up, the main menu and the library in a
+ * resizable sidebar, beside the page; below, the same menu as tabs at the bottom. The page
  * scrolls in `Shell.Main` (its header sticks to its top). The player bar
  * sits in the footer, above the tabs, once a track plays.
  */
 import * as Box from '@first-commit/svelte/layout/box'
 import * as Shell from '@first-commit/svelte/layout/shell'
 import * as Show from '@first-commit/svelte/layout/show'
+import * as Stack from '@first-commit/svelte/layout/stack'
 
+import LibraryNav from '#/components/LibraryNav.svelte'
 import MainNav, { type Section } from '#/components/MainNav.svelte'
 import PlayerBar from '#/components/PlayerBar.svelte'
 
@@ -23,48 +25,65 @@ const sectionOf = (path: string): Section | undefined => {
   return undefined
 }
 
-const current = sectionOf(deLocalizeHref(Astro.url.pathname))
+/** Height of `AppHeader`, from the same tokens. */
+const HEADER_HEIGHT =
+  'calc(var(--ds-space-md) * 2 + var(--ds-control-height-md) + var(--ds-border-width-sm))'
+
+const path = deLocalizeHref(Astro.url.pathname)
+const current = sectionOf(path)
 ---
 
-<Shell.Root>
-  <Shell.Body>
-    {/* Hydrated so its handle resizes it; the menu stays server-rendered. */}
-    <Shell.Sidebar
-      client:load
-      aria-label={m['examples.music-streaming-app.nav.sidebar']()}
-      resizable
-      resizeLabel={m['examples.music-streaming-app.nav.resize_sidebar']()}
-    >
-      <Box.Root padding="md">
-        <MainNav {current} />
-      </Box.Root>
-    </Shell.Sidebar>
+<Box.Root border="top">
+  <Shell.Root>
+    <Shell.Body>
+      {/* Hydrated so its handle resizes it; the menu stays server-rendered. */}
+      <Shell.Sidebar
+        client:load
+        aria-label={m['examples.music-streaming-app.nav.sidebar']()}
+        resizable
+        resizeLabel={m['examples.music-streaming-app.nav.resize_sidebar']()}
+      >
+        {/*
+          The menu starts at the bottom border of the page header: its height
+          (padding, a control, the border) above it.
+        */}
+        <Box.Root
+          padding="md"
+          style={`padding-top: ${HEADER_HEIGHT}`}
+        >
+          <Stack.Root gap="xl">
+            <MainNav {current} />
+            <LibraryNav {path} />
+          </Stack.Root>
+        </Box.Root>
+      </Shell.Sidebar>
 
-    <Shell.Main>
-      <slot />
-    </Shell.Main>
-  </Shell.Body>
+      <Shell.Main>
+        <slot />
+      </Shell.Main>
+    </Shell.Body>
 
-  <Shell.Footer>
-    {/*
+    <Shell.Footer>
+      {/*
       Kept from page to page (the client router swaps the rest), so the
       track and the opened player stay. It renders nothing until a play
       button is pressed.
     */}
-    <PlayerBar
-      client:load
-      transition:persist="player"
-    />
-    <Show.Root below="lg">
-      <Box.Root border="top">
-        <MainNav
-          {current}
-          layout="tabs"
-        />
-      </Box.Root>
-    </Show.Root>
-  </Shell.Footer>
-</Shell.Root>
+      <PlayerBar
+        client:load
+        transition:persist="player"
+      />
+      <Show.Root below="lg">
+        <Box.Root border="top">
+          <MainNav
+            {current}
+            layout="tabs"
+          />
+        </Box.Root>
+      </Show.Root>
+    </Shell.Footer>
+  </Shell.Root>
+</Box.Root>
 
 <script>
   /*

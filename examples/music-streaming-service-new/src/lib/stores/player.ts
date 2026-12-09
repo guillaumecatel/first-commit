@@ -22,6 +22,8 @@ export interface Track {
 export interface PlayerState {
   /** The track loaded, `null` until a play button is pressed. */
   current: Track | null
+  /** What plays after it, in order. */
+  queue: Track[]
   playing: boolean
   /** Opened in full, in a drawer over the whole viewport. */
   expanded: boolean
@@ -29,13 +31,27 @@ export interface PlayerState {
 
 export const player = map<PlayerState>({
   current: null,
+  queue: [],
   playing: false,
   expanded: false,
 })
 
-/** Loads a track and plays it. */
-export const play = (track: Track) => {
-  player.set({ ...player.get(), current: track, playing: true })
+/** Loads a track and plays it, then the tracks of `upNext`. */
+export const play = (track: Track, upNext: Track[] = []) => {
+  player.set({ ...player.get(), current: track, queue: upNext, playing: true })
+}
+
+/** Plays the track `index` of the queue; those before it are skipped. */
+export const skipTo = (index: number) => {
+  const { queue } = player.get()
+  const track = queue[index]
+  if (track) play(track, queue.slice(index + 1))
+}
+
+/** The track ended: the next one plays, or the player stops. */
+export const next = () => {
+  if (player.get().queue.length > 0) skipTo(0)
+  else player.setKey('playing', false)
 }
 
 export const togglePlaying = () => {

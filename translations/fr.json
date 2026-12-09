@@ -966,7 +966,37 @@
         "shuffle": "Lecture aléatoire",
         "repeat_off": "Répéter : non",
         "repeat_all": "Répéter : tout",
-        "repeat_one": "Répéter : le titre"
+        "repeat_one": "Répéter : le titre",
+        "queue": "File d'attente"
+      },
+      "collection": {
+        "play": "Lecture",
+        "pause": "Pause",
+        "save": "Enregistrer dans la bibliothèque",
+        "unsave": "Retirer de la bibliothèque",
+        "more": "Plus d'options",
+        "go_to_artist": "Voir l'artiste",
+        "search_curator": "Rechercher le curateur",
+        "copy_link": "Copier le lien",
+        "meta": "{artist} · {year} · {count} titres, {minutes} min",
+        "about": "À propos",
+        "show_more": "Afficher plus",
+        "show_less": "Afficher moins",
+        "released": "Sortie",
+        "updated": "Mise à jour",
+        "label": "Label",
+        "length": "Durée",
+        "length_value": "{count} titres, {minutes} min",
+        "copyright": "℗ {year} {label}",
+        "tracklist": "Liste des titres",
+        "title": "Titre",
+        "album": "Album",
+        "duration": "Durée"
+      },
+      "library": {
+        "title": "Votre bibliothèque",
+        "album": "Album · {artist}",
+        "playlist": "Playlist · {count} titres"
       }
     }
   },

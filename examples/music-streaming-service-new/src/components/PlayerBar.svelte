@@ -12,6 +12,7 @@
   import * as Show from '@first-commit/svelte/layout/show'
   import * as Stack from '@first-commit/svelte/layout/stack'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
+  import ListMusicIcon from '@lucide/svelte/icons/list-music'
   import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
@@ -19,6 +20,7 @@
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
 
   import Player from '#/components/Player.svelte'
+  import PlayerQueue from '#/components/PlayerQueue.svelte'
   import { player, setExpanded, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
@@ -29,10 +31,11 @@
    * it from page to page (`transition:persist`), the audio with it.
    */
 
-  const t = (key: 'open' | 'close' | 'now_playing') =>
+  const t = (key: 'open' | 'close' | 'now_playing' | 'queue') =>
     m[`examples.music-streaming-app.player.${key}`]()
 
   let bar = $state<HTMLElement | null>(null)
+  let queueOpen = $state(false)
   let closeButton = $state<HTMLButtonElement | null>(null)
 
   /** The open button of the layout shown (the bar has two), to focus back. */
@@ -77,6 +80,23 @@
     <MediaPlayer.Seek />
     <MediaPlayer.Time type="remaining" />
   </MediaPlayer.Controls>
+{/snippet}
+
+{#snippet queueTrigger()}
+  <Button.Root
+    variant="ghost"
+    tone="neutral"
+    size="sm"
+    iconOnly
+    aria-label={t('queue')}
+    aria-haspopup="dialog"
+    aria-expanded={queueOpen}
+    onclick={() => {
+      queueOpen = true
+    }}
+  >
+    <ListMusicIcon />
+  </Button.Root>
 {/snippet}
 
 {#snippet openTrigger()}
@@ -152,6 +172,7 @@
                 <MediaPlayer.MuteTrigger children={muteIcon} />
                 <MediaPlayer.Volume />
               </MediaPlayer.Controls>
+              {@render queueTrigger()}
               {@render openTrigger()}
             </Inline.Root>
           </Grid.Root>
@@ -171,6 +192,7 @@
                 wrap={false}
               >
                 <MediaPlayer.PlayTrigger children={playIcon} />
+                {@render queueTrigger()}
                 {@render openTrigger()}
               </Inline.Root>
             </Inline.Root>
@@ -178,6 +200,8 @@
           </Stack.Root>
         </Show.Root>
       </Box.Root>
+
+      <PlayerQueue bind:open={queueOpen} />
 
       <!-- Opened: the track, over the whole viewport, sliding up. -->
       <Drawer.Backdrop />

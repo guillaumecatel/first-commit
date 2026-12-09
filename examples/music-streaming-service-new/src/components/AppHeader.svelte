@@ -7,6 +7,7 @@
   import * as Headroom from '@first-commit/svelte/utilities/headroom'
   import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
   import { ArrowLeftIcon } from '@lucide/svelte'
+  import AudioWaveformIcon from '@lucide/svelte/icons/audio-waveform'
   import CastIcon from '@lucide/svelte/icons/cast'
   import type { Snippet } from 'svelte'
   import { m } from '#/messages/messages'
@@ -28,10 +29,7 @@
     border="bottom"
     paddingY="md"
   >
-    <Container.Root
-      as="header"
-      width="2xl"
-    >
+    <Container.Root as="header">
       <Stack.Root
         direction="row"
         gap="xl"
@@ -41,13 +39,9 @@
         {#if isHome}
           <a
             href="/"
-            style="  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 20px 34.64px 20px;
-  border-color: transparent transparent #fff transparent;"
-            class="size-(--ds-avatar-size-md) rounded-full"
+            class="size-(--ds-control-height-md) rounded-full flex items-center justify-center"
           >
+            <AudioWaveformIcon />
             <VisuallyHidden.Root> Go to Home </VisuallyHidden.Root>
           </a>
         {:else}

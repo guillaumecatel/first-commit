@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
-import { play, player, setExpanded, setPlaying, togglePlaying } from './player'
+import {
+  next,
+  play,
+  player,
+  setExpanded,
+  setPlaying,
+  skipTo,
+  togglePlaying,
+} from './player'
 
 const TRACK = {
   id: 'night-drive',
@@ -12,16 +20,42 @@ const TRACK = {
 
 describe('player store', () => {
   beforeEach(() => {
-    player.set({ current: null, playing: false, expanded: false })
+    player.set({ current: null, queue: [], playing: false, expanded: false })
   })
 
   test('play loads the track and plays it', () => {
     play(TRACK)
     expect(player.get()).toEqual({
       current: TRACK,
+      queue: [],
       playing: true,
       expanded: false,
     })
+  })
+
+  test('next plays the queue in order, then stops', () => {
+    const [a, b] = [
+      { ...TRACK, id: 'a' },
+      { ...TRACK, id: 'b' },
+    ]
+    play(TRACK, [a, b])
+    next()
+    expect(player.get().current).toEqual(a)
+    expect(player.get().queue).toEqual([b])
+    next()
+    next()
+    expect(player.get()).toMatchObject({
+      current: b,
+      queue: [],
+      playing: false,
+    })
+  })
+
+  test('skipTo plays a track of the queue and drops those before it', () => {
+    const [a, b, c] = ['a', 'b', 'c'].map((id) => ({ ...TRACK, id }))
+    play(TRACK, [a, b, c] as (typeof TRACK)[])
+    skipTo(1)
+    expect(player.get()).toMatchObject({ current: b, queue: [c] })
   })
 
   test('togglePlaying pauses and resumes', () => {

@@ -1,11 +1,11 @@
 ---
-import App from '#/layouts/App.astro'
-import Document from '#/layouts/Document.astro'
+import { generateCollection } from '#/helpers'
+import Collection from '#/layouts/Collection.astro'
+
+const collection = await generateCollection({
+  type: 'album',
+  id: Astro.params.id ?? '',
+})
 ---
 
-<Document
-  title="Home"
-  description="Recently played albums and playlists made for you on Tonal."
->
-  <App> Album </App>
-</Document>
+<Collection {collection} />

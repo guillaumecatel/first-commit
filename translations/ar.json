@@ -966,7 +966,37 @@
         "shuffle": "تشغيل عشوائي",
         "repeat_off": "التكرار: متوقف",
         "repeat_all": "التكرار: الكل",
-        "repeat_one": "التكرار: المقطع"
+        "repeat_one": "التكرار: المقطع",
+        "queue": "قائمة الانتظار"
+      },
+      "collection": {
+        "play": "تشغيل",
+        "pause": "إيقاف مؤقت",
+        "save": "حفظ في مكتبتك",
+        "unsave": "إزالة من مكتبتك",
+        "more": "خيارات أخرى",
+        "go_to_artist": "الانتقال إلى الفنان",
+        "search_curator": "البحث عن المنسّق",
+        "copy_link": "نسخ الرابط",
+        "meta": "{artist} · {year} · {count} مقاطع، {minutes} دقيقة",
+        "about": "نبذة",
+        "show_more": "عرض المزيد",
+        "show_less": "عرض أقل",
+        "released": "تاريخ الإصدار",
+        "updated": "آخر تحديث",
+        "label": "شركة التسجيل",
+        "length": "المدة",
+        "length_value": "{count} مقاطع، {minutes} دقيقة",
+        "copyright": "℗ {year} {label}",
+        "tracklist": "قائمة المقاطع",
+        "title": "العنوان",
+        "album": "الألبوم",
+        "duration": "المدة"
+      },
+      "library": {
+        "title": "مكتبتك",
+        "album": "ألبوم · {artist}",
+        "playlist": "قائمة تشغيل · {count} مقاطع"
       }
     }
   },

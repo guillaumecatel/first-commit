@@ -2,14 +2,15 @@
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
   import type { Snippet } from 'svelte'
 
-  import { player, setPlaying, type Track } from '#/lib/stores/player'
+  import { next, player, setPlaying, type Track } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   /**
    * Plays the track loaded in the store: the design system's media player,
    * with the audio, around its parts (`children`: header, controls…). The
    * store and the audio stay in step: a play button of the page plays it,
-   * its own controls pause it.
+   * its own controls pause it. At its end, the next track of the queue
+   * plays.
    */
   interface Props {
     track: Track
@@ -55,6 +56,7 @@
     <MediaPlayer.Audio
       src={track.src}
       autoplay={$player.playing}
+      onended={next}
     />
   {/key}
   {@render children()}

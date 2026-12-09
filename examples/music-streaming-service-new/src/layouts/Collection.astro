@@ -1,0 +1,91 @@
+---
+/**
+ * Page of an album or a playlist: its header (cover, title, details and
+ * actions), what it is about, cut to a few lines until opened, then its
+ * tracks, one row each.
+ */
+import * as Image from '@first-commit/svelte/components/image'
+import * as PageHeader from '@first-commit/svelte/components/page-header'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import CollectionAbout from '#/components/CollectionAbout.svelte'
+import CollectionActions from '#/components/CollectionActions.svelte'
+import TrackList from '#/components/TrackList.svelte'
+import { type Collection, minutesOf } from '#/helpers'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { m } from '#/messages/messages'
+
+interface Props {
+  collection: Collection
+}
+
+const { collection } = Astro.props
+const { type } = collection
+---
+
+<Document
+  title={collection.title}
+  description={collection.description[0] ??
+    m[`examples.music-streaming-app.pages.${type}.description`]()}
+  ogImage={collection.cover}
+  ogType={type === 'album' ? 'music.album' : 'music.playlist'}
+>
+  <App>
+    <AppHeader />
+
+    <Container.Root
+      as="main"
+      width="2xl"
+    >
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <PageHeader.Root>
+            <PageHeader.Media>
+              <Image.Root
+                src={collection.cover}
+                alt=""
+                ratio="square"
+                loading="eager"
+                bordered
+              />
+            </PageHeader.Media>
+            <PageHeader.Content>
+              <PageHeader.Eyebrow>
+                {m[`examples.music-streaming-app.pages.${type}.title`]()}
+              </PageHeader.Eyebrow>
+              <PageHeader.Title>{collection.title}</PageHeader.Title>
+              <PageHeader.Meta>
+                {m['examples.music-streaming-app.collection.meta']({
+                  artist: collection.artist,
+                  year: collection.year,
+                  count: collection.tracks.length,
+                  minutes: minutesOf(collection.tracks),
+                })}
+              </PageHeader.Meta>
+              <PageHeader.Actions>
+                <CollectionActions
+                  client:load
+                  {collection}
+                />
+              </PageHeader.Actions>
+            </PageHeader.Content>
+          </PageHeader.Root>
+
+          <CollectionAbout
+            client:visible
+            {collection}
+          />
+
+          <TrackList
+            client:visible
+            {collection}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

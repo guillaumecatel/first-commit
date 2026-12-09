@@ -5,6 +5,7 @@
   import * as MediaCard from '@first-commit/svelte/components/media-card'
   import { PlayIcon } from '@lucide/svelte'
 
+  import { coverOf, DEMO_AUDIO } from '#/helpers'
   import { play } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
@@ -17,10 +18,7 @@
 
   const { id, title, description, type }: Props = $props()
 
-  /** The catalog has no audio yet: every card plays the same sample. */
-  const DEMO_AUDIO = '/media/sample-audio.webm'
-
-  const cover = $derived(`https://picsum.photos/400?${id}-${title}`)
+  const cover = $derived(coverOf(type, id))
 </script>
 
 <MediaCard.Root interactive>
@@ -36,7 +34,14 @@
       <Button.Root
         iconOnly
         aria-label={m['examples.music-streaming-app.home.play']({ title })}
-        onclick={() => play({ id, title, description, cover, src: DEMO_AUDIO })}
+        onclick={() =>
+          play({
+            id: `${type}-${id}`,
+            title,
+            description,
+            cover,
+            src: DEMO_AUDIO,
+          })}
       >
         <PlayIcon fill="currentColor" />
       </Button.Root>

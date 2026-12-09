@@ -966,7 +966,37 @@
         "shuffle": "Shuffle",
         "repeat_off": "Repeat: off",
         "repeat_all": "Repeat: all",
-        "repeat_one": "Repeat: track"
+        "repeat_one": "Repeat: track",
+        "queue": "Queue"
+      },
+      "collection": {
+        "play": "Play",
+        "pause": "Pause",
+        "save": "Save to your library",
+        "unsave": "Remove from your library",
+        "more": "More options",
+        "go_to_artist": "Go to artist",
+        "search_curator": "Search the curator",
+        "copy_link": "Copy link",
+        "meta": "{artist} · {year} · {count} tracks, {minutes} min",
+        "about": "About",
+        "show_more": "Show more",
+        "show_less": "Show less",
+        "released": "Released",
+        "updated": "Updated",
+        "label": "Label",
+        "length": "Length",
+        "length_value": "{count} tracks, {minutes} min",
+        "copyright": "℗ {year} {label}",
+        "tracklist": "Tracklist",
+        "title": "Title",
+        "album": "Album",
+        "duration": "Duration"
+      },
+      "library": {
+        "title": "Your library",
+        "album": "Album · {artist}",
+        "playlist": "Playlist · {count} tracks"
       }
     }
   },
