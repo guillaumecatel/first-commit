@@ -1,0 +1,194 @@
+---
+import { ClientRouter } from 'astro:transitions'
+
+import { CONFIG } from '#/config'
+
+import {
+  baseLocale,
+  deLocalizeHref,
+  getLocale,
+  getTextDirection,
+  type Locale,
+  locales,
+  localizeHref,
+} from '#/messages/runtime'
+
+import '#/styles/global.css'
+
+export interface Props {
+  /** Title of the page; the app's name follows it. Omit on the home page. */
+  title?: string
+  /** Summary of the page, for search engines and link previews. */
+  description: string
+  /** Link previews: defaults to the title and the description. */
+  ogTitle?: string
+  ogDescription?: string
+  /** Absolute or root-relative URL of the preview image. */
+  ogImage?: string
+  ogType?: 'website' | 'article' | 'music.album' | 'music.playlist'
+  /** Keeps the page out of search engines (search results, the library). */
+  noindex?: boolean
+  /** Structured data (schema.org), rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription = description,
+  ogImage,
+  ogType = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props
+
+const locale = getLocale()
+const dir = getTextDirection(locale)
+
+const pageTitle = title ? `${title} · ${CONFIG.app.name}` : CONFIG.app.name
+
+/**
+ * Absolute URL of the current page in `target`, without its query string
+ * (tracking parameters, a search): one canonical URL per page.
+ */
+const urlIn = (target: Locale) => {
+  const path = deLocalizeHref(Astro.url.pathname)
+  return new URL(localizeHref(path, { locale: target }), Astro.url).href
+}
+
+const canonical = urlIn(locale)
+const image = ogImage ? new URL(ogImage, Astro.url).href : undefined
+// `</script>` inside a string would end the script element early.
+const structuredData = jsonLd
+  ? JSON.stringify(jsonLd).replaceAll('<', '\\u003c')
+  : undefined
+---
+
+<!doctype html>
+<html
+  lang={locale}
+  dir={dir}
+>
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+    <title>{pageTitle}</title>
+    <meta
+      name="description"
+      content={description}
+    >
+    {noindex && (
+      <meta
+        name="robots"
+        content="noindex"
+      >
+    )}
+
+    <link
+      rel="canonical"
+      href={canonical}
+    >
+    {locales.map((target) => (
+      <link
+        rel="alternate"
+        hreflang={target}
+        href={urlIn(target)}
+      >
+    ))}
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={urlIn(baseLocale)}
+    >
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    >
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="32x32"
+    >
+    <link
+      rel="manifest"
+      href={localizeHref('/manifest.webmanifest', { locale })}
+    >
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    >
+    <meta
+      name="theme-color"
+      content="#000000"
+      media="(prefers-color-scheme: dark)"
+    >
+    <meta
+      name="mobile-web-app-capable"
+      content="yes"
+    >
+    <meta
+      name="apple-mobile-web-app-title"
+      content={CONFIG.app.name}
+    >
+
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    >
+
+    <meta
+      property="og:site_name"
+      content={CONFIG.app.name}
+    >
+    <meta
+      property="og:title"
+      content={ogTitle ?? pageTitle}
+    >
+    <meta
+      property="og:description"
+      content={ogDescription}
+    >
+    <meta
+      property="og:type"
+      content={ogType}
+    >
+    <meta
+      property="og:url"
+      content={canonical}
+    >
+    <meta
+      property="og:locale"
+      content={locale}
+    >
+    {image && (
+      <meta
+        property="og:image"
+        content={image}
+      >
+    )}
+    <meta
+      name="twitter:card"
+      content={image ? 'summary_large_image' : 'summary'}
+    >
+
+    {structuredData && (
+      <script
+        type="application/ld+json"
+        is:inline
+        set:html={structuredData}
+      />
+    )}
+
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

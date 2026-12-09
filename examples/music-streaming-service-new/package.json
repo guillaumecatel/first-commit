@@ -1,0 +1,36 @@
+{
+  "name": "@first-commit/music-streaming-service-new",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "clean": "shx rm -rf {node_modules,dist,.astro,.turbo}",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "start": "node server.mjs",
+    "test": "bun test src",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/node": "11.1.15",
+    "@astrojs/svelte": "9.1.6",
+    "@first-commit/design-tokens": "workspace:*",
+    "@first-commit/fonts": "workspace:*",
+    "@first-commit/svelte": "workspace:*",
+    "@lucide/svelte": "1.87.0",
+    "astro": "7.4.12",
+    "compression": "1.8.2",
+    "nanostores": "1.5.5",
+    "svelte": "5.60.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@inlang/paraglide-js": "3.5.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/bun": "1.4.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  }
+}

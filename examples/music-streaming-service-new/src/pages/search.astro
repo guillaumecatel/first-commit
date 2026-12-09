@@ -1,0 +1,14 @@
+---
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+
+import { m } from '#/messages/messages'
+---
+
+<Document
+  title={m['examples.music-streaming-app.pages.search.title']()}
+  description={m['examples.music-streaming-app.pages.search.description']()}
+  noindex
+>
+  <App> Home </App>
+</Document>

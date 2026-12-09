@@ -1,0 +1,4 @@
+@import "@first-commit/fonts/css";
+@import "@first-commit/design-tokens/tailwind.css";
+
+@source "../../node_modules/@first-commit/svelte";

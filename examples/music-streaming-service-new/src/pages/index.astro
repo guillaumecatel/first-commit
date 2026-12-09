@@ -1,0 +1,77 @@
+---
+import * as Heading from '@first-commit/svelte/components/heading'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import MediaShelfSkeleton from '#/components/MediaShelfSkeleton.svelte'
+
+import AlbumsShelf from '#/islands/AlbumsShelf.astro'
+import AppHeader from '#/islands/AppHeader.astro'
+import NewReleasesShelf from '#/islands/NewReleasesShelf.astro'
+import PlaylistsShelf from '#/islands/PlaylistsShelf.astro'
+
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+---
+
+<Document
+  title="Home"
+  description="Recently played albums and playlists made for you on Tonal."
+>
+  <App>
+    <AppHeader isHome />
+
+    <Container.Root
+      as="main"
+      width="2xl"
+    >
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="2xl">
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            Good evening
+          </Heading.Root>
+
+          <PlaylistsShelf server:defer>
+            <div slot="fallback">
+              <MediaShelfSkeleton label="Loading playlists" />
+            </div>
+          </PlaylistsShelf>
+
+          <AlbumsShelf server:defer>
+            <div slot="fallback">
+              <MediaShelfSkeleton label="Loading albums" />
+            </div>
+          </AlbumsShelf>
+
+          <NewReleasesShelf server:defer>
+            <div slot="fallback">
+              <MediaShelfSkeleton label="Loading new releases" />
+            </div>
+          </NewReleasesShelf>
+
+          <PlaylistsShelf server:defer>
+            <div slot="fallback">
+              <MediaShelfSkeleton label="Loading playlists" />
+            </div>
+          </PlaylistsShelf>
+
+          <AlbumsShelf server:defer>
+            <div slot="fallback">
+              <MediaShelfSkeleton label="Loading albums" />
+            </div>
+          </AlbumsShelf>
+
+          <NewReleasesShelf server:defer>
+            <div slot="fallback">
+              <MediaShelfSkeleton label="Loading new releases" />
+            </div>
+          </NewReleasesShelf>
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

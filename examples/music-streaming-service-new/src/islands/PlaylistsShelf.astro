@@ -1,0 +1,16 @@
+---
+import MediaShelf from '#/components/MediaShelf.svelte'
+
+import { generateItems } from '#/helpers'
+
+const items = await generateItems({
+  type: 'playlist',
+  count: 10,
+})
+---
+
+<MediaShelf
+  client:visible
+  title="Playlists"
+  items={items}
+/>

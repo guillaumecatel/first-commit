@@ -1,0 +1,141 @@
+---
+/**
+ * Frame of the app: from `lg` up, the main menu in a resizable sidebar,
+ * beside the page; below, the same menu as tabs at the bottom. The page
+ * scrolls in `Shell.Main` (its header sticks to its top). The player bar
+ * sits in the footer, above the tabs, once a track plays.
+ */
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Shell from '@first-commit/svelte/layout/shell'
+import * as Show from '@first-commit/svelte/layout/show'
+
+import MainNav, { type Section } from '#/components/MainNav.svelte'
+import PlayerBar from '#/components/PlayerBar.svelte'
+
+import { m } from '#/messages/messages'
+import { deLocalizeHref } from '#/messages/runtime'
+
+/** The section of the page, from its path without the locale. */
+const sectionOf = (path: string): Section | undefined => {
+  if (path === '/') return 'home'
+  if (path.startsWith('/search')) return 'search'
+  if (path.startsWith('/library')) return 'library'
+  return undefined
+}
+
+const current = sectionOf(deLocalizeHref(Astro.url.pathname))
+---
+
+<Shell.Root>
+  <Shell.Body>
+    {/* Hydrated so its handle resizes it; the menu stays server-rendered. */}
+    <Shell.Sidebar
+      client:load
+      aria-label={m['examples.music-streaming-app.nav.sidebar']()}
+      resizable
+      resizeLabel={m['examples.music-streaming-app.nav.resize_sidebar']()}
+    >
+      <Box.Root padding="md">
+        <MainNav {current} />
+      </Box.Root>
+    </Shell.Sidebar>
+
+    <Shell.Main>
+      <slot />
+    </Shell.Main>
+  </Shell.Body>
+
+  <Shell.Footer>
+    {/*
+      Kept from page to page (the client router swaps the rest), so the
+      track and the opened player stay. It renders nothing until a play
+      button is pressed.
+    */}
+    <PlayerBar
+      client:load
+      transition:persist="player"
+    />
+    <Show.Root below="lg">
+      <Box.Root border="top">
+        <MainNav
+          {current}
+          layout="tabs"
+        />
+      </Box.Root>
+    </Show.Root>
+  </Shell.Footer>
+</Shell.Root>
+
+<script>
+  /*
+   * The page scrolls in `Shell.Main`, not in the window: Astro's router only
+   * restores the window's scroll, and the browser none on a reload. The
+   * position of `Shell.Main` is kept per history entry (`history.state.index`,
+   * set by the router) and restored on back and forward, and on a reload.
+   */
+  import type { TransitionBeforeSwapEvent } from 'astro:transitions/client'
+
+  const KEY = 'shell-main-scroll'
+
+  const mainElement = () =>
+    document.querySelector<HTMLElement>('[data-component="Shell.Main"]')
+
+  /** The history entry shown: its index, set by the router. */
+  const entry = () =>
+    String((history.state as { index?: number } | null)?.index ?? 0)
+
+  const positions = (): Record<string, number> =>
+    JSON.parse(sessionStorage.getItem(KEY) ?? '{}')
+
+  const save = (top: number) => {
+    sessionStorage.setItem(
+      KEY,
+      JSON.stringify({ ...positions(), [entry()]: top }),
+    )
+  }
+
+  let frame = 0
+
+  /** Saves the position as it scrolls, under the entry shown. */
+  const track = () => {
+    const main = mainElement()
+    main?.addEventListener(
+      'scroll',
+      () => {
+        frame ||= requestAnimationFrame(() => {
+          frame = 0
+          save(main.scrollTop)
+        })
+      },
+      { passive: true },
+    )
+  }
+
+  let traverse = false
+
+  document.addEventListener('astro:before-preparation', () => {
+    // On back or forward, the history entry has already changed: a save
+    // still waiting would land on the entry we go to.
+    cancelAnimationFrame(frame)
+    frame = 0
+  })
+  document.addEventListener('astro:before-swap', (event) => {
+    traverse =
+      (event as TransitionBeforeSwapEvent).navigationType === 'traverse'
+  })
+  document.addEventListener('astro:after-swap', () => {
+    const main = mainElement()
+    // Back or forward: where it was; a new page: its top.
+    if (main) main.scrollTop = traverse ? (positions()[entry()] ?? 0) : 0
+  })
+  document.addEventListener('astro:page-load', track)
+
+  // A reload, or a page the browser takes back from its cache.
+  const [load] = performance.getEntriesByType(
+    'navigation',
+  ) as PerformanceNavigationTiming[]
+  if (load?.type === 'reload' || load?.type === 'back_forward') {
+    const main = mainElement()
+    if (main) main.scrollTop = positions()[entry()] ?? 0
+  }
+</script>

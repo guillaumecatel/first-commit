@@ -1,0 +1,14 @@
+---
+import AppHeaderAccount from '#/components/AppHeaderAccount.svelte'
+import { sleep } from '#/helpers'
+
+const isLoggedIn = true
+
+await sleep(1000)
+---
+
+{/* Hydrated: the avatar shows its image once it has loaded, in the browser. */}
+<AppHeaderAccount
+  client:load
+  loggedIn={isLoggedIn}
+/>
