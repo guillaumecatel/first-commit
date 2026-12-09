@@ -882,7 +882,11 @@
         "playlists_for_you": "Playlists for you",
         "albums_for_you": "Albums for you",
         "play": "Play {title}",
-        "pause": "Pause {title}"
+        "pause": "Pause {title}",
+        "greeting": "Hello",
+        "loading_playlists": "Loading playlists",
+        "loading_albums": "Loading albums",
+        "loading_new_releases": "Loading new releases"
       },
       "nav": {
         "label": "Main",
@@ -911,7 +915,9 @@
         "profile": "Profile",
         "settings": "Settings",
         "sign_out": "Sign out",
-        "search_artists": "Artists"
+        "search_artists": "Artists",
+        "log_in": "Log in",
+        "sign_up": "Sign up"
       },
       "pages": {
         "coming_soon": "This page is coming soon.",
@@ -947,6 +953,18 @@
         "settings": {
           "title": "Settings",
           "description": "Your preferences on Tonal: theme, density, motion and language."
+        },
+        "home": {
+          "title": "Home",
+          "description": "Trending playlists, albums and new releases on Tonal."
+        },
+        "not_found": {
+          "title": "Page not found",
+          "description": "This page does not exist on Tonal."
+        },
+        "error": {
+          "title": "Service unavailable",
+          "description": "Tonal cannot load this page right now."
         }
       },
       "player": {
@@ -1062,6 +1080,18 @@
         "motion_hint": "Fewer animations; off, your system decides.",
         "language": "Language",
         "language_hint": "The address of every page follows it."
+      },
+      "not_found": {
+        "title": "This page cannot be found",
+        "hint": "The link may be wrong, or this content is no longer available.",
+        "home": "Back to home",
+        "search": "Search"
+      },
+      "error": {
+        "title": "The music stopped",
+        "hint": "The catalog is not responding right now. Try again in a moment.",
+        "retry": "Try again",
+        "home": "Back to home"
       }
     }
   },

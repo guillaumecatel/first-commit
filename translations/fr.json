@@ -882,7 +882,11 @@
         "playlists_for_you": "Playlists pour vous",
         "albums_for_you": "Albums pour vous",
         "play": "Lire {title}",
-        "pause": "Mettre en pause {title}"
+        "pause": "Mettre en pause {title}",
+        "greeting": "Bonjour",
+        "loading_playlists": "Chargement des playlists",
+        "loading_albums": "Chargement des albums",
+        "loading_new_releases": "Chargement des nouveautés"
       },
       "nav": {
         "label": "Principale",
@@ -911,7 +915,9 @@
         "profile": "Profil",
         "settings": "Paramètres",
         "sign_out": "Se déconnecter",
-        "search_artists": "Artistes"
+        "search_artists": "Artistes",
+        "log_in": "Se connecter",
+        "sign_up": "S’inscrire"
       },
       "pages": {
         "coming_soon": "Cette page arrive bientôt.",
@@ -947,6 +953,18 @@
         "settings": {
           "title": "Paramètres",
           "description": "Vos préférences sur Tonal : thème, densité, animations et langue."
+        },
+        "home": {
+          "title": "Accueil",
+          "description": "Les playlists, les albums et les nouveautés du moment sur Tonal."
+        },
+        "not_found": {
+          "title": "Page introuvable",
+          "description": "Cette page n’existe pas sur Tonal."
+        },
+        "error": {
+          "title": "Service indisponible",
+          "description": "Tonal ne parvient pas à charger cette page pour le moment."
         }
       },
       "player": {
@@ -1062,6 +1080,18 @@
         "motion_hint": "Moins de mouvement ; désactivé, votre système décide.",
         "language": "Langue",
         "language_hint": "L’adresse de chaque page la suit."
+      },
+      "not_found": {
+        "title": "Cette page est introuvable",
+        "hint": "Le lien est peut-être erroné, ou ce contenu n’est plus disponible.",
+        "home": "Retour à l’accueil",
+        "search": "Rechercher"
+      },
+      "error": {
+        "title": "La musique s’est arrêtée",
+        "hint": "Le catalogue ne répond pas pour le moment. Réessayez dans un instant.",
+        "retry": "Réessayer",
+        "home": "Retour à l’accueil"
       }
     }
   },

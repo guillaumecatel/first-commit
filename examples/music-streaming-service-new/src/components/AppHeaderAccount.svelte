@@ -157,8 +157,10 @@
       variant="ghost"
       tone="neutral"
     >
-      Log in
+      {m['examples.music-streaming-app.header.log_in']()}
     </Button.Root>
-    <Button.Root tone="neutral">Sign up</Button.Root>
+    <Button.Root tone="neutral">
+      {m['examples.music-streaming-app.header.sign_up']()}
+    </Button.Root>
   {/if}
 </Stack.Root>

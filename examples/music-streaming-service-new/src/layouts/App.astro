@@ -45,8 +45,13 @@ const library = await getLibrary(readLibrary(Astro.cookies))
 const current = sectionOf(path)
 ---
 
+{/*
+  The line under the window's title bar (an installed app). The shell fills
+  the viewport less that line: a document a pixel taller would scroll, and
+  the browser scrolls it to bring the player's buttons into view.
+*/}
 <Box.Root border="top">
-  <Shell.Root>
+  <Shell.Root style="height: calc(100dvh - var(--ds-border-width-sm))">
     <Shell.Body>
       {/* Hydrated so its handle resizes it; the menu stays server-rendered. */}
       <Shell.Sidebar
