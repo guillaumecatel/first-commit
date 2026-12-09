@@ -1,30 +1,46 @@
 <script lang="ts">
   import * as Button from '@first-commit/svelte/components/button'
   import * as Heading from '@first-commit/svelte/components/heading'
-  import * as Image from '@first-commit/svelte/components/image'
   import * as Link from '@first-commit/svelte/components/link'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
   import * as Text from '@first-commit/svelte/components/text'
   import * as Box from '@first-commit/svelte/layout/box'
   import * as Container from '@first-commit/svelte/layout/container'
-  import * as Grid from '@first-commit/svelte/layout/grid'
   import * as Inline from '@first-commit/svelte/layout/inline'
   import * as Stack from '@first-commit/svelte/layout/stack'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
+  import RepeatIcon from '@lucide/svelte/icons/repeat'
+  import Repeat1Icon from '@lucide/svelte/icons/repeat-1'
+  import ShuffleIcon from '@lucide/svelte/icons/shuffle'
+  import SkipBackIcon from '@lucide/svelte/icons/skip-back'
+  import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
 
+  import { back } from '#/lib/player/position.svelte'
   import { navigateFromPlayer } from '#/lib/player/track-route'
-  import type { Track } from '#/lib/stores/player'
-  import { player, togglePlaying } from '#/lib/stores/player'
+  import {
+    cycleRepeat,
+    next,
+    player,
+    type Track,
+    togglePlaying,
+    toggleShuffle,
+  } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
+
+  import Vinyl from './Vinyl.svelte'
 
   /**
    * The player opened in full: the page of its track (`/track/:id`). Used
    * twice by `PlayerBar`, in the same drawer: opened from the bar (the URL
    * replaced in the browser), and rendered by the server when the address
    * is loaded (shared, reloaded). Inside `Player` (`MediaPlayer.Root`).
+   *
+   * Minimal: the cover, blurred, over the whole viewport; a record turning
+   * while the track plays; its title and artist, the progress and the
+   * controls.
    */
   interface Props {
     track: Track
@@ -35,63 +51,100 @@
 
   let { track, closeButton = $bindable(null), onclose }: Props = $props()
 
-  const t = (key: 'close' | 'now_playing') =>
-    m[`examples.music-streaming-app.player.${key}`]()
+  const t = (
+    key:
+      | 'close'
+      | 'now_playing'
+      | 'previous'
+      | 'next'
+      | 'shuffle'
+      | 'repeat_off'
+      | 'repeat_all'
+      | 'repeat_one',
+  ) => m[`examples.music-streaming-app.player.${key}`]()
+
+  /*
+   * The backdrop: the cover fills the view, blurred and veiled by the
+   * canvas so the text keeps its contrast in every theme. No component
+   * blurs a background: inline styles, from tokens.
+   */
+  const backdrop = $derived(
+    `flex: 1; background: center / cover no-repeat url("${track.cover}")`,
+  )
+  const veil = [
+    'flex: 1',
+    'backdrop-filter: blur(var(--ds-space-5xl)) saturate(1.4)',
+    'background-color: color-mix(in oklab, var(--ds-color-bg-canvas) 72%, transparent)',
+  ].join('; ')
+
+  const artistHref = $derived(
+    track.artistId ? localizeHref(`/artist/${track.artistId}`) : null,
+  )
 </script>
 
-<Container.Root width="2xl">
-  <Box.Root paddingY="lg">
-    <Stack.Root gap="xl">
-      <Inline.Root
-        justify="between"
-        wrap={false}
-      >
-        <Button.Root
-          bind:ref={closeButton}
-          variant="ghost"
-          tone="neutral"
-          iconOnly
-          aria-label={t('close')}
-          onclick={onclose}
-        >
-          <ChevronDownIcon />
-        </Button.Root>
-        <Text.Root
-          variant="label-md"
-          tone="muted"
-        >
-          {t('now_playing')}
-        </Text.Root>
-      </Inline.Root>
+<Stack.Root
+  gap="none"
+  style={backdrop}
+>
+  <!-- The content in the middle of the view, when it is taller than it. -->
+  <Stack.Root
+    gap="none"
+    justify="center"
+    style={veil}
+  >
+    <Container.Root width="prose">
+      <Box.Root paddingY="lg">
+        <Stack.Root gap="xl">
+          <Inline.Root
+            justify="between"
+            wrap={false}
+          >
+            <Button.Root
+              bind:ref={closeButton}
+              variant="ghost"
+              tone="neutral"
+              iconOnly
+              aria-label={t('close')}
+              onclick={onclose}
+            >
+              <ChevronDownIcon />
+            </Button.Root>
+            <Text.Root
+              variant="label-md"
+              tone="muted"
+            >
+              {t('now_playing')}
+            </Text.Root>
+          </Inline.Root>
 
-      <Grid.Root
-        columns={{ base: 1, md: 2 }}
-        gap="2xl"
-      >
-        <Image.Root
-          src={track.cover}
-          alt=""
-          ratio="square"
-          bordered
-        />
-        <Stack.Root gap="lg">
-          <Stack.Root gap="2xs">
+          <!-- As wide as the column, but never taller than half the view. -->
+          <Box.Root style="width: min(100%, 50dvh); margin-inline: auto">
+            <Vinyl
+              cover={track.cover}
+              playing={$player.playing}
+            />
+          </Box.Root>
+
+          <Stack.Root
+            gap="2xs"
+            align="center"
+            style="text-align: center"
+          >
             <Heading.Root
               level={1}
-              size="xl"
+              size="lg"
             >
               {track.title}
             </Heading.Root>
             <Text.Root tone="muted">
-              {#if track.artistId}
-                {@const href = localizeHref(`/artist/${track.artistId}`)}
+              {#if artistHref}
                 <Link.Root
-                  {href}
+                  href={artistHref}
                   tone="muted"
                   underline="hover"
                   onclick={(event) => {
                     event.preventDefault()
-                    navigateFromPlayer(href)
+                    navigateFromPlayer(artistHref)
                   }}
                 >
                   {track.description}
@@ -101,29 +154,83 @@
               {/if}
             </Text.Root>
           </Stack.Root>
-          <MediaPlayer.Controls>
-            <MediaPlayer.Time />
-            <MediaPlayer.Seek />
-            <MediaPlayer.Time type="remaining" />
-          </MediaPlayer.Controls>
-          <Inline.Root>
-            <Button.Root
-              size="lg"
-              iconOnly
-              aria-label={$player.playing
-                ? m['examples.music-streaming-app.player.controls.pause']()
-                : m['examples.music-streaming-app.player.controls.play']()}
-              onclick={togglePlaying}
+
+          <Stack.Root gap="sm">
+            <MediaPlayer.Controls>
+              <MediaPlayer.Time />
+              <MediaPlayer.Seek />
+              <MediaPlayer.Time type="remaining" />
+            </MediaPlayer.Controls>
+
+            <Inline.Root
+              justify="center"
+              gap="sm"
+              wrap={false}
             >
-              {#if $player.playing}
-                <PauseIcon fill="currentColor" />
-              {:else}
-                <PlayIcon fill="currentColor" />
-              {/if}
-            </Button.Root>
-          </Inline.Root>
+              <Button.Root
+                variant={$player.shuffle ? 'subtle' : 'ghost'}
+                tone="neutral"
+                iconOnly
+                aria-label={t('shuffle')}
+                aria-pressed={$player.shuffle}
+                onclick={toggleShuffle}
+              >
+                <ShuffleIcon />
+              </Button.Root>
+              <Button.Root
+                variant="ghost"
+                tone="neutral"
+                size="lg"
+                iconOnly
+                aria-label={t('previous')}
+                onclick={back}
+              >
+                <SkipBackIcon fill="currentColor" />
+              </Button.Root>
+              <Button.Root
+                size="lg"
+                iconOnly
+                aria-label={$player.playing
+                  ? m['examples.music-streaming-app.player.controls.pause']()
+                  : m['examples.music-streaming-app.player.controls.play']()}
+                onclick={togglePlaying}
+              >
+                {#if $player.playing}
+                  <PauseIcon fill="currentColor" />
+                {:else}
+                  <PlayIcon fill="currentColor" />
+                {/if}
+              </Button.Root>
+              <Button.Root
+                variant="ghost"
+                tone="neutral"
+                size="lg"
+                iconOnly
+                aria-label={t('next')}
+                disabled={$player.queue.length === 0 &&
+                  $player.repeat !== 'all'}
+                onclick={next}
+              >
+                <SkipForwardIcon fill="currentColor" />
+              </Button.Root>
+              <Button.Root
+                variant={$player.repeat === 'off' ? 'ghost' : 'subtle'}
+                tone="neutral"
+                iconOnly
+                aria-label={t(`repeat_${$player.repeat}`)}
+                aria-pressed={$player.repeat !== 'off'}
+                onclick={cycleRepeat}
+              >
+                {#if $player.repeat === 'one'}
+                  <Repeat1Icon />
+                {:else}
+                  <RepeatIcon />
+                {/if}
+              </Button.Root>
+            </Inline.Root>
+          </Stack.Root>
         </Stack.Root>
-      </Grid.Root>
-    </Stack.Root>
-  </Box.Root>
-</Container.Root>
+      </Box.Root>
+    </Container.Root>
+  </Stack.Root>
+</Stack.Root>

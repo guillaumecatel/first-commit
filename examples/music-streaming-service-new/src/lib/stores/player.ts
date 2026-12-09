@@ -22,14 +22,23 @@ export interface Track {
   src: string
 }
 
+/** At the end of the queue, nothing more (`off`), all again, or the track. */
+export type Repeat = 'off' | 'all' | 'one'
+
 export interface PlayerState {
   /** The track loaded, `null` until a play button is pressed. */
   current: Track | null
-  /** What plays after it, in order. */
+  /** What plays after it, in order (shuffled, with `shuffle`). */
   queue: Track[]
+  /** What played before it, the oldest first: `previous` goes back. */
+  history: Track[]
   /** The album or playlist it plays from (`{type}/{id}`), if any. */
   source: string | null
   playing: boolean
+  shuffle: boolean
+  /** The queue in its order while shuffled, to put it back. */
+  ordered: Track[] | null
+  repeat: Repeat
   /** Opened in full, in a drawer over the whole viewport. */
   expanded: boolean
 }
@@ -37,10 +46,49 @@ export interface PlayerState {
 export const player = map<PlayerState>({
   current: null,
   queue: [],
+  history: [],
   source: null,
   playing: false,
+  shuffle: false,
+  ordered: null,
+  repeat: 'off',
   expanded: false,
 })
+
+/** A copy in a random order (Fisher–Yates). */
+export const shuffled = <Item>(
+  items: readonly Item[],
+  random = Math.random,
+) => {
+  const copy = [...items]
+  for (let index = copy.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1))
+    ;[copy[index], copy[other]] = [copy[other] as Item, copy[index] as Item]
+  }
+  return copy
+}
+
+/** A new queue: shuffled when the shuffle is on, its order kept aside. */
+const queueOf = (upNext: Track[]) =>
+  player.get().shuffle
+    ? { queue: shuffled(upNext), ordered: upNext }
+    : { queue: upNext, ordered: null }
+
+const start = (
+  track: Track,
+  upNext: Track[],
+  source: string | null,
+  playing: boolean,
+) => {
+  player.set({
+    ...player.get(),
+    current: track,
+    ...queueOf(upNext),
+    history: [],
+    source,
+    playing,
+  })
+}
 
 /**
  * Loads a track and plays it, then the tracks of `upNext`, from the album
@@ -50,42 +98,92 @@ export const play = (
   track: Track,
   upNext: Track[] = [],
   source: string | null = null,
-) => {
-  player.set({
-    ...player.get(),
-    current: track,
-    queue: upNext,
-    source,
-    playing: true,
-  })
-}
+) => start(track, upNext, source, true)
 
 /** Loads a track, paused, then the tracks of `upNext`: a page of a track. */
 export const load = (
   track: Track,
   upNext: Track[] = [],
   source: string | null = null,
-) => {
+) => start(track, upNext, source, false)
+
+/** Moves on to a track of the queue: the current one goes to the history. */
+const advance = (index: number) => {
+  const state = player.get()
+  const track = state.queue[index]
+  if (!track || !state.current) return
+  const queue = state.queue.slice(index + 1)
   player.set({
-    ...player.get(),
+    ...state,
     current: track,
-    queue: upNext,
-    source,
-    playing: false,
+    queue,
+    history: [...state.history, state.current],
+    ordered: state.ordered?.filter((item) => queue.includes(item)) ?? null,
+    playing: true,
   })
 }
 
 /** Plays the track `index` of the queue; those before it are skipped. */
-export const skipTo = (index: number) => {
-  const { queue, source } = player.get()
-  const track = queue[index]
-  if (track) play(track, queue.slice(index + 1), source)
+export const skipTo = (index: number) => advance(index)
+
+/**
+ * The next track: the queue, then, with `repeat: 'all'`, everything again
+ * from the first track; otherwise the player stops.
+ */
+export const next = () => {
+  const state = player.get()
+  if (state.queue.length > 0) return advance(0)
+  if (state.repeat === 'all' && state.current) {
+    const [first, ...rest] = [...state.history, state.current]
+    if (first) return start(first, rest, state.source, true)
+  }
+  player.setKey('playing', false)
 }
 
-/** The track ended: the next one plays, or the player stops. */
-export const next = () => {
-  if (player.get().queue.length > 0) skipTo(0)
-  else player.setKey('playing', false)
+/** The track before, back from the history; the current one comes next. */
+export const previous = () => {
+  const state = player.get()
+  const track = state.history.at(-1)
+  if (!track || !state.current) return
+  player.set({
+    ...state,
+    current: track,
+    queue: [state.current, ...state.queue],
+    history: state.history.slice(0, -1),
+    ordered: state.ordered && [state.current, ...state.ordered],
+    playing: true,
+  })
+}
+
+/** Shuffles the queue, or puts it back in its order. */
+export const toggleShuffle = () => {
+  const state = player.get()
+  if (state.shuffle) {
+    player.set({
+      ...state,
+      shuffle: false,
+      queue: state.ordered ?? state.queue,
+      ordered: null,
+    })
+  } else {
+    player.set({
+      ...state,
+      shuffle: true,
+      queue: shuffled(state.queue),
+      ordered: state.queue,
+    })
+  }
+}
+
+const REPEATS: Repeat[] = ['off', 'all', 'one']
+
+/** Off, all, the track, then off again. */
+export const cycleRepeat = () => {
+  const { repeat } = player.get()
+  player.setKey(
+    'repeat',
+    REPEATS[(REPEATS.indexOf(repeat) + 1) % REPEATS.length] ?? 'off',
+  )
 }
 
 export const togglePlaying = () => {

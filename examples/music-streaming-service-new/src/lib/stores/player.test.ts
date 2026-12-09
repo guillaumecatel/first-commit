@@ -1,14 +1,18 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
 import {
+  cycleRepeat,
   load,
   next,
   play,
   player,
+  previous,
   setExpanded,
   setPlaying,
+  shuffled,
   skipTo,
   togglePlaying,
+  toggleShuffle,
 } from './player'
 
 const TRACK = {
@@ -24,20 +28,24 @@ describe('player store', () => {
     player.set({
       current: null,
       queue: [],
+      history: [],
       source: null,
       playing: false,
+      shuffle: false,
+      ordered: null,
+      repeat: 'off',
       expanded: false,
     })
   })
 
   test('play loads the track and plays it', () => {
     play(TRACK)
-    expect(player.get()).toEqual({
+    expect(player.get()).toMatchObject({
       current: TRACK,
       queue: [],
+      history: [],
       source: null,
       playing: true,
-      expanded: false,
     })
   })
 
@@ -111,5 +119,67 @@ describe('player store', () => {
     setExpanded(false)
     unsubscribe()
     expect(seen).toEqual([true, false])
+  })
+
+  const tracks = (...ids: string[]) => ids.map((id) => ({ ...TRACK, id }))
+
+  test('previous goes back through the history, the current one next', () => {
+    const [a, b, c] = tracks('a', 'b', 'c')
+    play(a as typeof TRACK, [b, c] as (typeof TRACK)[])
+    next()
+    next()
+    previous()
+    expect(player.get()).toMatchObject({
+      current: b,
+      queue: [c],
+      history: [a],
+    })
+    previous()
+    previous()
+    expect(player.get()).toMatchObject({ current: a, queue: [b, c] })
+  })
+
+  test('repeat all starts again from the first track', () => {
+    const [a, b] = tracks('a', 'b')
+    play(a as typeof TRACK, [b] as (typeof TRACK)[], 'album/1')
+    cycleRepeat()
+    next()
+    next()
+    expect(player.get()).toMatchObject({
+      current: a,
+      queue: [b],
+      history: [],
+      playing: true,
+      source: 'album/1',
+    })
+  })
+
+  test('repeat cycles off, all, one', () => {
+    const seen: string[] = []
+    for (let i = 0; i < 3; i++) {
+      cycleRepeat()
+      seen.push(player.get().repeat)
+    }
+    expect(seen).toEqual(['all', 'one', 'off'])
+  })
+
+  test('shuffle mixes the queue and puts its order back', () => {
+    const upNext = tracks('a', 'b', 'c', 'd', 'e') as (typeof TRACK)[]
+    play(TRACK, upNext)
+    toggleShuffle()
+    expect(
+      [...player.get().queue].sort((x, y) => x.id.localeCompare(y.id)),
+    ).toEqual(upNext)
+    next()
+    const played = player.get().current
+    toggleShuffle()
+    expect(player.get().queue).toEqual(upNext.filter((t) => t !== played))
+  })
+
+  test('shuffled keeps every item', () => {
+    const items = [1, 2, 3, 4, 5, 6]
+    const result = shuffled(items, () => 0)
+    expect(result).not.toEqual(items)
+    expect([...result].sort()).toEqual(items)
   })
 })

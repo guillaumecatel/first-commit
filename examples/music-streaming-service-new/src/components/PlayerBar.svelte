@@ -11,6 +11,8 @@
   import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
+  import SkipBackIcon from '@lucide/svelte/icons/skip-back'
+  import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
   import Volume2Icon from '@lucide/svelte/icons/volume-2'
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
 
@@ -19,12 +21,13 @@
   import PlayerView from '#/components/PlayerView.svelte'
   import { playable } from '#/helpers'
   import type { TrackPage } from '#/lib/catalog/types'
+  import { back } from '#/lib/player/position.svelte'
   import {
     closePlayer,
     listenTrackRoute,
     openPlayer,
   } from '#/lib/player/track-route'
-  import { load, player, type Track } from '#/lib/stores/player'
+  import { load, next, player, type Track } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   /**
@@ -187,9 +190,34 @@
             <Stack.Root gap="none">
               <Inline.Root
                 justify="center"
+                gap="2xs"
                 wrap={false}
               >
+                <Button.Root
+                  variant="ghost"
+                  tone="neutral"
+                  size="sm"
+                  iconOnly
+                  aria-label={m[
+                    'examples.music-streaming-app.player.previous'
+                  ]()}
+                  onclick={back}
+                >
+                  <SkipBackIcon fill="currentColor" />
+                </Button.Root>
                 <MediaPlayer.PlayTrigger children={playIcon} />
+                <Button.Root
+                  variant="ghost"
+                  tone="neutral"
+                  size="sm"
+                  iconOnly
+                  aria-label={m['examples.music-streaming-app.player.next']()}
+                  disabled={$player.queue.length === 0 &&
+                    $player.repeat !== 'all'}
+                  onclick={next}
+                >
+                  <SkipForwardIcon fill="currentColor" />
+                </Button.Root>
               </Inline.Root>
               {@render progress()}
             </Stack.Root>
