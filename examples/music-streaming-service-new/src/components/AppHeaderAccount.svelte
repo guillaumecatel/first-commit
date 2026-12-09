@@ -119,11 +119,8 @@
             tone="neutral"
             iconOnly
           >
+            <!-- No picture behind the demo account: its initials. -->
             <Avatar.Root size="sm">
-              <Avatar.Image
-                src="/images/avatar.svg"
-                alt=""
-              />
               <Avatar.Fallback>{member.initials}</Avatar.Fallback>
             </Avatar.Root>
           </Button.Root>
