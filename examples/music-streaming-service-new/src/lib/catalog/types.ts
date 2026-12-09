@@ -34,6 +34,8 @@ export interface Collection {
   /** The artist of an album, for its page. */
   artistId?: string
   cover: string
+  /** The cover, small: lists, the library. */
+  thumbnail: string
   year: number
   /** Paragraphs (playlists; albums have none). */
   description: string[]
@@ -75,6 +77,8 @@ export interface ArtistPage {
   id: string
   name: string
   picture: string
+  /** The picture, small: lists, the library. */
+  thumbnail: string
   fans: number
   albumCount: number
   /** Its most played tracks. */
@@ -92,3 +96,32 @@ export interface TrackPage {
   /** Its album (`album/{id}`). */
   source: string
 }
+
+/**
+ * An album, a playlist or an artist of the library: what a card shows, and
+ * the count of tracks of a playlist.
+ */
+export interface LibraryItem extends CollectionSummary {
+  trackCount?: number
+}
+
+/** What the library shows of a collection. */
+export const collectionItem = (collection: Collection): LibraryItem => ({
+  id: collection.id,
+  type: collection.type,
+  title: collection.title,
+  description: collection.artist,
+  cover: collection.thumbnail,
+  trackCount: collection.trackCount,
+})
+
+/** What the library shows of an artist. */
+export const artistItem = (
+  artist: Pick<ArtistPage, 'id' | 'name' | 'thumbnail'>,
+): LibraryItem => ({
+  id: artist.id,
+  type: 'artist',
+  title: artist.name,
+  description: '',
+  cover: artist.thumbnail,
+})

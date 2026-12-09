@@ -1,0 +1,186 @@
+<script lang="ts">
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Heading from '@first-commit/svelte/components/heading'
+  import * as Menu from '@first-commit/svelte/components/menu'
+  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
+  import * as Text from '@first-commit/svelte/components/text'
+  import * as Box from '@first-commit/svelte/layout/box'
+  import * as Grid from '@first-commit/svelte/layout/grid'
+  import * as Inline from '@first-commit/svelte/layout/inline'
+  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import ArrowDownUpIcon from '@lucide/svelte/icons/arrow-down-up'
+  import CheckIcon from '@lucide/svelte/icons/check'
+
+  import type { LibraryItem, MediaType } from '#/lib/catalog/types'
+  import { initLibrary, library } from '#/lib/stores/library'
+  import { m } from '#/messages/messages'
+  import { getLocale, localizeHref } from '#/messages/runtime'
+
+  import MediaCard from './MediaCard.svelte'
+
+  /**
+   * The library page: every album, playlist and artist of the member, as
+   * cards, filtered by kind and sorted. It follows the store, so a change
+   * (an undo in a toast) shows at once.
+   */
+  interface Props {
+    /** The library, as the server rendered it. */
+    initial: LibraryItem[]
+  }
+
+  const { initial }: Props = $props()
+
+  $effect(() => initLibrary(initial))
+  const items = $derived($library ?? initial)
+
+  type Filter = 'all' | MediaType
+  type Sort = 'recent' | 'alphabetical'
+
+  const key = 'examples.music-streaming-app.library'
+
+  const FILTERS: { value: Filter; label: () => string }[] = [
+    { value: 'all', label: () => m[`${key}.filter_all`]() },
+    { value: 'playlist', label: () => m[`${key}.filter_playlists`]() },
+    { value: 'album', label: () => m[`${key}.filter_albums`]() },
+    { value: 'artist', label: () => m[`${key}.filter_artists`]() },
+  ]
+
+  let filter = $state<Filter>('all')
+  let sort = $state<Sort>('recent')
+
+  /** The kinds the library holds: a filter for each, beside "all". */
+  const filters = $derived(
+    FILTERS.filter(
+      (option) =>
+        option.value === 'all' ||
+        items.some((item) => item.type === option.value),
+    ),
+  )
+
+  // A kind gone (its last item removed): back to every kind.
+  $effect(() => {
+    if (!filters.some((option) => option.value === filter)) filter = 'all'
+  })
+
+  const collator = $derived(new Intl.Collator(getLocale()))
+
+  const shown = $derived.by(() => {
+    const kept =
+      filter === 'all' ? items : items.filter((item) => item.type === filter)
+    // The library is kept the most recent first.
+    return sort === 'recent'
+      ? kept
+      : [...kept].sort((a, b) => collator.compare(a.title, b.title))
+  })
+
+  const SORTS: { value: Sort; label: () => string }[] = [
+    { value: 'recent', label: () => m[`${key}.sort_recent`]() },
+    { value: 'alphabetical', label: () => m[`${key}.sort_alphabetical`]() },
+  ]
+
+  const sortLabel = () =>
+    SORTS.find((option) => option.value === sort)?.label() ?? ''
+</script>
+
+{#if items.length === 0}
+  <Box.Root paddingY="2xl">
+    <Stack.Root
+      gap="md"
+      align="start"
+    >
+      <Heading.Root
+        level={2}
+        size="md"
+      >
+        {m[`${key}.empty`]()}
+      </Heading.Root>
+      <Text.Root tone="muted">{m[`${key}.empty_hint`]()}</Text.Root>
+      <Button.Root href={localizeHref('/')}
+        >{m[`${key}.explore`]()}</Button.Root
+      >
+    </Stack.Root>
+  </Box.Root>
+{:else}
+  <Stack.Root gap="xl">
+    <Inline.Root
+      justify="between"
+      gap="md"
+    >
+      <SegmentGroup.Root
+        orientation="horizontal"
+        value={filter}
+        onValueChange={(details) => {
+          filter = details.value as Filter
+        }}
+        aria-label={m[`${key}.filter`]()}
+      >
+        <SegmentGroup.Indicator />
+        {#each filters as option (option.value)}
+          <SegmentGroup.Item value={option.value}>
+            <SegmentGroup.ItemText>{option.label()}</SegmentGroup.ItemText>
+            <SegmentGroup.ItemControl />
+            <SegmentGroup.ItemHiddenInput />
+          </SegmentGroup.Item>
+        {/each}
+      </SegmentGroup.Root>
+
+      <Menu.Root>
+        <Menu.Trigger>
+          {#snippet asChild(props)}
+            <Button.Root
+              {...props({
+                'aria-label': `${m[`${key}.sort`]()} ${sortLabel()}`,
+              })}
+              variant="ghost"
+              tone="neutral"
+              size="sm"
+            >
+              <ArrowDownUpIcon />
+              {sortLabel()}
+            </Button.Root>
+          {/snippet}
+        </Menu.Trigger>
+        <Portal.Root>
+          <Menu.Positioner>
+            <Menu.Content>
+              <Menu.RadioItemGroup
+                value={sort}
+                onValueChange={(details) => {
+                  sort = details.value as Sort
+                }}
+              >
+                <Menu.ItemGroupLabel>{m[`${key}.sort`]()}</Menu.ItemGroupLabel>
+                {#each SORTS as option (option.value)}
+                  <Menu.RadioItem value={option.value}>
+                    <Menu.ItemIndicator aria-hidden="true">
+                      <CheckIcon />
+                    </Menu.ItemIndicator>
+                    <Menu.ItemText>{option.label()}</Menu.ItemText>
+                  </Menu.RadioItem>
+                {/each}
+              </Menu.RadioItemGroup>
+            </Menu.Content>
+          </Menu.Positioner>
+        </Portal.Root>
+      </Menu.Root>
+    </Inline.Root>
+
+    <Grid.Root
+      minItemWidth="6xl"
+      gap="lg"
+    >
+      {#each shown as item (`${item.type}-${item.id}`)}
+        <MediaCard
+          id={item.id}
+          type={item.type}
+          title={item.title}
+          description={item.type === 'playlist'
+            ? m[`${key}.playlist`]({ count: item.trackCount ?? 0 })
+            : item.description}
+          cover={item.cover}
+        />
+      {/each}
+    </Grid.Root>
+  </Stack.Root>
+{/if}

@@ -12,6 +12,7 @@ import {
   type Playlist,
   type Track,
 } from '#/lib/deezer'
+import type { LibraryRef } from '#/lib/library'
 
 import type {
   ArtistPage,
@@ -19,22 +20,16 @@ import type {
   CollectionSummary,
   CollectionTrack,
   CollectionType,
+  LibraryItem,
   SearchResults,
   TrackPage,
 } from './types'
+import { artistItem, collectionItem } from './types'
 
 const deezer = createClient()
 
 /** The previews are signed for a while: entries live a few minutes. */
 const TTL = 10 * MINUTE
-
-/** The albums and playlists the member saved: Deezer ids, made up. */
-const LIBRARY: [CollectionType, string][] = [
-  ['album', '302127'],
-  ['album', '6575789'],
-  ['playlist', '1109890291'],
-  ['playlist', '1306931615'],
-]
 
 const toTrack = (track: Track): CollectionTrack => ({
   id: String(track.id),
@@ -63,6 +58,7 @@ const loadAlbum = async (id: number): Promise<Collection> => {
     artist: album.artist.name,
     artistId: String(album.artist.id),
     cover: album.cover_xl,
+    thumbnail: album.cover_medium,
     year: Number(album.release_date.slice(0, 4)),
     description: [],
     label: album.label,
@@ -88,6 +84,7 @@ const loadPlaylist = async (id: number): Promise<Collection> => {
     title: playlist.title,
     artist: playlist.creator.name,
     cover: playlist.picture_xl,
+    thumbnail: playlist.picture_medium,
     year: Number(date.slice(0, 4)),
     description: paragraphs(playlist.description),
     date,
@@ -187,12 +184,26 @@ export const getShelf = (shelf: Shelf, limit = 12) =>
     return page.data.slice(0, limit).map(albumSummary)
   })
 
-/** The library of the member, for the sidebar. */
-export const getLibrary = async (): Promise<Collection[]> => {
-  const collections = await Promise.all(
-    LIBRARY.map(([type, id]) => getCollection(type, id)),
+const loadItem = async ({ type, id }: LibraryRef) => {
+  if (type === 'artist') {
+    const artist = await getArtist(id)
+    return artist && artistItem(artist)
+  }
+  const collection = await getCollection(type, id)
+  return collection && collectionItem(collection)
+}
+
+/**
+ * The library of the member, from the references of its cookie (see
+ * `#/lib/library`), in their order; those the catalog lost are left out.
+ */
+export const getLibrary = async (
+  refs: LibraryRef[],
+): Promise<LibraryItem[]> => {
+  const items = await Promise.all(
+    refs.map((ref) => loadItem(ref).catch(() => null)),
   )
-  return collections.filter((collection) => collection !== null)
+  return items.filter((item) => item !== null)
 }
 
 /** The longest query sent to Deezer. */
@@ -241,6 +252,7 @@ const loadArtist = async (id: number): Promise<ArtistPage> => {
     id: String(artist.id),
     name: artist.name,
     picture: artist.picture_xl,
+    thumbnail: artist.picture_medium,
     fans: artist.nb_fan,
     albumCount: artist.nb_album,
     top: top.data.map(toTrack),

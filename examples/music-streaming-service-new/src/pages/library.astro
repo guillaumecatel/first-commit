@@ -1,14 +1,52 @@
 ---
+/**
+ * The library of the member: the albums and playlists saved and the artists
+ * followed, rendered by the server from the cookie (see `#/lib/library`).
+ */
+import * as Heading from '@first-commit/svelte/components/heading'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
+import * as Stack from '@first-commit/svelte/layout/stack'
+
+import LibraryView from '#/components/LibraryView.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
 import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
-
+import { getLibrary } from '#/lib/catalog/server'
+import { readLibrary } from '#/lib/library'
 import { m } from '#/messages/messages'
+
+const library = await getLibrary(readLibrary(Astro.cookies))
+const key = 'examples.music-streaming-app.pages.library'
 ---
 
 <Document
-  title={m['examples.music-streaming-app.pages.library.title']()}
-  description={m['examples.music-streaming-app.pages.library.description']()}
+  title={m[`${key}.title`]()}
+  description={m[`${key}.description`]()}
   noindex
 >
-  <App> Toto </App>
+  <App>
+    <AppHeader />
+
+    <Container.Root
+      as="main"
+      width="2xl"
+    >
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="xl">
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            {m[`${key}.title`]()}
+          </Heading.Root>
+
+          <LibraryView
+            client:load
+            initial={library}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
 </Document>

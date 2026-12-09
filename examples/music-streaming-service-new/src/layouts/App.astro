@@ -13,10 +13,12 @@ import * as Stack from '@first-commit/svelte/layout/stack'
 
 import LibraryNav from '#/components/LibraryNav.svelte'
 import MainNav, { type Section } from '#/components/MainNav.svelte'
+import Notifications from '#/components/Notifications.svelte'
 import PlayerBar from '#/components/PlayerBar.svelte'
 
 import { getLibrary } from '#/lib/catalog/server'
 import type { TrackPage } from '#/lib/catalog/types'
+import { readLibrary } from '#/lib/library'
 import { m } from '#/messages/messages'
 import { deLocalizeHref } from '#/messages/runtime'
 
@@ -39,7 +41,7 @@ interface Props {
 
 const { nowPlaying } = Astro.props
 const path = deLocalizeHref(Astro.url.pathname)
-const library = await getLibrary()
+const library = await getLibrary(readLibrary(Astro.cookies))
 const current = sectionOf(path)
 ---
 
@@ -64,7 +66,8 @@ const current = sectionOf(path)
           <Stack.Root gap="xl">
             <MainNav {current} />
             <LibraryNav
-              {library}
+              client:load
+              initial={library}
               {path}
             />
           </Stack.Root>
@@ -82,6 +85,10 @@ const current = sectionOf(path)
       track and the opened player stay. It renders nothing until a play
       button is pressed, but on the page of a track.
     */}
+      <Notifications
+        client:load
+        transition:persist="notifications"
+      />
       <PlayerBar
         initial={nowPlaying}
         client:load

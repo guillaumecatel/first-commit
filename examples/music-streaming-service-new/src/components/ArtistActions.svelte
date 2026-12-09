@@ -4,26 +4,34 @@
   import PlayIcon from '@lucide/svelte/icons/play'
 
   import { playable } from '#/helpers'
-  import type { ArtistPage } from '#/lib/catalog/types'
+  import { type ArtistPage, artistItem } from '#/lib/catalog/types'
+  import { isSaved, library } from '#/lib/stores/library'
+  import { toggleInLibrary } from '#/lib/stores/library-actions'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   /**
    * Actions of an artist page: play its top tracks (or pause them while
-   * they play), and follow it.
+   * they play), and follow it (in the library).
    */
   interface Props {
-    artist: Pick<ArtistPage, 'id' | 'top'>
+    artist: Pick<ArtistPage, 'id' | 'name' | 'thumbnail' | 'top'>
+    /** Followed, as the server rendered it. */
+    following?: boolean
   }
 
-  const { artist }: Props = $props()
+  const { artist, following: followingOnServer = false }: Props = $props()
 
   const source = $derived(`artist/${artist.id}`)
   const loaded = $derived($player.source === source)
   const playing = $derived(loaded && $player.playing)
 
-  // Not kept yet: the library comes later.
-  let following = $state(false)
+  /** The store once handed over by the layout, the server's until then. */
+  const following = $derived(
+    $library
+      ? isSaved($library, { type: 'artist', id: artist.id })
+      : followingOnServer,
+  )
 
   const togglePlay = () => {
     if (loaded) return togglePlaying()
@@ -52,9 +60,7 @@
   tone="neutral"
   size="lg"
   aria-pressed={following}
-  onclick={() => {
-    following = !following
-  }}
+  onclick={() => toggleInLibrary(artistItem(artist))}
 >
   {following
     ? m['examples.music-streaming-app.artist.following']()

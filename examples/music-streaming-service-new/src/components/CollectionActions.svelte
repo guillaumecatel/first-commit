@@ -12,20 +12,25 @@
   import UserRoundIcon from '@lucide/svelte/icons/user-round'
 
   import { playable } from '#/helpers'
-  import type { Collection } from '#/lib/catalog/types'
+  import { type Collection, collectionItem } from '#/lib/catalog/types'
+  import { isSaved, library } from '#/lib/stores/library'
+  import { copyLink, toggleInLibrary } from '#/lib/stores/library-actions'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
   /**
    * Actions of an album or a playlist page: play it (from its first track,
-   * or pause it while one of its tracks plays), save it, and more.
+   * or pause it while one of its tracks plays), save it in the library,
+   * and more.
    */
   interface Props {
     collection: Collection
+    /** In the library, as the server rendered it. */
+    saved?: boolean
   }
 
-  const { collection }: Props = $props()
+  const { collection, saved: savedOnServer = false }: Props = $props()
 
   const t = (
     key:
@@ -47,8 +52,10 @@
   )
   const playing = $derived(loaded && $player.playing)
 
-  // Not kept yet: the library comes later.
-  let saved = $state(false)
+  /** The store once handed over by the layout, the server's until then. */
+  const saved = $derived(
+    $library ? isSaved($library, collection) : savedOnServer,
+  )
 
   const togglePlay = () => {
     const [first, ...rest] = collection.tracks.map(playable)
@@ -67,7 +74,7 @@
         ),
       )
     } else if (action === 'copy') {
-      void navigator.clipboard?.writeText(location.href)
+      void copyLink()
     }
   }
 </script>
@@ -92,9 +99,7 @@
         {...props({
           'aria-label': t('save'),
           'aria-pressed': saved,
-          onclick: () => {
-            saved = !saved
-          },
+          onclick: () => toggleInLibrary(collectionItem(collection)),
         })}
         variant={saved ? 'subtle' : 'ghost'}
         tone="neutral"

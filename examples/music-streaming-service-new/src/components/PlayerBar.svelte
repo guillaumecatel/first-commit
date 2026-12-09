@@ -24,7 +24,7 @@
     listenTrackRoute,
     openPlayer,
   } from '#/lib/player/track-route'
-  import { load, player } from '#/lib/stores/player'
+  import { load, player, type Track } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   /**
@@ -105,6 +105,18 @@
   {/if}
 {/snippet}
 
+{#snippet header(track: Track)}
+  <MediaPlayer.Header>
+    <MediaPlayer.Artwork src={track.cover} />
+    <MediaPlayer.Info>
+      <MediaPlayer.Title>{track.title}</MediaPlayer.Title>
+      <MediaPlayer.Description>
+        {track.description}
+      </MediaPlayer.Description>
+    </MediaPlayer.Info>
+  </MediaPlayer.Header>
+{/snippet}
+
 {#snippet progress()}
   <MediaPlayer.Controls>
     <MediaPlayer.Time />
@@ -165,25 +177,13 @@
         style="cursor: pointer"
         onclick={openFromBar}
       >
-        {#snippet header()}
-          <MediaPlayer.Header>
-            <MediaPlayer.Artwork src={track.cover} />
-            <MediaPlayer.Info>
-              <MediaPlayer.Title>{track.title}</MediaPlayer.Title>
-              <MediaPlayer.Description>
-                {track.description}
-              </MediaPlayer.Description>
-            </MediaPlayer.Info>
-          </MediaPlayer.Header>
-        {/snippet}
-
         <!-- Wide: the track, the controls over the progress, the volume. -->
         <Show.Root above="md">
           <Grid.Root
             columns={3}
             gap="lg"
           >
-            {@render header()}
+            {@render header(track)}
             <Stack.Root gap="none">
               <Inline.Root
                 justify="center"
@@ -216,7 +216,7 @@
               gap="md"
               wrap={false}
             >
-              {@render header()}
+              {@render header(track)}
               <Inline.Root
                 gap="xs"
                 wrap={false}

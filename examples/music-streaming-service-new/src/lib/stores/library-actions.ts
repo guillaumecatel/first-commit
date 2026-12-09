@@ -1,0 +1,37 @@
+/**
+ * Saves or removes an album, a playlist or an artist, and says so in a
+ * toast, which can undo it. In the browser only.
+ */
+import type { LibraryItem } from '#/lib/catalog/types'
+import { toaster } from '#/lib/toaster'
+import { m } from '#/messages/messages'
+
+import { isSaved, library, remove, restore, save } from './library'
+
+const key = 'examples.music-streaming-app.library'
+
+/** Returns whether it is saved now. */
+export const toggleInLibrary = (item: LibraryItem): boolean => {
+  const before = library.get() ?? []
+  const saved = !isSaved(before, item)
+  if (saved) save(item)
+  else remove(item)
+
+  const artist = item.type === 'artist'
+  const name = item.title
+  toaster.create({
+    title: artist
+      ? m[saved ? `${key}.followed` : `${key}.unfollowed`]({ name })
+      : m[saved ? `${key}.added` : `${key}.removed`](),
+    description: artist ? undefined : name,
+    type: 'info',
+    action: { label: m[`${key}.undo`](), onClick: () => restore(before) },
+  })
+  return saved
+}
+
+/** Copies the address of the page, and says so. */
+export const copyLink = async () => {
+  await navigator.clipboard?.writeText(location.href)
+  toaster.create({ title: m[`${key}.link_copied`](), type: 'info' })
+}

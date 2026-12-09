@@ -18,11 +18,16 @@ import AppHeader from '#/islands/AppHeader.astro'
 import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { getArtist } from '#/lib/catalog/server'
+import { readLibrary, sameRef } from '#/lib/library'
 import { m } from '#/messages/messages'
 import { getLocale } from '#/messages/runtime'
 
 const artist = await getArtist(Astro.params.id ?? '')
 if (!artist) return new Response(null, { status: 404 })
+
+const following = readLibrary(Astro.cookies).some((ref) =>
+  sameRef(ref, { type: 'artist', id: artist.id }),
+)
 
 const key = 'examples.music-streaming-app.artist'
 const compact = new Intl.NumberFormat(getLocale(), { notation: 'compact' })
@@ -74,7 +79,13 @@ const shelves = [
               <PageHeader.Actions>
                 <ArtistActions
                   client:load
-                  artist={{ id: artist.id, top: artist.top }}
+                  artist={{
+                    id: artist.id,
+                    name: artist.name,
+                    thumbnail: artist.thumbnail,
+                    top: artist.top,
+                  }}
+                  {following}
                 />
               </PageHeader.Actions>
             </PageHeader.Content>

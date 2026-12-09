@@ -97,6 +97,9 @@
 
   let text = $state(query)
 
+  /** Without JavaScript, the form loads the page (`Box` types no form attributes). */
+  const form = { action: localizeHref('/search'), method: 'get' }
+
   /** Through the client router; the form works without it too. */
   const submit = (event: SubmitEvent) => {
     event.preventDefault()
@@ -114,8 +117,7 @@
     <Box.Root as="search">
       <Box.Root
         as="form"
-        action={localizeHref('/search')}
-        method="get"
+        {...form}
         onsubmit={submit}
       >
         <Input.Group size="lg">

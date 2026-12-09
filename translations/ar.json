@@ -1002,7 +1002,26 @@
       "library": {
         "title": "مكتبتك",
         "album": "ألبوم · {artist}",
-        "playlist": "قائمة تشغيل · {count} مقاطع"
+        "playlist": "قائمة تشغيل · {count} مقاطع",
+        "artist": "فنان",
+        "added": "تم الحفظ في مكتبتك",
+        "removed": "تمت الإزالة من مكتبتك",
+        "followed": "أنت تتابع {name}",
+        "unfollowed": "لم تعد تتابع {name}",
+        "undo": "تراجع",
+        "close_toast": "إغلاق",
+        "link_copied": "تم نسخ الرابط",
+        "empty": "مكتبتك فارغة",
+        "empty_hint": "احفظ الألبومات وقوائم التشغيل وتابع الفنانين: ستظهر هنا.",
+        "explore": "استكشاف",
+        "filter": "عرض",
+        "filter_all": "الكل",
+        "filter_playlists": "قوائم التشغيل",
+        "filter_albums": "الألبومات",
+        "filter_artists": "الفنانون",
+        "sort": "ترتيب حسب",
+        "sort_recent": "المضافة حديثًا",
+        "sort_alphabetical": "أبجديًا"
       },
       "artist": {
         "meta": "{fans} معجب · {albums} ألبوم",

@@ -3,27 +3,41 @@
   import * as Image from '@first-commit/svelte/components/image'
   import * as Item from '@first-commit/svelte/components/item'
   import * as Link from '@first-commit/svelte/components/link'
+  import * as Text from '@first-commit/svelte/components/text'
   import * as Shell from '@first-commit/svelte/layout/shell'
   import * as Stack from '@first-commit/svelte/layout/stack'
 
-  import type { Collection } from '#/lib/catalog/types'
+  import type { LibraryItem } from '#/lib/catalog/types'
+  import { initLibrary, library } from '#/lib/stores/library'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
   /**
-   * The albums and playlists of the member, in the sidebar, under the main
-   * menu: a cover, a title and what it is. The page open is highlighted. In
-   * a sidebar narrowed to icons, only the covers remain. Server-rendered:
-   * the layout renders it again on each page.
+   * The library of the member, in the sidebar, under the main menu: a
+   * cover, a title and what it is. The page open is highlighted. In a
+   * sidebar narrowed to icons, only the covers remain.
+   *
+   * The server renders it from the cookie; once hydrated, it hands it over
+   * to the store and follows it, so a save shows at once.
    */
   interface Props {
-    /** The albums and playlists of the member. */
-    library: Collection[]
+    /** The library, as the server rendered it. */
+    initial: LibraryItem[]
     /** Path of the page, without the locale. */
     path: string
   }
 
-  const { library, path }: Props = $props()
+  const { initial, path }: Props = $props()
+
+  $effect(() => initLibrary(initial))
+  const items = $derived($library ?? initial)
+
+  const describe = (item: LibraryItem) => {
+    if (item.type === 'artist') return m[`${key}.artist`]()
+    if (item.type === 'album')
+      return m[`${key}.album`]({ artist: item.description })
+    return m[`${key}.playlist`]({ count: item.trackCount ?? 0 })
+  }
 
   const key = 'examples.music-streaming-app.library'
   const headingId = $props.id()
@@ -43,12 +57,22 @@
       {m[`${key}.title`]()}
     </Heading.Root>
   </Shell.Label>
+  {#if items.length === 0}
+    <Shell.Expanded>
+      <Text.Root
+        variant="body-sm"
+        tone="muted"
+      >
+        {m[`${key}.empty`]()}
+      </Text.Root>
+    </Shell.Expanded>
+  {/if}
   <Stack.Root
     as="ul"
     gap="2xs"
   >
-    {#each library as collection (`${collection.type}-${collection.id}`)}
-      {@const href = `/${collection.type}/${collection.id}`}
+    {#each items as item (`${item.type}-${item.id}`)}
+      {@const href = `/${item.type}/${item.id}`}
       <Item.Root
         as="li"
         interactive
@@ -57,10 +81,11 @@
       >
         <Item.Media>
           <Image.Root
-            src={collection.cover}
+            src={item.cover}
             alt=""
             size="md"
             ratio="square"
+            shape={item.type === 'artist' ? 'circle' : 'square'}
             bordered
           />
         </Item.Media>
@@ -72,15 +97,11 @@
               overlay
               current={path === href}
             >
-              <Shell.Label>{collection.title}</Shell.Label>
+              <Shell.Label>{item.title}</Shell.Label>
             </Link.Root>
           </Item.Title>
           <Shell.Expanded>
-            <Item.Description>
-              {collection.type === 'album'
-                ? m[`${key}.album`]({ artist: collection.artist })
-                : m[`${key}.playlist`]({ count: collection.trackCount })}
-            </Item.Description>
+            <Item.Description>{describe(item)}</Item.Description>
           </Shell.Expanded>
         </Item.Content>
       </Item.Root>

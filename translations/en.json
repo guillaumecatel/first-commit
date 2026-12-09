@@ -1002,7 +1002,26 @@
       "library": {
         "title": "Your library",
         "album": "Album · {artist}",
-        "playlist": "Playlist · {count} tracks"
+        "playlist": "Playlist · {count} tracks",
+        "artist": "Artist",
+        "added": "Saved to your library",
+        "removed": "Removed from your library",
+        "followed": "You follow {name}",
+        "unfollowed": "You no longer follow {name}",
+        "undo": "Undo",
+        "close_toast": "Close",
+        "link_copied": "Link copied",
+        "empty": "Your library is empty",
+        "empty_hint": "Save albums and playlists, follow artists: they show up here.",
+        "explore": "Explore",
+        "filter": "Show",
+        "filter_all": "All",
+        "filter_playlists": "Playlists",
+        "filter_albums": "Albums",
+        "filter_artists": "Artists",
+        "sort": "Sort by",
+        "sort_recent": "Recently added",
+        "sort_alphabetical": "Alphabetical"
       },
       "artist": {
         "meta": "{fans} fans · {albums} albums",

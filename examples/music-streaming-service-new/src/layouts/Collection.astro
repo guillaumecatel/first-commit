@@ -17,6 +17,7 @@ import AppHeader from '#/islands/AppHeader.astro'
 import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { type Collection, minutes } from '#/lib/catalog/types'
+import { readLibrary, sameRef } from '#/lib/library'
 import { m } from '#/messages/messages'
 
 interface Props {
@@ -25,6 +26,7 @@ interface Props {
 
 const { collection } = Astro.props
 const { type } = collection
+const saved = readLibrary(Astro.cookies).some((ref) => sameRef(ref, collection))
 ---
 
 <Document
@@ -70,6 +72,7 @@ const { type } = collection
                 <CollectionActions
                   client:load
                   {collection}
+                  {saved}
                 />
               </PageHeader.Actions>
             </PageHeader.Content>
