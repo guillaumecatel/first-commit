@@ -9,7 +9,8 @@
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 
-  import { type Collection, type CollectionTrack, playable } from '#/helpers'
+  import { playable } from '#/helpers'
+  import type { Collection, CollectionTrack } from '#/lib/catalog/types'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
@@ -41,7 +42,11 @@
   const toggle = (track: CollectionTrack) => {
     if (isCurrent(track)) return togglePlaying()
     const index = collection.tracks.indexOf(track)
-    play(playable(track), collection.tracks.slice(index + 1).map(playable))
+    play(
+      playable(track),
+      collection.tracks.slice(index + 1).map(playable),
+      `${collection.type}/${collection.id}`,
+    )
   }
 
   const playRow = (event: MouseEvent, track: CollectionTrack) => {

@@ -11,7 +11,8 @@
   import PlayIcon from '@lucide/svelte/icons/play'
   import UserRoundIcon from '@lucide/svelte/icons/user-round'
 
-  import { type Collection, playable } from '#/helpers'
+  import { playable } from '#/helpers'
+  import type { Collection } from '#/lib/catalog/types'
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
@@ -38,9 +39,11 @@
       | 'copy_link',
   ) => m[`examples.music-streaming-app.collection.${key}`]()
 
-  /** One of its tracks is loaded in the player. */
+  const source = $derived(`${collection.type}/${collection.id}`)
+  /** It plays from this collection, or one of its tracks is loaded. */
   const loaded = $derived(
-    collection.tracks.some((track) => track.id === $player.current?.id),
+    $player.source === source ||
+      collection.tracks.some((track) => track.id === $player.current?.id),
   )
   const playing = $derived(loaded && $player.playing)
 
@@ -50,7 +53,7 @@
   const togglePlay = () => {
     const [first, ...rest] = collection.tracks.map(playable)
     if (loaded) togglePlaying()
-    else if (first) play(first, rest)
+    else if (first) play(first, rest, source)
   }
 
   const act = (action: string) => {

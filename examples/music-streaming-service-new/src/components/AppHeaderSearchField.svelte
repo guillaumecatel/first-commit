@@ -11,71 +11,30 @@
   import SearchIcon from '@lucide/svelte/icons/search'
   import XIcon from '@lucide/svelte/icons/x'
 
+  import { playable } from '#/helpers'
+  import { searchCatalog } from '#/lib/catalog/client'
+  import type {
+    CollectionSummary,
+    CollectionTrack,
+    SearchResults,
+  } from '#/lib/catalog/types'
+  import { play } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
   type ResultType = 'track' | 'album' | 'playlist'
 
   interface Result {
-    id: string
+    /** `{type}/{id}`: unique across the groups. */
+    value: string
     type: ResultType
+    id: string
     title: string
     subtitle: string
+    cover: string
+    /** A track plays on selection: it has no page. */
+    track?: CollectionTrack
   }
-
-  // Demo data: there is no catalog behind the app yet.
-  const RESULTS: Result[] = [
-    {
-      id: 'night-drive',
-      type: 'playlist',
-      title: 'Night Drive',
-      subtitle: 'Tonal',
-    },
-    {
-      id: 'focus-flow',
-      type: 'playlist',
-      title: 'Focus Flow',
-      subtitle: 'Tonal',
-    },
-    {
-      id: 'morning-coffee',
-      type: 'playlist',
-      title: 'Morning Coffee',
-      subtitle: 'Tonal',
-    },
-    {
-      id: 'neon-skies',
-      type: 'album',
-      title: 'Neon Skies',
-      subtitle: 'Nova Lights',
-    },
-    { id: 'tidal', type: 'album', title: 'Tidal', subtitle: 'Mare' },
-    {
-      id: 'paper-moons',
-      type: 'album',
-      title: 'Paper Moons',
-      subtitle: 'The Lanterns',
-    },
-    {
-      id: 'afterglow',
-      type: 'track',
-      title: 'Afterglow',
-      subtitle: 'Nova Lights',
-    },
-    { id: 'low-tide', type: 'track', title: 'Low Tide', subtitle: 'Mare' },
-    {
-      id: 'satellite',
-      type: 'track',
-      title: 'Satellite',
-      subtitle: 'The Lanterns',
-    },
-    {
-      id: 'slow-motion',
-      type: 'track',
-      title: 'Slow Motion',
-      subtitle: 'Sam Rivera',
-    },
-  ]
 
   /** Heading of each group of results. */
   const GROUP_LABELS: Record<ResultType, () => string> = {
@@ -84,26 +43,82 @@
     playlist: () => m['examples.music-streaming-app.header.search_playlists'](),
   }
 
-  const matches = (text: string, query: string) =>
-    text.toLowerCase().includes(query.trim().toLowerCase())
+  /** Waits for a pause in the typing before searching. */
+  const DEBOUNCE = 250
 
-  // Runs during initialization: `useListCollection` holds the filtered items.
-  const { collection, filter } = Combobox.useListCollection({
-    initialItems: RESULTS,
-    itemToValue: (result) => `${result.type}/${result.id}`,
+  const fromTrack = (track: CollectionTrack): Result => ({
+    value: `track/${track.id}`,
+    type: 'track',
+    id: track.id,
+    title: track.title,
+    subtitle: track.artist,
+    cover: track.cover,
+    track,
+  })
+
+  const fromSummary = (summary: CollectionSummary): Result => ({
+    value: `${summary.type}/${summary.id}`,
+    type: summary.type,
+    id: summary.id,
+    title: summary.title,
+    subtitle: summary.description,
+    cover: summary.cover,
+  })
+
+  const toResults = (results: SearchResults): Result[] => [
+    // Tracks without a preview cannot play.
+    ...results.tracks.filter((track) => track.src).map(fromTrack),
+    ...results.albums.map(fromSummary),
+    ...results.playlists.map(fromSummary),
+  ]
+
+  // Runs during initialization: `useListCollection` holds the results.
+  const { collection, set } = Combobox.useListCollection<Result>({
+    initialItems: [],
+    itemToValue: (result) => result.value,
     itemToString: (result) => result.title,
-    filter: (_text, query, result) =>
-      matches(result.title, query) || matches(result.subtitle, query),
     groupBy: (result) => result.type,
     groupSort: ['track', 'album', 'playlist'],
   })
 
+  let loading = $state(false)
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let controller: AbortController | undefined
+
+  /** Searches the catalog for the text, once the typing pauses. */
+  const search = (text: string) => {
+    clearTimeout(timer)
+    controller?.abort()
+    const query = text.trim()
+    if (!query) {
+      set([])
+      loading = false
+      return
+    }
+    loading = true
+    timer = setTimeout(async () => {
+      const current = new AbortController()
+      controller = current
+      try {
+        set(toResults(await searchCatalog(query, current.signal)))
+      } catch (error) {
+        if (current.signal.aborted) return
+        console.error(error)
+        set([])
+      } finally {
+        if (controller === current) loading = false
+      }
+    }, DEBOUNCE)
+  }
+
+  /** A track plays, an album or a playlist opens its page. */
+  const select = (result: Result) => {
+    if (result.track) play(playable(result.track))
+    else navigate(localizeHref(`/${result.type}/${result.id}`))
+  }
+
   let inputValue = $state('')
   let highlightedValue = $state<string | null>(null)
-
-  /** The page of a result, in the current locale. */
-  const hrefOf = (result: Result) =>
-    localizeHref(`/${result.type}/${result.id}`)
 
   /** Enter without a highlighted result searches for the text. */
   const onkeydown = (event: KeyboardEvent) => {
@@ -122,15 +137,14 @@
     <Combobox.Root
       variant="subtle"
       collection={collection()}
-      openOnClick
       selectionBehavior="clear"
       {positioning}
       bind:inputValue
       bind:highlightedValue
-      onInputValueChange={(details) => filter(details.inputValue)}
+      onInputValueChange={(details) => search(details.inputValue)}
       onValueChange={(details) => {
         const [result] = details.items as Result[]
-        if (result) navigate(hrefOf(result))
+        if (result) select(result)
       }}
     >
       <Combobox.Control>
@@ -156,19 +170,23 @@
         <Combobox.Positioner>
           <Combobox.Content>
             <Combobox.Empty>
-              {m['examples.music-streaming-app.header.search_empty']({
-                query: inputValue.trim(),
-              })}
+              {#if loading}
+                {m['examples.music-streaming-app.header.search_loading']()}
+              {:else}
+                {m['examples.music-streaming-app.header.search_empty']({
+                  query: inputValue.trim(),
+                })}
+              {/if}
             </Combobox.Empty>
             {#each collection().group() as [type, results] (type)}
               <Combobox.ItemGroup>
                 <Combobox.ItemGroupLabel>
                   {GROUP_LABELS[type as ResultType]()}
                 </Combobox.ItemGroupLabel>
-                {#each results as result (result.id)}
+                {#each results as result (result.value)}
                   <Combobox.Item item={result}>
                     <Image.Root
-                      src={`https://picsum.photos/80?random=${result.id}`}
+                      src={result.cover}
                       alt=""
                       size="sm"
                       shape="rounded"

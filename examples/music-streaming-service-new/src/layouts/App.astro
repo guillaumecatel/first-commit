@@ -3,7 +3,8 @@
  * Frame of the app: from `lg` up, the main menu and the library in a
  * resizable sidebar, beside the page; below, the same menu as tabs at the bottom. The page
  * scrolls in `Shell.Main` (its header sticks to its top). The player bar
- * sits in the footer, above the tabs, once a track plays.
+ * sits in the footer, above the tabs, once a track plays; on the page of a
+ * track (`nowPlaying`), it opens in full.
  */
 import * as Box from '@first-commit/svelte/layout/box'
 import * as Shell from '@first-commit/svelte/layout/shell'
@@ -14,6 +15,8 @@ import LibraryNav from '#/components/LibraryNav.svelte'
 import MainNav, { type Section } from '#/components/MainNav.svelte'
 import PlayerBar from '#/components/PlayerBar.svelte'
 
+import { getLibrary } from '#/lib/catalog/server'
+import type { TrackPage } from '#/lib/catalog/types'
 import { m } from '#/messages/messages'
 import { deLocalizeHref } from '#/messages/runtime'
 
@@ -29,7 +32,14 @@ const sectionOf = (path: string): Section | undefined => {
 const HEADER_HEIGHT =
   'calc(var(--ds-space-md) * 2 + var(--ds-control-height-md) + var(--ds-border-width-sm))'
 
+interface Props {
+  /** The page of a track: its player opens over the whole viewport. */
+  nowPlaying?: TrackPage
+}
+
+const { nowPlaying } = Astro.props
 const path = deLocalizeHref(Astro.url.pathname)
+const library = await getLibrary()
 const current = sectionOf(path)
 ---
 
@@ -53,7 +63,10 @@ const current = sectionOf(path)
         >
           <Stack.Root gap="xl">
             <MainNav {current} />
-            <LibraryNav {path} />
+            <LibraryNav
+              {library}
+              {path}
+            />
           </Stack.Root>
         </Box.Root>
       </Shell.Sidebar>
@@ -67,9 +80,10 @@ const current = sectionOf(path)
       {/*
       Kept from page to page (the client router swaps the rest), so the
       track and the opened player stay. It renders nothing until a play
-      button is pressed.
+      button is pressed, but on the page of a track.
     */}
       <PlayerBar
+        initial={nowPlaying}
         client:load
         transition:persist="player"
       />

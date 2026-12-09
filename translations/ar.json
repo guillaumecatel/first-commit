@@ -900,6 +900,7 @@
         "search_albums": "الألبومات",
         "search_playlists": "قوائم التشغيل",
         "search_empty": "لا توجد نتائج لـ «{query}»",
+        "search_loading": "جارٍ البحث…",
         "cast": "التشغيل على جهاز",
         "notifications": "الإشعارات",
         "notifications_new_release": "أصدر {artist} ألبومًا جديدًا",

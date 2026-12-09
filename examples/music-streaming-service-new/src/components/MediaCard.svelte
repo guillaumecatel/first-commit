@@ -3,25 +3,62 @@
   import * as Image from '@first-commit/svelte/components/image'
   import * as Link from '@first-commit/svelte/components/link'
   import * as MediaCard from '@first-commit/svelte/components/media-card'
-  import { PlayIcon } from '@lucide/svelte'
+  import * as Swap from '@first-commit/svelte/components/swap'
+  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
+  import PauseIcon from '@lucide/svelte/icons/pause'
+  import PlayIcon from '@lucide/svelte/icons/play'
 
-  import { coverOf, DEMO_AUDIO } from '#/helpers'
-  import { play } from '#/lib/stores/player'
+  import { playable } from '#/helpers'
+  import { fetchTracks } from '#/lib/catalog/client'
+  import type { CollectionSummary } from '#/lib/catalog/types'
+  import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
-  interface Props {
-    id: string
-    title: string
-    description: string
-    type: 'album' | 'playlist' | 'track'
+  type Props = CollectionSummary
+
+  const { id, title, description, type, cover }: Props = $props()
+
+  /**
+   * Its album or playlist loaded in the player, its action stays shown (as
+   * pressed): audio lines while it plays, pause under the pointer or the
+   * focus, like the rows of a track list.
+   */
+  const source = $derived(`${type}/${id}`)
+  const loaded = $derived($player.source === source)
+  const playing = $derived(loaded && $player.playing)
+
+  /** Under the pointer, or holding the focus. */
+  let active = $state(false)
+  let loading = $state(false)
+
+  /** Loads the tracks of the collection, then plays them from the first. */
+  const playCollection = async () => {
+    if (loaded) {
+      togglePlaying()
+      return
+    }
+    if (loading) return
+    loading = true
+    try {
+      const [first, ...rest] = (await fetchTracks(type, id))
+        .filter((track) => track.src)
+        .map(playable)
+      if (first) play(first, rest, source)
+    } catch (error) {
+      console.error(error)
+    } finally {
+      loading = false
+    }
   }
-
-  const { id, title, description, type }: Props = $props()
-
-  const cover = $derived(coverOf(type, id))
 </script>
 
-<MediaCard.Root interactive>
+<MediaCard.Root
+  interactive
+  onpointerenter={() => (active = true)}
+  onpointerleave={() => (active = false)}
+  onfocusin={() => (active = true)}
+  onfocusout={() => (active = false)}
+>
   <MediaCard.Media>
     <Image.Root
       src={cover}
@@ -33,17 +70,25 @@
     <MediaCard.Action>
       <Button.Root
         iconOnly
-        aria-label={m['examples.music-streaming-app.home.play']({ title })}
-        onclick={() =>
-          play({
-            id: `${type}-${id}`,
-            title,
-            description,
-            cover,
-            src: DEMO_AUDIO,
-          })}
+        aria-label={playing
+          ? m['examples.music-streaming-app.home.pause']({ title })
+          : m['examples.music-streaming-app.home.play']({ title })}
+        aria-pressed={playing}
+        aria-busy={loading}
+        onclick={playCollection}
       >
-        <PlayIcon fill="currentColor" />
+        {#if playing}
+          <Swap.Root swap={active}>
+            <Swap.Indicator type="on">
+              <PauseIcon fill="currentColor" />
+            </Swap.Indicator>
+            <Swap.Indicator type="off">
+              <AudioLinesIcon />
+            </Swap.Indicator>
+          </Swap.Root>
+        {:else}
+          <PlayIcon fill="currentColor" />
+        {/if}
       </Button.Root>
     </MediaCard.Action>
   </MediaCard.Media>

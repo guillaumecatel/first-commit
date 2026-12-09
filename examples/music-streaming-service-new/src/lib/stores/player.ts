@@ -24,6 +24,8 @@ export interface PlayerState {
   current: Track | null
   /** What plays after it, in order. */
   queue: Track[]
+  /** The album or playlist it plays from (`{type}/{id}`), if any. */
+  source: string | null
   playing: boolean
   /** Opened in full, in a drawer over the whole viewport. */
   expanded: boolean
@@ -32,20 +34,49 @@ export interface PlayerState {
 export const player = map<PlayerState>({
   current: null,
   queue: [],
+  source: null,
   playing: false,
   expanded: false,
 })
 
-/** Loads a track and plays it, then the tracks of `upNext`. */
-export const play = (track: Track, upNext: Track[] = []) => {
-  player.set({ ...player.get(), current: track, queue: upNext, playing: true })
+/**
+ * Loads a track and plays it, then the tracks of `upNext`, from the album
+ * or playlist `source` (`{type}/{id}`).
+ */
+export const play = (
+  track: Track,
+  upNext: Track[] = [],
+  source: string | null = null,
+) => {
+  player.set({
+    ...player.get(),
+    current: track,
+    queue: upNext,
+    source,
+    playing: true,
+  })
+}
+
+/** Loads a track, paused, then the tracks of `upNext`: a page of a track. */
+export const load = (
+  track: Track,
+  upNext: Track[] = [],
+  source: string | null = null,
+) => {
+  player.set({
+    ...player.get(),
+    current: track,
+    queue: upNext,
+    source,
+    playing: false,
+  })
 }
 
 /** Plays the track `index` of the queue; those before it are skipped. */
 export const skipTo = (index: number) => {
-  const { queue } = player.get()
+  const { queue, source } = player.get()
   const track = queue[index]
-  if (track) play(track, queue.slice(index + 1))
+  if (track) play(track, queue.slice(index + 1), source)
 }
 
 /** The track ended: the next one plays, or the player stops. */

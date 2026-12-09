@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
 import {
+  load,
   next,
   play,
   player,
@@ -20,7 +21,13 @@ const TRACK = {
 
 describe('player store', () => {
   beforeEach(() => {
-    player.set({ current: null, queue: [], playing: false, expanded: false })
+    player.set({
+      current: null,
+      queue: [],
+      source: null,
+      playing: false,
+      expanded: false,
+    })
   })
 
   test('play loads the track and plays it', () => {
@@ -28,8 +35,28 @@ describe('player store', () => {
     expect(player.get()).toEqual({
       current: TRACK,
       queue: [],
+      source: null,
       playing: true,
       expanded: false,
+    })
+  })
+
+  test('the source follows the queue, and a new play replaces it', () => {
+    play(TRACK, [{ ...TRACK, id: 'b' }], 'album/1')
+    next()
+    expect(player.get().source).toBe('album/1')
+    play(TRACK)
+    expect(player.get().source).toBeNull()
+  })
+
+  test('load loads the track and its queue, paused', () => {
+    const upNext = [{ ...TRACK, id: 'b' }]
+    play({ ...TRACK, id: 'a' })
+    load(TRACK, upNext)
+    expect(player.get()).toMatchObject({
+      current: TRACK,
+      queue: upNext,
+      playing: false,
     })
   })
 

@@ -1,11 +1,10 @@
 ---
-import { generateCollection } from '#/helpers'
 import Collection from '#/layouts/Collection.astro'
 
-const collection = await generateCollection({
-  type: 'album',
-  id: Astro.params.id ?? '',
-})
+import { getCollection } from '#/lib/catalog/server'
+
+const collection = await getCollection('album', Astro.params.id ?? '')
+if (!collection) return new Response(null, { status: 404 })
 ---
 
 <Collection {collection} />

@@ -1,17 +1,12 @@
 <script lang="ts">
   import * as Button from '@first-commit/svelte/components/button'
   import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Heading from '@first-commit/svelte/components/heading'
-  import * as Image from '@first-commit/svelte/components/image'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
-  import * as Text from '@first-commit/svelte/components/text'
   import * as Box from '@first-commit/svelte/layout/box'
-  import * as Container from '@first-commit/svelte/layout/container'
   import * as Grid from '@first-commit/svelte/layout/grid'
   import * as Inline from '@first-commit/svelte/layout/inline'
   import * as Show from '@first-commit/svelte/layout/show'
   import * as Stack from '@first-commit/svelte/layout/stack'
-  import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import ListMusicIcon from '@lucide/svelte/icons/list-music'
   import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
   import PauseIcon from '@lucide/svelte/icons/pause'
@@ -21,17 +16,53 @@
 
   import Player from '#/components/Player.svelte'
   import PlayerQueue from '#/components/PlayerQueue.svelte'
-  import { player, setExpanded, togglePlaying } from '#/lib/stores/player'
+  import PlayerView from '#/components/PlayerView.svelte'
+  import { playable } from '#/helpers'
+  import type { TrackPage } from '#/lib/catalog/types'
+  import {
+    closePlayer,
+    listenTrackRoute,
+    openPlayer,
+  } from '#/lib/player/track-route'
+  import { load, player } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   /**
    * The player, in the footer of the layout, once a play button was pressed:
-   * a bar, which opens in full in a drawer over the whole viewport. A click
+   * a bar, which opens in full (`PlayerView`) in a drawer over the whole
+   * viewport. A click
    * on the bar opens it, unless it hit one of its controls. The layout keeps
    * it from page to page (`transition:persist`), the audio with it.
+   *
+   * Opened, it is the page of its track (`/track/:id`): opened from the bar,
+   * the browser replaces the URL; loaded at that address, the server renders
+   * the same view, opened (`initial`).
    */
 
-  const t = (key: 'open' | 'close' | 'now_playing' | 'queue') =>
+  interface Props {
+    /** The page of a track, loaded into the player when nothing plays. */
+    initial?: TrackPage
+  }
+
+  const { initial }: Props = $props()
+
+  // The server renders the track of the page; the browser loads it into the
+  // store (shared by every request on the server), unless something plays.
+  const track = $derived(
+    $player.current ?? (initial ? playable(initial.track) : null),
+  )
+  $effect(() => {
+    if (initial && !player.get().current) {
+      load(
+        playable(initial.track),
+        initial.upNext.map(playable),
+        initial.source,
+      )
+    }
+  })
+  $effect(() => listenTrackRoute())
+
+  const t = (key: 'open' | 'now_playing' | 'queue') =>
     m[`examples.music-streaming-app.player.${key}`]()
 
   let bar = $state<HTMLElement | null>(null)
@@ -54,7 +85,7 @@
     )
       return
     if (getSelection()?.isCollapsed === false) return
-    setExpanded(true)
+    openPlayer()
   }
 </script>
 
@@ -107,19 +138,18 @@
     size="sm"
     iconOnly
     aria-label={t('open')}
-    onclick={() => setExpanded(true)}
+    onclick={openPlayer}
   >
     <Maximize2Icon />
   </Button.Root>
 {/snippet}
 
-{#if $player.current}
-  {@const track = $player.current}
+{#if track}
   <Player {track}>
     <Drawer.Root
       size="full"
-      open={$player.expanded}
-      onOpenChange={(details) => setExpanded(details.open)}
+      open={$player.expanded || (!$player.current && initial !== undefined)}
+      onOpenChange={(details) => (details.open ? openPlayer() : closePlayer())}
       lazyMount
       unmountOnExit
       initialFocusEl={() => closeButton}
@@ -203,77 +233,15 @@
 
       <PlayerQueue bind:open={queueOpen} />
 
-      <!-- Opened: the track, over the whole viewport, sliding up. -->
+      <!-- Opened: the page of the track, over the whole viewport, sliding up. -->
       <Drawer.Backdrop />
       <Drawer.Positioner>
         <Drawer.Content aria-label={t('now_playing')}>
-          <Container.Root width="2xl">
-            <Box.Root paddingY="lg">
-              <Stack.Root gap="xl">
-                <Inline.Root
-                  justify="between"
-                  wrap={false}
-                >
-                  <Button.Root
-                    bind:ref={closeButton}
-                    variant="ghost"
-                    tone="neutral"
-                    iconOnly
-                    aria-label={t('close')}
-                    onclick={() => setExpanded(false)}
-                  >
-                    <ChevronDownIcon />
-                  </Button.Root>
-                  <Text.Root
-                    variant="label-md"
-                    tone="muted"
-                  >
-                    {t('now_playing')}
-                  </Text.Root>
-                </Inline.Root>
-
-                <Grid.Root
-                  columns={{ base: 1, md: 2 }}
-                  gap="2xl"
-                >
-                  <Image.Root
-                    src={track.cover}
-                    alt=""
-                    ratio="square"
-                    bordered
-                  />
-                  <Stack.Root gap="lg">
-                    <Stack.Root gap="2xs">
-                      <Heading.Root
-                        level={1}
-                        size="xl"
-                      >
-                        {track.title}
-                      </Heading.Root>
-                      <Text.Root tone="muted">{track.description}</Text.Root>
-                    </Stack.Root>
-                    {@render progress()}
-                    <Inline.Root>
-                      <Button.Root
-                        size="lg"
-                        iconOnly
-                        aria-label={$player.playing
-                          ? m[
-                              'examples.music-streaming-app.player.controls.pause'
-                            ]()
-                          : m[
-                              'examples.music-streaming-app.player.controls.play'
-                            ]()}
-                        onclick={togglePlaying}
-                      >
-                        {@render playIcon({ paused: !$player.playing })}
-                      </Button.Root>
-                    </Inline.Root>
-                  </Stack.Root>
-                </Grid.Root>
-              </Stack.Root>
-            </Box.Root>
-          </Container.Root>
+          <PlayerView
+            {track}
+            bind:closeButton
+            onclose={closePlayer}
+          />
         </Drawer.Content>
       </Drawer.Positioner>
     </Drawer.Root>

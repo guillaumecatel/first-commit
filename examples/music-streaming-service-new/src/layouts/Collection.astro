@@ -13,10 +13,10 @@ import * as Stack from '@first-commit/svelte/layout/stack'
 import CollectionAbout from '#/components/CollectionAbout.svelte'
 import CollectionActions from '#/components/CollectionActions.svelte'
 import TrackList from '#/components/TrackList.svelte'
-import { type Collection, minutesOf } from '#/helpers'
 import AppHeader from '#/islands/AppHeader.astro'
 import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
+import { type Collection, minutes } from '#/lib/catalog/types'
 import { m } from '#/messages/messages'
 
 interface Props {
@@ -62,8 +62,8 @@ const { type } = collection
                 {m['examples.music-streaming-app.collection.meta']({
                   artist: collection.artist,
                   year: collection.year,
-                  count: collection.tracks.length,
-                  minutes: minutesOf(collection.tracks),
+                  count: collection.trackCount,
+                  minutes: minutes(collection.duration),
                 })}
               </PageHeader.Meta>
               <PageHeader.Actions>

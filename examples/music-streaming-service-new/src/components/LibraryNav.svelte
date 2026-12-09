@@ -6,7 +6,7 @@
   import * as Shell from '@first-commit/svelte/layout/shell'
   import * as Stack from '@first-commit/svelte/layout/stack'
 
-  import { LIBRARY } from '#/helpers'
+  import type { Collection } from '#/lib/catalog/types'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
@@ -17,11 +17,13 @@
    * the layout renders it again on each page.
    */
   interface Props {
+    /** The albums and playlists of the member. */
+    library: Collection[]
     /** Path of the page, without the locale. */
     path: string
   }
 
-  const { path }: Props = $props()
+  const { library, path }: Props = $props()
 
   const key = 'examples.music-streaming-app.library'
   const headingId = $props.id()
@@ -45,7 +47,7 @@
     as="ul"
     gap="2xs"
   >
-    {#each LIBRARY as collection (`${collection.type}-${collection.id}`)}
+    {#each library as collection (`${collection.type}-${collection.id}`)}
       {@const href = `/${collection.type}/${collection.id}`}
       <Item.Root
         as="li"
@@ -77,7 +79,7 @@
             <Item.Description>
               {collection.type === 'album'
                 ? m[`${key}.album`]({ artist: collection.artist })
-                : m[`${key}.playlist`]({ count: collection.tracks.length })}
+                : m[`${key}.playlist`]({ count: collection.trackCount })}
             </Item.Description>
           </Shell.Expanded>
         </Item.Content>

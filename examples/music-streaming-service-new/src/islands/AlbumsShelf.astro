@@ -1,16 +1,14 @@
 ---
 import MediaShelf from '#/components/MediaShelf.svelte'
 
-import { generateItems } from '#/helpers'
+import { getShelf } from '#/lib/catalog/server'
+import { m } from '#/messages/messages'
 
-const items = await generateItems({
-  type: 'album',
-  count: 10,
-})
+const items = await getShelf('top-albums')
 ---
 
 <MediaShelf
   client:visible
-  title="Albums"
-  items={items}
+  title={m['examples.music-streaming-app.home.albums']()}
+  {items}
 />

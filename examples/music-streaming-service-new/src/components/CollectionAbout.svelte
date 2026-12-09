@@ -5,7 +5,7 @@
   import * as Grid from '@first-commit/svelte/layout/grid'
   import * as Stack from '@first-commit/svelte/layout/stack'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
-  import { type Collection, minutesOf } from '#/helpers'
+  import { type Collection, minutes } from '#/lib/catalog/types'
   import { m } from '#/messages/messages'
   import { getLocale } from '#/messages/runtime'
 
@@ -50,52 +50,59 @@
       {
         term: m[`${key}.length`](),
         value: m[`${key}.length_value`]({
-          count: collection.tracks.length,
-          minutes: minutesOf(collection.tracks),
+          count: collection.trackCount,
+          minutes: minutes(collection.duration),
         }),
       },
     ].filter((detail) => !!detail),
   )
 </script>
 
-<Collapsible.Root
-  bind:open
-  collapsedHeight="{COLLAPSED_LINES}lh"
->
-  <Collapsible.Content>
-    <Stack.Root gap="xl">
+{#snippet detailsGrid()}
+  <Grid.Root
+    columns={{ base: 4 }}
+    gap="md"
+  >
+    {#each details as detail (detail.term)}
       <Stack.Root gap="none">
-        {#each collection.description as paragraph (paragraph)}
-          <Text.Root
-            variant="body-sm"
-            tone="subtle"
-            >{paragraph}</Text.Root
-          >
-        {/each}
-      </Stack.Root>
-      <Box.Root paddingY="xl">
-        <Grid.Root
-          columns={{ base: 4 }}
-          gap="md"
+        <Text.Root
+          variant="label-sm"
+          tone="muted"
+          >{detail.term}</Text.Root
         >
-          {#each details as detail (detail.term)}
-            <Stack.Root gap="none">
-              <Text.Root
-                variant="label-sm"
-                tone="muted"
-                >{detail.term}</Text.Root
-              >
-              <Text.Root variant="body-sm">{detail.value}</Text.Root>
-            </Stack.Root>
+        <Text.Root variant="body-sm">{detail.value}</Text.Root>
+      </Stack.Root>
+    {/each}
+  </Grid.Root>
+{/snippet}
+
+<!-- An album has no description: its details only, nothing to open. -->
+{#if collection.description.length === 0}
+  {@render detailsGrid()}
+{:else}
+  <Collapsible.Root
+    bind:open
+    collapsedHeight="{COLLAPSED_LINES}lh"
+  >
+    <Collapsible.Content>
+      <Stack.Root gap="xl">
+        <Stack.Root gap="none">
+          {#each collection.description as paragraph (paragraph)}
+            <Text.Root
+              variant="body-sm"
+              tone="subtle"
+              >{paragraph}</Text.Root
+            >
           {/each}
-        </Grid.Root>
-      </Box.Root>
-    </Stack.Root>
-  </Collapsible.Content>
-  <Collapsible.Trigger>
-    {open ? m[`${key}.show_less`]() : m[`${key}.show_more`]()}
-    <Collapsible.Indicator>
-      <ChevronDownIcon />
-    </Collapsible.Indicator>
-  </Collapsible.Trigger>
-</Collapsible.Root>
+        </Stack.Root>
+        <Box.Root paddingY="xl"> {@render detailsGrid()} </Box.Root>
+      </Stack.Root>
+    </Collapsible.Content>
+    <Collapsible.Trigger>
+      {open ? m[`${key}.show_less`]() : m[`${key}.show_more`]()}
+      <Collapsible.Indicator>
+        <ChevronDownIcon />
+      </Collapsible.Indicator>
+    </Collapsible.Trigger>
+  </Collapsible.Root>
+{/if}

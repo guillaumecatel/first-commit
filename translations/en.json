@@ -900,6 +900,7 @@
         "search_albums": "Albums",
         "search_playlists": "Playlists",
         "search_empty": "No results for “{query}”",
+        "search_loading": "Searching…",
         "cast": "Play on a device",
         "notifications": "Notifications",
         "notifications_new_release": "{artist} released a new album",

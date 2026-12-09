@@ -4,16 +4,13 @@
   import * as Section from '@first-commit/svelte/components/section'
   import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/svelte'
 
+  import type { CollectionSummary } from '#/lib/catalog/types'
+
   import MediaCard from './MediaCard.svelte'
 
   interface Props {
     title: string
-    items: {
-      id: string
-      title: string
-      description: string
-      type: 'album' | 'playlist' | 'track'
-    }[]
+    items: CollectionSummary[]
   }
 
   const { title, items }: Props = $props()
@@ -53,14 +50,9 @@
       fade
     >
       <Carousel.ItemGroup>
-        {#each items as item, index (item.title)}
+        {#each items as item, index (`${item.type}-${item.id}`)}
           <Carousel.Item {index}>
-            <MediaCard
-              id={item.id}
-              title={item.title}
-              description={item.description}
-              type={item.type}
-            />
+            <MediaCard {...item} />
           </Carousel.Item>
         {/each}
       </Carousel.ItemGroup>
