@@ -887,7 +887,8 @@
         "artists": "Artistes du moment",
         "rock": "Rock",
         "jazz": "Jazz",
-        "loading": "Chargement : {title}"
+        "loading": "Chargement : {title}",
+        "mixes": "Mixes"
       },
       "nav": {
         "label": "Principale",
@@ -1115,6 +1116,10 @@
         "like": "J’aime {title}",
         "empty": "Aucun titre liké pour l’instant",
         "empty_hint": "Touchez le cœur d’un titre pour le retrouver ici."
+      },
+      "radio": {
+        "meta": "Une sélection sans fin, renouvelée à chaque écoute.",
+        "up_next": "Au programme"
       }
     }
   },

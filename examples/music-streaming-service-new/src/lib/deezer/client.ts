@@ -136,6 +136,7 @@ export function createClient(options: ClientOptions = {}) {
     radios: () => list<Radio>('/radio'),
     /** The music radios (mixes), by genre. */
     radioGenres: () => list<RadioGenre>('/radio/genres'),
+    radio: (id: number) => get<Radio>(`/radio/${id}`),
     radioTracks: (id: number, options?: PageOptions) =>
       list<Track>(`/radio/${id}/tracks`, options),
 

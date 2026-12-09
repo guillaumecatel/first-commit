@@ -175,6 +175,24 @@ export const toggleShuffle = () => {
   }
 }
 
+/**
+ * Adds tracks at the end of the queue (a radio drawing more), but those
+ * the player already holds: playing, up next or played.
+ */
+export const append = (tracks: readonly Track[]) => {
+  const state = player.get()
+  const held = new Set(
+    [state.current, ...state.queue, ...state.history].map((track) => track?.id),
+  )
+  const added = tracks.filter((track) => !held.has(track.id))
+  if (added.length === 0) return
+  player.set({
+    ...state,
+    queue: [...state.queue, ...added],
+    ordered: state.ordered && [...state.ordered, ...added],
+  })
+}
+
 const REPEATS: Repeat[] = ['off', 'all', 'one']
 
 /** Off, all, the track, then off again. */

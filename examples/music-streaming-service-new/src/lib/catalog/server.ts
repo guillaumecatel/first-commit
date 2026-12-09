@@ -10,6 +10,7 @@ import {
   createClient,
   DeezerError,
   type Playlist,
+  type Radio,
   type Track,
 } from '#/lib/deezer'
 import type { LibraryRef } from '#/lib/library'
@@ -21,6 +22,7 @@ import type {
   CollectionTrack,
   CollectionType,
   LibraryItem,
+  RadioPage,
   SearchResults,
   TrackPage,
 } from './types'
@@ -160,6 +162,14 @@ const playlistSummary = (playlist: Playlist): CollectionSummary => ({
   cover: playlist.picture_medium,
 })
 
+const radioSummary = (radio: Radio): CollectionSummary => ({
+  id: String(radio.id),
+  type: 'radio',
+  title: radio.title,
+  description: '',
+  cover: radio.picture_medium,
+})
+
 const artistSummary = (artist: Artist): CollectionSummary => ({
   id: String(artist.id),
   type: 'artist',
@@ -175,6 +185,8 @@ export type Shelf =
   | 'top-artists'
   /** Albums picked by Deezer's editors. */
   | 'selection'
+  /** Mixes of a genre, an era or a mood. */
+  | 'radios'
 
 /**
  * A shelf of the home page; the charts of a genre (`genre`, Deezer's id),
@@ -195,6 +207,8 @@ export const getShelf = (shelf: Shelf, genre = 0, limit = 12) =>
         return (await deezer.chartAlbums(genre, { limit })).data.map(
           albumSummary,
         )
+      case 'radios':
+        return (await deezer.radios()).data.slice(0, limit).map(radioSummary)
       case 'selection':
         return (await deezer.selection(genre)).data
           .slice(0, limit)
@@ -239,6 +253,41 @@ export const getTracks = async (
     ),
   )
   return tracks.filter((track) => track !== null)
+}
+
+/** The number of tracks a radio draws at a time. */
+const RADIO_DRAW = 25
+
+/**
+ * Tracks drawn from a radio: new ones each call (never cached), so a radio
+ * plays on, endless.
+ */
+export const drawRadio = async (id: string): Promise<CollectionTrack[]> => {
+  const number = Number(id)
+  if (!Number.isSafeInteger(number) || number <= 0) return []
+  const page = await deezer.radioTracks(number, { limit: RADIO_DRAW })
+  return page.data.map(toTrack)
+}
+
+/** A radio and what it plays now; `null` when Deezer does not know it. */
+export const getRadio = async (id: string): Promise<RadioPage | null> => {
+  const number = Number(id)
+  if (!Number.isSafeInteger(number) || number <= 0) return null
+  try {
+    const [radio, tracks] = await Promise.all([
+      cached(`radio:${id}`, TTL, () => deezer.radio(number)),
+      drawRadio(id),
+    ])
+    return {
+      id,
+      title: radio.title,
+      picture: radio.picture_xl,
+      tracks,
+    }
+  } catch (error) {
+    if (error instanceof DeezerError && error.notFound) return null
+    throw error
+  }
 }
 
 /** The longest query sent to Deezer. */

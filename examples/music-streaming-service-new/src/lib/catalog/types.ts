@@ -6,8 +6,11 @@
 
 export type CollectionType = 'album' | 'playlist'
 
-/** What has a page and plays: a collection, or an artist (its top tracks). */
-export type MediaType = CollectionType | 'artist'
+/**
+ * What has a page and plays: a collection, an artist (its top tracks) or a
+ * radio (a mix, endless).
+ */
+export type MediaType = CollectionType | 'artist' | 'radio'
 
 export interface CollectionTrack {
   id: string
@@ -89,6 +92,15 @@ export interface ArtistPage {
   related: CollectionSummary[]
 }
 
+/** A radio: a mix of a genre or a mood, its tracks drawn anew each time. */
+export interface RadioPage {
+  id: string
+  title: string
+  picture: string
+  /** What it plays now: the next ones are drawn as it plays. */
+  tracks: CollectionTrack[]
+}
+
 /** The page of a track: the track, then the rest of its album. */
 export interface TrackPage {
   track: CollectionTrack
@@ -97,11 +109,15 @@ export interface TrackPage {
   source: string
 }
 
+/** What a library holds: no radios (drawn anew, they are not kept). */
+export type LibraryType = CollectionType | 'artist'
+
 /**
  * An album, a playlist or an artist of the library: what a card shows, and
  * the count of tracks of a playlist.
  */
 export interface LibraryItem extends CollectionSummary {
+  type: LibraryType
   trackCount?: number
 }
 

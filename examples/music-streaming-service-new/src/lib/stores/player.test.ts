@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
 import {
+  append,
   cycleRepeat,
   load,
   next,
@@ -181,5 +182,29 @@ describe('player store', () => {
     const result = shuffled(items, () => 0)
     expect(result).not.toEqual(items)
     expect([...result].sort()).toEqual(items)
+  })
+
+  test('append adds tracks at the end, but those it holds', () => {
+    const second = { ...TRACK, id: 'second' }
+    const third = { ...TRACK, id: 'third' }
+    play(TRACK, [second])
+    append([TRACK, second, third])
+    expect(player.get().queue.map((track) => track.id)).toEqual([
+      'second',
+      'third',
+    ])
+  })
+
+  test('append keeps the order of a shuffled queue', () => {
+    const second = { ...TRACK, id: 'second' }
+    const third = { ...TRACK, id: 'third' }
+    play(TRACK, [second])
+    toggleShuffle()
+    append([third])
+    toggleShuffle()
+    expect(player.get().queue.map((track) => track.id)).toEqual([
+      'second',
+      'third',
+    ])
   })
 })

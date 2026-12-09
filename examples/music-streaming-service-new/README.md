@@ -32,18 +32,19 @@ The standalone server of `@astrojs/node` sends responses uncompressed:
 
 ## The app
 
-| Route            | Page                                                                         |
-| ---------------- | ---------------------------------------------------------------------------- |
-| `/`              | Shelves of the charts and the editors' picks, each loaded as a server island |
-| `/search?q=`     | Tracks, artists, albums and playlists, a tab each (`?type=`)                 |
-| `/library`       | Saved albums and playlists, followed artists: filter and sort                |
-| `/library/liked` | The liked tracks, the most recent first                                      |
-| `/album/[id]`    | An album: play, save, share, go to the artist, its tracks                    |
-| `/playlist/[id]` | A playlist, likewise                                                         |
-| `/artist/[id]`   | An artist: popular tracks, albums, singles, related artists                  |
-| `/track/[id]`    | The player opened on a track (see below)                                     |
-| `/settings`      | Theme, density, style, motion and language                                   |
-| `/api/…`         | The queue of a collection, search as you type, a fresh preview URL           |
+| Route            | Page                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `/`              | Shelves of the charts, the mixes and the editors' picks, each loaded as a server island |
+| `/search?q=`     | Tracks, artists, albums and playlists, a tab each (`?type=`)                            |
+| `/library`       | Saved albums and playlists, followed artists: filter and sort                           |
+| `/library/liked` | The liked tracks, the most recent first                                                 |
+| `/album/[id]`    | An album: play, save, share, go to the artist, its tracks                               |
+| `/playlist/[id]` | A playlist, likewise                                                                    |
+| `/artist/[id]`   | An artist: popular tracks, albums, singles, related artists                             |
+| `/radio/[id]`    | A mix: endless, more tracks drawn as it plays                                           |
+| `/track/[id]`    | The player opened on a track (see below)                                                |
+| `/settings`      | Theme, density, style, motion and language                                              |
+| `/api/…`         | The queue of a collection, search as you type, a fresh preview URL                      |
 
 Every page renders in French (`/`), English (`/en/…`) or Arabic (`/ar/…`,
 right to left), with Paraglide (`routes.ts`). The 404 and 500 pages render

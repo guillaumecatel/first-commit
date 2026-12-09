@@ -16,13 +16,14 @@
   import type {
     CollectionSummary,
     CollectionTrack,
+    MediaType,
     SearchResults,
   } from '#/lib/catalog/types'
   import { play } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { deLocalizeHref, localizeHref } from '#/messages/runtime'
 
-  type ResultType = 'track' | 'artist' | 'album' | 'playlist'
+  type ResultType = 'track' | MediaType
 
   interface Result {
     /** `{type}/{id}`: unique across the groups. */
@@ -42,6 +43,8 @@
     artist: () => m['examples.music-streaming-app.header.search_artists'](),
     album: () => m['examples.music-streaming-app.header.search_albums'](),
     playlist: () => m['examples.music-streaming-app.header.search_playlists'](),
+    // The search finds none: the mixes are on the home page.
+    radio: () => m['examples.music-streaming-app.home.mixes'](),
   }
 
   /** Waits for a pause in the typing before searching. */
@@ -84,7 +87,7 @@
     itemToValue: (result) => result.value,
     itemToString: (result) => result.title,
     groupBy: (result) => result.type,
-    groupSort: ['track', 'artist', 'album', 'playlist'],
+    groupSort: ['track', 'artist', 'album', 'playlist', 'radio'],
   })
 
   let loading = $state(false)

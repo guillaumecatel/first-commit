@@ -887,7 +887,8 @@
         "artists": "Trending artists",
         "rock": "Rock",
         "jazz": "Jazz",
-        "loading": "Loading {title}"
+        "loading": "Loading {title}",
+        "mixes": "Mixes"
       },
       "nav": {
         "label": "Main",
@@ -1115,6 +1116,10 @@
         "like": "Like {title}",
         "empty": "No liked tracks yet",
         "empty_hint": "Tap the heart of a track to find it here."
+      },
+      "radio": {
+        "meta": "Endless, drawn anew at every listen.",
+        "up_next": "Coming up"
       }
     }
   },

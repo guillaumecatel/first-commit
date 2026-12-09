@@ -5,7 +5,7 @@
  * holds references only (`album/302127,artist/27`), the most recent first;
  * the server loads what they show.
  */
-import type { MediaType } from '#/lib/catalog/types'
+import type { LibraryType } from '#/lib/catalog/types'
 
 export const LIBRARY_COOKIE = 'library'
 
@@ -16,7 +16,7 @@ export const MAX_AGE = 60 * 60 * 24 * 365
 export const MAX_LIBRARY_SIZE = 50
 
 export interface LibraryRef {
-  type: MediaType
+  type: LibraryType
   id: string
 }
 
@@ -41,7 +41,7 @@ export const parseLibrary = (value: string | undefined): LibraryRef[] => {
     const key = `${type}/${id}`
     if (seen.has(key)) continue
     seen.add(key)
-    refs.push({ type: type as MediaType, id })
+    refs.push({ type: type as LibraryType, id })
   }
   return refs.slice(0, MAX_LIBRARY_SIZE)
 }

@@ -19,7 +19,10 @@
 
   const { id, title, description, type, cover }: Props = $props()
 
-  /** An artist: a round picture, and what it is in place of a description. */
+  /**
+   * An artist: a round picture. An artist or a radio: what it is in place
+   * of a description.
+   */
   const isArtist = $derived(type === 'artist')
 
   /**
@@ -108,9 +111,13 @@
       </Link.Root>
     </MediaCard.Title>
     <MediaCard.Description>
-      {isArtist
-        ? m['examples.music-streaming-app.pages.artist.title']()
-        : description}
+      {#if isArtist}
+        {m['examples.music-streaming-app.pages.artist.title']()}
+      {:else if type === 'radio'}
+        {m['examples.music-streaming-app.pages.radio.title']()}
+      {:else}
+        {description}
+      {/if}
     </MediaCard.Description>
   </MediaCard.Content>
 </MediaCard.Root>

@@ -15,14 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - App frame: resizable sidebar with the main menu and the library, bottom
   tab bar on small screens, a header with search as you type and the
   account menus
-- Home page: playlists, trending artists, albums, new releases, rock and
-  jazz, each shelf a server island with a skeleton of its size
+- Home page: playlists, trending artists, albums, mixes, new releases,
+  rock and jazz, each shelf a server island with a skeleton of its size
 - Album and playlist pages: play, save, share, go to the artist, the track
   list; artist pages: popular tracks, albums, singles and related artists
 - Search page: tracks, artists, albums and playlists in tabs, the query and
   the tab in the URL
 - Library: albums and playlists saved and artists followed, kept in a
   cookie so the server renders it; filter, sort, undo
+- Mixes (Deezer's radios): their page, and endless play, the player
+  drawing more tracks as the queue runs low
 - Liked tracks: a heart on every row and in the player, their page
   (`/library/liked`) and an entry first in the library, kept in a cookie
 - Player: previews played by the design system `MediaPlayer`, previous and

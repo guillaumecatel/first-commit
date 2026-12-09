@@ -25,6 +25,7 @@
   import { listenMediaSession } from '#/lib/player/media-session'
   import { persistPlayer, restorePlayer } from '#/lib/player/persist'
   import { back } from '#/lib/player/position.svelte'
+  import { listenRadio } from '#/lib/player/radio'
   import {
     closePlayer,
     listenTrackRoute,
@@ -76,6 +77,7 @@
   $effect(() => listenTrackRoute())
   $effect(() => persistPlayer())
   $effect(() => listenMediaSession())
+  $effect(() => listenRadio())
 
   const t = (key: 'open' | 'now_playing' | 'queue') =>
     m[`examples.music-streaming-app.player.${key}`]()

@@ -4,16 +4,13 @@
   import * as Text from '@first-commit/svelte/components/text'
   import * as Box from '@first-commit/svelte/layout/box'
   import * as Stack from '@first-commit/svelte/layout/stack'
-  import PauseIcon from '@lucide/svelte/icons/pause'
-  import PlayIcon from '@lucide/svelte/icons/play'
 
-  import { playable } from '#/helpers'
   import type { CollectionTrack } from '#/lib/catalog/types'
   import { initLiked, liked as likedStore } from '#/lib/stores/liked'
-  import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
+  import PlayAllButton from './PlayAllButton.svelte'
   import TrackList from './TrackList.svelte'
 
   /**
@@ -35,14 +32,6 @@
   const shown = $derived(tracks.filter((track) => ids.includes(track.id)))
 
   const SOURCE = 'liked'
-  const loaded = $derived($player.source === SOURCE)
-  const playing = $derived(loaded && $player.playing)
-
-  const togglePlay = () => {
-    if (loaded) return togglePlaying()
-    const [first, ...rest] = shown.filter((track) => track.src).map(playable)
-    if (first) play(first, rest, SOURCE)
-  }
 
   const key = 'examples.music-streaming-app.liked'
 </script>
@@ -76,18 +65,10 @@
           count: shown.length,
         })}
       </Text.Root>
-      <Button.Root
-        size="lg"
-        onclick={togglePlay}
-      >
-        {#if playing}
-          <PauseIcon fill="currentColor" />
-          {m['examples.music-streaming-app.collection.pause']()}
-        {:else}
-          <PlayIcon fill="currentColor" />
-          {m['examples.music-streaming-app.collection.play']()}
-        {/if}
-      </Button.Root>
+      <PlayAllButton
+        tracks={shown}
+        source={SOURCE}
+      />
     </Stack.Root>
     <TrackList
       tracks={shown}

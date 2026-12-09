@@ -27,6 +27,7 @@ const shelves: { shelf: Shelf; genre?: number; title: string }[] = [
   { shelf: 'top-playlists', title: m[`${key}.home.playlists`]() },
   { shelf: 'top-artists', title: m[`${key}.home.artists`]() },
   { shelf: 'top-albums', title: m[`${key}.home.albums`]() },
+  { shelf: 'radios', title: m[`${key}.home.mixes`]() },
   { shelf: 'selection', title: m[`${key}.home.new_releases`]() },
   { shelf: 'top-albums', genre: ROCK, title: m[`${key}.home.rock`]() },
   { shelf: 'top-playlists', genre: JAZZ, title: m[`${key}.home.jazz`]() },
