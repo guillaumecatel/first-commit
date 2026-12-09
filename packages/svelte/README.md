@@ -242,15 +242,15 @@ vertical list and, below `lg`, the footer holds the tabs in a `Show`.
 
 ## Content
 
-| Component     | Parts                                                                                           |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| `link`        | `Root` (`current`, `overlay`: the whole card or row is clickable)                               |
-| `image`       | `Root` (`ratio`, thumbnail `size`, `shape`, `bordered`; `alt` required)                         |
-| `item`        | `Root`, `Media`, `Content`, `Title`, `Description`, `Actions`                                   |
-| `media-card`  | `Root`, `Media`, `Action`, `Content`, `Title`, `Description`                                    |
-| `page-header` | `Root`, `Media`, `Content`, `Eyebrow`, `Title`, `Meta`, `Actions`                               |
-| `section`     | `Root`, `Header`, `Title` (`as`, `size`), `Description`, `Actions`, `Content` (`bleed`, `fade`) |
-| `table`       | `Root`, `Caption`, `Header`, `Body`, `Row`, `HeaderCell`, `Cell` (`hideBelow`)                  |
+| Component     | Parts                                                                                              |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| `link`        | `Root` (`current`, `overlay`: the whole card or row is clickable)                                  |
+| `image`       | `Root` (`ratio`, thumbnail `size`, `shape`, `bordered`; `alt` required)                            |
+| `item`        | `Root`, `Media`, `MediaOverlay` (`visible`, `shape`), `Content`, `Title`, `Description`, `Actions` |
+| `media-card`  | `Root`, `Media`, `Action`, `Content`, `Title`, `Description`                                       |
+| `page-header` | `Root`, `Media`, `Content`, `Eyebrow`, `Title`, `Meta`, `Actions`                                  |
+| `section`     | `Root`, `Header`, `Title` (`as`, `size`), `Description`, `Actions`, `Content` (`bleed`, `fade`)    |
+| `table`       | `Root`, `Caption`, `Header`, `Body`, `Row`, `HeaderCell`, `Cell` (`hideBelow`)                     |
 
 `Section.Content bleed` fills the gutters of its `Container`
 (`--container-gutter`) while its content stays aligned with the title: a

@@ -8,6 +8,7 @@
   import * as Link from '@first-commit/svelte/components/link'
   import * as Stack from '@first-commit/svelte/layout/stack'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
+  import PlayIcon from '@lucide/svelte/icons/play'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -23,7 +24,7 @@
       docs: {
         description: {
           component:
-            'Media object: a thumbnail (`Media`), a title and a description (`Content`) and actions (`Actions`), for lists of playlists, tracks, people or files. An overlay `Link` in the title makes the whole row clickable; actions stay above it. The parts need no context, so they also work in an Astro page.',
+            'Media object: a thumbnail (`Media`, with an optional `MediaOverlay` over it: a play button, shown when `visible`, under a keyboard focus and on touch screens), a title and a description (`Content`) and actions (`Actions`), for lists of playlists, tracks, people or files. An overlay `Link` in the title makes the whole row clickable; actions stay above it. The parts need no context, so they also work in an Astro page.',
         },
       },
     },
@@ -126,5 +127,45 @@
         </Item.Root>
       {/each}
     </Stack.Root>
+  {/snippet}
+</Story>
+
+<Story
+  name="Media overlay"
+  play={async ({ canvas, userEvent }) => {
+    const play = canvas.getByRole('button', { name: m.common_play() })
+    // Hidden with a mouse until visible; the keyboard focus shows it.
+    await userEvent.tab()
+    await expect(play).toHaveFocus()
+    await expect(getComputedStyle(play).opacity).toBe('1')
+  }}
+>
+  {#snippet template(args)}
+    <Item.Root
+      {...args}
+      class="max-w-layout-sm"
+    >
+      <Item.Media>
+        <Image.Root
+          src="/images/slide-2.svg"
+          alt=""
+          size="md"
+          ratio="square"
+          shape="rounded"
+          loading="eager"
+        />
+        <Item.MediaOverlay
+          as="button"
+          shape="rounded"
+          aria-label={m.common_play()}
+        >
+          <PlayIcon fill="currentColor" />
+        </Item.MediaOverlay>
+      </Item.Media>
+      <Item.Content>
+        <Item.Title>{m.item_title()}</Item.Title>
+        <Item.Description>{m.item_description()}</Item.Description>
+      </Item.Content>
+    </Item.Root>
   {/snippet}
 </Story>

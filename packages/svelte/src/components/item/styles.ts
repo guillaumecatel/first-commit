@@ -8,7 +8,15 @@ import { tv } from 'tailwind-variants/lite'
 export const styles = tv({
   slots: {
     root: 'relative flex min-w-0 items-center gap-sm text-start',
-    media: 'flex shrink-0',
+    media: 'relative flex shrink-0',
+    // Over the thumbnail (a play button), on the scrim of the media colors.
+    // Shown when `visible`, under a keyboard focus, and always on touch
+    // screens, which have no hover.
+    mediaOverlay: [
+      'absolute inset-0 z-(--ds-z-raised) flex items-center justify-center bg-media-scrim text-media-fg transition-motion',
+      'outline-none focus-visible:focus-ring [&_svg]:size-icon-sm',
+      '[button&]:cursor-pointer',
+    ],
     content: 'flex min-w-0 flex-1 flex-col',
     title: 'truncate text-body-sm text-fg',
     description: 'truncate text-caption text-fg-muted',
@@ -43,6 +51,20 @@ export const styles = tv({
       },
       false: {},
     },
+    /** Corners of the overlay: the `shape` of the thumbnail `Image`. */
+    shape: {
+      square: {},
+      rounded: { mediaOverlay: 'rounded-md' },
+      circle: { mediaOverlay: 'rounded-full' },
+    },
+    /** The overlay shows (a hovered row, a playing track). */
+    visible: {
+      true: {},
+      false: {
+        mediaOverlay:
+          'pointer-fine:not-focus-visible:not-has-focus-visible:opacity-0',
+      },
+    },
     padding: {
       none: {},
       sm: { root: 'p-3xs' },
@@ -59,5 +81,11 @@ export const styles = tv({
       },
     },
   ],
-  defaultVariants: { interactive: false, current: false, padding: 'none' },
+  defaultVariants: {
+    interactive: false,
+    current: false,
+    padding: 'none',
+    shape: 'square',
+    visible: false,
+  },
 })
