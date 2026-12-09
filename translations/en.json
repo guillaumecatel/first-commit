@@ -884,9 +884,10 @@
         "play": "Play {title}",
         "pause": "Pause {title}",
         "greeting": "Hello",
-        "loading_playlists": "Loading playlists",
-        "loading_albums": "Loading albums",
-        "loading_new_releases": "Loading new releases"
+        "artists": "Trending artists",
+        "rock": "Rock",
+        "jazz": "Jazz",
+        "loading": "Loading {title}"
       },
       "nav": {
         "label": "Main",

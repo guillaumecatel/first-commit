@@ -884,9 +884,10 @@
         "play": "تشغيل {title}",
         "pause": "إيقاف {title} مؤقتًا",
         "greeting": "مرحبًا",
-        "loading_playlists": "جارٍ تحميل قوائم التشغيل",
-        "loading_albums": "جارٍ تحميل الألبومات",
-        "loading_new_releases": "جارٍ تحميل الإصدارات الجديدة"
+        "artists": "فنانون رائجون",
+        "rock": "روك",
+        "jazz": "جاز",
+        "loading": "جارٍ تحميل {title}"
       },
       "nav": {
         "label": "الرئيسية",

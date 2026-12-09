@@ -884,9 +884,10 @@
         "play": "Lire {title}",
         "pause": "Mettre en pause {title}",
         "greeting": "Bonjour",
-        "loading_playlists": "Chargement des playlists",
-        "loading_albums": "Chargement des albums",
-        "loading_new_releases": "Chargement des nouveautés"
+        "artists": "Artistes du moment",
+        "rock": "Rock",
+        "jazz": "Jazz",
+        "loading": "Chargement : {title}"
       },
       "nav": {
         "label": "Principale",

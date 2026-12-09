@@ -169,19 +169,37 @@ const artistSummary = (artist: Artist): CollectionSummary => ({
 })
 
 /** The shelves of the home page. */
-export type Shelf = 'top-albums' | 'top-playlists' | 'selection'
+export type Shelf =
+  | 'top-albums'
+  | 'top-playlists'
+  | 'top-artists'
+  /** Albums picked by Deezer's editors. */
+  | 'selection'
 
-export const getShelf = (shelf: Shelf, limit = 12) =>
-  cached(`shelf:${shelf}:${limit}`, TTL, async () => {
-    if (shelf === 'top-playlists') {
-      const page = await deezer.chartPlaylists(0, { limit })
-      return page.data.map(playlistSummary)
+/**
+ * A shelf of the home page; the charts of a genre (`genre`, Deezer's id),
+ * or of every genre (`0`).
+ */
+export const getShelf = (shelf: Shelf, genre = 0, limit = 12) =>
+  cached(`shelf:${shelf}:${genre}:${limit}`, TTL, async () => {
+    switch (shelf) {
+      case 'top-playlists':
+        return (await deezer.chartPlaylists(genre, { limit })).data.map(
+          playlistSummary,
+        )
+      case 'top-artists':
+        return (await deezer.chartArtists(genre, { limit })).data.map(
+          artistSummary,
+        )
+      case 'top-albums':
+        return (await deezer.chartAlbums(genre, { limit })).data.map(
+          albumSummary,
+        )
+      case 'selection':
+        return (await deezer.selection(genre)).data
+          .slice(0, limit)
+          .map(albumSummary)
     }
-    const page =
-      shelf === 'top-albums'
-        ? await deezer.chartAlbums(0, { limit })
-        : await deezer.selection(0)
-    return page.data.slice(0, limit).map(albumSummary)
   })
 
 const loadItem = async ({ type, id }: LibraryRef) => {

@@ -1,0 +1,26 @@
+---
+/**
+ * A shelf of the home page, rendered as a server island (`server:defer`):
+ * the page shows at once, each shelf once Deezer has answered.
+ */
+import MediaShelf from '#/components/MediaShelf.svelte'
+
+import { getShelf, type Shelf } from '#/lib/catalog/server'
+
+interface Props {
+  shelf: Shelf
+  /** Deezer's id of a genre; every genre by default. */
+  genre?: number
+  /** In the page's locale. */
+  title: string
+}
+
+const { shelf, genre, title } = Astro.props
+const items = await getShelf(shelf, genre)
+---
+
+<MediaShelf
+  client:visible
+  {title}
+  {items}
+/>

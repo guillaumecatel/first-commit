@@ -123,6 +123,8 @@ export function createClient(options: ClientOptions = {}) {
       list<Album>(`/chart/${genre}/albums`, options),
     chartPlaylists: (genre = 0, options?: PageOptions) =>
       list<Playlist>(`/chart/${genre}/playlists`, options),
+    chartArtists: (genre = 0, options?: PageOptions) =>
+      list<Artist>(`/chart/${genre}/artists`, options),
     chartTracks: (genre = 0, options?: PageOptions) =>
       list<Track>(`/chart/${genre}/tracks`, options),
 
