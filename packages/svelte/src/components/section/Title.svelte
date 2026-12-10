@@ -7,7 +7,7 @@
   interface Props extends HTMLAttributes<HTMLElement> {
     ref?: HTMLElement | null
     /** Rendered heading, after the level of the section in the page. */
-    as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+    as?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div' | 'span'
     /** Text style, independent of the level. */
     size?: Size
   }
