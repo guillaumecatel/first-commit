@@ -38,7 +38,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remark-gfm": "4.0.1",
-    "storybook": "10.6.10",
+    "storybook": "11.0.2",
     "svelte": "5.60.0",
     "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
