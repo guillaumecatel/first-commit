@@ -8,16 +8,16 @@ Instructions for AI coding agents working in this repository. Humans: see
 First Commit is a GitHub template to bootstrap large projects, starting with a
 token-driven design system. It is a Bun + Turborepo monorepo:
 
-| Workspace                      | What it is                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------------ |
-| `packages/design-tokens`       | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
-| `packages/svelte`              | Svelte 5 components wrapping Ark UI, styled only with tokens                         |
-| `packages/fonts`               | Font files, generated `@font-face` stylesheets and a typed manifest                  |
-| `packages/tsconfigs`           | Shared TypeScript presets                                                            |
-| `apps/storybook`               | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
-| `apps/music-streaming-service` | Astro app composed only from the design system components                            |
-| `apps/figma-plugin`            | Figma plugin generating the library: token variables, styles and bound components    |
-| `turbo/generators`             | `typescript-package` and `svelte-component` generators                               |
+| Workspace                          | What it is                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
+| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
+| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                         |
+| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                  |
+| `packages/tsconfigs`               | Shared TypeScript presets                                                            |
+| `apps/storybook`                   | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
+| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components    |
+| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components    |
+| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                               |
 
 Each workspace has a README with the details: read it before changing that
 workspace.
@@ -89,9 +89,9 @@ have changed.
 
 ### Astro app
 
-- `apps/music-streaming-service` pages are written with design system
+- `examples/music-streaming-service` pages are written with design system
   components only: no HTML markup nor Tailwind classes outside the document
-  shell (`src/layouts/Layout.astro`).
+  shell (`src/layouts/Document.astro`).
 - An `.astro` file renders each component on its own: a part never sees its
   root's context. Compose context-based components (Ark UI, compound
   components) in a Svelte island (`client:*`).
@@ -112,7 +112,7 @@ have changed.
   `bun run version-packages` (`changeset version`) before a merge.
 - Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
   workspace setup, `apps/storybook/CHANGELOG.md` for Storybook,
-  `apps/music-streaming-service/CHANGELOG.md` for the Astro app and
+  `examples/music-streaming-service/CHANGELOG.md` for the Astro app and
   `apps/figma-plugin/CHANGELOG.md` for the Figma plugin (all ignored by
   Changesets).
 
