@@ -26,6 +26,15 @@
     onclick,
     ...props
   }: Props = $props()
+
+  /**
+   * The input, or an addon that handles its own click (a clear button): the
+   * box leaves the focus to it. A click on the box, or on a decorative addon
+   * (an icon), focuses the input.
+   */
+  const INTERACTIVE = 'input, button, a[href], select, textarea, [tabindex]'
+  const isInteractive = (target: EventTarget | null) =>
+    target instanceof Element && target.closest(INTERACTIVE) !== null
 </script>
 
 <!-- biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: a click beside the input focuses it; the keyboard reaches the input itself. -->
@@ -35,7 +44,7 @@
   class={cx(groupStyles().group(), input({ size, variant }), className)}
   onclick={(event) => {
     onclick?.(event)
-    if (event.defaultPrevented || event.target !== event.currentTarget) return
+    if (event.defaultPrevented || isInteractive(event.target)) return
     event.currentTarget.querySelector('input')?.focus()
   }}
   {...props}
