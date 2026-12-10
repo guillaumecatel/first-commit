@@ -1,25 +1,10 @@
 ---
-import * as Heading from '@first-commit/svelte/components/heading'
-import * as Text from '@first-commit/svelte/components/text'
-import * as Stack from '@first-commit/svelte/layout/stack'
+import Collection from '#/layouts/Collection.astro'
 
-import Player from '#/layouts/Player.astro'
-import { m } from '#/messages/messages'
+import { getCollection } from '#/lib/catalog/server'
+
+const collection = await getCollection('album', Astro.params.id ?? '')
+if (!collection) return new Response(null, { status: 404 })
 ---
 
-<Player
-  title={m['examples.music-streaming-app.pages.album.title']()}
-  description={m['examples.music-streaming-app.pages.album.description']()}
->
-  <Stack.Root gap="md">
-    <Heading.Root
-      level={1}
-      size="display-lg"
-    >
-      {m['examples.music-streaming-app.pages.album.title']()}
-    </Heading.Root>
-    <Text.Root tone="muted">
-      {m['examples.music-streaming-app.pages.coming_soon']()}
-    </Text.Root>
-  </Stack.Root>
-</Player>
+<Collection {collection} />

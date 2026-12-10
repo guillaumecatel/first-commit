@@ -6,7 +6,9 @@
  */
 import type {
   Album,
+  AlbumDetails,
   Artist,
+  ArtistDetails,
   Chart,
   ErrorBody,
   Genre,
@@ -14,6 +16,7 @@ import type {
   PictureSize,
   Pictures,
   Playlist,
+  PlaylistDetails,
   Radio,
   RadioGenre,
   Track,
@@ -120,6 +123,8 @@ export function createClient(options: ClientOptions = {}) {
       list<Album>(`/chart/${genre}/albums`, options),
     chartPlaylists: (genre = 0, options?: PageOptions) =>
       list<Playlist>(`/chart/${genre}/playlists`, options),
+    chartArtists: (genre = 0, options?: PageOptions) =>
+      list<Artist>(`/chart/${genre}/artists`, options),
     chartTracks: (genre = 0, options?: PageOptions) =>
       list<Track>(`/chart/${genre}/tracks`, options),
 
@@ -131,10 +136,11 @@ export function createClient(options: ClientOptions = {}) {
     radios: () => list<Radio>('/radio'),
     /** The music radios (mixes), by genre. */
     radioGenres: () => list<RadioGenre>('/radio/genres'),
+    radio: (id: number) => get<Radio>(`/radio/${id}`),
     radioTracks: (id: number, options?: PageOptions) =>
       list<Track>(`/radio/${id}/tracks`, options),
 
-    artist: (id: number) => get<Artist>(`/artist/${id}`),
+    artist: (id: number) => get<ArtistDetails>(`/artist/${id}`),
     artistAlbums: (id: number, options?: PageOptions) =>
       list<Album>(`/artist/${id}/albums`, options),
     artistTop: (id: number, options?: PageOptions) =>
@@ -142,14 +148,18 @@ export function createClient(options: ClientOptions = {}) {
     relatedArtists: (id: number, options?: PageOptions) =>
       list<Artist>(`/artist/${id}/related`, options),
 
-    album: (id: number) => get<Album>(`/album/${id}`),
-    playlist: (id: number) => get<Playlist>(`/playlist/${id}`),
+    album: (id: number) => get<AlbumDetails>(`/album/${id}`),
+    playlist: (id: number) => get<PlaylistDetails>(`/playlist/${id}`),
     playlistTracks: (id: number, options?: PageOptions) =>
       list<Track>(`/playlist/${id}/tracks`, options),
     track: (id: number) => get<Track>(`/track/${id}`),
 
+    searchArtists: (q: string, options?: PageOptions) =>
+      get<List<ArtistDetails>>('/search/artist', { q, ...options }),
     searchAlbums: (q: string, options?: PageOptions) =>
       get<List<Album>>('/search/album', { q, ...options }),
+    searchPlaylists: (q: string, options?: PageOptions) =>
+      get<List<Playlist>>('/search/playlist', { q, ...options }),
     searchTracks: (q: string, options?: PageOptions) =>
       get<List<Track>>('/search/track', { q, ...options }),
 

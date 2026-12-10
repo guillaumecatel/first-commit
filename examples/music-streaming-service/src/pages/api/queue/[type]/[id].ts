@@ -1,35 +1,50 @@
 /**
- * The queue of an album, a playlist, a mix or a track, as JSON: the play
- * buttons of the cards load it (`QueueTrack[]` and the index to start at).
+ * The tracks of an album, a playlist, an artist (its top tracks) or a radio
+ * (new ones each call, so it plays on), as JSON
+ * (`CollectionTrack[]`): the play buttons of the cards load them to fill
+ * the queue. Deezer is called from the server (it sends no CORS headers),
+ * through the catalog cache.
  */
 import type { APIRoute } from 'astro'
 
-import { DeezerError } from '#/lib/deezer'
-import { loadQueue } from '#/lib/queue/server'
-import { QUEUE_TYPES, type QueueType } from '#/lib/queue/types'
+import { drawRadio, getArtist, getCollection } from '#/lib/catalog/server'
+import type { CollectionTrack, MediaType } from '#/lib/catalog/types'
 
-const json = (body: unknown, status = 200) =>
+const json = (body: unknown, status = 200, fresh = false) =>
   new Response(JSON.stringify(body), {
     status,
     headers: {
       'content-type': 'application/json',
-      // The preview URLs are signed for a while: a short cache.
-      'cache-control': 'private, max-age=300',
+      // The preview URLs are signed for a while: a short cache. A radio's
+      // draw: none, the next one must differ.
+      'cache-control': fresh ? 'no-store' : 'private, max-age=300',
     },
   })
 
+const loadTracks = async (
+  type: MediaType,
+  id: string,
+): Promise<CollectionTrack[] | null> => {
+  if (type === 'artist') return (await getArtist(id))?.top ?? null
+  if (type === 'radio') return drawRadio(id)
+  return (await getCollection(type, id))?.tracks ?? null
+}
+
+const isMediaType = (type: string | undefined): type is MediaType =>
+  type === 'album' ||
+  type === 'playlist' ||
+  type === 'artist' ||
+  type === 'radio'
+
 export const GET: APIRoute = async ({ params }) => {
-  const type = params.type as QueueType
-  const id = Number(params.id)
-  if (!QUEUE_TYPES.includes(type) || !Number.isInteger(id) || id <= 0) {
-    return json({ error: 'Not found' }, 404)
-  }
+  const { type, id = '' } = params
+  if (!isMediaType(type)) return json({ error: 'Not found' }, 404)
   try {
-    return json(await loadQueue(type, id))
-  } catch (error) {
-    if (error instanceof DeezerError && error.notFound) {
-      return json({ error: 'Not found' }, 404)
-    }
+    const tracks = await loadTracks(type, id)
+    return tracks
+      ? json(tracks, 200, type === 'radio')
+      : json({ error: 'Not found' }, 404)
+  } catch {
     return json({ error: 'Unavailable' }, 502)
   }
 }

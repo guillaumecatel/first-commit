@@ -1,35 +1,81 @@
 ---
+/**
+ * The search page (`/search?q=…&type=…`): rendered by the server, so a
+ * search can be shared and loaded. The header's field leads here on Enter.
+ */
 import * as Heading from '@first-commit/svelte/components/heading'
-import * as Text from '@first-commit/svelte/components/text'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
 import * as Stack from '@first-commit/svelte/layout/stack'
 
-import Player from '#/layouts/Player.astro'
+import SearchView, {
+  SEARCH_TABS,
+  type SearchTab,
+} from '#/components/SearchView.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { MAX_QUERY_LENGTH, search } from '#/lib/catalog/server'
+import type { SearchResults } from '#/lib/catalog/types'
+import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
 
-/** The query of the header search (`?q=`). */
-const query = Astro.url.searchParams.get('q')?.trim()
+/** Results of each kind on the page (the header shows fewer). */
+const LIMIT = 20
+
+const query = (Astro.url.searchParams.get('q') ?? '')
+  .trim()
+  .slice(0, MAX_QUERY_LENGTH)
+const type = Astro.url.searchParams.get('type')
+const tab: SearchTab = SEARCH_TABS.includes(type as SearchTab)
+  ? (type as SearchTab)
+  : 'all'
+
+let results: SearchResults | null = {
+  tracks: [],
+  artists: [],
+  albums: [],
+  playlists: [],
+  radios: [],
+}
+if (query) {
+  try {
+    results = await search(query, LIMIT)
+  } catch {
+    results = null
+  }
+}
+
+const key = 'examples.music-streaming-app.pages.search'
 ---
 
-<Player
-  title={m['examples.music-streaming-app.pages.search.title']()}
-  description={m['examples.music-streaming-app.pages.search.description']()}
-  section="search"
+<Document
+  title={query ? m[`${key}.results_for`]({ query }) : m[`${key}.title`]()}
+  description={m[`${key}.description`]()}
   noindex
 >
-  <Stack.Root gap="md">
-    <Heading.Root
-      level={1}
-      size="display-lg"
-    >
-      {m['examples.music-streaming-app.pages.search.title']()}
-    </Heading.Root>
-    {query && (
-      <Text.Root variant="body-lg">
-        {m['examples.music-streaming-app.pages.search.results_for']({ query })}
-      </Text.Root>
-    )}
-    <Text.Root tone="muted">
-      {m['examples.music-streaming-app.pages.coming_soon']()}
-    </Text.Root>
-  </Stack.Root>
-</Player>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="xl">
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            {query ? m[`${key}.results_for`]({ query }) : m[`${key}.title`]()}
+          </Heading.Root>
+
+          <SearchView
+            client:load
+            {query}
+            {tab}
+            {results}
+            liked={readLiked(Astro.cookies)}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

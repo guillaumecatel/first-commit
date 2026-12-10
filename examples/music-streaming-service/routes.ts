@@ -10,22 +10,6 @@ export default [
     ],
   },
   {
-    pattern: '/about',
-    localized: [
-      ['fr', '/a-propos'],
-      ['en', '/en/about'],
-      ['ar', '/ar/about'],
-    ],
-  },
-  {
-    pattern: '/manifest.webmanifest',
-    localized: [
-      ['fr', '/manifest.webmanifest'],
-      ['en', '/en/manifest.webmanifest'],
-      ['ar', '/ar/manifest.webmanifest'],
-    ],
-  },
-  {
     pattern: '/:path(.*)?',
     localized: [
       // The prefixed locales first: `/:path` would match `/ar/…` too.

@@ -18,6 +18,12 @@ export interface Artist extends Pictures<'picture'> {
   link?: string
 }
 
+/** An artist with its counts (`/artist/{id}`, the search). */
+export interface ArtistDetails extends Artist {
+  nb_album: number
+  nb_fan: number
+}
+
 export type RecordType = 'album' | 'single' | 'ep' | 'compile' | (string & {})
 
 export interface Album extends Pictures<'cover'> {
@@ -57,6 +63,30 @@ export interface Playlist extends Pictures<'picture'> {
   nb_tracks: number
   /** Its curator. */
   user: { id: number; name: string }
+}
+
+/** An album with its details and its tracks (`/album/{id}`). */
+export interface AlbumDetails extends Album {
+  artist: Artist
+  label: string
+  /** `2026-05-14`. */
+  release_date: string
+  nb_tracks: number
+  /** Seconds. */
+  duration: number
+  tracks: List<Track>
+}
+
+/** A playlist with its details and its first tracks (`/playlist/{id}`). */
+export interface PlaylistDetails extends Playlist {
+  description: string
+  /** `2016-11-22 14:53:30`. */
+  creation_date: string
+  /** Seconds. */
+  duration: number
+  /** Its curator. */
+  creator: { id: number; name: string }
+  tracks: List<Track>
 }
 
 /** A radio: an endless mix of a genre, an era or a mood. */

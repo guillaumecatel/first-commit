@@ -1,27 +1,51 @@
 ---
+/**
+ * The library of the member: the albums and playlists saved and the artists
+ * followed, rendered by the server from the cookie (see `#/lib/library`).
+ */
 import * as Heading from '@first-commit/svelte/components/heading'
-import * as Text from '@first-commit/svelte/components/text'
+import * as Box from '@first-commit/svelte/layout/box'
+import * as Container from '@first-commit/svelte/layout/container'
 import * as Stack from '@first-commit/svelte/layout/stack'
 
-import Player from '#/layouts/Player.astro'
+import LibraryView from '#/components/LibraryView.svelte'
+import AppHeader from '#/islands/AppHeader.astro'
+import App from '#/layouts/App.astro'
+import Document from '#/layouts/Document.astro'
+import { getLibrary } from '#/lib/catalog/server'
+import { readLibrary } from '#/lib/library'
+import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
+
+const library = await getLibrary(readLibrary(Astro.cookies))
+const key = 'examples.music-streaming-app.pages.library'
 ---
 
-<Player
-  title={m['examples.music-streaming-app.pages.library.title']()}
-  description={m['examples.music-streaming-app.pages.library.description']()}
-  section="library"
+<Document
+  title={m[`${key}.title`]()}
+  description={m[`${key}.description`]()}
   noindex
 >
-  <Stack.Root gap="md">
-    <Heading.Root
-      level={1}
-      size="display-lg"
-    >
-      {m['examples.music-streaming-app.pages.library.title']()}
-    </Heading.Root>
-    <Text.Root tone="muted">
-      {m['examples.music-streaming-app.pages.coming_soon']()}
-    </Text.Root>
-  </Stack.Root>
-</Player>
+  <App>
+    <AppHeader />
+
+    <Container.Root width="2xl">
+      <Box.Root paddingY="2xl">
+        <Stack.Root gap="xl">
+          <Heading.Root
+            level={1}
+            size="display-lg"
+          >
+            {m[`${key}.title`]()}
+          </Heading.Root>
+
+          <LibraryView
+            client:load
+            initial={library}
+            liked={readLiked(Astro.cookies)}
+          />
+        </Stack.Root>
+      </Box.Root>
+    </Container.Root>
+  </App>
+</Document>

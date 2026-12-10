@@ -1,18 +1,14 @@
 import type { APIRoute } from 'astro'
 
-import { APP } from '#/data/catalog'
+import { CONFIG } from '#/config'
+
 import { getLocale, getTextDirection, localizeHref } from '#/messages/runtime'
 
-/**
- * Web app manifest, in the locale of the request (`/en/manifest.webmanifest`
- * …): the Paraglide middleware routes every locale here, and `Head` links
- * the one of the page.
- */
 export const GET: APIRoute = () => {
   const locale = getLocale()
   const manifest = {
-    name: APP.name,
-    short_name: APP.name,
+    name: CONFIG.app.name,
+    short_name: CONFIG.app.name,
     lang: locale,
     dir: getTextDirection(locale),
     start_url: localizeHref('/', { locale }),
