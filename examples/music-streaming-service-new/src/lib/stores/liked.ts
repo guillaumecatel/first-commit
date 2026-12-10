@@ -25,5 +25,5 @@ export const toggleLike = (id: string) => {
     ? ids.filter((other) => other !== id)
     : [id, ...ids].slice(0, MAX_LIKED)
   liked.set(next)
-  setCookie(LIKED_COOKIE, serializeLiked(next), MAX_AGE)
+  void setCookie(LIKED_COOKIE, serializeLiked(next), MAX_AGE)
 }

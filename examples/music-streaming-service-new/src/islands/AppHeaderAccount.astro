@@ -1,8 +1,15 @@
 ---
 import AppHeaderAccount from '#/components/AppHeaderAccount.svelte'
 import { sleep } from '#/helpers'
+import {
+  NOTIFICATIONS_COOKIE,
+  parseRead,
+  SIGNED_OUT_COOKIE,
+} from '#/lib/account'
 
-const isLoggedIn = true
+// The demo account (`#/lib/account`): signed in, unless it signed out.
+const loggedIn = !Astro.cookies.has(SIGNED_OUT_COOKIE)
+const read = parseRead(Astro.cookies.get(NOTIFICATIONS_COOKIE)?.value)
 
 await sleep(1000)
 ---
@@ -10,5 +17,6 @@ await sleep(1000)
 {/* Hydrated: its menus open in the browser. */}
 <AppHeaderAccount
   client:load
-  loggedIn={isLoggedIn}
+  {loggedIn}
+  {read}
 />

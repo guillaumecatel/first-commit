@@ -77,7 +77,7 @@
       if (value === undefined) root.removeAttribute(name)
       else root.setAttribute(name, value)
     }
-    setCookie(PREFERENCES_COOKIE, serializePreferences(next), MAX_AGE)
+    void setCookie(PREFERENCES_COOKIE, serializePreferences(next), MAX_AGE)
   }
 
   const choose = <K extends keyof Preferences>(

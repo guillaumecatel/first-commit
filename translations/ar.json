@@ -915,12 +915,18 @@
         "notifications_new_follower": "{name} يتابعك الآن",
         "notifications_mark_all_read": "تعليم الكل كمقروء",
         "account": "حساب {name}",
-        "profile": "الملف الشخصي",
         "settings": "الإعدادات",
         "sign_out": "تسجيل الخروج",
         "search_artists": "الفنانون",
         "log_in": "تسجيل الدخول",
-        "sign_up": "إنشاء حساب"
+        "sign_up": "إنشاء حساب",
+        "notifications_new": "إشعارات جديدة",
+        "notifications_empty": "لا توجد إشعارات جديدة",
+        "signed_in": "مرحبًا، {name}",
+        "signed_out": "تم تسجيل الخروج",
+        "cast_no_audio": "شغّل مقطعًا لتشغيله على جهاز",
+        "cast_unsupported": "لا يمكن لهذا المتصفح التشغيل على جهاز آخر",
+        "cast_no_device": "لم يُعثر على أي جهاز"
       },
       "pages": {
         "coming_soon": "هذه الصفحة قادمة قريبًا.",

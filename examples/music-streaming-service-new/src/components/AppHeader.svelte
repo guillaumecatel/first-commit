@@ -10,6 +10,7 @@
   import AudioWaveformIcon from '@lucide/svelte/icons/audio-waveform'
   import CastIcon from '@lucide/svelte/icons/cast'
   import type { Snippet } from 'svelte'
+  import { cast } from '#/lib/player/cast'
   import { m } from '#/messages/messages'
 
   import AppHeaderSearchField from './AppHeaderSearchField.svelte'
@@ -72,6 +73,7 @@
             tone="neutral"
             iconOnly
             aria-label={m['examples.music-streaming-app.header.cast']()}
+            onclick={cast}
           >
             <CastIcon />
           </Button.Root>

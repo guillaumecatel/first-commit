@@ -29,7 +29,7 @@ export const initLibrary = (items: LibraryItem[]) => {
 
 const write = (items: LibraryItem[]) => {
   library.set(items)
-  setCookie(LIBRARY_COOKIE, serializeLibrary(items), MAX_AGE)
+  void setCookie(LIBRARY_COOKIE, serializeLibrary(items), MAX_AGE)
 }
 
 export const isSaved = (items: readonly LibraryItem[], ref: LibraryRef) =>

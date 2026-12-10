@@ -915,12 +915,18 @@
         "notifications_new_follower": "{name} suit maintenant votre profil",
         "notifications_mark_all_read": "Tout marquer comme lu",
         "account": "Compte de {name}",
-        "profile": "Profil",
         "settings": "Paramètres",
         "sign_out": "Se déconnecter",
         "search_artists": "Artistes",
         "log_in": "Se connecter",
-        "sign_up": "S’inscrire"
+        "sign_up": "S’inscrire",
+        "notifications_new": "Nouvelles notifications",
+        "notifications_empty": "Aucune nouvelle notification",
+        "signed_in": "Bienvenue, {name}",
+        "signed_out": "Déconnexion effectuée",
+        "cast_no_audio": "Lancez un titre pour le lire sur un appareil",
+        "cast_unsupported": "Ce navigateur ne peut pas lire sur un autre appareil",
+        "cast_no_device": "Aucun appareil trouvé"
       },
       "pages": {
         "coming_soon": "Cette page arrive bientôt.",
