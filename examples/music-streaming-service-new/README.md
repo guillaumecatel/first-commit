@@ -37,7 +37,7 @@ The standalone server of `@astrojs/node` sends responses uncompressed:
 | Route            | Page                                                                                    |
 | ---------------- | --------------------------------------------------------------------------------------- |
 | `/`              | Shelves of the charts, the mixes and the editors' picks, each loaded as a server island |
-| `/search?q=`     | Tracks, artists, albums and playlists, a tab each (`?type=`)                            |
+| `/search?q=`     | Tracks, artists, albums, playlists and mixes, a tab each (`?type=`)                     |
 | `/library`       | Saved albums and playlists, followed artists: filter and sort                           |
 | `/library/liked` | The liked tracks, the most recent first                                                 |
 | `/album/[id]`    | An album: play, save, share, go to the artist, its tracks                               |

@@ -79,6 +79,7 @@
     ...results.artists.map(fromSummary),
     ...results.albums.map(fromSummary),
     ...results.playlists.map(fromSummary),
+    ...results.radios.map(fromSummary),
   ]
 
   // Runs during initialization: `useListCollection` holds the results.

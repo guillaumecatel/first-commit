@@ -290,24 +290,49 @@ export const getRadio = async (id: string): Promise<RadioPage | null> => {
   }
 }
 
+/** Every radio, in one call: Deezer lists them all at once. */
+const allRadios = () =>
+  cached('radios', TTL, async () => (await deezer.radios()).data)
+
+/** Lower case, without accents: `Années` matches `annees`. */
+const fold = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+
+/**
+ * The mixes whose title holds the query: Deezer's `/search/radio` finds
+ * none, so the list of every radio is searched here.
+ */
+export const searchRadios = async (query: string, limit: number) => {
+  const q = fold(query)
+  return (await allRadios())
+    .filter((radio) => fold(radio.title).includes(q))
+    .slice(0, limit)
+    .map(radioSummary)
+}
+
 /** The longest query sent to Deezer. */
 export const MAX_QUERY_LENGTH = 100
 
-/** Tracks, artists, albums and playlists matching a query (4 calls). */
+/** Tracks, artists, albums, playlists and mixes matching a query (5 calls). */
 export const search = (query: string, limit = 4): Promise<SearchResults> => {
   const q = query.trim().slice(0, MAX_QUERY_LENGTH)
   return cached(`search:${q.toLowerCase()}:${limit}`, TTL, async () => {
-    const [tracks, artists, albums, playlists] = await Promise.all([
+    const [tracks, artists, albums, playlists, radios] = await Promise.all([
       deezer.searchTracks(q, { limit }),
       deezer.searchArtists(q, { limit }),
       deezer.searchAlbums(q, { limit }),
       deezer.searchPlaylists(q, { limit }),
+      searchRadios(q, limit),
     ])
     return {
       tracks: tracks.data.map(toTrack),
       artists: artists.data.map(artistSummary),
       albums: albums.data.map(albumSummary),
       playlists: playlists.data.map(playlistSummary),
+      radios,
     }
   })
 }

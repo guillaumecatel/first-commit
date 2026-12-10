@@ -3,7 +3,13 @@
   module
 >
   /** A tab of the results: every kind, or one. */
-  export type SearchTab = 'all' | 'tracks' | 'artists' | 'albums' | 'playlists'
+  export type SearchTab =
+    | 'all'
+    | 'tracks'
+    | 'artists'
+    | 'albums'
+    | 'playlists'
+    | 'radios'
 
   export const SEARCH_TABS: readonly SearchTab[] = [
     'all',
@@ -11,6 +17,7 @@
     'artists',
     'albums',
     'playlists',
+    'radios',
   ]
 </script>
 
@@ -67,10 +74,14 @@
     artists: () => m[`${header}.search_artists`](),
     albums: () => m[`${header}.search_albums`](),
     playlists: () => m[`${header}.search_playlists`](),
+    radios: () => m['examples.music-streaming-app.home.mixes'](),
   }
 
   // Tracks without a preview cannot play.
   const tracks = $derived(results?.tracks.filter((track) => track.src) ?? [])
+
+  /** The tabs of cards, in their order. */
+  const CARD_TABS = ['artists', 'albums', 'playlists', 'radios'] as const
 
   const cards: Record<
     Exclude<SearchTab, 'all' | 'tracks'>,
@@ -79,6 +90,7 @@
     artists: () => results?.artists ?? [],
     albums: () => results?.albums ?? [],
     playlists: () => results?.playlists ?? [],
+    radios: () => results?.radios ?? [],
   }
 
   const count = (tab: SearchTab) =>
@@ -190,7 +202,7 @@
                 </Section.Content>
               </Section.Root>
             {/if}
-            {#each ['artists', 'albums', 'playlists'] as const as kind (kind)}
+            {#each CARD_TABS as kind (kind)}
               {#if cards[kind]().length > 0}
                 <MediaShelf
                   title={LABELS[kind]()}
@@ -212,7 +224,7 @@
         </Box.Root>
       </Tabs.Content>
 
-      {#each ['artists', 'albums', 'playlists'] as const as kind (kind)}
+      {#each CARD_TABS as kind (kind)}
         <Tabs.Content value={kind}>
           <Box.Root paddingY="lg">
             <Grid.Root

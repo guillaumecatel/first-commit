@@ -19,8 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rock and jazz, each shelf a server island with a skeleton of its size
 - Album and playlist pages: play, save, share, go to the artist, the track
   list; artist pages: popular tracks, albums, singles and related artists
-- Search page: tracks, artists, albums and playlists in tabs, the query and
-  the tab in the URL
+- Search page: tracks, artists, albums, playlists and mixes in tabs, the
+  query and the tab in the URL; the mixes are searched on the server in the
+  list of every radio, as Deezer's radio search finds none
 - Library: albums and playlists saved and artists followed, kept in a
   cookie so the server renders it; filter, sort, undo
 - Mixes (Deezer's radios): their page, and endless play, the player
@@ -37,5 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   preview URL when one expires
 - Settings page: theme, density, style and motion, kept in a cookie and set
   on `<html>` by the server; the language
+- Demo account: log in, sign up and sign out (a cookie the server reads,
+  the header rendered again), notifications marked as read one by one or
+  all at once (a cookie too), and the bell showing new ones
+- Play on a device: the browser's picker (Remote Playback API, AirPlay in
+  Safari), or a toast saying why it cannot
 - French, English and Arabic (right to left), with Paraglide
 - 404 and 500 pages in the frame of the app

@@ -73,6 +73,8 @@ export interface SearchResults {
   artists: CollectionSummary[]
   albums: CollectionSummary[]
   playlists: CollectionSummary[]
+  /** Mixes whose title holds the query. */
+  radios: CollectionSummary[]
 }
 
 /** The page of an artist. */
