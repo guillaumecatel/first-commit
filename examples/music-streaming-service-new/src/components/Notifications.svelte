@@ -6,6 +6,31 @@
   import { m } from '#/messages/messages'
 
   /** The toasts of the app (`#/lib/toaster`), with their action. */
+
+  /**
+   * Keeps `--app-footer-height` to the height of the layout's footer, which
+   * the toasts stand above. This component outlives the pages
+   * (`transition:persist`), the footer does not: it follows each new one.
+   */
+  $effect(() => {
+    const root = document.documentElement
+    const observer = new ResizeObserver(([entry]) => {
+      const height = entry?.borderBoxSize[0]?.blockSize ?? 0
+      root.style.setProperty('--app-footer-height', `${height}px`)
+    })
+    const observe = () => {
+      observer.disconnect()
+      const footer = document.querySelector('[data-component="Shell.Footer"]')
+      if (footer) observer.observe(footer)
+    }
+    observe()
+    document.addEventListener('astro:after-swap', observe)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('astro:after-swap', observe)
+      root.style.removeProperty('--app-footer-height')
+    }
+  })
 </script>
 
 <Toast.Toaster {toaster}>
