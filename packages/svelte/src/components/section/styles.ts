@@ -29,12 +29,16 @@ export const styles = tv({
     },
     /**
      * Fades the content out at both edges, whatever the background: what
-     * scrolls past them disappears. Over the gutter when it bleeds.
+     * scrolls past them disappears. Over the gutter when it bleeds. The
+     * mask also covers what overflows the content above and below (the
+     * highlight of a carousel's cards), so only the side edges fade.
      */
     fade: {
       true: {
-        content:
+        content: [
           '[mask-image:linear-gradient(to_right,transparent,black_var(--section-fade,var(--ds-section-fade-size)),black_calc(100%-var(--section-fade,var(--ds-section-fade-size))),transparent)]',
+          '[mask-clip:no-clip] [mask-repeat:repeat-y]',
+        ],
       },
     },
     /** Text style of the title. */

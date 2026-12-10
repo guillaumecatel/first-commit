@@ -83,6 +83,19 @@ export const styles = tv({
       false: {},
     },
     /**
+     * The column shares the room the other columns leave, and its content
+     * truncates instead of widening the table past its container: a cell
+     * otherwise grows to its whole text. Truncates text, or an `Item` (its
+     * title and description truncate). Set it on every cell of the column.
+     */
+    truncate: {
+      true: {
+        headerCell: 'max-w-0 overflow-hidden text-ellipsis',
+        cell: 'max-w-0 overflow-hidden text-ellipsis',
+      },
+      false: {},
+    },
+    /**
      * Tabular data: set in mono (the `code.sm` style), with digits of equal
      * width, so numbers line up in the column.
      */
@@ -104,6 +117,12 @@ export const styles = tv({
     },
   },
   compoundVariants: [
+    // On one line (`fit` already sets it).
+    {
+      truncate: true,
+      fit: false,
+      class: { headerCell: 'whitespace-nowrap', cell: 'whitespace-nowrap' },
+    },
     // The highlight of a row that is not the current one.
     {
       interactive: true,
@@ -120,6 +139,7 @@ export const styles = tv({
     current: false,
     align: 'start',
     fit: false,
+    truncate: false,
     numeric: false,
     hideBelow: 'none',
   },

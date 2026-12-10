@@ -9,7 +9,7 @@
     extends Omit<HTMLTdAttributes, 'align'>,
       Pick<
         VariantProps<typeof styles>,
-        'align' | 'fit' | 'numeric' | 'hideBelow'
+        'align' | 'fit' | 'numeric' | 'hideBelow' | 'truncate'
       > {
     ref?: HTMLTableCellElement | null
   }
@@ -20,13 +20,14 @@
     fit,
     numeric,
     hideBelow,
+    truncate,
     children,
     class: className,
     ...props
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ align, fit, numeric, hideBelow }).cell(), className),
+    cx(styles({ align, fit, numeric, hideBelow, truncate }).cell(), className),
   )
 </script>
 

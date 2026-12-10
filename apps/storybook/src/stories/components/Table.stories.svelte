@@ -4,6 +4,7 @@
 >
   import * as Link from '@first-commit/svelte/components/link'
   import * as Table from '@first-commit/svelte/components/table'
+  import * as Grid from '@first-commit/svelte/layout/grid'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
 
@@ -26,7 +27,7 @@
       docs: {
         description: {
           component:
-            'Data table: `Caption` (hidden with `captionHidden`), `Header`, `Body`, `Row` (`interactive`, `current`), `HeaderCell` (`scope="col"`) and `Cell`. Cells align (`align`), line digits up (`numeric`) and show from a breakpoint up (`hideBelow`). An overlay `Link` in a cell makes the whole row clickable. The parts need no context, so they also work in an Astro page.',
+            'Data table: `Caption` (hidden with `captionHidden`), `Header`, `Body`, `Row` (`interactive`, `current`), `HeaderCell` (`scope="col"`) and `Cell`. Cells align (`align`), line digits up (`numeric`), show from a breakpoint up (`hideBelow`) and truncate (`truncate`). An overlay `Link` in a cell makes the whole row clickable. The parts need no context, so they also work in an Astro page.',
         },
       },
     },
@@ -97,3 +98,59 @@
     ).toBeVisible()
   }}
 />
+
+<Story
+  name="Truncate"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'A `truncate` column shares the room the other columns leave, and its text truncates: without it, a cell grows to its whole text and the table past its container. Set it on every cell of the column, its header cell too.',
+      },
+    },
+  }}
+  play={async ({ canvas }) => {
+    const table = canvas.getByRole('table', { name: m.table_caption() })
+    const cell = canvas.getByText(m.table_long_title())
+    // The long title is cut, and the table stays in its container.
+    await expect(cell.scrollWidth).toBeGreaterThan(cell.clientWidth)
+    await expect(table.offsetWidth).toBeLessThanOrEqual(
+      (table.parentElement as HTMLElement).clientWidth,
+    )
+  }}
+>
+  {#snippet template()}
+    <!-- A narrow column: a third of the canvas. -->
+    <Grid.Root columns={3}>
+      <Table.Root>
+        <Table.Caption captionHidden>{m.table_caption()}</Table.Caption>
+        <Table.Header>
+          <Table.Row>
+            <Table.HeaderCell truncate>{m.table_col_title()}</Table.HeaderCell>
+            <Table.HeaderCell
+              align="end"
+              fit
+              >{m.table_col_duration()}</Table.HeaderCell
+            >
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
+          {#each [
+            m.table_long_title(),
+            ...TRACKS.slice(1).map((track) => track.title),
+          ] as title, index (title)}
+            <Table.Row>
+              <Table.Cell truncate>{title}</Table.Cell>
+              <Table.Cell
+                align="end"
+                numeric
+                fit
+                >{TRACKS[index]?.length}</Table.Cell
+              >
+            </Table.Row>
+          {/each}
+        </Table.Body>
+      </Table.Root>
+    </Grid.Root>
+  {/snippet}
+</Story>

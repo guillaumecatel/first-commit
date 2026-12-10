@@ -72,13 +72,6 @@
     toggle(track)
   }
 
-  /**
-   * The text columns (the track, its album) share the room the narrow ones
-   * leave, and their text truncates: a cell otherwise grows to its whole
-   * text, and the table past the screen.
-   */
-  const SHRINK = 'max-width: 0'
-
   const label = (track: CollectionTrack) =>
     isPlaying(track)
       ? m['examples.music-streaming-app.home.pause']({ title: track.title })
@@ -89,9 +82,11 @@
   <Table.Caption captionHidden>{m[`${key}.tracklist`]()}</Table.Caption>
   <Table.Header>
     <Table.Row>
-      <Table.HeaderCell>{m[`${key}.title`]()}</Table.HeaderCell>
+      <Table.HeaderCell truncate>{m[`${key}.title`]()}</Table.HeaderCell>
       {#if showAlbum}
-        <Table.HeaderCell hideBelow="md"
+        <Table.HeaderCell
+          hideBelow="md"
+          truncate
           >{m[`${key}.album`]()}</Table.HeaderCell
         >
       {/if}
@@ -121,7 +116,7 @@
         onfocusin={() => (hovered = track.id)}
         onfocusout={() => (hovered = null)}
       >
-        <Table.Cell style={SHRINK}>
+        <Table.Cell truncate>
           <Item.Root>
             <Item.Media>
               <Image.Root
@@ -169,7 +164,7 @@
         {#if showAlbum}
           <Table.Cell
             hideBelow="md"
-            style={SHRINK}
+            truncate
           >
             <Text.Root
               variant="body-sm"

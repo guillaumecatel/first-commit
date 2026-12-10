@@ -7,7 +7,10 @@
 
   interface Props
     extends Omit<HTMLThAttributes, 'align'>,
-      Pick<VariantProps<typeof styles>, 'align' | 'fit' | 'hideBelow'> {
+      Pick<
+        VariantProps<typeof styles>,
+        'align' | 'fit' | 'hideBelow' | 'truncate'
+      > {
     ref?: HTMLTableCellElement | null
   }
 
@@ -16,6 +19,7 @@
     align,
     fit,
     hideBelow,
+    truncate,
     scope = 'col',
     children,
     class: className,
@@ -23,7 +27,7 @@
   }: Props = $props()
 
   const classes = $derived(
-    cx(styles({ align, fit, hideBelow }).headerCell(), className),
+    cx(styles({ align, fit, hideBelow, truncate }).headerCell(), className),
   )
 </script>
 
