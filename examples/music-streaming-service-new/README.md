@@ -19,11 +19,13 @@ Run from this folder (or with `--filter` from the root):
 | `bun run build`     | Node server build (standalone) in `dist/`   |
 | `bun run preview`   | Serves the build                            |
 | `bun run start`     | Serves the build, compressed (`server.mjs`) |
-| `bun run typecheck` | `astro check`                               |
+| `bun run typecheck` | `astro check`, then `svelte-check`          |
 | `bun run test`      | Unit tests (`bun test src`)                 |
 
 `astro check` does not type the inside of `.svelte` files thoroughly:
-`bunx svelte-check --tsconfig ./tsconfig.json` does.
+`svelte-check` does. Run the one of the repository (`bun run typecheck`):
+`bunx` may resolve another install, with its own types of Svelte, and
+report errors that are not.
 
 The standalone server of `@astrojs/node` sends responses uncompressed:
 `server.mjs` imports its request handler and serves it with gzip or Brotli

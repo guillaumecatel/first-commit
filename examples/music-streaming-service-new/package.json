@@ -11,7 +11,7 @@
     "preview": "astro preview",
     "start": "node server.mjs",
     "test": "bun test src",
-    "typecheck": "astro check"
+    "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "@astrojs/node": "11.1.15",
@@ -30,6 +30,7 @@
     "@inlang/paraglide-js": "3.5.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/bun": "1.4.5",
+    "svelte-check": "4.7.9",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }

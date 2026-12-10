@@ -97,6 +97,8 @@
     history.replaceState(history.state, '', url)
   }
 
+  // The field starts from the query the server rendered, then is the member's.
+  // svelte-ignore state_referenced_locally
   let text = $state(query)
 
   /** Without JavaScript, the form loads the page (`Box` types no form attributes). */
