@@ -39,8 +39,6 @@
 
   const { initial, children }: Props = $props()
 
-  const key = 'examples.music-streaming-app.nav'
-
   // svelte-ignore state_referenced_locally
   let sidebar = $state(initial)
   // svelte-ignore state_referenced_locally
@@ -62,7 +60,9 @@
   })
 
   const toggleLabel = $derived(
-    collapsed ? m[`${key}.expand_sidebar`]() : m[`${key}.collapse_sidebar`](),
+    collapsed
+      ? m['examples.music-streaming-app.nav.expand_sidebar']()
+      : m['examples.music-streaming-app.nav.collapse_sidebar'](),
   )
 
   const toggle = () => {
@@ -78,9 +78,9 @@
 
 <Shell.Sidebar
   id="app-sidebar"
-  aria-label={m[`${key}.sidebar`]()}
+  aria-label={m['examples.music-streaming-app.nav.sidebar']()}
   resizable
-  resizeLabel={m[`${key}.resize_sidebar`]()}
+  resizeLabel={m['examples.music-streaming-app.nav.resize_sidebar']()}
   bind:size
   minSize={SIDEBAR.min}
   maxSize={SIDEBAR.max}

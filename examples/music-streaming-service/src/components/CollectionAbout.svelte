@@ -23,8 +23,6 @@
 
   let open = $state(false)
 
-  const key = 'examples.music-streaming-app.collection'
-
   const date = $derived(
     new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long' }).format(
       new Date(collection.date),
@@ -36,20 +34,20 @@
       {
         term:
           collection.type === 'album'
-            ? m[`${key}.released`]()
-            : m[`${key}.updated`](),
+            ? m['examples.music-streaming-app.collection.released']()
+            : m['examples.music-streaming-app.collection.updated'](),
         value: date,
       },
       collection.label && {
-        term: m[`${key}.label`](),
-        value: m[`${key}.copyright`]({
+        term: m['examples.music-streaming-app.collection.label'](),
+        value: m['examples.music-streaming-app.collection.copyright']({
           year: collection.year,
           label: collection.label,
         }),
       },
       {
-        term: m[`${key}.length`](),
-        value: m[`${key}.length_value`]({
+        term: m['examples.music-streaming-app.collection.length'](),
+        value: m['examples.music-streaming-app.collection.length_value']({
           count: collection.trackCount,
           minutes: minutes(collection.duration),
         }),
@@ -99,7 +97,9 @@
       </Stack.Root>
     </Collapsible.Content>
     <Collapsible.Trigger>
-      {open ? m[`${key}.show_less`]() : m[`${key}.show_more`]()}
+      {open
+        ? m['examples.music-streaming-app.collection.show_less']()
+        : m['examples.music-streaming-app.collection.show_more']()}
       <Collapsible.Indicator>
         <ChevronDownIcon />
       </Collapsible.Indicator>

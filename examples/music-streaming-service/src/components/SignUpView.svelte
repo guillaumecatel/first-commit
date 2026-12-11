@@ -32,8 +32,6 @@
 
   const { redirect }: Props = $props()
 
-  const key = 'examples.music-streaming-app.auth'
-
   let name = $state('')
   let email = $state('')
   let password = $state('')
@@ -76,8 +74,8 @@
 </script>
 
 <AuthCard
-  title={m[`${key}.sign_up_title`]()}
-  description={m[`${key}.sign_up_description`]()}
+  title={m['examples.music-streaming-app.auth.sign_up_title']()}
+  description={m['examples.music-streaming-app.auth.sign_up_description']()}
 >
   <ProviderButtons
     {redirect}
@@ -92,7 +90,7 @@
   >
     <Stack.Root gap="lg">
       <TextField
-        label={m[`${key}.name`]()}
+        label={m['examples.music-streaming-app.auth.name']()}
         name="name"
         autocomplete="name"
         bind:value={name}
@@ -100,7 +98,7 @@
         disabled={busy}
       />
       <TextField
-        label={m[`${key}.email`]()}
+        label={m['examples.music-streaming-app.auth.email']()}
         type="email"
         name="email"
         autocomplete="email"
@@ -109,11 +107,13 @@
         disabled={busy}
       />
       <PasswordField
-        label={m[`${key}.password`]()}
+        label={m['examples.music-streaming-app.auth.password']()}
         name="password"
         autocomplete="new-password"
         bind:value={password}
-        helper={m[`${key}.password_helper`]({ count: MIN_PASSWORD_LENGTH })}
+        helper={m['examples.music-streaming-app.auth.password_helper']({
+          count: MIN_PASSWORD_LENGTH,
+        })}
         error={errors.password && errorMessage(errors.password)}
         disabled={busy}
       />
@@ -130,7 +130,9 @@
               ><CheckIcon /></Checkbox.Indicator
             >
           </Checkbox.Control>
-          <Checkbox.Label>{m[`${key}.terms`]()}</Checkbox.Label>
+          <Checkbox.Label
+            >{m['examples.music-streaming-app.auth.terms']()}</Checkbox.Label
+          >
           <Checkbox.HiddenInput />
         </Checkbox.Root>
         {#if errors.terms}
@@ -161,18 +163,20 @@
           <Spinner.Root
             size="sm"
             tone="current"
-            label={m[`${key}.pending`]()}
+            label={m['examples.music-streaming-app.auth.pending']()}
           />
         {/if}
-        {m[`${key}.sign_up_submit`]()}
+        {m['examples.music-streaming-app.auth.sign_up_submit']()}
       </Button.Root>
     </Stack.Root>
   </form>
 
   {#snippet footer()}
-    <Text.Root tone="muted">{m[`${key}.have_account`]()}</Text.Root>
+    <Text.Root tone="muted"
+      >{m['examples.music-streaming-app.auth.have_account']()}</Text.Root
+    >
     <Link.Root href={withRedirect(localizeHref('/login'), redirect)}>
-      {m[`${key}.log_in_link`]()}
+      {m['examples.music-streaming-app.auth.log_in_link']()}
     </Link.Root>
   {/snippet}
 </AuthCard>

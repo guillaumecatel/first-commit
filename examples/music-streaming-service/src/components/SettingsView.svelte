@@ -43,23 +43,24 @@
   // svelte-ignore state_referenced_locally
   let preferences = $state({ ...initial })
 
-  const key = 'examples.music-streaming-app.settings'
   const id = $props.id()
 
   const labels = {
     theme: {
-      system: m[`${key}.theme_system`],
-      light: m[`${key}.theme_light`],
-      dark: m[`${key}.theme_dark`],
-      'high-contrast': m[`${key}.theme_high_contrast`],
+      system: m['examples.music-streaming-app.settings.theme_system'],
+      light: m['examples.music-streaming-app.settings.theme_light'],
+      dark: m['examples.music-streaming-app.settings.theme_dark'],
+      'high-contrast':
+        m['examples.music-streaming-app.settings.theme_high_contrast'],
     },
     density: {
-      comfortable: m[`${key}.density_comfortable`],
-      compact: m[`${key}.density_compact`],
+      comfortable:
+        m['examples.music-streaming-app.settings.density_comfortable'],
+      compact: m['examples.music-streaming-app.settings.density_compact'],
     },
     brand: {
-      default: m[`${key}.brand_default`],
-      alt: m[`${key}.brand_alt`],
+      default: m['examples.music-streaming-app.settings.brand_default'],
+      alt: m['examples.music-streaming-app.settings.brand_alt'],
     },
   } as const
 
@@ -139,14 +140,18 @@
 <Stack.Root gap="2xl">
   <Section.Root>
     <Section.Header>
-      <Section.Title as="h2">{m[`${key}.appearance`]()}</Section.Title>
+      <Section.Title as="h2"
+        >{m[
+          'examples.music-streaming-app.settings.appearance'
+        ]()}</Section.Title
+      >
     </Section.Header>
     <Stack.Root gap="sm">
       <Item.Root>
         {@render content(
           'theme',
-          m[`${key}.theme`](),
-          m[`${key}.theme_hint`](),
+          m['examples.music-streaming-app.settings.theme'](),
+          m['examples.music-streaming-app.settings.theme_hint'](),
         )}
         <Item.Actions>
           {@render segments(
@@ -163,8 +168,8 @@
       <Item.Root>
         {@render content(
           'density',
-          m[`${key}.density`](),
-          m[`${key}.density_hint`](),
+          m['examples.music-streaming-app.settings.density'](),
+          m['examples.music-streaming-app.settings.density_hint'](),
         )}
         <Item.Actions>
           {@render segments(
@@ -181,8 +186,8 @@
       <Item.Root>
         {@render content(
           'brand',
-          m[`${key}.brand`](),
-          m[`${key}.brand_hint`](),
+          m['examples.music-streaming-app.settings.brand'](),
+          m['examples.music-streaming-app.settings.brand_hint'](),
         )}
         <Item.Actions>
           {@render segments(
@@ -199,8 +204,8 @@
       <Item.Root>
         {@render content(
           'motion',
-          m[`${key}.motion`](),
-          m[`${key}.motion_hint`](),
+          m['examples.music-streaming-app.settings.motion'](),
+          m['examples.music-streaming-app.settings.motion_hint'](),
         )}
         <Item.Actions>
           <Switch.Root
@@ -224,13 +229,15 @@
 
   <Section.Root>
     <Section.Header>
-      <Section.Title as="h2">{m[`${key}.language`]()}</Section.Title>
+      <Section.Title as="h2"
+        >{m['examples.music-streaming-app.settings.language']()}</Section.Title
+      >
     </Section.Header>
     <Item.Root>
       {@render content(
         'language',
-        m[`${key}.language`](),
-        m[`${key}.language_hint`](),
+        m['examples.music-streaming-app.settings.language'](),
+        m['examples.music-streaming-app.settings.language_hint'](),
       )}
       <Item.Actions>
         <SegmentGroup.Root

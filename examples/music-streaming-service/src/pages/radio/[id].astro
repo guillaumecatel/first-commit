@@ -28,12 +28,11 @@ if (!radio) return new Response(null, { status: 404 })
 Astro.response.headers.set('cache-control', 'no-store')
 
 const source = `radio/${radio.id}`
-const key = 'examples.music-streaming-app'
 ---
 
 <Document
   title={radio.title}
-  description={m[`${key}.pages.radio.description`]()}
+  description={m['examples.music-streaming-app.pages.radio.description']()}
   ogImage={radio.picture}
 >
   <App>
@@ -55,10 +54,14 @@ const key = 'examples.music-streaming-app'
             </PageHeader.Media>
             <PageHeader.Content>
               <PageHeader.Eyebrow>
-                {m[`${key}.pages.radio.title`]()}
+                {m['examples.music-streaming-app.pages.radio.title']()}
               </PageHeader.Eyebrow>
               <PageHeader.Title>{radio.title}</PageHeader.Title>
-              <PageHeader.Meta>{m[`${key}.radio.meta`]()}</PageHeader.Meta>
+              <PageHeader.Meta
+                >{m[
+                  'examples.music-streaming-app.radio.meta'
+                ]()}</PageHeader.Meta
+              >
               <PageHeader.Actions>
                 <PlayAllButton
                   client:load
@@ -73,7 +76,9 @@ const key = 'examples.music-streaming-app'
             <Section.Header>
               <Section.Title as="div">
                 <Heading.Root size="md"
-                  >{m[`${key}.radio.up_next`]()}</Heading.Root
+                  >{m[
+                    'examples.music-streaming-app.radio.up_next'
+                  ]()}</Heading.Root
                 >
               </Section.Title>
             </Section.Header>

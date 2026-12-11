@@ -38,6 +38,26 @@ const font = (family: FontFamily, cssVariable: `--font-${string}`) => {
   }
 }
 
+/**
+ * The modules of the page scripts (`<script>` of a layout, Astro's client
+ * router): left out of the islands' chunks, so that a page script imports
+ * none of the islands' code (Svelte, the components), and runs at once.
+ */
+const PAGE_SCRIPT =
+  /\.astro\?|[\\/]astro[\\/]dist[\\/]|[\\/]lib[\\/]server-islands/
+
+/**
+ * The islands' chunks, by the islands that import them, the small ones
+ * merged: some forty files on a page instead of eighty, fetched in fewer
+ * round trips (a browser opens six connections to a server over HTTP/1.1).
+ */
+const islandChunks = {
+  name: 'shared',
+  test: (id: string) => !PAGE_SCRIPT.test(id),
+  entriesAware: true,
+  entriesAwareMergeThreshold: 16_000,
+}
+
 export default defineConfig({
   trailingSlash: 'never',
   output: 'server',
@@ -50,6 +70,19 @@ export default defineConfig({
     font(geistMono, '--font-geist-mono'),
   ],
   vite: {
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              codeSplitting: {
+                groups: [islandChunks],
+              },
+            },
+          },
+        },
+      },
+    },
     plugins: [
       tailwindcss(),
       paraglideVitePlugin({

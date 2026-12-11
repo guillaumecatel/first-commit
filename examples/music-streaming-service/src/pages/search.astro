@@ -45,13 +45,13 @@ if (query) {
     results = null
   }
 }
-
-const key = 'examples.music-streaming-app.pages.search'
 ---
 
 <Document
-  title={query ? m[`${key}.results_for`]({ query }) : m[`${key}.title`]()}
-  description={m[`${key}.description`]()}
+  title={query
+    ? m['examples.music-streaming-app.pages.search.results_for']({ query })
+    : m['examples.music-streaming-app.pages.search.title']()}
+  description={m['examples.music-streaming-app.pages.search.description']()}
   noindex
 >
   <App>
@@ -64,7 +64,11 @@ const key = 'examples.music-streaming-app.pages.search'
             level={1}
             size="display-lg"
           >
-            {query ? m[`${key}.results_for`]({ query }) : m[`${key}.title`]()}
+            {query
+              ? m['examples.music-streaming-app.pages.search.results_for']({
+                  query,
+                })
+              : m['examples.music-streaming-app.pages.search.title']()}
           </Heading.Root>
 
           <SearchView

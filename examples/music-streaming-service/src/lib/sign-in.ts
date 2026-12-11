@@ -13,27 +13,27 @@ import {
 import { toaster } from '#/lib/toaster'
 import { m } from '#/messages/messages'
 
-const key = 'examples.music-streaming-app.auth'
-
 /** A form's error, failed field or failed form, as the member reads it. */
 export const errorMessage = (
   error: FieldError | 'credentials' | 'unexpected',
 ): string => {
   switch (error) {
     case 'required':
-      return m[`${key}.error_required`]()
+      return m['examples.music-streaming-app.auth.error_required']()
     case 'email_invalid':
-      return m[`${key}.error_email_invalid`]()
+      return m['examples.music-streaming-app.auth.error_email_invalid']()
     case 'password_short':
-      return m[`${key}.error_password_short`]({ count: MIN_PASSWORD_LENGTH })
+      return m['examples.music-streaming-app.auth.error_password_short']({
+        count: MIN_PASSWORD_LENGTH,
+      })
     case 'passwords_differ':
-      return m[`${key}.error_passwords_differ`]()
+      return m['examples.music-streaming-app.auth.error_passwords_differ']()
     case 'terms_required':
-      return m[`${key}.error_terms_required`]()
+      return m['examples.music-streaming-app.auth.error_terms_required']()
     case 'credentials':
-      return m[`${key}.error_credentials`]()
+      return m['examples.music-streaming-app.auth.error_credentials']()
     case 'unexpected':
-      return m[`${key}.error_unexpected`]()
+      return m['examples.music-streaming-app.auth.error_unexpected']()
   }
 }
 
@@ -57,7 +57,9 @@ export const completeSignIn = async (
   toaster.create({
     title: m['examples.music-streaming-app.header.signed_in']({ name }),
     description: provider
-      ? m[`${key}.signed_in_with`]({ provider: PROVIDER_NAMES[provider] })
+      ? m['examples.music-streaming-app.auth.signed_in_with']({
+          provider: PROVIDER_NAMES[provider],
+        })
       : undefined,
     type: 'info',
   })

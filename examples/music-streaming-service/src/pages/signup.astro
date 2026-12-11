@@ -6,7 +6,6 @@ import { safeRedirect } from '#/lib/auth'
 import { m } from '#/messages/messages'
 import { localizeHref } from '#/messages/runtime'
 
-const key = 'examples.music-streaming-app.pages.sign_up'
 const redirect = safeRedirect(
   Astro.url.searchParams.get('redirect'),
   localizeHref('/'),
@@ -14,8 +13,8 @@ const redirect = safeRedirect(
 ---
 
 <Account
-  title={m[`${key}.title`]()}
-  description={m[`${key}.description`]()}
+  title={m['examples.music-streaming-app.pages.sign_up.title']()}
+  description={m['examples.music-streaming-app.pages.sign_up.description']()}
 >
   <SignUpView
     client:load

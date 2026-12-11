@@ -86,7 +86,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   metrics, Geist Mono only where it shows; a stylesheet a third smaller,
   with the classes of the design system's modules the app imports alone (a
   test keeps the list); the notifications and the account menu hydrated
-  once the page is idle
+  once the page is idle; each island with its own messages only, named in
+  full, not every message of the app; the islands' code in some forty
+  files per page instead of eighty, the page scripts apart from it; the
+  home's shelves below the fold not preloaded, fetched once the stylesheet
+  is in, so the first covers get the bandwidth
 - No more unused preloads of server islands (a browser warning on every
   page): Astro renders some islands twice, the preload of the first leading
   nowhere, now dropped from the page; on a client navigation, the islands

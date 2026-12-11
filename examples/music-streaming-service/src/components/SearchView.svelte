@@ -67,14 +67,14 @@
   const TOP_TRACKS = 5
 
   const header = 'examples.music-streaming-app.header'
-  const key = 'examples.music-streaming-app.search'
 
   const LABELS: Record<SearchTab, () => string> = {
-    all: () => m[`${key}.all`](),
-    tracks: () => m[`${header}.search_tracks`](),
-    artists: () => m[`${header}.search_artists`](),
-    albums: () => m[`${header}.search_albums`](),
-    playlists: () => m[`${header}.search_playlists`](),
+    all: () => m['examples.music-streaming-app.search.all'](),
+    tracks: () => m['examples.music-streaming-app.header.search_tracks'](),
+    artists: () => m['examples.music-streaming-app.header.search_artists'](),
+    albums: () => m['examples.music-streaming-app.header.search_albums'](),
+    playlists: () =>
+      m['examples.music-streaming-app.header.search_playlists'](),
     radios: () => m['examples.music-streaming-app.home.mixes'](),
   }
 
@@ -143,8 +143,10 @@
             bind:value={text}
             type="search"
             name="q"
-            aria-label={m[`${header}.search`]()}
-            placeholder={m[`${header}.search_placeholder`]()}
+            aria-label={m['examples.music-streaming-app.header.search']()}
+            placeholder={m[
+              'examples.music-streaming-app.header.search_placeholder'
+            ]()}
             enterkeyhint="search"
           />
         </Input.Group>
@@ -153,11 +155,13 @@
   </Show.Root>
 
   {#if !query}
-    {@render message(m[`${key}.prompt`]())}
+    {@render message(m['examples.music-streaming-app.search.prompt']())}
   {:else if !results}
-    {@render message(m[`${key}.error`]())}
+    {@render message(m['examples.music-streaming-app.search.error']())}
   {:else if empty}
-    {@render message(m[`${header}.search_empty`]({ query }))}
+    {@render message(
+      m['examples.music-streaming-app.header.search_empty']({ query }),
+    )}
   {:else}
     <Tabs.Root
       value={tab}
@@ -189,7 +193,7 @@
                         size="sm"
                         onclick={() => select('tracks')}
                       >
-                        {m[`${key}.see_all`]()}
+                        {m['examples.music-streaming-app.search.see_all']()}
                       </Button.Root>
                     </Section.Actions>
                   {/if}

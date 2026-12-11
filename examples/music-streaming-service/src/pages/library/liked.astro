@@ -18,12 +18,11 @@ import { m } from '#/messages/messages'
 
 const liked = readLiked(Astro.cookies)
 const tracks = await getTracks(liked)
-const key = 'examples.music-streaming-app'
 ---
 
 <Document
-  title={m[`${key}.pages.liked.title`]()}
-  description={m[`${key}.pages.liked.description`]()}
+  title={m['examples.music-streaming-app.pages.liked.title']()}
+  description={m['examples.music-streaming-app.pages.liked.description']()}
   noindex
 >
   <App>
@@ -36,7 +35,7 @@ const key = 'examples.music-streaming-app'
             level={1}
             size="display-lg"
           >
-            {m[`${key}.liked.title`]()}
+            {m['examples.music-streaming-app.liked.title']()}
           </Heading.Root>
 
           <LikedView

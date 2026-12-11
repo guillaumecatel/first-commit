@@ -1,10 +1,10 @@
 import { defineMiddleware } from 'astro:middleware'
 
-import { dropOrphanPreloads } from '../lib/server-islands'
+import { BELOW_THE_FOLD, dropOrphanPreloads } from '../lib/server-islands'
 
 /**
- * Removes the preloads of the server islands a page does not fetch (see
- * `dropOrphanPreloads`). The page is read whole: its data is fetched before
+ * Removes the preloads of the server islands a page does not fetch, and of
+ * those below the fold (see `dropOrphanPreloads`). The page is read whole: its data is fetched before
  * it renders, and its slow parts are server islands, fetched apart.
  */
 export default defineMiddleware(async (_context, next) => {
@@ -15,7 +15,7 @@ export default defineMiddleware(async (_context, next) => {
   const html = await response.text()
   const headers = new Headers(response.headers)
   headers.delete('content-length')
-  return new Response(dropOrphanPreloads(html), {
+  return new Response(dropOrphanPreloads(html, BELOW_THE_FOLD), {
     status: response.status,
     statusText: response.statusText,
     headers,

@@ -30,8 +30,6 @@
 
   const { redirect }: Props = $props()
 
-  const key = 'examples.music-streaming-app.auth'
-
   let email = $state('')
   let password = $state('')
   let form = $state<HTMLElement | null>(null)
@@ -75,8 +73,8 @@
 </script>
 
 <AuthCard
-  title={m[`${key}.log_in_title`]()}
-  description={m[`${key}.log_in_description`]()}
+  title={m['examples.music-streaming-app.auth.log_in_title']()}
+  description={m['examples.music-streaming-app.auth.log_in_description']()}
 >
   <ProviderButtons
     {redirect}
@@ -91,7 +89,7 @@
   >
     <Stack.Root gap="lg">
       <TextField
-        label={m[`${key}.email`]()}
+        label={m['examples.music-streaming-app.auth.email']()}
         type="email"
         name="email"
         autocomplete="email"
@@ -100,7 +98,7 @@
         disabled={busy}
       />
       <PasswordField
-        label={m[`${key}.password`]()}
+        label={m['examples.music-streaming-app.auth.password']()}
         name="password"
         autocomplete="current-password"
         bind:value={password}
@@ -112,7 +110,9 @@
             href={withRedirect(localizeHref('/reset-password'), redirect)}
           >
             <Text.Root variant="body-sm"
-              >{m[`${key}.forgot_password`]()}</Text.Root
+              >{m[
+                'examples.music-streaming-app.auth.forgot_password'
+              ]()}</Text.Root
             >
           </Link.Root>
         {/snippet}
@@ -136,25 +136,29 @@
           <Spinner.Root
             size="sm"
             tone="current"
-            label={m[`${key}.pending`]()}
+            label={m['examples.music-streaming-app.auth.pending']()}
           />
         {/if}
-        {m[`${key}.log_in_submit`]()}
+        {m['examples.music-streaming-app.auth.log_in_submit']()}
       </Button.Root>
 
       <Text.Root
         variant="caption"
         tone="muted"
       >
-        {m[`${key}.log_in_hint`]({ count: MIN_PASSWORD_LENGTH })}
+        {m['examples.music-streaming-app.auth.log_in_hint']({
+          count: MIN_PASSWORD_LENGTH,
+        })}
       </Text.Root>
     </Stack.Root>
   </form>
 
   {#snippet footer()}
-    <Text.Root tone="muted">{m[`${key}.no_account`]()}</Text.Root>
+    <Text.Root tone="muted"
+      >{m['examples.music-streaming-app.auth.no_account']()}</Text.Root
+    >
     <Link.Root href={withRedirect(localizeHref('/signup'), redirect)}>
-      {m[`${key}.sign_up_link`]()}
+      {m['examples.music-streaming-app.auth.sign_up_link']()}
     </Link.Root>
   {/snippet}
 </AuthCard>

@@ -37,7 +37,6 @@
 
   const { token, redirect }: Props = $props()
 
-  const key = 'examples.music-streaming-app.auth'
   const logIn = $derived(withRedirect(localizeHref('/login'), redirect))
 
   let form = $state<HTMLElement | null>(null)
@@ -134,7 +133,7 @@
       <Spinner.Root
         size="sm"
         tone="current"
-        label={m[`${key}.pending`]()}
+        label={m['examples.music-streaming-app.auth.pending']()}
       />
     {/if}
     {label}
@@ -142,21 +141,27 @@
 {/snippet}
 
 {#snippet backToLogIn()}
-  <Link.Root href={logIn}>{m[`${key}.back_to_log_in`]()}</Link.Root>
+  <Link.Root href={logIn}
+    >{m['examples.music-streaming-app.auth.back_to_log_in']()}</Link.Root
+  >
 {/snippet}
 
 {#if changed}
   <AuthCard
-    title={m[`${key}.done_title`]()}
-    description={m[`${key}.done_description`]()}
+    title={m['examples.music-streaming-app.auth.done_title']()}
+    description={m['examples.music-streaming-app.auth.done_description']()}
     focus
   >
-    <Button.Root href={logIn}>{m[`${key}.log_in_submit`]()}</Button.Root>
+    <Button.Root href={logIn}
+      >{m['examples.music-streaming-app.auth.log_in_submit']()}</Button.Root
+    >
   </AuthCard>
 {:else if token}
   <AuthCard
-    title={m[`${key}.new_password_title`]()}
-    description={m[`${key}.new_password_description`]()}
+    title={m['examples.music-streaming-app.auth.new_password_title']()}
+    description={m[
+      'examples.music-streaming-app.auth.new_password_description'
+    ]()}
     footer={backToLogIn}
   >
     <form
@@ -166,30 +171,36 @@
     >
       <Stack.Root gap="lg">
         <PasswordField
-          label={m[`${key}.new_password`]()}
+          label={m['examples.music-streaming-app.auth.new_password']()}
           name="password"
           autocomplete="new-password"
           bind:value={password}
-          helper={m[`${key}.password_helper`]({ count: MIN_PASSWORD_LENGTH })}
+          helper={m['examples.music-streaming-app.auth.password_helper']({
+            count: MIN_PASSWORD_LENGTH,
+          })}
           error={errors.password && errorMessage(errors.password)}
           disabled={submitting}
         />
         <PasswordField
-          label={m[`${key}.confirm_password`]()}
+          label={m['examples.music-streaming-app.auth.confirm_password']()}
           name="confirm"
           autocomplete="new-password"
           bind:value={confirm}
           error={errors.confirm && errorMessage(errors.confirm)}
           disabled={submitting}
         />
-        {@render submit(m[`${key}.new_password_submit`]())}
+        {@render submit(
+          m['examples.music-streaming-app.auth.new_password_submit'](),
+        )}
       </Stack.Root>
     </form>
   </AuthCard>
 {:else if link}
   <AuthCard
-    title={m[`${key}.sent_title`]()}
-    description={m[`${key}.sent_description`]({ email })}
+    title={m['examples.music-streaming-app.auth.sent_title']()}
+    description={m['examples.music-streaming-app.auth.sent_description']({
+      email,
+    })}
     footer={backToLogIn}
     focus
   >
@@ -198,13 +209,13 @@
       variant="outline"
       tone="neutral"
     >
-      {m[`${key}.open_link`]()}
+      {m['examples.music-streaming-app.auth.open_link']()}
     </Button.Root>
   </AuthCard>
 {:else}
   <AuthCard
-    title={m[`${key}.reset_title`]()}
-    description={m[`${key}.reset_description`]()}
+    title={m['examples.music-streaming-app.auth.reset_title']()}
+    description={m['examples.music-streaming-app.auth.reset_description']()}
     footer={backToLogIn}
   >
     <form
@@ -214,7 +225,7 @@
     >
       <Stack.Root gap="lg">
         <TextField
-          label={m[`${key}.email`]()}
+          label={m['examples.music-streaming-app.auth.email']()}
           type="email"
           name="email"
           autocomplete="email"
@@ -222,7 +233,7 @@
           error={errors.email && errorMessage(errors.email)}
           disabled={submitting}
         />
-        {@render submit(m[`${key}.reset_submit`]())}
+        {@render submit(m['examples.music-streaming-app.auth.reset_submit']())}
       </Stack.Root>
     </form>
   </AuthCard>

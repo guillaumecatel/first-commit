@@ -32,14 +32,22 @@ const following = readLibrary(Astro.cookies).some((ref) =>
 )
 
 const liked = readLiked(Astro.cookies)
-const key = 'examples.music-streaming-app.artist'
 const compact = new Intl.NumberFormat(getLocale(), { notation: 'compact' })
 
 /** The shelves under the popular tracks, those with something to show. */
 const shelves = [
-  { title: m[`${key}.albums`](), items: artist.albums },
-  { title: m[`${key}.singles`](), items: artist.singles },
-  { title: m[`${key}.related`](), items: artist.related },
+  {
+    title: m['examples.music-streaming-app.artist.albums'](),
+    items: artist.albums,
+  },
+  {
+    title: m['examples.music-streaming-app.artist.singles'](),
+    items: artist.singles,
+  },
+  {
+    title: m['examples.music-streaming-app.artist.related'](),
+    items: artist.related,
+  },
 ].filter((shelf) => shelf.items.length > 0)
 ---
 
@@ -72,7 +80,7 @@ const shelves = [
               </PageHeader.Eyebrow>
               <PageHeader.Title>{artist.name}</PageHeader.Title>
               <PageHeader.Meta>
-                {m[`${key}.meta`]({
+                {m['examples.music-streaming-app.artist.meta']({
                   fans: compact.format(artist.fans),
                   albums: artist.albumCount,
                 })}
@@ -96,7 +104,9 @@ const shelves = [
             <Section.Root>
               <Section.Header>
                 <Section.Title as="div">
-                  <Heading.Root size="md">{m[`${key}.popular`]()}</Heading.Root>
+                  <Heading.Root size="md">
+                    {m['examples.music-streaming-app.artist.popular']()}
+                  </Heading.Root>
                 </Section.Title>
               </Section.Header>
               <Section.Content>

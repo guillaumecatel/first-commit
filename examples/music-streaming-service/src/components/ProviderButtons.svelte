@@ -34,8 +34,6 @@
     disabled = false,
   }: Props = $props()
 
-  const key = 'examples.music-streaming-app.auth'
-
   const signInWith = async (provider: Provider) => {
     pending = provider
     const { data, error } = await actions.signInWith({ provider })
@@ -64,19 +62,23 @@
           <Spinner.Root
             size="sm"
             tone="current"
-            label={m[`${key}.connecting`]({ provider: name })}
+            label={m['examples.music-streaming-app.auth.connecting']({
+              provider: name,
+            })}
           />
         {:else}
           <ProviderIcon {provider} />
         {/if}
-        {m[`${key}.continue_with`]({ provider: name })}
+        {m['examples.music-streaming-app.auth.continue_with']({
+          provider: name,
+        })}
       </Button.Root>
     {/each}
     <Text.Root
       variant="caption"
       tone="muted"
     >
-      {m[`${key}.providers_hint`]()}
+      {m['examples.music-streaming-app.auth.providers_hint']()}
     </Text.Root>
   </Stack.Root>
 
@@ -92,7 +94,7 @@
       variant="label-sm"
       tone="muted"
     >
-      {m[`${key}.or`]()}
+      {m['examples.music-streaming-app.auth.or']()}
     </Text.Root>
     <Box.Root grow>
       <Separator.Root decorative />

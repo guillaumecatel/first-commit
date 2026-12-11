@@ -21,6 +21,14 @@ describe('dropOrphanPreloads', () => {
     )
   })
 
+  test('drops the preloads of the islands fetched later', () => {
+    const account = preload('/_server-islands/Account?e=A&amp;p=')
+    const html = `<head>${account}${preload('/_server-islands/Shelf?e=B&amp;p=')}</head><body>${island('/_server-islands/Account?e=A&p=')}${island('/_server-islands/Shelf?e=B&p=')}</body>`
+    expect(dropOrphanPreloads(html, ['Shelf'])).toBe(
+      `<head>${account}</head><body>${island('/_server-islands/Account?e=A&p=')}${island('/_server-islands/Shelf?e=B&p=')}</body>`,
+    )
+  })
+
   test('leaves the other preloads and pages alone', () => {
     const font = '<link rel="preload" as="font" href="/font.woff2">'
     expect(dropOrphanPreloads(`<head>${font}</head>`)).toBe(

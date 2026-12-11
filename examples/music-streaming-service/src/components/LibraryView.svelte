@@ -43,13 +43,23 @@
   type Filter = 'all' | MediaType
   type Sort = 'recent' | 'alphabetical'
 
-  const key = 'examples.music-streaming-app.library'
-
   const FILTERS: { value: Filter; label: () => string }[] = [
-    { value: 'all', label: () => m[`${key}.filter_all`]() },
-    { value: 'playlist', label: () => m[`${key}.filter_playlists`]() },
-    { value: 'album', label: () => m[`${key}.filter_albums`]() },
-    { value: 'artist', label: () => m[`${key}.filter_artists`]() },
+    {
+      value: 'all',
+      label: () => m['examples.music-streaming-app.library.filter_all'](),
+    },
+    {
+      value: 'playlist',
+      label: () => m['examples.music-streaming-app.library.filter_playlists'](),
+    },
+    {
+      value: 'album',
+      label: () => m['examples.music-streaming-app.library.filter_albums'](),
+    },
+    {
+      value: 'artist',
+      label: () => m['examples.music-streaming-app.library.filter_artists'](),
+    },
   ]
 
   let filter = $state<Filter>('all')
@@ -84,8 +94,15 @@
   })
 
   const SORTS: { value: Sort; label: () => string }[] = [
-    { value: 'recent', label: () => m[`${key}.sort_recent`]() },
-    { value: 'alphabetical', label: () => m[`${key}.sort_alphabetical`]() },
+    {
+      value: 'recent',
+      label: () => m['examples.music-streaming-app.library.sort_recent'](),
+    },
+    {
+      value: 'alphabetical',
+      label: () =>
+        m['examples.music-streaming-app.library.sort_alphabetical'](),
+    },
   ]
 
   const sortLabel = () =>
@@ -108,11 +125,13 @@
         level={2}
         size="md"
       >
-        {m[`${key}.empty`]()}
+        {m['examples.music-streaming-app.library.empty']()}
       </Heading.Root>
-      <Text.Root tone="muted">{m[`${key}.empty_hint`]()}</Text.Root>
+      <Text.Root tone="muted"
+        >{m['examples.music-streaming-app.library.empty_hint']()}</Text.Root
+      >
       <Button.Root href={localizeHref('/')}
-        >{m[`${key}.explore`]()}</Button.Root
+        >{m['examples.music-streaming-app.library.explore']()}</Button.Root
       >
     </Stack.Root>
   </Box.Root>
@@ -128,7 +147,7 @@
         onValueChange={(details) => {
           filter = details.value as Filter
         }}
-        aria-label={m[`${key}.filter`]()}
+        aria-label={m['examples.music-streaming-app.library.filter']()}
       >
         <SegmentGroup.Indicator />
         {#each filters as option (option.value)}
@@ -145,7 +164,7 @@
           {#snippet asChild(props)}
             <Button.Root
               {...props({
-                'aria-label': `${m[`${key}.sort`]()} ${sortLabel()}`,
+                'aria-label': `${m['examples.music-streaming-app.library.sort']()} ${sortLabel()}`,
               })}
               variant="ghost"
               tone="neutral"
@@ -165,7 +184,11 @@
                   sort = details.value as Sort
                 }}
               >
-                <Menu.ItemGroupLabel>{m[`${key}.sort`]()}</Menu.ItemGroupLabel>
+                <Menu.ItemGroupLabel
+                  >{m[
+                    'examples.music-streaming-app.library.sort'
+                  ]()}</Menu.ItemGroupLabel
+                >
                 {#each SORTS as option (option.value)}
                   <Menu.RadioItem value={option.value}>
                     <Menu.ItemIndicator aria-hidden="true">
@@ -194,7 +217,9 @@
           type={item.type}
           title={item.title}
           description={item.type === 'playlist'
-            ? m[`${key}.playlist`]({ count: item.trackCount ?? 0 })
+            ? m['examples.music-streaming-app.library.playlist']({
+                count: item.trackCount ?? 0,
+              })
             : item.description}
           cover={item.cover}
           sizes={CARD_SIZES.grid}

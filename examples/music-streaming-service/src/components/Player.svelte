@@ -52,8 +52,15 @@
     }
   }
 
-  const t = (key: 'play' | 'pause' | 'seek' | 'volume' | 'mute') =>
-    m[`examples.music-streaming-app.player.controls.${key}`]()
+  /** Its messages, each named in full so the bundle keeps only these. */
+  const MESSAGES = {
+    play: m['examples.music-streaming-app.player.controls.play'],
+    pause: m['examples.music-streaming-app.player.controls.pause'],
+    seek: m['examples.music-streaming-app.player.controls.seek'],
+    volume: m['examples.music-streaming-app.player.controls.volume'],
+    mute: m['examples.music-streaming-app.player.controls.mute'],
+  }
+  const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 
   const translations: Partial<MediaPlayer.MediaPlayerTranslations> = {
     play: t('play'),

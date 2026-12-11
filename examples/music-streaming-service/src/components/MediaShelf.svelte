@@ -27,8 +27,12 @@
   const headingId = uniqueId('shelf')
   const carouselId = uniqueId('carousel')
 
-  const t = (key: 'previous' | 'next') =>
-    m[`examples.music-streaming-app.shelf.${key}`]()
+  /** Its messages, each named in full so the bundle keeps only these. */
+  const MESSAGES = {
+    previous: m['examples.music-streaming-app.shelf.previous'],
+    next: m['examples.music-streaming-app.shelf.next'],
+  }
+  const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 </script>
 
 <Section.Root>

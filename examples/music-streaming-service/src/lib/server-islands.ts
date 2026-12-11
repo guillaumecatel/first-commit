@@ -22,13 +22,34 @@ const unescapeAttribute = (value: string) =>
     .replaceAll('&gt;', '>')
     .replaceAll('&amp;', '&')
 
-/** The page without the preloads of the islands it does not fetch. */
-export const dropOrphanPreloads = (html: string) => {
+/**
+ * The islands below the fold (the home's shelves past the first): not
+ * preloaded, so that their requests leave the bandwidth to what the page
+ * shows first. The script that fetches one waits for the stylesheet, as
+ * any script after it does.
+ */
+export const BELOW_THE_FOLD = ['HomeShelf']
+
+/** The island's component, from its address (`/_server-islands/HomeShelf?…`). */
+const islandName = (href: string) =>
+  /\/_server-islands\/([^/?]+)/.exec(href)?.[1]
+
+/**
+ * The page without the preloads of the islands it does not fetch, nor of
+ * those it fetches later (`deferred`, by component).
+ */
+export const dropOrphanPreloads = (
+  html: string,
+  deferred: readonly string[] = [],
+) => {
   if (!html.includes('/_server-islands/')) return html
   const fetched = new Set(Array.from(html.matchAll(FETCH), ([, url]) => url))
-  return html.replace(PRELOAD, (link, href: string) =>
-    fetched.has(unescapeAttribute(href)) ? link : '',
-  )
+  return html.replace(PRELOAD, (link, href: string) => {
+    const url = unescapeAttribute(href)
+    const name = islandName(url)
+    if (name && deferred.includes(name)) return ''
+    return fetched.has(url) ? link : ''
+  })
 }
 
 /** The islands a script fetches. */

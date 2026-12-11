@@ -68,19 +68,24 @@
   const LIKED_HREF = '/library/liked'
 
   const describe = (item: LibraryItem) => {
-    if (item.type === 'artist') return m[`${key}.artist`]()
+    if (item.type === 'artist')
+      return m['examples.music-streaming-app.library.artist']()
     if (item.type === 'album')
-      return m[`${key}.album`]({ artist: item.description })
-    return m[`${key}.playlist`]({ count: item.trackCount ?? 0 })
+      return m['examples.music-streaming-app.library.album']({
+        artist: item.description,
+      })
+    return m['examples.music-streaming-app.library.playlist']({
+      count: item.trackCount ?? 0,
+    })
   }
 
-  const key = 'examples.music-streaming-app.library'
   const headingId = $props.id()
 
   const LABELS: Record<LibrarySection, () => string> = {
-    playlist: () => m[`${key}.filter_playlists`](),
-    album: () => m[`${key}.filter_albums`](),
-    artist: () => m[`${key}.filter_artists`](),
+    playlist: () =>
+      m['examples.music-streaming-app.library.filter_playlists'](),
+    album: () => m['examples.music-streaming-app.library.filter_albums'](),
+    artist: () => m['examples.music-streaming-app.library.filter_artists'](),
   }
 
   /** Each group and its items, even none: the three always show. */
@@ -93,8 +98,8 @@
 
   /** What an empty group says (the playlists hold the liked tracks). */
   const EMPTY: Record<Exclude<LibrarySection, 'playlist'>, () => string> = {
-    album: () => m[`${key}.empty_albums`](),
-    artist: () => m[`${key}.empty_artists`](),
+    album: () => m['examples.music-streaming-app.library.empty_albums'](),
+    artist: () => m['examples.music-streaming-app.library.empty_artists'](),
   }
 
   // svelte-ignore state_referenced_locally
@@ -172,7 +177,7 @@
       level={2}
       size="sm"
     >
-      {m[`${key}.title`]()}
+      {m['examples.music-streaming-app.library.title']()}
     </Heading.Root>
   </Shell.Label>
   <Box.Root
@@ -226,7 +231,9 @@
                 <LibraryNavItem
                   href={LIKED_HREF}
                   title={m['examples.music-streaming-app.liked.title']()}
-                  description={m[`${key}.playlist`]({ count: likedCount })}
+                  description={m[
+                    'examples.music-streaming-app.library.playlist'
+                  ]({ count: likedCount })}
                   cover="/images/liked.svg"
                   current={path === LIKED_HREF}
                   source="liked"

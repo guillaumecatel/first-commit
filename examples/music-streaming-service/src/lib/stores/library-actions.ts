@@ -8,8 +8,6 @@ import { m } from '#/messages/messages'
 
 import { isSaved, library, remove, restore, save } from './library'
 
-const key = 'examples.music-streaming-app.library'
-
 /** Returns whether it is saved now. */
 export const toggleInLibrary = (item: LibraryItem): boolean => {
   const before = library.get() ?? []
@@ -21,11 +19,18 @@ export const toggleInLibrary = (item: LibraryItem): boolean => {
   const name = item.title
   toaster.create({
     title: artist
-      ? m[saved ? `${key}.followed` : `${key}.unfollowed`]({ name })
-      : m[saved ? `${key}.added` : `${key}.removed`](),
+      ? saved
+        ? m['examples.music-streaming-app.library.followed']({ name })
+        : m['examples.music-streaming-app.library.unfollowed']({ name })
+      : saved
+        ? m['examples.music-streaming-app.library.added']()
+        : m['examples.music-streaming-app.library.removed'](),
     description: artist ? undefined : name,
     type: 'info',
-    action: { label: m[`${key}.undo`](), onClick: () => restore(before) },
+    action: {
+      label: m['examples.music-streaming-app.library.undo'](),
+      onClick: () => restore(before),
+    },
   })
   return saved
 }
@@ -33,5 +38,8 @@ export const toggleInLibrary = (item: LibraryItem): boolean => {
 /** Copies the address of the page, and says so. */
 export const copyLink = async () => {
   await navigator.clipboard?.writeText(location.href)
-  toaster.create({ title: m[`${key}.link_copied`](), type: 'info' })
+  toaster.create({
+    title: m['examples.music-streaming-app.library.link_copied'](),
+    type: 'info',
+  })
 }

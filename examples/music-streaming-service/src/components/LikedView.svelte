@@ -32,8 +32,6 @@
   const shown = $derived(tracks.filter((track) => ids.includes(track.id)))
 
   const SOURCE = 'liked'
-
-  const key = 'examples.music-streaming-app.liked'
 </script>
 
 {#if shown.length === 0}
@@ -46,9 +44,11 @@
         level={2}
         size="md"
       >
-        {m[`${key}.empty`]()}
+        {m['examples.music-streaming-app.liked.empty']()}
       </Heading.Root>
-      <Text.Root tone="muted">{m[`${key}.empty_hint`]()}</Text.Root>
+      <Text.Root tone="muted"
+        >{m['examples.music-streaming-app.liked.empty_hint']()}</Text.Root
+      >
       <Button.Root href={localizeHref('/')}>
         {m['examples.music-streaming-app.library.explore']()}
       </Button.Root>

@@ -39,7 +39,6 @@
 
   const { read: initialRead }: Props = $props()
 
-  const key = 'examples.music-streaming-app.header'
   const id = uniqueId('notifications')
   const titleId = `${id}-title`
 
@@ -48,19 +47,25 @@
     'new-release': {
       icon: DiscIcon,
       text: () =>
-        m[`${key}.notifications_new_release`]({ artist: 'Nova Lights' }),
+        m['examples.music-streaming-app.header.notifications_new_release']({
+          artist: 'Nova Lights',
+        }),
       hours: 2,
     },
     'playlist-updated': {
       icon: ListMusicIcon,
       text: () =>
-        m[`${key}.notifications_playlist_updated`]({ playlist: 'Night Drive' }),
+        m['examples.music-streaming-app.header.notifications_playlist_updated'](
+          { playlist: 'Night Drive' },
+        ),
       hours: 26,
     },
     'new-follower': {
       icon: UserPlusIcon,
       text: () =>
-        m[`${key}.notifications_new_follower`]({ name: 'Sam Rivera' }),
+        m['examples.music-streaming-app.header.notifications_new_follower']({
+          name: 'Sam Rivera',
+        }),
       hours: 72,
     },
   } satisfies Record<NotificationId, unknown>
@@ -85,8 +90,8 @@
 
   const label = $derived(
     unread.length
-      ? m[`${key}.notifications_new`]()
-      : m[`${key}.notifications`](),
+      ? m['examples.music-streaming-app.header.notifications_new']()
+      : m['examples.music-streaming-app.header.notifications'](),
   )
 </script>
 
@@ -97,7 +102,7 @@
   positioning={{ placement: 'bottom-end' }}
 >
   <Hint
-    label={m[`${key}.notifications`]()}
+    label={m['examples.music-streaming-app.header.notifications']()}
     {id}
   >
     {#snippet children(hint)}
@@ -136,7 +141,9 @@
           gap="md"
         >
           <Popover.Title id={titleId}
-            >{m[`${key}.notifications`]()}</Popover.Title
+            >{m[
+              'examples.music-streaming-app.header.notifications'
+            ]()}</Popover.Title
           >
           <Button.Root
             variant="ghost"
@@ -145,7 +152,9 @@
             disabled={unread.length === 0}
             onclick={markAllRead}
           >
-            {m[`${key}.notifications_mark_all_read`]()}
+            {m[
+              'examples.music-streaming-app.header.notifications_mark_all_read'
+            ]()}
           </Button.Root>
         </Stack.Root>
 
@@ -192,7 +201,9 @@
                     style="inline-size: var(--ds-space-xs); block-size: var(--ds-space-xs); border-radius: 50%; background: var(--ds-color-accent-solid)"
                   >
                     <VisuallyHidden.Root>
-                      {m[`${key}.notifications_unread`]()}
+                      {m[
+                        'examples.music-streaming-app.header.notifications_unread'
+                      ]()}
                     </VisuallyHidden.Root>
                   </Box.Root>
                 </Item.Actions>

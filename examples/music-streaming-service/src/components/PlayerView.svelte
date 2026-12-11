@@ -62,17 +62,18 @@
     onclose,
   }: Props = $props()
 
-  const t = (
-    key:
-      | 'close'
-      | 'now_playing'
-      | 'previous'
-      | 'next'
-      | 'shuffle'
-      | 'repeat_off'
-      | 'repeat_all'
-      | 'repeat_one',
-  ) => m[`examples.music-streaming-app.player.${key}`]()
+  /** Its messages, each named in full so the bundle keeps only these. */
+  const MESSAGES = {
+    close: m['examples.music-streaming-app.player.close'],
+    now_playing: m['examples.music-streaming-app.player.now_playing'],
+    previous: m['examples.music-streaming-app.player.previous'],
+    next: m['examples.music-streaming-app.player.next'],
+    shuffle: m['examples.music-streaming-app.player.shuffle'],
+    repeat_off: m['examples.music-streaming-app.player.repeat_off'],
+    repeat_all: m['examples.music-streaming-app.player.repeat_all'],
+    repeat_one: m['examples.music-streaming-app.player.repeat_one'],
+  }
+  const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 
   /*
    * The backdrop: the cover fills the view, blurred and veiled by the

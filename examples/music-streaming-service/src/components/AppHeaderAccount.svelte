@@ -43,7 +43,6 @@
   /** The account's items that lead to a page. */
   const pages: Record<string, string> = { settings: '/settings' }
 
-  const key = 'examples.music-streaming-app.header'
   const accountId = uniqueId('account')
 
   let root = $state<HTMLElement | null>(null)
@@ -63,7 +62,10 @@
   const signOut = async () => {
     await actions.signOut()
     await reload()
-    toaster.create({ title: m[`${key}.signed_out`](), type: 'info' })
+    toaster.create({
+      title: m['examples.music-streaming-app.header.signed_out'](),
+      type: 'info',
+    })
   }
 
   /**
@@ -100,7 +102,9 @@
       }}
     >
       <Hint
-        label={m[`${key}.account`]({ name: member.name })}
+        label={m['examples.music-streaming-app.header.account']({
+          name: member.name,
+        })}
         id={accountId}
       >
         {#snippet children(hint)}
@@ -109,7 +113,11 @@
               <Button.Root
                 {...props(
                   hint({
-                    'aria-label': m[`${key}.account`]({ name: member.name }),
+                    'aria-label': m[
+                      'examples.music-streaming-app.header.account'
+                    ]({
+                      name: member.name,
+                    }),
                   }),
                 )}
                 variant="ghost"

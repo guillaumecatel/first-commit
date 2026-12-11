@@ -9,29 +9,27 @@ import * as Button from '@first-commit/svelte/components/button'
 import ErrorPage from '#/layouts/ErrorPage.astro'
 import { m } from '#/messages/messages'
 import { localizeHref } from '#/messages/runtime'
-
-const key = 'examples.music-streaming-app'
 ---
 
 <ErrorPage
-  title={m[`${key}.pages.error.title`]()}
-  description={m[`${key}.pages.error.description`]()}
-  heading={m[`${key}.error.title`]()}
-  hint={m[`${key}.error.hint`]()}
+  title={m['examples.music-streaming-app.pages.error.title']()}
+  description={m['examples.music-streaming-app.pages.error.description']()}
+  heading={m['examples.music-streaming-app.error.title']()}
+  hint={m['examples.music-streaming-app.error.hint']()}
 >
   <Fragment slot="actions">
     <Button.Root
       href={Astro.locals.failed ?? Astro.url.pathname}
       data-astro-reload
     >
-      {m[`${key}.error.retry`]()}
+      {m['examples.music-streaming-app.error.retry']()}
     </Button.Root>
     <Button.Root
       href={localizeHref('/')}
       variant="outline"
       tone="neutral"
     >
-      {m[`${key}.error.home`]()}
+      {m['examples.music-streaming-app.error.home']()}
     </Button.Root>
   </Fragment>
 </ErrorPage>

@@ -35,17 +35,18 @@
 
   const { collection, saved: savedOnServer = false }: Props = $props()
 
-  const t = (
-    key:
-      | 'play'
-      | 'pause'
-      | 'save'
-      | 'unsave'
-      | 'more'
-      | 'go_to_artist'
-      | 'search_curator'
-      | 'copy_link',
-  ) => m[`examples.music-streaming-app.collection.${key}`]()
+  /** Its messages, each named in full so the bundle keeps only these. */
+  const MESSAGES = {
+    play: m['examples.music-streaming-app.collection.play'],
+    pause: m['examples.music-streaming-app.collection.pause'],
+    save: m['examples.music-streaming-app.collection.save'],
+    unsave: m['examples.music-streaming-app.collection.unsave'],
+    more: m['examples.music-streaming-app.collection.more'],
+    go_to_artist: m['examples.music-streaming-app.collection.go_to_artist'],
+    search_curator: m['examples.music-streaming-app.collection.search_curator'],
+    copy_link: m['examples.music-streaming-app.collection.copy_link'],
+  }
+  const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 
   const source = $derived(`${collection.type}/${collection.id}`)
   /** It plays from this collection, or one of its tracks is loaded. */

@@ -82,8 +82,13 @@
   $effect(() => listenMediaSession())
   $effect(() => listenRadio())
 
-  const t = (key: 'open' | 'now_playing' | 'queue') =>
-    m[`examples.music-streaming-app.player.${key}`]()
+  /** Its messages, each named in full so the bundle keeps only these. */
+  const MESSAGES = {
+    open: m['examples.music-streaming-app.player.open'],
+    now_playing: m['examples.music-streaming-app.player.now_playing'],
+    queue: m['examples.music-streaming-app.player.queue'],
+  }
+  const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 
   let bar = $state<HTMLElement | null>(null)
   let queueOpen = $state(false)

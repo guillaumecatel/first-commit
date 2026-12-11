@@ -48,8 +48,6 @@
 
   $effect(() => initLiked(liked))
 
-  const key = 'examples.music-streaming-app.collection'
-
   /** The row under the pointer or holding the focus. */
   let hovered = $state<string | null>(null)
 
@@ -78,15 +76,23 @@
 </script>
 
 <Table.Root spaced>
-  <Table.Caption captionHidden>{m[`${key}.tracklist`]()}</Table.Caption>
+  <Table.Caption captionHidden
+    >{m['examples.music-streaming-app.collection.tracklist']()}</Table.Caption
+  >
   <Table.Header>
     <Table.Row>
-      <Table.HeaderCell truncate>{m[`${key}.title`]()}</Table.HeaderCell>
+      <Table.HeaderCell truncate
+        >{m[
+          'examples.music-streaming-app.collection.title'
+        ]()}</Table.HeaderCell
+      >
       {#if showAlbum}
         <Table.HeaderCell
           hideBelow="md"
           truncate
-          >{m[`${key}.album`]()}</Table.HeaderCell
+          >{m[
+            'examples.music-streaming-app.collection.album'
+          ]()}</Table.HeaderCell
         >
       {/if}
       <Table.HeaderCell fit>
@@ -98,7 +104,7 @@
         align="end"
         fit
       >
-        {m[`${key}.duration`]()}
+        {m['examples.music-streaming-app.collection.duration']()}
       </Table.HeaderCell>
     </Table.Row>
   </Table.Header>

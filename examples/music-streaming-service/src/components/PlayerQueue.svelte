@@ -34,9 +34,15 @@
 
   let { open = $bindable(false) }: Props = $props()
 
-  const t = (
-    key: 'queue' | 'now_playing' | 'up_next' | 'nothing_next' | 'close_queue',
-  ) => m[`examples.music-streaming-app.player.${key}`]()
+  /** Its messages, each named in full so the bundle keeps only these. */
+  const MESSAGES = {
+    queue: m['examples.music-streaming-app.player.queue'],
+    now_playing: m['examples.music-streaming-app.player.now_playing'],
+    up_next: m['examples.music-streaming-app.player.up_next'],
+    nothing_next: m['examples.music-streaming-app.player.nothing_next'],
+    close_queue: m['examples.music-streaming-app.player.close_queue'],
+  }
+  const t = (key: keyof typeof MESSAGES) => MESSAGES[key]()
 
   const uid = $props.id()
 

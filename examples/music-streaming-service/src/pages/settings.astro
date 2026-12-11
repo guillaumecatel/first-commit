@@ -15,13 +15,11 @@ import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { readPreferences } from '#/lib/preferences'
 import { m } from '#/messages/messages'
-
-const key = 'examples.music-streaming-app.pages.settings'
 ---
 
 <Document
-  title={m[`${key}.title`]()}
-  description={m[`${key}.description`]()}
+  title={m['examples.music-streaming-app.pages.settings.title']()}
+  description={m['examples.music-streaming-app.pages.settings.description']()}
   noindex
 >
   <App>
@@ -34,7 +32,7 @@ const key = 'examples.music-streaming-app.pages.settings'
             level={1}
             size="display-lg"
           >
-            {m[`${key}.title`]()}
+            {m['examples.music-streaming-app.pages.settings.title']()}
           </Heading.Root>
 
           <SettingsView
