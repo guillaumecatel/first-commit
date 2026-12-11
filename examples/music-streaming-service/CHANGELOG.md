@@ -81,6 +81,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   cover of a page (album, playlist, artist, radio, first home shelf) loaded
   first, eager and with a high priority, from the HTML; an item without a
   picture shows Deezer's default one the same way
+- A lighter first load on a phone: the fonts served by Astro's font API,
+  Satoshi preloaded from the HTML and a fallback font adjusted to its
+  metrics, Geist Mono only where it shows; a stylesheet a third smaller,
+  with the classes of the design system's modules the app imports alone (a
+  test keeps the list); the notifications and the account menu hydrated
+  once the page is idle
 - No more unused preloads of server islands (a browser warning on every
   page): Astro renders some islands twice, the preload of the first leading
   nowhere, now dropped from the page; on a client navigation, the islands

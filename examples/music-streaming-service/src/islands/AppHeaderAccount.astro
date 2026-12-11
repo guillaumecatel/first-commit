@@ -17,9 +17,12 @@ const member = parseMember(Astro.cookies.get(MEMBER_COOKIE)?.value)
 await sleep(1000)
 ---
 
-{/* Hydrated: its menus open in the browser. */}
+{/*
+  Hydrated once the page is idle: its menus open in the browser, and wait
+  for the first paint.
+*/}
 <AppHeaderAccount
-  client:load
+  client:idle
   {loggedIn}
   {read}
   {member}

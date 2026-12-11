@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
 import { CONFIG } from '#/config'
@@ -92,6 +93,16 @@ const structuredData = jsonLd
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     >
     <title>{pageTitle}</title>
+    <!--
+      The fonts (`astro.config.ts`): Satoshi, the text of every page, loaded
+      from the start, its upright face only; Geist Mono, for a few figures,
+      when one shows.
+    -->
+    <Font
+      cssVariable="--font-satoshi"
+      preload={[{ style: 'normal' }]}
+    />
+    <Font cssVariable="--font-geist-mono" />
     <meta
       name="description"
       content={description}
