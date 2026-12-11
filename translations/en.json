@@ -897,7 +897,9 @@
         "search": "Search",
         "library": "Library",
         "sidebar": "Sidebar",
-        "resize_sidebar": "Resize the sidebar"
+        "resize_sidebar": "Resize the sidebar",
+        "collapse_sidebar": "Collapse the sidebar",
+        "expand_sidebar": "Expand the sidebar"
       },
       "header": {
         "back": "Back",

@@ -1,0 +1,117 @@
+<script lang="ts">
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Icon from '@first-commit/svelte/components/icon'
+  import * as Box from '@first-commit/svelte/layout/box'
+  import * as Shell from '@first-commit/svelte/layout/shell'
+  import * as Stack from '@first-commit/svelte/layout/stack'
+  import PanelLeftCloseIcon from '@lucide/svelte/icons/panel-left-close'
+  import PanelLeftOpenIcon from '@lucide/svelte/icons/panel-left-open'
+  import type { Snippet } from 'svelte'
+
+  import { setCookie } from '#/lib/cookies'
+  import {
+    isCollapsed,
+    resized,
+    SIDEBAR,
+    SIDEBAR_COOKIE,
+    type SidebarState,
+    serializeSidebar,
+    toggled,
+  } from '#/lib/sidebar'
+  import { m } from '#/messages/messages'
+
+  /**
+   * The app's sidebar: the main menu and the library, under a button that
+   * collapses it to icons or opens it back, in the band beside the page's
+   * header. Its handle resizes it too; its width is kept for the session
+   * (`#/lib/sidebar`), so every page renders with it.
+   */
+
+  interface Props {
+    /** Its width, from its cookie. */
+    initial: SidebarState
+    children: Snippet
+  }
+
+  const { initial, children }: Props = $props()
+
+  const key = 'examples.music-streaming-app.nav'
+
+  // svelte-ignore state_referenced_locally
+  let sidebar = $state(initial)
+  // svelte-ignore state_referenced_locally
+  let size = $state(initial.size)
+
+  const collapsed = $derived(isCollapsed({ ...sidebar, size }))
+
+  /** Keeps a width, from the handle or the button. */
+  const save = (next: SidebarState) => {
+    sidebar = next
+    void setCookie(SIDEBAR_COOKIE, serializeSidebar(next))
+  }
+
+  $effect(() => {
+    // The handle resized it.
+    if (size !== sidebar.size) save(resized(sidebar, size))
+  })
+
+  const toggle = () => {
+    const next = toggled({ ...sidebar, size })
+    size = next.size
+    save(next)
+  }
+
+  /** Height of `AppHeader` above its border, from the same tokens. */
+  const BAND_HEIGHT =
+    'calc(var(--ds-space-md) * 2 + var(--ds-control-height-md))'
+</script>
+
+<Shell.Sidebar
+  id="app-sidebar"
+  aria-label={m[`${key}.sidebar`]()}
+  resizable
+  resizeLabel={m[`${key}.resize_sidebar`]()}
+  bind:size
+  minSize={SIDEBAR.min}
+  maxSize={SIDEBAR.max}
+  collapsedSize={SIDEBAR.collapsed}
+>
+  <!-- The button sits level with the header's first control (the logo). -->
+  <Box.Root paddingX="md">
+    <Stack.Root
+      direction="row"
+      align="center"
+      justify={collapsed ? 'center' : 'end'}
+      style={`block-size: ${BAND_HEIGHT}`}
+    >
+      <Button.Root
+        variant="ghost"
+        tone="neutral"
+        iconOnly
+        aria-label={collapsed
+          ? m[`${key}.expand_sidebar`]()
+          : m[`${key}.collapse_sidebar`]()}
+        aria-expanded={!collapsed}
+        aria-controls="app-sidebar"
+        onclick={toggle}
+      >
+        <!-- Points the other way in right-to-left languages. -->
+        <Icon.Root mirror>
+          {#if collapsed}
+            <PanelLeftOpenIcon />
+          {:else}
+            <PanelLeftCloseIcon />
+          {/if}
+        </Icon.Root>
+      </Button.Root>
+    </Stack.Root>
+  </Box.Root>
+
+  <!-- Starts at the bottom of the header's border, like the page. -->
+  <Box.Root
+    padding="md"
+    style="padding-top: var(--ds-border-width-sm)"
+  >
+    {@render children()}
+  </Box.Root>
+</Shell.Sidebar>

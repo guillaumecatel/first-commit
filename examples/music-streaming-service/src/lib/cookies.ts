@@ -6,7 +6,8 @@
 export const setCookie = async (
   name: string,
   value: string,
-  maxAge: number,
+  /** In seconds; without it, the cookie lasts as long as the session. */
+  maxAge?: number,
 ): Promise<void> => {
   if (typeof document === 'undefined') return
   const encoded = encodeURIComponent(value)
@@ -15,11 +16,12 @@ export const setCookie = async (
       name,
       value: encoded,
       path: '/',
-      expires: Date.now() + maxAge * 1000,
+      expires: maxAge === undefined ? null : Date.now() + maxAge * 1000,
       sameSite: 'lax',
     })
     return
   }
+  const age = maxAge === undefined ? '' : `; Max-Age=${maxAge}`
   // biome-ignore lint/suspicious/noDocumentCookie: the fallback of the Cookie Store API.
-  document.cookie = `${name}=${encoded}; Path=/; Max-Age=${maxAge}; SameSite=Lax`
+  document.cookie = `${name}=${encoded}; Path=/${age}; SameSite=Lax`
 }

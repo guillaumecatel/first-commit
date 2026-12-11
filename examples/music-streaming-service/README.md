@@ -59,7 +59,9 @@ islands, in the locale of the page.
 ### Frame and player
 
 `src/layouts/App.astro` lays the app out with `Shell`: a resizable sidebar
-(main menu and library) from `lg` up, a bottom tab bar below, and the
+(main menu and library, `AppSidebar`) from `lg` up, collapsed to icons or
+opened back by its button, its width kept for the session in a cookie
+(`sidebar`) so the server renders every page with it, a bottom tab bar below, and the
 player in the footer. `<ClientRouter />` swaps the pages and keeps the
 player (`transition:persist`), so playback goes on.
 

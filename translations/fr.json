@@ -897,7 +897,9 @@
         "search": "Rechercher",
         "library": "Bibliothèque",
         "sidebar": "Barre latérale",
-        "resize_sidebar": "Redimensionner la barre latérale"
+        "resize_sidebar": "Redimensionner la barre latérale",
+        "collapse_sidebar": "Réduire la barre latérale",
+        "expand_sidebar": "Agrandir la barre latérale"
       },
       "header": {
         "back": "Retour",

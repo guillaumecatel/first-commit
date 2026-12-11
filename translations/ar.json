@@ -897,7 +897,9 @@
         "search": "بحث",
         "library": "المكتبة",
         "sidebar": "الشريط الجانبي",
-        "resize_sidebar": "تغيير حجم الشريط الجانبي"
+        "resize_sidebar": "تغيير حجم الشريط الجانبي",
+        "collapse_sidebar": "طيّ الشريط الجانبي",
+        "expand_sidebar": "توسيع الشريط الجانبي"
       },
       "header": {
         "back": "رجوع",

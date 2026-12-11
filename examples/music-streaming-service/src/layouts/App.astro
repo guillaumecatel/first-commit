@@ -11,6 +11,7 @@ import * as Shell from '@first-commit/svelte/layout/shell'
 import * as Show from '@first-commit/svelte/layout/show'
 import * as Stack from '@first-commit/svelte/layout/stack'
 
+import AppSidebar from '#/components/AppSidebar.svelte'
 import LibraryNav from '#/components/LibraryNav.svelte'
 import MainNav, { type Section } from '#/components/MainNav.svelte'
 import Notifications from '#/components/Notifications.svelte'
@@ -20,6 +21,7 @@ import { getLibrary } from '#/lib/catalog/server'
 import type { TrackPage } from '#/lib/catalog/types'
 import { readLibrary } from '#/lib/library'
 import { readLiked } from '#/lib/liked'
+import { readSidebar } from '#/lib/sidebar'
 import { m } from '#/messages/messages'
 import { deLocalizeHref } from '#/messages/runtime'
 
@@ -30,10 +32,6 @@ const sectionOf = (path: string): Section | undefined => {
   if (path.startsWith('/library')) return 'library'
   return undefined
 }
-
-/** Height of `AppHeader`, from the same tokens. */
-const HEADER_HEIGHT =
-  'calc(var(--ds-space-md) * 2 + var(--ds-control-height-md) + var(--ds-border-width-sm))'
 
 interface Props {
   /** The page of a track: its player opens over the whole viewport. */
@@ -55,32 +53,24 @@ const current = sectionOf(path)
 <Box.Root border="top">
   <Shell.Root style="height: calc(100dvh - var(--ds-border-width-sm))">
     <Shell.Body>
-      {/* Hydrated so its handle resizes it; the menu stays server-rendered. */}
-      <Shell.Sidebar
+      {/*
+        Hydrated: its button and its handle resize it. The menu stays
+        server-rendered inside.
+      */}
+      <AppSidebar
         client:load
-        aria-label={m['examples.music-streaming-app.nav.sidebar']()}
-        resizable
-        resizeLabel={m['examples.music-streaming-app.nav.resize_sidebar']()}
+        initial={readSidebar(Astro.cookies)}
       >
-        {/*
-          The menu starts at the bottom border of the page header: its height
-          (padding, a control, the border) above it.
-        */}
-        <Box.Root
-          padding="md"
-          style={`padding-top: ${HEADER_HEIGHT}`}
-        >
-          <Stack.Root gap="xl">
-            <MainNav {current} />
-            <LibraryNav
-              client:load
-              initial={library}
-              {liked}
-              {path}
-            />
-          </Stack.Root>
-        </Box.Root>
-      </Shell.Sidebar>
+        <Stack.Root gap="xl">
+          <MainNav {current} />
+          <LibraryNav
+            client:load
+            initial={library}
+            {liked}
+            {path}
+          />
+        </Stack.Root>
+      </AppSidebar>
 
       <Shell.Main>
         <slot />
