@@ -923,12 +923,14 @@
         "log_in": "Se connecter",
         "sign_up": "S’inscrire",
         "notifications_new": "Nouvelles notifications",
-        "notifications_empty": "Aucune nouvelle notification",
         "signed_in": "Bienvenue, {name}",
         "signed_out": "Déconnexion effectuée",
         "cast_no_audio": "Lancez un titre pour le lire sur un appareil",
         "cast_unsupported": "Ce navigateur ne peut pas lire sur un autre appareil",
-        "cast_no_device": "Aucun appareil trouvé"
+        "cast_no_device": "Aucun appareil trouvé",
+        "notifications_unread": "Non lue",
+        "search_all": "Tous les résultats pour « {query} »",
+        "search_clear": "Effacer la recherche"
       },
       "pages": {
         "coming_soon": "Cette page arrive bientôt.",

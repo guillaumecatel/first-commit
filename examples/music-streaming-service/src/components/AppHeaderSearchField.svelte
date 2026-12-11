@@ -1,8 +1,11 @@
 <script lang="ts">
   import { navigate } from 'astro:transitions/client'
+  import * as Avatar from '@first-commit/svelte/components/avatar'
+  import * as Button from '@first-commit/svelte/components/button'
   import * as Combobox from '@first-commit/svelte/components/combobox'
   import * as Image from '@first-commit/svelte/components/image'
   import * as Input from '@first-commit/svelte/components/input'
+  import * as Separator from '@first-commit/svelte/components/separator'
   import * as Text from '@first-commit/svelte/components/text'
   import * as Box from '@first-commit/svelte/layout/box'
   import * as Show from '@first-commit/svelte/layout/show'
@@ -23,7 +26,10 @@
   import { m } from '#/messages/messages'
   import { deLocalizeHref, localizeHref } from '#/messages/runtime'
 
-  type ResultType = 'track' | MediaType
+  import Hint from './Hint.svelte'
+
+  /** `all`: the last row, leading to the search page. */
+  type ResultType = 'track' | MediaType | 'all'
 
   interface Result {
     /** `{type}/{id}`: unique across the groups. */
@@ -37,8 +43,8 @@
     track?: CollectionTrack
   }
 
-  /** Heading of each group of results. */
-  const GROUP_LABELS: Record<ResultType, () => string> = {
+  /** Heading of each group of results (the last row has none). */
+  const GROUP_LABELS: Record<Exclude<ResultType, 'all'>, () => string> = {
     track: () => m['examples.music-streaming-app.header.search_tracks'](),
     artist: () => m['examples.music-streaming-app.header.search_artists'](),
     album: () => m['examples.music-streaming-app.header.search_albums'](),
@@ -73,13 +79,31 @@
     cover: summary.cover,
   })
 
+  /** The last row: every result, on the search page. */
+  const toAll = (query: string): Result => ({
+    value: 'all',
+    type: 'all',
+    id: query,
+    title: m['examples.music-streaming-app.header.search_all']({ query }),
+    subtitle: '',
+    cover: '',
+  })
+
+  /** Results per group: the search page shows them all. */
+  const LIMIT = 3
+
   const toResults = (results: SearchResults): Result[] => [
     // Tracks without a preview cannot play.
-    ...results.tracks.filter((track) => track.src).map(fromTrack),
-    ...results.artists.map(fromSummary),
-    ...results.albums.map(fromSummary),
-    ...results.playlists.map(fromSummary),
-    ...results.radios.map(fromSummary),
+    ...results.tracks
+      .filter((track) => track.src)
+      .slice(0, LIMIT)
+      .map(fromTrack),
+    ...[
+      results.artists,
+      results.albums,
+      results.playlists,
+      results.radios,
+    ].flatMap((group) => group.slice(0, LIMIT).map(fromSummary)),
   ]
 
   // Runs during initialization: `useListCollection` holds the results.
@@ -88,7 +112,7 @@
     itemToValue: (result) => result.value,
     itemToString: (result) => result.title,
     groupBy: (result) => result.type,
-    groupSort: ['track', 'artist', 'album', 'playlist', 'radio'],
+    groupSort: ['track', 'artist', 'album', 'playlist', 'radio', 'all'],
   })
 
   let loading = $state(false)
@@ -110,7 +134,8 @@
       const current = new AbortController()
       controller = current
       try {
-        set(toResults(await searchCatalog(query, current.signal)))
+        const results = toResults(await searchCatalog(query, current.signal))
+        set(results.length ? [...results, toAll(query)] : [])
       } catch (error) {
         if (current.signal.aborted) return
         console.error(error)
@@ -121,9 +146,14 @@
     }, DEBOUNCE)
   }
 
-  /** A track plays, an artist, an album or a playlist opens its page. */
+  /**
+   * A track plays, an artist, an album or a playlist opens its page; the
+   * last row, the search page.
+   */
   const select = (result: Result) => {
-    if (result.track) play(playable(result.track))
+    if (result.type === 'all')
+      navigate(localizeHref(`/search?q=${encodeURIComponent(result.id)}`))
+    else if (result.track) play(playable(result.track))
     else navigate(localizeHref(`/${result.type}/${result.id}`))
   }
 
@@ -137,6 +167,14 @@
     }
   })
   let highlightedValue = $state<string | null>(null)
+  let field = $state<HTMLInputElement | null>(null)
+
+  /** Empties the field and its results, the focus kept in it. */
+  const clear = () => {
+    inputValue = ''
+    search('')
+    field?.focus()
+  }
 
   /** Enter without a highlighted result searches for the text. */
   const onkeydown = (event: KeyboardEvent) => {
@@ -170,6 +208,7 @@
           <SearchIcon />
         </Input.Addon>
         <Combobox.Input
+          bind:ref={field}
           data-action="search"
           type="search"
           name="q"
@@ -180,9 +219,30 @@
           enterkeyhint="search"
           {onkeydown}
         />
-        <Combobox.ClearTrigger>
-          <XIcon />
-        </Combobox.ClearTrigger>
+        <!-- Ark's clear trigger clears a selection: this one, the text typed. -->
+        {#if inputValue}
+          <Input.Addon>
+            <Hint
+              label={m['examples.music-streaming-app.header.search_clear']()}
+            >
+              {#snippet children(props)}
+                <Button.Root
+                  {...props({
+                    'aria-label':
+                      m['examples.music-streaming-app.header.search_clear'](),
+                    onclick: clear,
+                  })}
+                  variant="ghost"
+                  tone="neutral"
+                  size="sm"
+                  iconOnly
+                >
+                  <XIcon />
+                </Button.Root>
+              {/snippet}
+            </Hint>
+          </Input.Addon>
+        {/if}
       </Combobox.Control>
       <Portal.Root>
         <Combobox.Positioner>
@@ -198,26 +258,41 @@
             </Combobox.Empty>
             {#each collection().group() as [type, results] (type)}
               <Combobox.ItemGroup>
-                <Combobox.ItemGroupLabel>
-                  {GROUP_LABELS[type as ResultType]()}
-                </Combobox.ItemGroupLabel>
+                {#if type === 'all'}
+                  <Separator.Root />
+                {:else}
+                  <Combobox.ItemGroupLabel>
+                    {GROUP_LABELS[type as Exclude<ResultType, 'all'>]()}
+                  </Combobox.ItemGroupLabel>
+                {/if}
                 {#each results as result (result.value)}
                   <Combobox.Item item={result}>
-                    <Image.Root
-                      src={result.cover}
-                      alt=""
-                      size="sm"
-                      shape={result.type === 'artist' ? 'circle' : 'rounded'}
-                    />
-                    <Stack.Root gap="none">
+                    {#if result.type === 'all'}
+                      <!-- The size of a cover, so the texts line up. -->
+                      <Avatar.Root size="lg">
+                        <Avatar.Fallback><SearchIcon /></Avatar.Fallback>
+                      </Avatar.Root>
                       <Combobox.ItemText>{result.title}</Combobox.ItemText>
-                      <Text.Root
-                        variant="caption"
-                        tone="muted"
-                      >
-                        {result.subtitle}
-                      </Text.Root>
-                    </Stack.Root>
+                    {:else}
+                      <!-- The covers of the library: square and bordered, an artist round. -->
+                      <Image.Root
+                        src={result.cover}
+                        alt=""
+                        size="md"
+                        ratio="square"
+                        shape={result.type === 'artist' ? 'circle' : 'square'}
+                        bordered
+                      />
+                      <Stack.Root gap="none">
+                        <Combobox.ItemText>{result.title}</Combobox.ItemText>
+                        <Text.Root
+                          variant="caption"
+                          tone="muted"
+                        >
+                          {result.subtitle}
+                        </Text.Root>
+                      </Stack.Root>
+                    {/if}
                   </Combobox.Item>
                 {/each}
               </Combobox.ItemGroup>

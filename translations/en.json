@@ -923,12 +923,14 @@
         "log_in": "Log in",
         "sign_up": "Sign up",
         "notifications_new": "New notifications",
-        "notifications_empty": "No new notifications",
         "signed_in": "Welcome, {name}",
         "signed_out": "Signed out",
         "cast_no_audio": "Play a track to play it on a device",
         "cast_unsupported": "This browser cannot play on another device",
-        "cast_no_device": "No device found"
+        "cast_no_device": "No device found",
+        "notifications_unread": "Unread",
+        "search_all": "All results for “{query}”",
+        "search_clear": "Clear the search"
       },
       "pages": {
         "coming_soon": "This page is coming soon.",

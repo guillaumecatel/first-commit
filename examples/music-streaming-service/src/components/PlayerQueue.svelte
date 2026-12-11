@@ -3,12 +3,20 @@
   import * as Drawer from '@first-commit/svelte/components/drawer'
   import * as Image from '@first-commit/svelte/components/image'
   import * as Item from '@first-commit/svelte/components/item'
-  import * as Section from '@first-commit/svelte/components/section'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import * as Text from '@first-commit/svelte/components/text'
+  import * as Stack from '@first-commit/svelte/layout/stack'
+  import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
+  import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
   import XIcon from '@lucide/svelte/icons/x'
 
-  import { player, skipTo, type Track } from '#/lib/stores/player'
+  import {
+    player,
+    skipTo,
+    type Track,
+    togglePlaying,
+  } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
   import Hint from './Hint.svelte'
@@ -31,21 +39,74 @@
   ) => m[`examples.music-streaming-app.player.${key}`]()
 
   const uid = $props.id()
+
+  /** The row under the pointer, or holding the focus. */
+  let hovered = $state<string | null>(null)
 </script>
 
-{#snippet track(item: Track)}
-  <Item.Media>
-    <Image.Root
-      src={item.cover}
-      alt=""
-      size="sm"
-      shape="rounded"
-    />
-  </Item.Media>
-  <Item.Content>
-    <Item.Title>{item.title}</Item.Title>
-    <Item.Description>{item.description}</Item.Description>
-  </Item.Content>
+{#snippet heading(id: string, text: string)}
+  <!-- Discreet, like the groups of the library in the sidebar. -->
+  <h3 {id}>
+    <Text.Root
+      as="span"
+      variant="label-md"
+      tone="muted"
+    >
+      {text}
+    </Text.Root>
+  </h3>
+{/snippet}
+
+{#snippet row(item: Track, current: boolean, onplay: () => void)}
+  <!-- The rows of the library: play over the cover, audio lines while it plays. -->
+  <Item.Root
+    as="li"
+    interactive
+    padding="sm"
+    {current}
+    onpointerenter={() => (hovered = item.id)}
+    onpointerleave={() => (hovered = null)}
+    onfocusin={() => (hovered = item.id)}
+    onfocusout={() => (hovered = null)}
+  >
+    <Item.Media>
+      <Image.Root
+        src={item.cover}
+        alt=""
+        size="md"
+        ratio="square"
+        bordered
+      />
+      <Item.MediaOverlay
+        as="button"
+        visible={hovered === item.id || current}
+        aria-label={current && $player.playing
+          ? m['examples.music-streaming-app.home.pause']({ title: item.title })
+          : m['examples.music-streaming-app.home.play']({ title: item.title })}
+        onclick={onplay}
+      >
+        <Swap.Root swap={current && $player.playing}>
+          <Swap.Indicator type="on">
+            <Swap.Root swap={hovered === item.id}>
+              <Swap.Indicator type="on">
+                <PauseIcon fill="currentColor" />
+              </Swap.Indicator>
+              <Swap.Indicator type="off">
+                <AudioLinesIcon />
+              </Swap.Indicator>
+            </Swap.Root>
+          </Swap.Indicator>
+          <Swap.Indicator type="off">
+            <PlayIcon fill="currentColor" />
+          </Swap.Indicator>
+        </Swap.Root>
+      </Item.MediaOverlay>
+    </Item.Media>
+    <Item.Content>
+      <Item.Title>{item.title}</Item.Title>
+      <Item.Description>{item.description}</Item.Description>
+    </Item.Content>
+  </Item.Root>
 {/snippet}
 
 <!-- No portal: the player bar is kept from page to page, while the client
@@ -57,80 +118,72 @@
   <Drawer.Backdrop />
   <Drawer.Positioner>
     <Drawer.Content>
-      <Drawer.Title>{t('queue')}</Drawer.Title>
+      <Stack.Root
+        direction="row"
+        align="center"
+        justify="between"
+      >
+        <Drawer.Title>{t('queue')}</Drawer.Title>
+        <Hint label={t('close_queue')}>
+          {#snippet children(hint)}
+            <Drawer.CloseTrigger>
+              {#snippet asChild(props)}
+                <!-- In the header, not in the corner: without the trigger's own place. -->
+                <Button.Root
+                  {...props(hint({ 'aria-label': t('close_queue') }))}
+                  class={undefined}
+                  variant="ghost"
+                  tone="neutral"
+                  iconOnly
+                >
+                  <XIcon />
+                </Button.Root>
+              {/snippet}
+            </Drawer.CloseTrigger>
+          {/snippet}
+        </Hint>
+      </Stack.Root>
 
       {#if $player.current}
-        <Section.Root aria-labelledby="{uid}-now">
-          <Section.Header>
-            <Section.Title
-              id="{uid}-now"
-              as="h3"
-              size="xs"
-            >
-              {t('now_playing')}
-            </Section.Title>
-          </Section.Header>
-          <Section.Content as="ul">
-            <Item.Root
-              as="li"
-              padding="sm"
-              current
-            >
-              {@render track($player.current)}
-            </Item.Root>
-          </Section.Content>
-        </Section.Root>
+        <Stack.Root
+          as="section"
+          gap="xs"
+          aria-labelledby="{uid}-now"
+        >
+          {@render heading(`${uid}-now`, t('now_playing'))}
+          <Stack.Root
+            as="ul"
+            gap="none"
+          >
+            {@render row($player.current, true, togglePlaying)}
+          </Stack.Root>
+        </Stack.Root>
       {/if}
 
-      <Section.Root aria-labelledby="{uid}-next">
-        <Section.Header>
-          <Section.Title
-            id="{uid}-next"
-            as="h3"
-            size="xs"
-          >
-            {t('up_next')}
-          </Section.Title>
-        </Section.Header>
+      <Stack.Root
+        as="section"
+        gap="xs"
+        aria-labelledby="{uid}-next"
+      >
+        {@render heading(`${uid}-next`, t('up_next'))}
         {#if $player.queue.length > 0}
-          <Section.Content as="ol">
+          <Stack.Root
+            as="ol"
+            gap="none"
+          >
             {#each $player.queue as item, index (item.id)}
-              <Item.Root
-                as="li"
-                padding="sm"
-              >
-                {@render track(item)}
-                <Item.Actions>
-                  <Button.Root
-                    variant="ghost"
-                    tone="neutral"
-                    size="sm"
-                    iconOnly
-                    aria-label={m['examples.music-streaming-app.home.play']({
-                      title: item.title,
-                    })}
-                    onclick={() => skipTo(index)}
-                  >
-                    <PlayIcon fill="currentColor" />
-                  </Button.Root>
-                </Item.Actions>
-              </Item.Root>
+              {@render row(item, false, () => skipTo(index))}
             {/each}
-          </Section.Content>
+          </Stack.Root>
         {:else}
-          <Section.Content>
-            <Text.Root tone="muted">{t('nothing_next')}</Text.Root>
-          </Section.Content>
+          <Text.Root
+            variant="body-sm"
+            tone="muted"
+          >
+            {t('nothing_next')}
+          </Text.Root>
         {/if}
-      </Section.Root>
-
-      <Hint label={t('close_queue')}>
-        {#snippet children(props)}
-          <Drawer.CloseTrigger {...props({ 'aria-label': t('close_queue') })}>
-            <XIcon />
-          </Drawer.CloseTrigger>
-        {/snippet}
-      </Hint>
+      </Stack.Root>
     </Drawer.Content>
   </Drawer.Positioner>
 </Drawer.Root>

@@ -2,34 +2,23 @@
   import { actions } from 'astro:actions'
   import { navigate } from 'astro:transitions/client'
   import * as Avatar from '@first-commit/svelte/components/avatar'
+  import * as Badge from '@first-commit/svelte/components/badge'
   import * as Button from '@first-commit/svelte/components/button'
+  import * as Item from '@first-commit/svelte/components/item'
   import * as Menu from '@first-commit/svelte/components/menu'
-  import * as Swap from '@first-commit/svelte/components/swap'
+  import * as Box from '@first-commit/svelte/layout/box'
   import * as Stack from '@first-commit/svelte/layout/stack'
-  import BellIcon from '@lucide/svelte/icons/bell'
-  import BellDotIcon from '@lucide/svelte/icons/bell-dot'
-  import CheckCheckIcon from '@lucide/svelte/icons/check-check'
-  import DiscIcon from '@lucide/svelte/icons/disc-3'
-  import ListMusicIcon from '@lucide/svelte/icons/list-music'
   import LogOutIcon from '@lucide/svelte/icons/log-out'
   import SettingsIcon from '@lucide/svelte/icons/settings'
-  import UserPlusIcon from '@lucide/svelte/icons/user-plus'
 
-  import {
-    MAX_AGE,
-    type Member,
-    NOTIFICATIONS,
-    NOTIFICATIONS_COOKIE,
-    type NotificationId,
-    serializeRead,
-  } from '#/lib/account'
+  import type { Member, NotificationId } from '#/lib/account'
   import { initials, withRedirect } from '#/lib/auth'
-  import { setCookie } from '#/lib/cookies'
   import { toaster } from '#/lib/toaster'
   import { uniqueId } from '#/lib/unique-id'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
+  import AppHeaderNotifications from './AppHeaderNotifications.svelte'
   import Hint from './Hint.svelte'
 
   interface Props {
@@ -55,40 +44,7 @@
   const pages: Record<string, string> = { settings: '/settings' }
 
   const key = 'examples.music-streaming-app.header'
-  const notificationsId = uniqueId('notifications')
   const accountId = uniqueId('account')
-
-  /** Demo notifications, each with its icon and text. */
-  const notifications = {
-    'new-release': {
-      icon: DiscIcon,
-      text: () =>
-        m[`${key}.notifications_new_release`]({ artist: 'Nova Lights' }),
-    },
-    'playlist-updated': {
-      icon: ListMusicIcon,
-      text: () =>
-        m[`${key}.notifications_playlist_updated`]({ playlist: 'Night Drive' }),
-    },
-    'new-follower': {
-      icon: UserPlusIcon,
-      text: () =>
-        m[`${key}.notifications_new_follower`]({ name: 'Sam Rivera' }),
-    },
-  } satisfies Record<NotificationId, unknown>
-
-  // Starts from the cookie, then follows what the menu marks as read.
-  // svelte-ignore state_referenced_locally
-  let read = $state(initialRead)
-  const unread = $derived(NOTIFICATIONS.filter((id) => !read.includes(id)))
-
-  const markRead = (ids: readonly NotificationId[]) => {
-    read = [...new Set([...read, ...ids])]
-    void setCookie(NOTIFICATIONS_COOKIE, serializeRead(read), MAX_AGE)
-  }
-
-  const isNotification = (value: string): value is NotificationId =>
-    (NOTIFICATIONS as readonly string[]).includes(value)
 
   let root = $state<HTMLElement | null>(null)
 
@@ -131,78 +87,7 @@
   align="center"
 >
   {#if loggedIn}
-    <Menu.Root
-      id={notificationsId}
-      ids={{ trigger: notificationsId }}
-      {positioning}
-      onSelect={(details) => {
-        if (details.value === 'mark-all-read') markRead(NOTIFICATIONS)
-        else if (isNotification(details.value)) markRead([details.value])
-      }}
-    >
-      <Hint
-        label={m[`${key}.notifications`]()}
-        id={notificationsId}
-      >
-        {#snippet children(hint)}
-          <Menu.Trigger>
-            {#snippet asChild(props)}
-              <Button.Root
-                {...props(
-                  hint({
-                    'aria-label': unread.length
-                      ? m[`${key}.notifications_new`]()
-                      : m[`${key}.notifications`](),
-                  }),
-                )}
-                variant="ghost"
-                tone="neutral"
-                iconOnly
-              >
-                <Swap.Root swap={unread.length > 0}>
-                  <Swap.Indicator type="on">
-                    <BellDotIcon />
-                  </Swap.Indicator>
-                  <Swap.Indicator type="off">
-                    <BellIcon />
-                  </Swap.Indicator>
-                </Swap.Root>
-              </Button.Root>
-            {/snippet}
-          </Menu.Trigger>
-        {/snippet}
-      </Hint>
-      <Menu.Positioner>
-        <Menu.Content>
-          <Menu.ItemGroup>
-            <Menu.ItemGroupLabel>
-              {m[`${key}.notifications`]()}
-            </Menu.ItemGroupLabel>
-            {#each unread as id (id)}
-              {@const { icon: NotificationIcon, text } = notifications[id]}
-              <Menu.Item value={id}>
-                <NotificationIcon />
-                {text()}
-              </Menu.Item>
-            {:else}
-              <Menu.Item
-                value="empty"
-                disabled
-              >
-                {m[`${key}.notifications_empty`]()}
-              </Menu.Item>
-            {/each}
-          </Menu.ItemGroup>
-          {#if unread.length}
-            <Menu.Separator />
-            <Menu.Item value="mark-all-read">
-              <CheckCheckIcon />
-              {m[`${key}.notifications_mark_all_read`]()}
-            </Menu.Item>
-          {/if}
-        </Menu.Content>
-      </Menu.Positioner>
-    </Menu.Root>
+    <AppHeaderNotifications read={initialRead} />
 
     <Menu.Root
       id={accountId}
@@ -242,13 +127,36 @@
       </Hint>
       <Menu.Positioner>
         <Menu.Content>
-          <Menu.ItemGroup>
-            <Menu.ItemGroupLabel> {member.name} · {PLAN} </Menu.ItemGroupLabel>
-            <Menu.Item value="settings">
-              <SettingsIcon />
-              {m['examples.music-streaming-app.header.settings']()}
-            </Menu.Item>
-          </Menu.ItemGroup>
+          <!-- Who is signed in, above what they can do. -->
+          <Box.Root
+            paddingX="sm"
+            paddingY="xs"
+          >
+            <Item.Root>
+              <Item.Media>
+                <Avatar.Root size="md">
+                  <Avatar.Fallback>{initials(member.name)}</Avatar.Fallback>
+                </Avatar.Root>
+              </Item.Media>
+              <Item.Content>
+                <Item.Title>{member.name}</Item.Title>
+                <Item.Description>{member.email}</Item.Description>
+              </Item.Content>
+              <Item.Actions>
+                <Badge.Root
+                  variant="subtle"
+                  tone="neutral"
+                >
+                  {PLAN}
+                </Badge.Root>
+              </Item.Actions>
+            </Item.Root>
+          </Box.Root>
+          <Menu.Separator />
+          <Menu.Item value="settings">
+            <SettingsIcon />
+            {m['examples.music-streaming-app.header.settings']()}
+          </Menu.Item>
           <Menu.Separator />
           <Menu.Item value="sign-out">
             <LogOutIcon />
