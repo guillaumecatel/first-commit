@@ -27,6 +27,15 @@ Run from this folder (or with `--filter` from the root):
 `bunx` may resolve another install, with its own types of Svelte, and
 report errors that are not.
 
+### Svelte DevTools
+
+With `bun run dev` running, open the app and then
+`http://localhost:4321/.svelte-devtools/` in another tab to inspect its
+Svelte components and reactivity. The first connection requires the one-time
+code printed by the dev server. The tools run only in development and are
+not included in production builds. Astro is not SvelteKit, so
+SvelteKit-specific panels are unavailable.
+
 The standalone server of `@astrojs/node` sends responses uncompressed:
 `server.mjs` imports its request handler and serves it with gzip or Brotli
 (`compression`). Set `HOST` and `PORT` to change where it listens

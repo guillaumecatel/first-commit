@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Svelte DevTools in development, at `/.svelte-devtools/`
 - Tonal rebuilt on the public Deezer API: a typed client on the server, its
   quota waited out, a memory cache, and endpoints for the islands (queue,
   search, preview)

@@ -8,6 +8,7 @@ import {
   satoshi,
 } from '@first-commit/fonts'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, fontProviders } from 'astro/config'
 
@@ -84,6 +85,7 @@ export default defineConfig({
       },
     },
     plugins: [
+      svelteDevtools(),
       tailwindcss(),
       paraglideVitePlugin({
         project: '../../project.inlang',
