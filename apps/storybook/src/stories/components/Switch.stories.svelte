@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Switch from '@first-commit/components/switch'
+  import * as Switch from '@first-commit/svelte/components/switch'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

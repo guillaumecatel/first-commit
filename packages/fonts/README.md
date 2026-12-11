@@ -1,15 +1,19 @@
 # @first-commit/fonts
 
+![Tested code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/fonts.svg)
+
+Line coverage of the code loaded by Bun unit tests, not of the font files.
+
 Font files of the First Commit monorepo, in `woff2` (web) and `ttf` (desktop,
 canvas, p5), with generated `@font-face` stylesheets for the variable and
 static faces, and a typed manifest of the families.
 
-| Family     | Use                                    | Static weights | Variable axis  | License                                                 |
-| ---------- | -------------------------------------- | -------------- | -------------- | ------------------------------------------------------- |
-| Satoshi    | Headings and running text              | 300–900 (5)    | `wght` 300–900 | [ITF Free Font License](./files/satoshi/LICENSE.txt)    |
-| Geist Mono | Labels, buttons, code and tabular data | 100–900 (9)    | `wght` 100–900 | [SIL Open Font License](./files/geist-mono/LICENSE.txt) |
+| Family     | Use                                      | Static weights | Variable axis  | License                                                 |
+| ---------- | ---------------------------------------- | -------------- | -------------- | ------------------------------------------------------- |
+| Geist Mono | Labels, overlines, code and tabular data | 100–900 (9)    | `wght` 100–900 | [SIL Open Font License](./files/geist-mono/LICENSE.txt) |
+| Satoshi    | Headings, running text and buttons       | 300–900 (5)    | `wght` 300–900 | [ITF Free Font License](./files/satoshi/LICENSE.txt)    |
 
-Both families ship normal and italic faces.
+Every family ships normal and italic faces.
 
 ## Package status
 
@@ -52,7 +56,7 @@ through the `font-family.*` design tokens.
 | ------------------- | ---------------------------------------------- |
 | `css`               | Every family, variable                         |
 | `css/all-static`    | Every family, static                           |
-| `css/<slug>`        | One family, variable (`satoshi`, `geist-mono`) |
+| `css/<slug>`        | One family, variable (`geist-mono`, `satoshi`) |
 | `css/<slug>-static` | One family, static                             |
 
 Prefer the variable faces: two files per family instead of one per weight and

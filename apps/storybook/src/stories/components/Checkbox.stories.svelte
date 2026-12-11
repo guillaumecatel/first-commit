@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Checkbox from '@first-commit/components/checkbox'
+  import * as Checkbox from '@first-commit/svelte/components/checkbox'
   import CheckIcon from '@lucide/svelte/icons/check'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

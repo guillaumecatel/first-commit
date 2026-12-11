@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/components/button'
-  import * as Swap from '@first-commit/components/swap'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import CheckIcon from '@lucide/svelte/icons/check'
   import MoonIcon from '@lucide/svelte/icons/moon'
   import PauseIcon from '@lucide/svelte/icons/pause'

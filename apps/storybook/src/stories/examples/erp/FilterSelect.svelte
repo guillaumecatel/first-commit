@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Portal from '@first-commit/components/portal'
-  import * as Select from '@first-commit/components/select'
+  import * as Select from '@first-commit/svelte/components/select'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { m } from '../../../translations/messages.js'

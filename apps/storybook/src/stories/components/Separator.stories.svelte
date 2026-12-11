@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Separator from '@first-commit/components/separator'
+  import * as Separator from '@first-commit/svelte/components/separator'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

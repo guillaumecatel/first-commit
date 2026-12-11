@@ -104,6 +104,12 @@
   transition-duration: var(--ds-duration-fast);
   transition-timing-function: var(--ds-easing-standard);
 }
+/* Movement of an element (lifts, scales, slides). */
+@utility transition-motion {
+  transition-property: translate, scale, rotate, transform, opacity, box-shadow;
+  transition-duration: var(--ds-duration-normal);
+  transition-timing-function: var(--ds-easing-emphasized);
+}
 @utility transition-layout {
   transition-property: width, height, translate, transform, inset;
   transition-duration: var(--ds-duration-normal);
@@ -207,6 +213,15 @@
   }
 }
 
+@keyframes ds-pop {
+  50% {
+    scale: 1.25;
+  }
+}
+/* A toggle that turns on (a like, a save) pops once. */
+@utility animate-pop {
+  animation: ds-pop var(--ds-duration-slow) var(--ds-easing-overshoot);
+}
 @utility animate-enter {
   animation: ds-scale-in var(--ds-duration-normal) var(--ds-easing-decelerate);
 }
@@ -275,9 +290,44 @@
     animation-direction: reverse;
   }
 }
+/*
+ * Dots of a typing indicator: each rises in turn (delay them with
+ * `--typing-delay`). Still with reduced motion: the text says it.
+ */
+@keyframes ds-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -40%;
+  }
+}
+@utility animate-typing {
+  animation: ds-typing 1200ms var(--ds-easing-standard) var(--typing-delay, 0ms)
+    infinite;
+}
+
 /* A spinner keeps turning with reduced motion, slower, to still signal activity. */
 @utility animate-spin {
   animation: ds-spin calc(var(--ds-duration-slow) * 2.5 + 600ms) linear infinite;
+}
+
+/*
+ * Skeleton placeholders pulse while the content loads. Still with reduced
+ * motion: the duration tokens are 0 there, so the animation never runs.
+ */
+@keyframes ds-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@utility animate-pulse {
+  animation: ds-pulse calc(var(--ds-duration-slow) * 5)
+    var(--ds-easing-standard) infinite;
 }
 
 @layer base {

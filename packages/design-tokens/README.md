@@ -1,5 +1,9 @@
 # @first-commit/design-tokens
 
+![Tested build helpers line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/design-tokens.svg)
+
+Line coverage of build helpers loaded by Bun unit tests, not of the tokens.
+
 Design tokens of the First Commit design system: the single source of truth for
 every color, size, typography style, radius, shadow and duration of the
 components.
@@ -11,7 +15,7 @@ theme and a typed JavaScript resolver.
 ## Package status
 
 This package is private: it is only consumed inside the First Commit monorepo
-(by `@first-commit/components` and the Storybook app). It is still built, so
+(by `@first-commit/svelte` and the Storybook app). It is still built, so
 the generated outputs are tested like a published package. `tailwindcss` is a
 peer dependency: `tokens.tailwind.css` imports it.
 
@@ -47,6 +51,7 @@ Tailwind's default palette, spacing scale, radii and shadows are removed, so
 | `font-*`                            | `font-family.*`, `font-weight.*`                                                      |
 | `leading-*`, `tracking-*`, `ease-*` | `line-height.*`, `letter-spacing.*`, `easing.*`                                       |
 | `sm:`, `md:`…                       | `breakpoint.*`                                                                        |
+| `@xs:`, `@md:`… (container queries) | `container-query.*`, under an `@container` parent                                     |
 
 A `text-<style>` utility applies the whole style, font family included
 (Tailwind's `--text-*` theme has no font family: the Tailwind theme plugin adds
@@ -83,6 +88,22 @@ tokens['color.accent.solid'].$value // { colorSpace: 'oklch', components: [...] 
 
 modifiers // [{ name: 'theme', attribute: 'data-theme', contexts: ['light', 'dark', 'high-contrast'], default: 'light' }, …]
 ```
+
+### Figma
+
+`@first-commit/design-tokens/figma` exports the tokens as Figma variables, text
+styles and effect styles, read by the Figma plugin (`apps/figma-plugin`):
+
+| Figma                | Tokens                                                                                                                                             |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variable collections | One per set and modifier: `Primitives`, `Theme`, `Brand`, `Density`, `Motion`, `Semantic`, `Components`                                            |
+| Modes                | The contexts of a modifier: `Theme` has `light`, `dark` and `high-contrast`                                                                        |
+| Variables            | Colors (sRGB), dimensions (px, `1rem = 16px`), numbers, durations (ms), font families and weights. An alias keeps the token it references directly |
+| Text styles          | `typography.*`, bound to their font family, size, weight and letter spacing variables (the line height stays a percentage)                         |
+| Effect styles        | `shadow.*`, with one color variable per layer in the `Theme` collection                                                                            |
+
+Easings (`cubicBezier`) have no Figma equivalent. A fluid font size uses its
+largest size.
 
 ## Theming
 
@@ -130,6 +151,30 @@ The three layers:
 3. **Component** (`components/`) — `button.height.md → {control.height.md}`.
    Override one to restyle a component family only.
 
+## Fluid typography
+
+A typography token with the `dev.first-commit.fluid` extension grows with the
+viewport, from its `min` font size at `breakpoint.sm` to its own font size at
+`breakpoint.xl`:
+
+```json
+"display": {
+  "$value": { "fontSize": "{font-size.6xl}", "…": "…" },
+  "$extensions": { "dev.first-commit.fluid": { "min": "{font-size.4xl}" } }
+}
+```
+
+```css
+--ds-typography-display-font-size: clamp(
+  var(--ds-font-size-4xl), calc(0.5rem + 4.375vw), var(--ds-font-size-6xl)
+);
+```
+
+The preferred value keeps a `rem` part, so the text still follows the browser
+zoom and text size (WCAG 1.4.4), and the build fails when the largest size is
+more than 2.5 times the smallest. `display`, `display-lg` and `display-xl`
+are fluid; the headings and the interface text keep fixed sizes.
+
 ## Rules
 
 `bun run build` (and `bun run check`) validates, on top of Terrazzo's lint:
@@ -169,6 +214,11 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
   variables in `@theme inline`, so utilities follow nested theme roots
   (`@terrazzo/plugin-tailwind` writes resolved values instead).
 - `plugins/modifiers.ts` — emits `modifiers.js`.
+- `plugins/figma.ts` — emits `figma.js`, the tokens as Figma variables and
+  styles; its conversions live in `lib/figma.ts` (unit tested) and its format
+  in `lib/figma-format.ts` (copied as `figma.d.ts`).
+- `lib/fluid.ts` — `transform` of the CSS plugin turning fluid font sizes into
+  `clamp()`, unit tested with `bun test`.
 - `scripts/check-tokens.ts`, `scripts/diff-tokens.ts` — validation and diff;
   their rules live in `scripts/lib` (`token-rules.ts`, `token-diff.ts`), unit
   tested with `bun test`.

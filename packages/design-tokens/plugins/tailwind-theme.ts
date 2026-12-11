@@ -157,9 +157,13 @@ export default function tailwindTheme(options: TailwindThemeOptions): Plugin {
           // Tailwind has no `--text-*--font-family`: the font family is added to
           // the same utility (`text-label-md`), which Tailwind merges with the
           // one generated from the theme.
-          if ('font-family' in t.value) {
+          // Same for `text-transform` (uppercase labels).
+          const declarations = ['font-family', 'text-transform']
+            .filter((property) => property in t.value)
+            .map((property) => `  ${property}: var(${localID}-${property});`)
+          if (declarations.length > 0) {
             utilities.push(
-              `@utility ${name.slice(2)} {\n  font-family: var(${localID}-font-family);\n}`,
+              `@utility ${name.slice(2)} {\n${declarations.join('\n')}\n}`,
             )
           }
         }

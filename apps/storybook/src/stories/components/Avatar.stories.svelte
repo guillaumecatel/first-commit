@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Avatar from '@first-commit/components/avatar'
+  import * as Avatar from '@first-commit/svelte/components/avatar'
   import UserIcon from '@lucide/svelte/icons/user'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'

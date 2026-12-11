@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Locale from '@first-commit/components/locale'
   import { modifiers } from '@first-commit/design-tokens/modifiers'
+  import * as Locale from '@first-commit/svelte/utilities/locale'
   import type { Snippet } from 'svelte'
 
   import { getTextDirection } from '../src/translations/runtime.js'

@@ -1,6 +1,6 @@
 /**
  * Generates the Svelte wrappers of an Ark UI component, following the
- * conventions documented in `packages/components/README.md`.
+ * conventions documented in `packages/svelte/README.md`.
  *
  * The anatomy is read from the installed Ark UI sources: each part of the
  * component namespace (`dist/components/<name>/<name>.d.ts`) is classified from
@@ -92,13 +92,21 @@ export function arkComponentsDir(componentsPackageDir: string): string {
   return join(dirname(require.resolve('@ark-ui/svelte')), 'components')
 }
 
-/** Ark UI components that expose an anatomy and are not wrapped yet. */
+/** Groups of modules in `src` (`src/components/button`, `src/layout/box`). */
+const MODULE_GROUPS = ['components', 'layout', 'utilities']
+
+/**
+ * Ark UI components that expose an anatomy and are not wrapped yet, in one
+ * of the groups of `src` (`portal` is in `src/utilities`).
+ */
 export function availableComponents(arkDir: string, srcDir: string): string[] {
+  const wrapped = (name: string) =>
+    MODULE_GROUPS.some((group) => existsSync(join(srcDir, group, name)))
   return readdirSync(arkDir, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .filter((name) => existsSync(join(arkDir, name, `${name}.d.ts`)))
-    .filter((name) => !existsSync(join(srcDir, name)))
+    .filter((name) => !wrapped(name))
     .sort()
 }
 
@@ -254,6 +262,9 @@ function generatePart(component: string, ns: string, part: Part): string {
     imports.splice(1, 0, "  import { cx } from 'tailwind-variants/utils'")
 
   const attributes: string[] = []
+  // Names the element after the part (`Dialog.Trigger`), before the props, so
+  // a component wrapping it renames it.
+  if (hasElement) attributes.push(`data-component="${ns}.${part.name}"`)
   if (part.ref) attributes.push('bind:ref')
   attributes.push(...part.binds.map((bind) => `bind:${bind}`))
   if (hasElement) attributes.push(`class={cx(${className}, className)}`)
@@ -282,7 +293,7 @@ function generateStory(
   lang="ts"
   module
 >
-  import * as ${ns} from '@first-commit/components/${component}'
+  import * as ${ns} from '@first-commit/svelte/components/${component}'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -352,7 +363,7 @@ export function generateComponent(options: GenerateOptions): string[] {
   const { component, description, arkDir, srcDir, storiesDir } = options
   const ns = pascal(component)
   const { parts, hooks } = analyze(arkDir, component)
-  const dir = join(srcDir, component)
+  const dir = join(srcDir, 'components', component)
   mkdirSync(dir, { recursive: true })
   const written: string[] = []
   const write = (path: string, content: string) => {
@@ -389,7 +400,7 @@ export function generateComponent(options: GenerateOptions): string[] {
       '',
       '// Design tokens only: semantic utilities (`bg-surface-raised`, `text-fg-muted`),',
       '// component tokens (`h-(--ds-input-height-md)`) and the shared recipes',
-      "// (`import { input, listItem, popover } from '../recipes'`).",
+      "// (`import { input, listItem, popover } from '../../recipes'`).",
       '// `bun run test` in this package rejects anything else.',
       'export const styles = tv({',
       '  slots: {',

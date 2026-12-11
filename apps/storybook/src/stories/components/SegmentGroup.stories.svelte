@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as SegmentGroup from '@first-commit/components/segment-group'
+  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -7,11 +7,28 @@ import { TextStyles, TypeScales } from '../../docs/blocks/Typography'
 # Typography
 
 Text styles (`typography.*`) are composite tokens: family, size, weight, line
-height and letter spacing. Components use the matching `text-<style>` utility
-and never raw font sizes: `text-label-md` sets the family of the label style
-too. Font families come from the brand; the files and `@font-face` rules come
-from `@first-commit/fonts` (Satoshi for headings and running text, Geist Mono
-for labels and code).
+height, letter spacing and, for some, text transform. Components use the
+matching `text-<style>` utility and never raw font sizes: `text-label-md` sets
+the family and the uppercase of the label style too. Font families come from
+the brand; the files and `@font-face` rules come from `@first-commit/fonts`
+(Satoshi for headings, running text and controls, Geist Mono for labels,
+overlines and code).
+
+The scale goes from dense interface text to poster headlines: `display`,
+`display-lg` and `display-xl` are set solid (`line-height.compressed`) and
+tracked tighter as they grow. They are fluid: each grows with the viewport
+from a smaller font size at `breakpoint.sm` to its own at `breakpoint.xl`
+(a `clamp()` keeping a `rem` part, so the browser zoom still enlarges them).
+
+Two styles for interface text, not to be swapped:
+
+- `action` is the text of what you click: buttons, tabs, toggles, segments,
+  pagination, menu items and the text next to a checkbox, radio or switch.
+  Sans, medium weight, sentence case.
+- `label` names things: field labels, legends, badges, group titles, table
+  headers. Uppercase, small, with open letter spacing, in the label family
+  of the brand (`font-family.label`). `overline` is its
+  lighter sibling for eyebrows, metadata and index numbers.
 
 ## Text styles
 

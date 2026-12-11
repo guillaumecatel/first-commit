@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as NumberInput from '@first-commit/components/number-input'
+  import * as NumberInput from '@first-commit/svelte/components/number-input'
   import MinusIcon from '@lucide/svelte/icons/minus'
   import PlusIcon from '@lucide/svelte/icons/plus'
   import { defineMeta } from '@storybook/addon-svelte-csf'

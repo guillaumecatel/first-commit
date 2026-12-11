@@ -1,6 +1,10 @@
 # @first-commit/storybook
 
-Documentation and test bench of the `@first-commit/components` library, built
+Svelte components: ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg)
+
+This badge measures the Svelte component library, not Storybook itself.
+
+Documentation and test bench of the `@first-commit/svelte` library, built
 with [Storybook](https://storybook.js.org) for Svelte and Vite.
 
 This app is private and is not deployed: it consumes the components and the
@@ -19,7 +23,7 @@ Run them from this folder, or through Turborepo from the repository root.
 | `bun run test:visual:docker` | Same, in the CI's Playwright Docker image (`-u` to update the committed baselines)                  |
 | `bun run typecheck`          | Type-check the stories and the Storybook config                                                     |
 
-Stories import `@first-commit/components` from its sources (`src/`): Vite
+Stories import `@first-commit/svelte` from its sources (`src/`): Vite
 compiles them, with hot reload. The design tokens are built on install and by
 Turborepo before `dev`, `test` and `build`.
 
@@ -64,7 +68,7 @@ git-ignored.
 
 ### Coverage
 
-`bun run test` measures the coverage of `packages/components/src` by the
+`bun run test` measures the coverage of `packages/svelte/src` by the
 stories and fails under the thresholds of `vite.config.ts` (just under the
 current coverage). The HTML report is written to `coverage/`.
 
@@ -136,13 +140,14 @@ The components themselves are icon-agnostic.
 ```
 src/
 ├── docs/                    # React blocks of the Foundations MDX pages (token tables, samples)
-├── helpers/                 # Components used by some stories (hooks that must run at initialization)
+├── helpers/                 # Components used by some stories (hooks that must run at initialization, the All catalogs)
 ├── stories/
 │   ├── Welcome.mdx
 │   ├── foundations/         # Token architecture, colors, typography, spacing, motion, component tokens, themes
-│   ├── components/          # One <Component>.stories.svelte per component, and All (every component, live previews)
-│   ├── examples/            # Screens composed from the components (ERP admin, SaaS landing page)
-│   └── utilities/           # Utility stories (Locale, Portal)
+│   ├── layout/              # Layout components (Shell, Box, Container, Grid, Inline, Show, Stack), and All
+│   ├── components/          # One <Component>.stories.svelte per component, and All (live previews, checks every module has a story)
+│   ├── examples/            # Screens composed from the components (ERP admin, landing, studio sites and apps)
+│   └── utilities/           # Utilities (Locale, Portal, VisuallyHidden)
 ├── styles/
 │   └── preview.css          # Design tokens and Tailwind sources
 └── translations/            # Paraglide output of ../../translations (generated, not committed)
@@ -155,8 +160,9 @@ scripts/
 ## Story conventions
 
 - Write stories with [Svelte CSF](https://github.com/storybookjs/addon-svelte-csf)
-  (`defineMeta` and `<Story>`), titled `Components/<Component>`, with the
-  `autodocs` tag and a description linking to the Ark UI documentation.
+  (`defineMeta` and `<Story>`), titled after the group of the module and in
+  its folder (`Layout/<Name>`, `Components/<Name>`, `Utilities/<Name>`), with
+  the `autodocs` tag and a description linking to the Ark UI documentation.
 - Spy on callbacks with `fn()` in the meta `args`, and expose the main props as
   controls in `argTypes`.
 - Cover the default behavior with a `play` function, and add a `Controlled`

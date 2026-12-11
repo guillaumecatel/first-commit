@@ -65,6 +65,9 @@
           "$ref": "components/accordion.tokens.json"
         },
         {
+          "$ref": "components/shell.tokens.json"
+        },
+        {
           "$ref": "components/avatar.tokens.json"
         },
         {
@@ -80,7 +83,13 @@
           "$ref": "components/carousel.tokens.json"
         },
         {
+          "$ref": "components/chat.tokens.json"
+        },
+        {
           "$ref": "components/checkbox.tokens.json"
+        },
+        {
+          "$ref": "components/comment.tokens.json"
         },
         {
           "$ref": "components/date-picker.tokens.json"
@@ -98,6 +107,9 @@
           "$ref": "components/image-cropper.tokens.json"
         },
         {
+          "$ref": "components/item.tokens.json"
+        },
+        {
           "$ref": "components/input.tokens.json"
         },
         {
@@ -105,6 +117,12 @@
         },
         {
           "$ref": "components/marquee.tokens.json"
+        },
+        {
+          "$ref": "components/media-card.tokens.json"
+        },
+        {
+          "$ref": "components/media-player.tokens.json"
         },
         {
           "$ref": "components/navigation-menu.tokens.json"
@@ -128,10 +146,16 @@
           "$ref": "components/rating-group.tokens.json"
         },
         {
+          "$ref": "components/section.tokens.json"
+        },
+        {
           "$ref": "components/segment-group.tokens.json"
         },
         {
           "$ref": "components/separator.tokens.json"
+        },
+        {
+          "$ref": "components/skeleton.tokens.json"
         },
         {
           "$ref": "components/slider.tokens.json"
@@ -147,6 +171,9 @@
         },
         {
           "$ref": "components/switch.tokens.json"
+        },
+        {
+          "$ref": "components/table.tokens.json"
         },
         {
           "$ref": "components/tabs.tokens.json"

@@ -2,11 +2,11 @@
   lang="ts"
   module
 >
-  import * as Badge from '@first-commit/components/badge'
-  import * as Button from '@first-commit/components/button'
-  import * as Card from '@first-commit/components/card'
-  import * as Field from '@first-commit/components/field'
   import { modifiers } from '@first-commit/design-tokens/modifiers'
+  import * as Badge from '@first-commit/svelte/components/badge'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Card from '@first-commit/svelte/components/card'
+  import * as Field from '@first-commit/svelte/components/field'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'
 

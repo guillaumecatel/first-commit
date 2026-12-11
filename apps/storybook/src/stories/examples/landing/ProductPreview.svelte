@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/components/badge'
-  import * as Icon from '@first-commit/components/icon'
+  import * as Badge from '@first-commit/svelte/components/badge'
+  import * as Icon from '@first-commit/svelte/components/icon'
   import type { LucideIcon } from '@lucide/svelte'
   import CheckIcon from '@lucide/svelte/icons/check'
   import FileTextIcon from '@lucide/svelte/icons/file-text'
@@ -153,7 +153,7 @@
       ><Icon.Root size="sm"><CheckIcon /></Icon.Root></span
     >
     <span class="flex flex-col">
-      <span class="text-label-sm text-fg">{m.preview_matched_count()}</span>
+      <span class="text-action-sm text-fg">{m.preview_matched_count()}</span>
       <span class="text-caption text-fg-muted">{m.preview_just_now()}</span>
     </span>
   </div>
@@ -161,7 +161,7 @@
   <div
     class="absolute -end-2xl top-1/2 hidden w-layout-xs flex-col gap-xs rounded-xl border border-border bg-surface-raised p-sm shadow-lg lg:flex"
   >
-    <span class="flex items-center gap-xs text-label-sm text-fg">
+    <span class="flex items-center gap-xs text-action-sm text-fg">
       <span class="text-warning-fg"
         ><Icon.Root size="sm"><FlagIcon /></Icon.Root></span
       >
@@ -170,11 +170,11 @@
     <span class="text-body-sm text-fg-muted">{m.preview_design_invoice()}</span>
     <span class="flex gap-xs">
       <span
-        class="rounded-full bg-accent-solid px-sm py-3xs text-label-sm text-accent-on-solid"
+        class="rounded-full bg-accent-solid px-sm py-3xs text-action-sm text-accent-on-solid"
         >{m.preview_approve()}</span
       >
       <span
-        class="rounded-full border border-border px-sm py-3xs text-label-sm text-fg"
+        class="rounded-full border border-border px-sm py-3xs text-action-sm text-fg"
         >{m.preview_review()}</span
       >
     </span>

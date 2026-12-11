@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as NavigationMenu from '@first-commit/components/navigation-menu'
+  import * as NavigationMenu from '@first-commit/svelte/components/navigation-menu'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'
@@ -47,7 +47,7 @@
     class="py-xs"
   >
     <span class="flex flex-col gap-3xs">
-      <span class="text-label-md text-fg">{title}</span>
+      <span class="text-action-md text-fg">{title}</span>
       <span class="text-body-sm text-fg-muted">{description}</span>
     </span>
   </NavigationMenu.Link>

@@ -1,5 +1,5 @@
 ---
-"@first-commit/components": patch
+"@first-commit/svelte": patch
 ---
 
 Parts that hold an icon size their SVG with the icon tokens, so any icon set

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
-  import * as Swap from '@first-commit/components/swap'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import MoonIcon from '@lucide/svelte/icons/moon'
   import SunIcon from '@lucide/svelte/icons/sun'
 

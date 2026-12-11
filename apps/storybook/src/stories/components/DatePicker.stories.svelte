@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as DatePicker from '@first-commit/components/date-picker'
-  import * as Portal from '@first-commit/components/portal'
+  import * as DatePicker from '@first-commit/svelte/components/date-picker'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import CalendarIcon from '@lucide/svelte/icons/calendar'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'

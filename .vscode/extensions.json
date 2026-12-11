@@ -4,6 +4,7 @@
     "biomejs.biome",
     "vercel.turbo-vsc",
     "inlang.vs-code-extension",
-    "svelte.svelte-vscode"
+    "svelte.svelte-vscode",
+    "astro-build.astro-vscode"
   ]
 }

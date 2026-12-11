@@ -2,7 +2,8 @@
   lang="ts"
   module
 >
-  import * as Input from '@first-commit/components/input'
+  import * as Input from '@first-commit/svelte/components/input'
+  import SearchIcon from '@lucide/svelte/icons/search'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -18,13 +19,19 @@
       docs: {
         description: {
           component:
-            'Native `<input>` styled with the `input` recipe, shared by every field of the components (select, combobox, number, password, date, tags inputs…). Use `Field` for a label, helper and error text.',
+            'Native `<input>` styled with the `input` recipe, shared by every field of the components (select, combobox, number, password, date, tags inputs…). Use `Field` for a label, helper and error text. For an icon or a button in the field, a `Group` draws the box around a bare `Control` and its `Addon`s; a click in the box focuses the input.',
         },
       },
     },
-    args: { size: 'md', placeholder: 'name@company.com', disabled: false },
+    args: {
+      size: 'md',
+      variant: 'outline',
+      placeholder: 'name@company.com',
+      disabled: false,
+    },
     argTypes: {
       size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+      variant: { control: 'inline-radio', options: ['outline', 'subtle'] },
       // Native attributes of <input>, not documented by the docgen.
       placeholder: {
         control: 'text',
@@ -95,6 +102,62 @@
           placeholder={m.common_size({ size })}
         />
       {/each}
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="With icon"
+  play={async ({ canvas, canvasElement, userEvent }) => {
+    const input = canvas.getByRole('searchbox', { name: m.input_search() })
+    // A click on the icon, in the box, focuses the input.
+    const addon = canvasElement.querySelector(
+      '[data-component="Input.Addon"]',
+    ) as HTMLElement
+    await userEvent.click(addon)
+    await expect(input).toHaveFocus()
+    await userEvent.type(input, 'jazz')
+    await expect(input).toHaveValue('jazz')
+  }}
+>
+  {#snippet template(args)}
+    <div class="max-w-layout-sm">
+      <Input.Group size={args.size}>
+        <Input.Addon><SearchIcon /></Input.Addon>
+        <Input.Control
+          type="search"
+          aria-label={m.input_search()}
+          placeholder={m.input_search_placeholder()}
+          disabled={args.disabled}
+        />
+      </Input.Group>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Subtle"
+  args={{ variant: 'subtle' }}
+  play={async ({ canvas, userEvent }) => {
+    const input = canvas.getByRole('searchbox', { name: m.input_search() })
+    await userEvent.type(input, 'jazz')
+    await expect(input).toHaveValue('jazz')
+  }}
+>
+  {#snippet template(args)}
+    <div class="max-w-layout-sm">
+      <Input.Group
+        size={args.size}
+        variant={args.variant}
+      >
+        <Input.Addon><SearchIcon /></Input.Addon>
+        <Input.Control
+          type="search"
+          aria-label={m.input_search()}
+          placeholder={m.input_search_placeholder()}
+          disabled={args.disabled}
+        />
+      </Input.Group>
     </div>
   {/snippet}
 </Story>

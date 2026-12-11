@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Coverage badges generated from test reports and published by CI after a
+  successful `main` run, with their scope listed in the READMEs
 - Bun workspaces monorepo (`apps/*`, `packages/*`) with Turborepo pipeline
 - Biome for linting and formatting
 - Lefthook git hooks:
@@ -23,13 +25,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Root scripts: `build`, `dev`, `test`, `typecheck`, `lint`, `format`, `gen`, `clean`, `nuke`
 - README documenting setup, generators, scripts and git workflow
 - MIT license
-- `@first-commit/components`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
+- `@first-commit/svelte`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
 - Storybook app documenting every component, with interaction tests and blocking accessibility checks
 - Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
+- `apps/figma-plugin` workspace: a Figma plugin syncing the design tokens into variables and styles, and generating components bound to them
 
 - Token-driven design system:
   - `@first-commit/design-tokens`: primitive, semantic and component tokens; theme (light, dark, high contrast), brand, density and motion modifiers applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
-  - `@first-commit/components`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
+  - `@first-commit/svelte`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
   - Storybook: theme, brand, density and motion toolbar, side-by-side themes, Foundations documentation pages, tests in every theme, visual regression project
 - CI job reporting the design token diff of every pull request
 - Changesets to version the packages
@@ -50,11 +53,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI checks translations and runs the example app's browser tests
 - The `test` task now builds workspace dependencies first, so tests run on a clean checkout
 - The Storybook app is renamed `@first-commit/storybook` (it clashed with the `storybook` dependency)
 - The `svelte-component` generator adds a `size` variant, reactive styles context and an accessibility checklist
 - Dependencies are pinned to exact versions and GitHub Actions to commit SHAs
-- `@first-commit/components` is internal: no build step, exports point to the sources
+- `@first-commit/svelte` is internal: no build step, exports point to the sources
 - The generated packages pass `syncpack lint`
 - Biome no longer formats `.changeset/*.md` (it broke their front matter)
 - `nuke` no longer fails without a lockfile

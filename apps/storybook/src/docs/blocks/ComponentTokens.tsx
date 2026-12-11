@@ -13,7 +13,10 @@ const families = Object.keys(
 
 // Sources of the component styles, scanned for `--ds-<family>-` references.
 const sources = import.meta.glob<string>(
-  '../../../../../packages/components/src/*/{styles,index}.ts',
+  [
+    '../../../../../packages/svelte/src/recipes/index.ts',
+    '../../../../../packages/svelte/src/*/*/{styles,index}.ts',
+  ],
   { query: '?raw', import: 'default', eager: true },
 )
 

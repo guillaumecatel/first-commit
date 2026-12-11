@@ -39,6 +39,12 @@ export const contrastPairs: ContrastPair[] = [
   // Controls.
   ...text('color.fg.default', ['color.control.bg', 'color.control.bg-hover']),
   ...text('color.control.placeholder', ['color.control.bg']),
+  // Subtle fields (no border): text and placeholder on their fill.
+  ...text('color.fg.default', [
+    'color.control.subtle-bg',
+    'color.control.subtle-bg-hover',
+  ]),
+  ...text('color.control.placeholder', ['color.control.subtle-bg']),
   ...ui('color.control.border', [
     'color.control.bg',
     'color.bg.canvas',
@@ -55,7 +61,18 @@ export const contrastPairs: ContrastPair[] = [
     'color.neutral.subtle',
     'color.neutral.subtle-hover',
   ]),
-  ...text('color.fg.muted', ['color.neutral.subtle']),
+  // Metadata on hovered rows (subtle) and selected or pressed rows
+  // (subtle-hover).
+  ...text('color.fg.muted', [
+    'color.neutral.subtle',
+    'color.neutral.subtle-hover',
+  ]),
+  // Index numbers and metadata on hovered and selected rows.
+  ...text('color.fg.subtle', ['color.neutral.subtle']),
+
+  // Text and icons over pictures and videos (`color.media.*`).
+  ...text('color.media.fg', ['color.media.bg']),
+  ...text('color.media.fg-muted', ['color.media.bg']),
 
   // Focus indicator, drawn outside the element.
   ...ui('color.focus-ring', SURFACES),

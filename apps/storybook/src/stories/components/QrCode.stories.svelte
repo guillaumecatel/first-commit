@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as QrCode from '@first-commit/components/qr-code'
+  import * as QrCode from '@first-commit/svelte/components/qr-code'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

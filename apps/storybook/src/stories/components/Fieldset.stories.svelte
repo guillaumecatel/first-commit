@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Field from '@first-commit/components/field'
-  import * as Fieldset from '@first-commit/components/fieldset'
+  import * as Field from '@first-commit/svelte/components/field'
+  import * as Fieldset from '@first-commit/svelte/components/fieldset'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

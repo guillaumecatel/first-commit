@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Button from '@first-commit/components/button'
-  import * as Drawer from '@first-commit/components/drawer'
-  import * as Icon from '@first-commit/components/icon'
-  import * as Portal from '@first-commit/components/portal'
-  import { button, focusRing } from '@first-commit/components/recipes'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Drawer from '@first-commit/svelte/components/drawer'
+  import * as Icon from '@first-commit/svelte/components/icon'
+  import { button, focusRing } from '@first-commit/svelte/recipes'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import MenuIcon from '@lucide/svelte/icons/menu'
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import XIcon from '@lucide/svelte/icons/x'
@@ -41,7 +41,7 @@
           <li>
             <a
               href={item.href}
-              class="{link} py-3xs text-label-md"
+              class="{link} py-3xs text-action-md"
               >{item.label()}</a
             >
           </li>
@@ -93,7 +93,7 @@
               <li>
                 <a
                   href={item.href}
-                  class="block {link} py-xs text-label-lg"
+                  class="block {link} py-xs text-action-lg"
                   onclick={() => (menuOpen = false)}
                   >{item.label()}</a
                 >

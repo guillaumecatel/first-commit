@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Accordion from '@first-commit/components/accordion'
+  import * as Accordion from '@first-commit/svelte/components/accordion'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

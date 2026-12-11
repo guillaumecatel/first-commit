@@ -1,6 +1,6 @@
 ---
 "@first-commit/design-tokens": minor
-"@first-commit/components": minor
+"@first-commit/svelte": minor
 ---
 
 Token-driven design system.

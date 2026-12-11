@@ -21,9 +21,9 @@ The goal: run one command to scaffold a new package or application, with everyth
   motion; WCAG 2.2 AA contrast checked at build time
 - **Fonts** (`@first-commit/fonts`): `woff2` and `ttf` files, generated
   `@font-face` stylesheets for the variable and static faces, and a typed
-  manifest of the families for other tools (Astro, p5). Satoshi for headings
-  and running text, Geist Mono for labels and code
-- **Svelte 5 component library** (`@first-commit/components`, internal: consumed
+  manifest of the families for other tools (Astro, p5). Satoshi for headings,
+  running text and buttons, Geist for labels, Geist Mono for code
+- **Svelte 5 component library** (`@first-commit/svelte`, internal: consumed
   from source, not published) wrapping the [Ark UI](https://ark-ui.com)
   headless components, styled only with design tokens through
   `tailwind-variants` recipes and variants (`size`, `tone`, `variant`). It is
@@ -44,9 +44,12 @@ The goal: run one command to scaffold a new package or application, with everyth
 ├── .agents/skills/          # Third-party agent skills, pinned in skills-lock.json
 ├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
+│   ├── figma-plugin/            # Figma plugin: variables, styles and components from the tokens
 │   └── storybook/           # Token and component documentation, tests in every theme
+├── examples/
+│   └── music-streaming-service/ # Astro app built only from the design system components
 ├── packages/
-│   ├── components/          # Svelte 5 component library built on Ark UI (internal)
+│   ├── svelte/              # Svelte 5 component library built on Ark UI (internal)
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
 │   ├── fonts/               # Font files, @font-face stylesheets and manifest
 │   └── tsconfigs/           # Shared TypeScript configurations
@@ -66,6 +69,33 @@ The goal: run one command to scaffold a new package or application, with everyth
 ├── tsconfig.json            # Root TypeScript configuration
 └── turbo.json               # Turborepo pipeline
 ```
+
+## Coverage
+
+| Workspace                                                                            | Line coverage                                                                                                                            |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [Design tokens](packages/design-tokens) — tested build helpers                       | ![Design tokens unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/design-tokens.svg)   |
+| [Fonts](packages/fonts) — tested code                                                | ![Fonts unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/fonts.svg)                   |
+| [Svelte](packages/svelte) — components exercised by Storybook                        | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg) |
+| [Svelte](packages/svelte) — tested scripts and utilities                             | ![Svelte unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-unit.svg)            |
+| [Storybook](apps/storybook) — coverage of Svelte components, not of Storybook itself | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg) |
+| [Tonal](examples/music-streaming-service) — loaded code in Bun unit tests            | ![Tonal unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/tonal.svg)                   |
+| [Figma plugin](apps/figma-plugin) — loaded code in Bun unit tests                    | ![Figma plugin unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/figma-plugin.svg)     |
+| [TypeScript configs](packages/tsconfigs) — configuration only                        | Not applicable                                                                                                                           |
+
+Badges show the line coverage from the latest successful CI on `main`, and
+appear after its first publication to the `badges` branch. Bun measures only
+files loaded by the tests: these figures do not represent unimported files.
+Badges use covered lines divided by total lines in LCOV; Bun's console summary
+instead averages per-file percentages, so its number can differ.
+Tonal's unit figure excludes Astro pages and browser journeys. Coverage is not
+a measure of visual, accessibility or end-to-end test completeness.
+
+The CI publishes only the generated SVGs, never the detailed reports, to the
+`badges` branch. Publishing requires Actions to have permission to write that
+branch. Raw badge URLs require a publicly readable repository; private
+repositories need an authenticated badge host. GitHub may cache badge images.
+Template users should replace the repository owner and name in badge URLs.
 
 ## Getting started
 
@@ -98,10 +128,10 @@ This runs `turbo gen` and then `bun install` so the new workspace is linked righ
 
 Available generators:
 
-| Generator            | Description                                                                                |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| `typescript-package` | A TypeScript library with build config, `bunfig.toml` and a test setup                     |
-| `svelte-component`   | An Ark UI component wrapped in `@first-commit/components`, with a Storybook story skeleton |
+| Generator            | Description                                                                            |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| `typescript-package` | A TypeScript library with build config, `bunfig.toml` and a test setup                 |
+| `svelte-component`   | An Ark UI component wrapped in `@first-commit/svelte`, with a Storybook story skeleton |
 
 Every workspace generated by `typescript-package` ships with a `README.md`, a `LICENSE` and a `CHANGELOG.md`, built from the shared templates and the values in `meta.json`.
 
@@ -136,6 +166,7 @@ All scripts are run from the repository root.
 | `bun run build`            | Build all workspaces                                     |
 | `bun run dev`              | Start development tasks                                  |
 | `bun run test`             | Run all tests                                            |
+| `bun run check:i18n`       | Check translations and message usage                     |
 | `bun run typecheck`        | Type-check all workspaces                                |
 | `bun run lint`             | Lint with Biome                                          |
 | `bun run lint:fix`         | Lint and apply fixes                                     |
@@ -147,18 +178,22 @@ All scripts are run from the repository root.
 | `bun run version-packages` | Apply the changesets: bump versions and write changelogs |
 | `bun run nuke`             | `clean` and remove the lockfile                          |
 
+`check:i18n` fails on missing or inconsistent translations. Its unused-message
+analysis is currently incomplete where source usages cannot be resolved.
+
 ## Tests
 
-| Command                                        | What it checks                                                           |
-| ---------------------------------------------- | ------------------------------------------------------------------------ |
-| `bun run test`                                 | Everything below but visual tests, through Turborepo                     |
-| `bun run test:root`                            | Tests of the `svelte-component` generator (generates into a temp folder) |
-| `packages/*`: `bun test`                       | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
-| `packages/design-tokens`: `bun run check`      | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
-| `packages/components`: `bun run check:styles`  | Classes compile against the token theme and only use tokens              |
-| `packages/fonts`: `bun test`                   | Declared font files exist, weight axes match the files, CSS generation   |
-| `apps/storybook`: `bun run test`               | Play functions and axe checks of every story in every theme, coverage    |
-| `apps/storybook`: `bun run test:visual:docker` | Screenshots against the Linux baselines, in the CI's Playwright image    |
+| Command                                                | What it checks                                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `bun run test`                                         | Unit, style and Storybook tests through Turborepo                        |
+| `bun run test:root`                                    | Tests of the generator and coverage badge tooling                        |
+| `packages/*`: `bun test`                               | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
+| `packages/design-tokens`: `bun run check`              | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
+| `packages/svelte`: `bun run check:styles`              | Classes compile against the token theme and only use tokens              |
+| `packages/fonts`: `bun test`                           | Declared font files exist, weight axes match the files, CSS generation   |
+| `apps/storybook`: `bun run test`                       | Play functions and axe checks of every story in every theme, coverage    |
+| `apps/storybook`: `bun run test:visual:docker`         | Screenshots against the Linux baselines, in the CI's Playwright image    |
+| `examples/music-streaming-service`: `bun run test:e2e` | Production offline and clipboard journeys in Chromium (build first)      |
 
 `bun run typecheck` checks every workspace, then the root configs and the
 generators (`typecheck:root`, TypeScript 7), which belong to no workspace.
@@ -175,8 +210,10 @@ requests. Two updates need a manual step, which the CI flags:
 
 - **Storybook** (`@storybook/svelte-vite`, `@storybook/addon-svelte-csf`):
   regenerate the patches for the new version (`bun patch`).
-- **Playwright**: update the image tag and `PLAYWRIGHT_IMAGE_VERSION` of the
-  `visual` job, then regenerate the baselines with `test:visual:docker -u`.
+- **Playwright**: keep Storybook's `playwright` and the example's
+  `@playwright/test` versions aligned, update the image tag and
+  `PLAYWRIGHT_IMAGE_VERSION` of the `visual` job, then regenerate the
+  baselines with `test:visual:docker -u`.
 
 ## Patched dependencies
 

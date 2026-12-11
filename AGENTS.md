@@ -8,14 +8,16 @@ Instructions for AI coding agents working in this repository. Humans: see
 First Commit is a GitHub template to bootstrap large projects, starting with a
 token-driven design system. It is a Bun + Turborepo monorepo:
 
-| Workspace                | What it is                                                                           |
-| ------------------------ | ------------------------------------------------------------------------------------ |
-| `packages/design-tokens` | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
-| `packages/components`    | Svelte 5 components wrapping Ark UI, styled only with tokens (`tailwind-variants`)   |
-| `packages/fonts`         | Font files, generated `@font-face` stylesheets and a typed manifest                  |
-| `packages/tsconfigs`     | Shared TypeScript presets                                                            |
-| `apps/storybook`         | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
-| `turbo/generators`       | `typescript-package` and `svelte-component` generators                               |
+| Workspace                          | What it is                                                                           |
+| ---------------------------------- | ------------------------------------------------------------------------------------ |
+| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
+| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                         |
+| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                  |
+| `packages/tsconfigs`               | Shared TypeScript presets                                                            |
+| `apps/storybook`                   | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
+| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components    |
+| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components    |
+| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                               |
 
 Each workspace has a README with the details: read it before changing that
 workspace.
@@ -49,7 +51,7 @@ have changed.
 - Components are styled with design tokens only: semantic utilities
   (`bg-surface`, `text-fg-muted`, `p-md`, `text-label-md`) and `--ds-*` CSS
   variables. No raw colors, lengths, numeric utilities or Tailwind palette;
-  `packages/components`: `bun run check:styles` enforces it.
+  `packages/svelte`: `bun run check:styles` enforces it.
 - A `text-<style>` utility sets the font family of its typography style: do not
   pair it with `font-sans`, `font-mono` or `font-display`.
 - Change the look through tokens, not component classes. Removing or renaming
@@ -59,16 +61,21 @@ have changed.
 
 ### Components
 
-- Follow the wrapper conventions of `packages/components/README.md` (props
-  extending Ark UI, bindable `ref` and state, `styles.ts` slots, context).
+- Follow the wrapper conventions of `packages/svelte/README.md` (props
+  extending Ark UI, bindable `ref` and state, `styles.ts` slots, context,
+  `data-component="<Name>.<Part>"` on the element of every part).
   Create new components with `bun run gen` → `svelte-component`.
 - Components are icon-agnostic: they never import an icon set. Stories and
   examples use Lucide (`@lucide/svelte`).
+- Modules live in the folder of their group (`src/components/<name>`,
+  `src/layout/<name>`, `src/utilities/<name>`) and are imported by that path
+  (`@first-commit/svelte/components/button`).
 
 ### Storybook
 
-- One stories file per component, titled `Components/<Name>`: never group
-  components in one story. Compositions go to `src/stories/examples`
+- One stories file per module, titled and filed after its group
+  (`Layout/<Name>`, `Components/<Name>`, `Utilities/<Name>`, like the
+  `src/<group>/` folders of the library): never group components in one story. Compositions go to `src/stories/examples`
   (`Examples/<Name>`).
 - Story text comes from the Paraglide messages (`translations/<locale>.json`,
   `import { m } from '…/translations/messages.js'`): flat snake_case keys
@@ -79,6 +86,15 @@ have changed.
 - `src/translations` is generated (`bun run i18n`): never edit or commit it.
 - After an intended visual change, update the baselines with
   `bun run test:visual:docker -u`, never with a host-OS run.
+
+### Astro app
+
+- `examples/music-streaming-service` pages are written with design system
+  components only: no HTML markup nor Tailwind classes outside the document
+  shell (`src/layouts/Document.astro`).
+- An `.astro` file renders each component on its own: a part never sees its
+  root's context. Compose context-based components (Ark UI, compound
+  components) in a Svelte island (`client:*`).
 
 ### Fonts
 
@@ -95,7 +111,9 @@ have changed.
   a git-flow `develop` branch and releases are cut from a tag: never run
   `bun run version-packages` (`changeset version`) before a merge.
 - Hand-written changelogs: the root `CHANGELOG.md` for tooling and the
-  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook (ignored by
+  workspace setup, `apps/storybook/CHANGELOG.md` for Storybook,
+  `examples/music-streaming-service/CHANGELOG.md` for the Astro app and
+  `apps/figma-plugin/CHANGELOG.md` for the Figma plugin (all ignored by
   Changesets).
 
 ### Agent skills

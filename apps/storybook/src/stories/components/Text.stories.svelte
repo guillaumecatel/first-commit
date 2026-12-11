@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Text from '@first-commit/components/text'
+  import * as Text from '@first-commit/svelte/components/text'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -15,10 +15,15 @@
     'body-lg',
     'body-md',
     'body-sm',
+    'action-lg',
+    'action-md',
+    'action-sm',
     'label-lg',
     'label-md',
     'label-sm',
     'caption',
+    'overline',
+    'code-xl',
     'code-md',
     'code-sm',
   ] as const
@@ -32,6 +37,11 @@
     'success',
     'info',
   ] as const
+  const LENGTHS = [71, 608, 1311, 2948] as const
+
+  /** Seconds as `m:ss`. */
+  const duration = (seconds: number) =>
+    `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 
   const { Story } = defineMeta({
     title: 'Components/Text',
@@ -44,7 +54,13 @@
         },
       },
     },
-    args: { as: 'p', variant: 'body-md', tone: 'default' },
+    args: {
+      as: 'p',
+      variant: 'body-md',
+      tone: 'default',
+      truncate: false,
+      numeric: false,
+    },
     argTypes: {
       as: {
         control: 'select',
@@ -52,6 +68,8 @@
       },
       variant: { control: 'select', options: VARIANTS },
       tone: { control: 'select', options: TONES },
+      truncate: { control: 'boolean' },
+      numeric: { control: 'boolean' },
     },
     render: template,
     tags: ['autodocs', 'visual'],
@@ -92,6 +110,36 @@
           {tone}
           >{m.text_tone({ tone })}</Text.Root
         >
+      {/each}
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Truncate"
+  args={{ truncate: true }}
+  play={async ({ canvas }) => {
+    const text = canvas.getByText(m.text_pangram())
+    // The full text stays available; only its rendering is cut.
+    await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth)
+  }}
+>
+  {#snippet template(args)}
+    <div class="flex w-(--ds-space-7xl) flex-col">
+      <Text.Root {...args}>{m.text_pangram()}</Text.Root>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Numeric"
+  args={{ numeric: true, variant: 'code-sm', tone: 'muted' }}
+>
+  {#snippet template(args)}
+    <div class="flex flex-col items-end gap-3xs">
+      <Text.Root variant="overline">{m.text_numeric()}</Text.Root>
+      {#each LENGTHS as length (length)}
+        <Text.Root {...args}>{duration(length)}</Text.Root>
       {/each}
     </div>
   {/snippet}

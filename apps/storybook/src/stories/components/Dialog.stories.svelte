@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Dialog from '@first-commit/components/dialog'
-  import * as Portal from '@first-commit/components/portal'
+  import * as Dialog from '@first-commit/svelte/components/dialog'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor, within } from 'storybook/test'

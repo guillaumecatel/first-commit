@@ -31,7 +31,7 @@ against `main`. Releases are cut from a tag.
 
 - **Components**: create them with `bun run gen` (`svelte-component`), then
   follow the wrapper conventions and styling rules of
-  [packages/components](./packages/components/README.md). Style with design
+  [packages/svelte](./packages/svelte/README.md). Style with design
   tokens only.
 - **Design tokens**: edit the DTCG files in `packages/design-tokens/src`. The
   build checks the token architecture and WCAG 2.2 AA contrast. Removing or
@@ -48,9 +48,11 @@ Run what the CI runs before opening a pull request:
 ```bash
 bun biome ci .
 bun syncpack format --check && bun syncpack lint
+bun run check:i18n
 bun run typecheck
 bun run test
 bun run build
+(cd examples/music-streaming-service && bun run test:e2e)
 ```
 
 When the rendering may have changed, run the visual tests in the CI's

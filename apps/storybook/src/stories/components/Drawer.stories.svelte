@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Drawer from '@first-commit/components/drawer'
-  import * as Portal from '@first-commit/components/portal'
+  import * as Drawer from '@first-commit/svelte/components/drawer'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
@@ -30,6 +30,12 @@
     argTypes: {
       modal: {
         control: { type: 'boolean' },
+      },
+      size: {
+        control: { type: 'select' },
+        options: ['sheet', 'full'],
+        description:
+          '`sheet`: a panel at the edge of the swipe direction. `full`: the whole viewport, on the canvas; it clears the safe areas.',
       },
     },
     render: template,
@@ -77,6 +83,32 @@
     )
   }}
 />
+
+<Story
+  name="Full"
+  args={{ size: 'full' }}
+/>
+
+<Story
+  name="Swipe area"
+  parameters={{
+    docs: {
+      description: {
+        story:
+          'A swipe up from the swipe area opens the drawer; a tap goes through to what it wraps (a mini player…).',
+      },
+    },
+  }}
+>
+  {#snippet template(args)}
+    <Drawer.Root {...args}>
+      <Drawer.SwipeArea>
+        <p>{m.drawer_swipe_up()}</p>
+      </Drawer.SwipeArea>
+      {@render content()}
+    </Drawer.Root>
+  {/snippet}
+</Story>
 
 <Story
   name="Snap points"

@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Locale from '@first-commit/components/locale'
+  import * as Locale from '@first-commit/svelte/utilities/locale'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

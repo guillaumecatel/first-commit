@@ -79,9 +79,12 @@ pids/
 # --- Tests & Coverage Reports ---
 
 coverage/
+/coverage-badges/
 .nyc_output/
 lcov.info
 lib-cov/
+test-results/
+playwright-report/
 
 # --- Astro ---
 

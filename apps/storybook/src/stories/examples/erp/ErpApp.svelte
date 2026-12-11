@@ -1,12 +1,12 @@
 <script lang="ts">
-  import * as Avatar from '@first-commit/components/avatar'
-  import * as Button from '@first-commit/components/button'
-  import * as Card from '@first-commit/components/card'
-  import * as Drawer from '@first-commit/components/drawer'
-  import * as Menu from '@first-commit/components/menu'
-  import * as Portal from '@first-commit/components/portal'
-  import * as Splitter from '@first-commit/components/splitter'
-  import * as Toast from '@first-commit/components/toast'
+  import * as Avatar from '@first-commit/svelte/components/avatar'
+  import * as Button from '@first-commit/svelte/components/button'
+  import * as Card from '@first-commit/svelte/components/card'
+  import * as Drawer from '@first-commit/svelte/components/drawer'
+  import * as Menu from '@first-commit/svelte/components/menu'
+  import * as Splitter from '@first-commit/svelte/components/splitter'
+  import * as Toast from '@first-commit/svelte/components/toast'
+  import * as Portal from '@first-commit/svelte/utilities/portal'
   import BellIcon from '@lucide/svelte/icons/bell'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import LogOutIcon from '@lucide/svelte/icons/log-out'
@@ -93,7 +93,7 @@
         <MenuIcon />
       </Button.Root>
     {/if}
-    <p class="me-auto truncate text-label-md text-fg-muted">
+    <p class="me-auto truncate text-action-md text-fg-muted">
       Acme ERP <span aria-hidden="true">/</span>
       <span class="text-fg">{pageLabel}</span>
     </p>

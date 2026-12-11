@@ -10,6 +10,11 @@
       "$type": "dimension",
       "$value": "{space.sm}"
     },
+    "padding-y": {
+      "$description": "Space above and below an option taller than the height: a thumbnail, two lines of text. A one-line option keeps the height.",
+      "$type": "dimension",
+      "$value": "{space.2xs}"
+    },
     "gap": {
       "$type": "dimension",
       "$value": "{space.sm}"

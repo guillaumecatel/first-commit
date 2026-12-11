@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Textarea from '@first-commit/components/textarea'
+  import * as Textarea from '@first-commit/svelte/components/textarea'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

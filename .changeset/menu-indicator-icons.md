@@ -1,5 +1,5 @@
 ---
-"@first-commit/components": patch
+"@first-commit/svelte": patch
 ---
 
 Menu: the item indicator sizes an SVG icon to `size.icon.sm`, like the other
