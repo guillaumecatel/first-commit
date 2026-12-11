@@ -3,6 +3,7 @@
   import * as Heading from '@first-commit/svelte/components/heading'
   import * as Link from '@first-commit/svelte/components/link'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import * as Text from '@first-commit/svelte/components/text'
   import * as Box from '@first-commit/svelte/layout/box'
   import * as Container from '@first-commit/svelte/layout/container'
@@ -221,11 +222,14 @@
                   : m['examples.music-streaming-app.player.controls.play']()}
                 onclick={togglePlaying}
               >
-                {#if $player.playing}
-                  <PauseIcon fill="currentColor" />
-                {:else}
-                  <PlayIcon fill="currentColor" />
-                {/if}
+                <Swap.Root swap={$player.playing}>
+                  <Swap.Indicator type="on">
+                    <PauseIcon fill="currentColor" />
+                  </Swap.Indicator>
+                  <Swap.Indicator type="off">
+                    <PlayIcon fill="currentColor" />
+                  </Swap.Indicator>
+                </Swap.Root>
               </Button.Root>
               <Hint label={t('next')}>
                 {#snippet children(props)}
@@ -253,11 +257,14 @@
                     aria-label={t(`repeat_${$player.repeat}`)}
                     aria-pressed={$player.repeat !== 'off'}
                   >
-                    {#if $player.repeat === 'one'}
-                      <Repeat1Icon />
-                    {:else}
-                      <RepeatIcon />
-                    {/if}
+                    <Swap.Root swap={$player.repeat === 'one'}>
+                      <Swap.Indicator type="on">
+                        <Repeat1Icon />
+                      </Swap.Indicator>
+                      <Swap.Indicator type="off">
+                        <RepeatIcon />
+                      </Swap.Indicator>
+                    </Swap.Root>
                   </Button.Root>
                 {/snippet}
               </Hint>

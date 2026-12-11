@@ -1,6 +1,7 @@
 <script lang="ts">
   import * as Button from '@first-commit/svelte/components/button'
   import * as Icon from '@first-commit/svelte/components/icon'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import * as Box from '@first-commit/svelte/layout/box'
   import * as Shell from '@first-commit/svelte/layout/shell'
   import * as Stack from '@first-commit/svelte/layout/stack'
@@ -119,11 +120,14 @@
             >
               <!-- Points the other way in right-to-left languages. -->
               <Icon.Root mirror>
-                {#if collapsed}
-                  <PanelLeftOpenIcon />
-                {:else}
-                  <PanelLeftCloseIcon />
-                {/if}
+                <Swap.Root swap={collapsed}>
+                  <Swap.Indicator type="on">
+                    <PanelLeftOpenIcon />
+                  </Swap.Indicator>
+                  <Swap.Indicator type="off">
+                    <PanelLeftCloseIcon />
+                  </Swap.Indicator>
+                </Swap.Root>
               </Icon.Root>
             </Button.Root>
           {/snippet}

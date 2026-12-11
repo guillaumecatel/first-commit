@@ -1,5 +1,6 @@
 <script lang="ts">
   import * as Button from '@first-commit/svelte/components/button'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 
@@ -34,11 +35,15 @@
   size="lg"
   onclick={toggle}
 >
-  {#if playing}
-    <PauseIcon fill="currentColor" />
-    {m['examples.music-streaming-app.collection.pause']()}
-  {:else}
-    <PlayIcon fill="currentColor" />
-    {m['examples.music-streaming-app.collection.play']()}
-  {/if}
+  <Swap.Root swap={playing}>
+    <Swap.Indicator type="on">
+      <PauseIcon fill="currentColor" />
+    </Swap.Indicator>
+    <Swap.Indicator type="off">
+      <PlayIcon fill="currentColor" />
+    </Swap.Indicator>
+  </Swap.Root>
+  {playing
+    ? m['examples.music-streaming-app.collection.pause']()
+    : m['examples.music-streaming-app.collection.play']()}
 </Button.Root>

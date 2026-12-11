@@ -2,6 +2,7 @@
   import * as Button from '@first-commit/svelte/components/button'
   import * as Drawer from '@first-commit/svelte/components/drawer'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import * as Box from '@first-commit/svelte/layout/box'
   import * as Grid from '@first-commit/svelte/layout/grid'
   import * as Inline from '@first-commit/svelte/layout/inline'
@@ -108,19 +109,25 @@
 </script>
 
 {#snippet playIcon({ paused }: { paused: boolean })}
-  {#if paused}
-    <PlayIcon fill="currentColor" />
-  {:else}
-    <PauseIcon fill="currentColor" />
-  {/if}
+  <Swap.Root swap={paused}>
+    <Swap.Indicator type="on">
+      <PlayIcon fill="currentColor" />
+    </Swap.Indicator>
+    <Swap.Indicator type="off">
+      <PauseIcon fill="currentColor" />
+    </Swap.Indicator>
+  </Swap.Root>
 {/snippet}
 
 {#snippet muteIcon({ muted }: { muted: boolean })}
-  {#if muted}
-    <VolumeXIcon />
-  {:else}
-    <Volume2Icon />
-  {/if}
+  <Swap.Root swap={muted}>
+    <Swap.Indicator type="on">
+      <VolumeXIcon />
+    </Swap.Indicator>
+    <Swap.Indicator type="off">
+      <Volume2Icon />
+    </Swap.Indicator>
+  </Swap.Root>
 {/snippet}
 
 {#snippet header(track: Track)}

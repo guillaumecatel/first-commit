@@ -132,18 +132,22 @@
           aria-busy={loading}
           onclick={toggle}
         >
-          {#if playing}
-            <Swap.Root swap={active}>
-              <Swap.Indicator type="on">
-                <PauseIcon fill="currentColor" />
-              </Swap.Indicator>
-              <Swap.Indicator type="off">
-                <AudioLinesIcon />
-              </Swap.Indicator>
-            </Swap.Root>
-          {:else}
-            <PlayIcon fill="currentColor" />
-          {/if}
+          <!-- Play; once it plays, audio lines (pause under the pointer). -->
+          <Swap.Root swap={playing}>
+            <Swap.Indicator type="on">
+              <Swap.Root swap={active}>
+                <Swap.Indicator type="on">
+                  <PauseIcon fill="currentColor" />
+                </Swap.Indicator>
+                <Swap.Indicator type="off">
+                  <AudioLinesIcon />
+                </Swap.Indicator>
+              </Swap.Root>
+            </Swap.Indicator>
+            <Swap.Indicator type="off">
+              <PlayIcon fill="currentColor" />
+            </Swap.Indicator>
+          </Swap.Root>
         </Item.MediaOverlay>
       {/if}
     </Item.Media>

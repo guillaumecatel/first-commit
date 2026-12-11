@@ -4,6 +4,7 @@
   import * as Avatar from '@first-commit/svelte/components/avatar'
   import * as Button from '@first-commit/svelte/components/button'
   import * as Menu from '@first-commit/svelte/components/menu'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import * as Stack from '@first-commit/svelte/layout/stack'
   import BellIcon from '@lucide/svelte/icons/bell'
   import BellDotIcon from '@lucide/svelte/icons/bell-dot'
@@ -157,11 +158,14 @@
                 tone="neutral"
                 iconOnly
               >
-                {#if unread.length}
-                  <BellDotIcon />
-                {:else}
-                  <BellIcon />
-                {/if}
+                <Swap.Root swap={unread.length > 0}>
+                  <Swap.Indicator type="on">
+                    <BellDotIcon />
+                  </Swap.Indicator>
+                  <Swap.Indicator type="off">
+                    <BellIcon />
+                  </Swap.Indicator>
+                </Swap.Root>
               </Button.Root>
             {/snippet}
           </Menu.Trigger>

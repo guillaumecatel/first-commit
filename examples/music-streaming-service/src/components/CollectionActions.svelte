@@ -2,6 +2,7 @@
   import { navigate } from 'astro:transitions/client'
   import * as Button from '@first-commit/svelte/components/button'
   import * as Menu from '@first-commit/svelte/components/menu'
+  import * as Swap from '@first-commit/svelte/components/swap'
   import * as Portal from '@first-commit/svelte/utilities/portal'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
   import HeartIcon from '@lucide/svelte/icons/heart'
@@ -87,13 +88,15 @@
   size="lg"
   onclick={togglePlay}
 >
-  {#if playing}
-    <PauseIcon fill="currentColor" />
-    {t('pause')}
-  {:else}
-    <PlayIcon fill="currentColor" />
-    {t('play')}
-  {/if}
+  <Swap.Root swap={playing}>
+    <Swap.Indicator type="on">
+      <PauseIcon fill="currentColor" />
+    </Swap.Indicator>
+    <Swap.Indicator type="off">
+      <PlayIcon fill="currentColor" />
+    </Swap.Indicator>
+  </Swap.Root>
+  {playing ? t('pause') : t('play')}
 </Button.Root>
 
 <Hint label={saved ? t('unsave') : t('save')}>

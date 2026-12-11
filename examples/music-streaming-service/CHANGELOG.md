@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tooltips naming every icon-only control on hover and focus (header,
   sidebar, player, collection actions, shelves, toasts), the sidebar's links
   and covers once narrowed to icons; play, pause and what plays go without
+- Icons changing with a state swap with a transition: play and pause, the
+  audio lines, mute, repeat, the notifications bell, the sidebar toggle
 - Album and playlist pages: play, save, share, go to the artist, the track
   list; artist pages: popular tracks, albums, singles and related artists
 - Search page: tracks, artists, albums, playlists and mixes in tabs, the
