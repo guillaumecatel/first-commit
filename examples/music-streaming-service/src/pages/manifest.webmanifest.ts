@@ -16,9 +16,17 @@ export const GET: APIRoute = () => {
     display: 'standalone',
     background_color: '#000000',
     theme_color: '#000000',
+    // White waves on black: the whole square, then within the safe zone
+    // of the masks (round, squircle) of Android.
     icons: [
-      { src: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
-      { src: '/logo.svg', type: 'image/svg+xml', sizes: 'any' },
+      { src: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { src: '/icon-512.png', type: 'image/png', sizes: '512x512' },
+      {
+        src: '/icon-maskable-512.png',
+        type: 'image/png',
+        sizes: '512x512',
+        purpose: 'maskable',
+      },
     ],
   }
   return new Response(JSON.stringify(manifest), {

@@ -8,7 +8,7 @@ import * as Button from '@first-commit/svelte/components/button'
 import * as Box from '@first-commit/svelte/layout/box'
 import * as Container from '@first-commit/svelte/layout/container'
 import * as Stack from '@first-commit/svelte/layout/stack'
-import AudioWaveformIcon from '@lucide/svelte/icons/audio-waveform'
+import WavesVerticalIcon from '@lucide/svelte/icons/waves-vertical'
 
 import Notifications from '#/components/Notifications.svelte'
 import { CONFIG } from '#/config'
@@ -54,7 +54,7 @@ const FORM_WIDTH = 'calc(var(--ds-space-7xl) * 2)'
             tone="neutral"
             aria-label={m['examples.music-streaming-app.auth.home']()}
           >
-            <AudioWaveformIcon />
+            <WavesVerticalIcon />
             {CONFIG.app.name}
           </Button.Root>
           <Box.Root style="inline-size: 100%">

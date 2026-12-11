@@ -48,6 +48,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   showing the member's name
 - Play on a device: the browser's picker (Remote Playback API, AirPlay in
   Safari), or a toast saying why it cannot
+- Logo: three upright waves (Lucide's `waves-vertical`), in the header,
+  the favicons (SVG following the system's theme, ICO) and the install
+  icons (192 and 512 px, maskable, Apple touch icon)
 - French, English and Arabic (right to left), with Paraglide
 - 404 and 500 pages in the frame of the app
 

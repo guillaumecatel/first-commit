@@ -7,8 +7,8 @@
   import * as Headroom from '@first-commit/svelte/utilities/headroom'
   import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
   import { ArrowLeftIcon } from '@lucide/svelte'
-  import AudioWaveformIcon from '@lucide/svelte/icons/audio-waveform'
   import CastIcon from '@lucide/svelte/icons/cast'
+  import WavesVerticalIcon from '@lucide/svelte/icons/waves-vertical'
   import type { Snippet } from 'svelte'
   import { cast } from '#/lib/player/cast'
   import { m } from '#/messages/messages'
@@ -42,7 +42,7 @@
             href="/"
             class="size-(--ds-control-height-md) rounded-full flex items-center justify-center"
           >
-            <AudioWaveformIcon />
+            <WavesVerticalIcon />
             <VisuallyHidden.Root> Go to Home </VisuallyHidden.Root>
           </a>
         {:else}
