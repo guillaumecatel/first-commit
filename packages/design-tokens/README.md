@@ -1,5 +1,9 @@
 # @first-commit/design-tokens
 
+![Tested build helpers line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/design-tokens.svg)
+
+Line coverage of build helpers loaded by Bun unit tests, not of the tokens.
+
 Design tokens of the First Commit design system: the single source of truth for
 every color, size, typography style, radius, shadow and duration of the
 components.

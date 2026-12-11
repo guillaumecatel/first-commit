@@ -1,5 +1,11 @@
 # @first-commit/svelte
 
+Components (Storybook): ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg)
+
+Scripts and utilities (Bun): ![Unit line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-unit.svg)
+
+The Bun figure covers only files loaded by its unit tests.
+
 Svelte 5 component library of the First Commit design system.
 
 Components wrap [Ark UI](https://ark-ui.com/docs/overview/introduction) headless

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- An LCOV report and a badge for the Svelte component coverage
 - `Components/Input`: a "With icon" story (`Input.Group`, `Addon`,
   `Control`)
 - `Components/MediaPlayer` (contained and overlay video with captions,

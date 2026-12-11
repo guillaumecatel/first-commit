@@ -1,5 +1,9 @@
 # @first-commit/storybook
 
+Svelte components: ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg)
+
+This badge measures the Svelte component library, not Storybook itself.
+
 Documentation and test bench of the `@first-commit/svelte` library, built
 with [Storybook](https://storybook.js.org) for Svelte and Vite.
 

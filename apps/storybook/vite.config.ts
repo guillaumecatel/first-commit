@@ -81,7 +81,7 @@ export default defineConfig({
       // The library lives outside this app.
       allowExternal: true,
       include: ['../../packages/svelte/src/**/*.{ts,svelte}'],
-      reporter: ['text-summary', 'html'],
+      reporter: ['text-summary', 'html', 'lcovonly'],
       // Just under the current coverage: a drop fails the run.
       thresholds: { lines: 80, statements: 80, functions: 78 },
     },

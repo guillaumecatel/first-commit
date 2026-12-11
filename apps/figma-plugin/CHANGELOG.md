@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- An LCOV report and a badge for code loaded by the unit tests
 - "Sync tokens" command: variable collections and modes, variables, text
   styles and effect styles from `@first-commit/design-tokens/figma`, updated in
   place so the bindings survive a token change

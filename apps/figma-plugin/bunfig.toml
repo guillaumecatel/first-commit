@@ -4,4 +4,6 @@ telemetry = false
 # Unit tests of the pure helpers (`src/lib`) and of the component recipes.
 coverage = true
 coverageSkipTestFiles = true
-coverageReporter = ['text']
+coverageReporter = ['text', 'lcov']
+coverageDir = 'coverage'
+coveragePathIgnorePatterns = ['../../packages/**']

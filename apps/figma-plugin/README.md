@@ -1,5 +1,9 @@
 # @first-commit/figma-plugin
 
+Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/figma-plugin.svg)
+
+This covers only code loaded by the tests, not the plugin's behavior in Figma.
+
 Figma plugin generating the Figma library of the design system from the code:
 the design tokens become variables and styles, and the components are drawn
 with every color, size, spacing, radius, text style and shadow bound to them.

@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Coverage badges generated from test reports and published by CI after a
+  successful `main` run, with their scope listed in the READMEs
 - Bun workspaces monorepo (`apps/*`, `packages/*`) with Turborepo pipeline
 - Biome for linting and formatting
 - Lefthook git hooks:

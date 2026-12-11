@@ -1,5 +1,11 @@
 # @first-commit/music-streaming-service-example
 
+Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/tonal.svg)
+
+This covers only code loaded by Bun unit tests; it excludes Astro pages,
+browser journeys and unimported files. The badge weights all lines in the LCOV
+report; Bun's console summary averages the per-file percentages instead.
+
 Tonal, a music streaming app built with [Astro](https://astro.build) and the
 First Commit design system, on the catalog of the public
 [Deezer API](https://developers.deezer.com/api): its charts, albums,

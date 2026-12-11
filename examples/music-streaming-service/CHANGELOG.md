@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Line coverage reporting and a badge for code loaded by Bun unit tests
 - An offline page listing up to 30 previously visited public catalog copies;
   account and library data and audio stay out of the service worker cache
 - Svelte DevTools in development, at `/.svelte-devtools/`

@@ -1,5 +1,9 @@
 # @first-commit/fonts
 
+![Tested code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/fonts.svg)
+
+Line coverage of the code loaded by Bun unit tests, not of the font files.
+
 Font files of the First Commit monorepo, in `woff2` (web) and `ttf` (desktop,
 canvas, p5), with generated `@font-face` stylesheets for the variable and
 static faces, and a typed manifest of the families.

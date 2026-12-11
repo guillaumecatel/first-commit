@@ -70,6 +70,33 @@ The goal: run one command to scaffold a new package or application, with everyth
 └── turbo.json               # Turborepo pipeline
 ```
 
+## Coverage
+
+| Workspace                                                                            | Line coverage                                                                                                                            |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [Design tokens](packages/design-tokens) — tested build helpers                       | ![Design tokens unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/design-tokens.svg)   |
+| [Fonts](packages/fonts) — tested code                                                | ![Fonts unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/fonts.svg)                   |
+| [Svelte](packages/svelte) — components exercised by Storybook                        | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg) |
+| [Svelte](packages/svelte) — tested scripts and utilities                             | ![Svelte unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-unit.svg)            |
+| [Storybook](apps/storybook) — coverage of Svelte components, not of Storybook itself | ![Svelte component coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg) |
+| [Tonal](examples/music-streaming-service) — loaded code in Bun unit tests            | ![Tonal unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/tonal.svg)                   |
+| [Figma plugin](apps/figma-plugin) — loaded code in Bun unit tests                    | ![Figma plugin unit coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/figma-plugin.svg)     |
+| [TypeScript configs](packages/tsconfigs) — configuration only                        | Not applicable                                                                                                                           |
+
+Badges show the line coverage from the latest successful CI on `main`, and
+appear after its first publication to the `badges` branch. Bun measures only
+files loaded by the tests: these figures do not represent unimported files.
+Badges use covered lines divided by total lines in LCOV; Bun's console summary
+instead averages per-file percentages, so its number can differ.
+Tonal's unit figure excludes Astro pages and browser journeys. Coverage is not
+a measure of visual, accessibility or end-to-end test completeness.
+
+The CI publishes only the generated SVGs, never the detailed reports, to the
+`badges` branch. Publishing requires Actions to have permission to write that
+branch. Raw badge URLs require a publicly readable repository; private
+repositories need an authenticated badge host. GitHub may cache badge images.
+Template users should replace the repository owner and name in badge URLs.
+
 ## Getting started
 
 ### Prerequisites
@@ -159,7 +186,7 @@ analysis is currently incomplete where source usages cannot be resolved.
 | Command                                                | What it checks                                                           |
 | ------------------------------------------------------ | ------------------------------------------------------------------------ |
 | `bun run test`                                         | Unit, style and Storybook tests through Turborepo                        |
-| `bun run test:root`                                    | Tests of the `svelte-component` generator (generates into a temp folder) |
+| `bun run test:root`                                    | Tests of the generator and coverage badge tooling                        |
 | `packages/*`: `bun test`                               | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
 | `packages/design-tokens`: `bun run check`              | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
 | `packages/svelte`: `bun run check:styles`              | Classes compile against the token theme and only use tokens              |
