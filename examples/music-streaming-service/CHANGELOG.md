@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- An offline page listing up to 30 previously visited public catalog copies;
+  account and library data and audio stay out of the service worker cache
 - Svelte DevTools in development, at `/.svelte-devtools/`
 - Tonal rebuilt on the public Deezer API: a typed client on the server, its
   quota waited out, a memory cache, and endpoints for the islands (queue,

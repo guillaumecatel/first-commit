@@ -1137,6 +1137,18 @@
         "retry": "Réessayer",
         "home": "Retour à l’accueil"
       },
+      "offline": {
+        "title": "Vous êtes hors ligne",
+        "hint": "Cette page n’est pas disponible hors ligne. Reconnectez-vous et réessayez.",
+        "saved": "Copie hors ligne",
+        "saved_hint": "Cette copie du catalogue public peut ne plus être à jour. La lecture, votre compte et votre bibliothèque nécessitent une connexion.",
+        "recent": "Disponibles hors ligne",
+        "loading": "Chargement des pages enregistrées…",
+        "empty": "Aucune page enregistrée pour le moment.",
+        "unavailable": "Impossible de charger les pages enregistrées.",
+        "tracks": "Titres",
+        "home": "Retour à l’accueil"
+      },
       "liked": {
         "title": "Titres likés",
         "like": "J’aime {title}",

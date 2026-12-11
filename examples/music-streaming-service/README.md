@@ -41,6 +41,21 @@ The standalone server of `@astrojs/node` sends responses uncompressed:
 (`compression`). Set `HOST` and `PORT` to change where it listens
 (`localhost:4321` by default).
 
+## Offline
+
+The production app registers a service worker over HTTPS (or localhost).
+After a first online visit, it keeps an offline page in each language and up
+to 30 public copies of albums, playlists, artists and tracks visited while
+online. The offline page lists these simplified copies (titles and track lists,
+and an artist's albums). They may be out of date and do not include the
+account, library or likes.
+Playback, search and radios require a connection; audio and API responses are
+not cached. The browser may evict its cache when storage is needed.
+
+The worker also caches built assets and refreshes the offline page when the
+app is opened online. It does not run in development. To test it, build and
+start the app, visit a catalog page, then disconnect and reload it.
+
 ## The app
 
 | Route             | Page                                                                                    |
