@@ -132,6 +132,7 @@
 >
   {#if loggedIn}
     <Menu.Root
+      id={notificationsId}
       ids={{ trigger: notificationsId }}
       {positioning}
       onSelect={(details) => {
@@ -204,6 +205,7 @@
     </Menu.Root>
 
     <Menu.Root
+      id={accountId}
       ids={{ trigger: accountId }}
       {positioning}
       onSelect={(details) => {

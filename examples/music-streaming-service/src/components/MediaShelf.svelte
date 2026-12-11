@@ -5,6 +5,7 @@
   import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/svelte'
 
   import type { CollectionSummary } from '#/lib/catalog/types'
+  import { uniqueId } from '#/lib/unique-id'
   import { m } from '#/messages/messages'
 
   import Hint from './Hint.svelte'
@@ -17,7 +18,9 @@
 
   const { title, items }: Props = $props()
 
-  const headingId = $props.id()
+  // Page-unique: the home's shelves are server islands (see `uniqueId`).
+  const headingId = uniqueId('shelf')
+  const carouselId = uniqueId('carousel')
 
   const t = (key: 'previous' | 'next') =>
     m[`examples.music-streaming-app.shelf.${key}`]()
@@ -27,6 +30,7 @@
   <Carousel.Root
     layout="cards"
     autoSize
+    id={carouselId}
     slideCount={items.length}
     spacing="var(--ds-space-lg)"
     aria-labelledby={headingId}

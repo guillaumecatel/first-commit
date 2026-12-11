@@ -68,6 +68,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The arrows of a home shelf scroll that shelf, not the first: the shelves,
+  server islands, gave their carousels and headings the same ids
 - Production build: Astro 7.5.0 (and `@astrojs/node` 11.2.0,
   `@astrojs/svelte` 9.1.7). Astro 7.4.12 installed with
   `@astrojs/vite-plugin-astro` 0.1.5 looked the scripts of components up
