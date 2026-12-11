@@ -74,6 +74,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- No more unused preloads of server islands (a browser warning on every
+  page): Astro renders some islands twice, the preload of the first leading
+  nowhere, now dropped from the page; on a client navigation, the islands
+  of the kept header lose theirs too
 - The arrows of a home shelf scroll that shelf, not the first: the shelves,
   server islands, gave their carousels and headings the same ids
 - Production build: Astro 7.5.0 (and `@astrojs/node` 11.2.0,

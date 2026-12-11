@@ -203,6 +203,14 @@ const structuredData = jsonLd
     )}
 
     <ClientRouter />
+    <script>
+      import { dropPersistedPreloads } from '#/lib/server-islands'
+
+      // The islands of the elements a navigation keeps are not fetched again.
+      document.addEventListener('astro:before-swap', (event) =>
+        dropPersistedPreloads(event.newDocument, document),
+      )
+    </script>
   </head>
   <body>
     <slot />
