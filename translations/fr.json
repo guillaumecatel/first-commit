@@ -978,6 +978,18 @@
         "liked": {
           "title": "Titres likés",
           "description": "Les titres que vous avez aimés sur Tonal."
+        },
+        "log_in": {
+          "title": "Connexion",
+          "description": "Connectez-vous à Tonal pour retrouver votre bibliothèque et vos mix."
+        },
+        "sign_up": {
+          "title": "Inscription",
+          "description": "Créez un compte Tonal gratuit."
+        },
+        "reset_password": {
+          "title": "Réinitialiser le mot de passe",
+          "description": "Choisissez un nouveau mot de passe pour votre compte Tonal."
         }
       },
       "player": {
@@ -1127,6 +1139,55 @@
       "radio": {
         "meta": "Une sélection sans fin, renouvelée à chaque écoute.",
         "up_next": "Au programme"
+      },
+      "auth": {
+        "home": "Tonal, accueil",
+        "or": "ou",
+        "continue_with": "Continuer avec {provider}",
+        "connecting": "Connexion à {provider}…",
+        "signed_in_with": "Connecté avec {provider}",
+        "providers_hint": "Démo : ces boutons vous connectent sans contacter le service.",
+        "name": "Nom",
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "new_password": "Nouveau mot de passe",
+        "confirm_password": "Confirmez le mot de passe",
+        "password_helper": "Au moins {count} caractères",
+        "show_password": "Afficher le mot de passe",
+        "hide_password": "Masquer le mot de passe",
+        "error_required": "Remplissez ce champ",
+        "error_email_invalid": "Saisissez une adresse comme nom@exemple.fr",
+        "error_password_short": "Utilisez au moins {count} caractères",
+        "error_passwords_differ": "Les mots de passe ne correspondent pas",
+        "error_terms_required": "Acceptez les conditions pour créer un compte",
+        "error_credentials": "E-mail ou mot de passe incorrect",
+        "error_unexpected": "Une erreur est survenue. Réessayez.",
+        "log_in_title": "Se connecter à Tonal",
+        "log_in_description": "Bon retour : votre musique vous attend.",
+        "log_in_submit": "Se connecter",
+        "log_in_hint": "Démo : toute adresse fonctionne avec un mot de passe d’au moins {count} caractères.",
+        "forgot_password": "Mot de passe oublié ?",
+        "no_account": "Pas encore de compte ?",
+        "sign_up_link": "S’inscrire",
+        "sign_up_title": "Créer votre compte Tonal",
+        "sign_up_description": "Gratuit, avec votre bibliothèque sur tous vos appareils.",
+        "sign_up_submit": "Créer mon compte",
+        "terms": "J’accepte les conditions d’utilisation et la politique de confidentialité",
+        "have_account": "Déjà un compte ?",
+        "log_in_link": "Se connecter",
+        "reset_title": "Réinitialiser votre mot de passe",
+        "reset_description": "Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+        "reset_submit": "Envoyer le lien",
+        "sent_title": "Consultez votre boîte de réception",
+        "sent_description": "Si un compte utilise {email}, un lien pour réinitialiser son mot de passe est en route.",
+        "open_link": "Ouvrir le lien (démo)",
+        "new_password_title": "Choisir un nouveau mot de passe",
+        "new_password_description": "Vous l’utiliserez à votre prochaine connexion.",
+        "new_password_submit": "Changer le mot de passe",
+        "done_title": "Mot de passe changé",
+        "done_description": "Connectez-vous avec votre nouveau mot de passe.",
+        "back_to_log_in": "Retour à la connexion",
+        "pending": "Envoi…"
       }
     }
   },

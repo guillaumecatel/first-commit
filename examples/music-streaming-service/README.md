@@ -34,19 +34,22 @@ The standalone server of `@astrojs/node` sends responses uncompressed:
 
 ## The app
 
-| Route            | Page                                                                                    |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| `/`              | Shelves of the charts, the mixes and the editors' picks, each loaded as a server island |
-| `/search?q=`     | Tracks, artists, albums, playlists and mixes, a tab each (`?type=`)                     |
-| `/library`       | Saved albums and playlists, followed artists: filter and sort                           |
-| `/library/liked` | The liked tracks, the most recent first                                                 |
-| `/album/[id]`    | An album: play, save, share, go to the artist, its tracks                               |
-| `/playlist/[id]` | A playlist, likewise                                                                    |
-| `/artist/[id]`   | An artist: popular tracks, albums, singles, related artists                             |
-| `/radio/[id]`    | A mix: endless, more tracks drawn as it plays                                           |
-| `/track/[id]`    | The player opened on a track (see below)                                                |
-| `/settings`      | Theme, density, style, motion and language                                              |
-| `/api/…`         | The queue of a collection, search as you type, a fresh preview URL                      |
+| Route             | Page                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| `/`               | Shelves of the charts, the mixes and the editors' picks, each loaded as a server island |
+| `/search?q=`      | Tracks, artists, albums, playlists and mixes, a tab each (`?type=`)                     |
+| `/library`        | Saved albums and playlists, followed artists: filter and sort                           |
+| `/library/liked`  | The liked tracks, the most recent first                                                 |
+| `/album/[id]`     | An album: play, save, share, go to the artist, its tracks                               |
+| `/playlist/[id]`  | A playlist, likewise                                                                    |
+| `/artist/[id]`    | An artist: popular tracks, albums, singles, related artists                             |
+| `/radio/[id]`     | A mix: endless, more tracks drawn as it plays                                           |
+| `/track/[id]`     | The player opened on a track (see below)                                                |
+| `/settings`       | Theme, density, style, motion and language                                              |
+| `/login`          | Log in: email and password, or Google, Apple, GitHub, Microsoft (simulated)             |
+| `/signup`         | Create the account: name, email, password and the terms, or a service                   |
+| `/reset-password` | The address to mail a link to, then the new password (`?token=`)                        |
+| `/api/…`          | The queue of a collection, search as you type, a fresh preview URL                      |
 
 Every page renders in French (`/`), English (`/en/…`) or Arabic (`/ar/…`,
 right to left), with Paraglide (`routes.ts`). The 404 and 500 pages render
@@ -84,6 +87,22 @@ player and the library.
   library, the page in its theme with no flash (`data-theme`,
   `data-density`, `data-brand` and `data-motion` on `<html>`).
 
+### Demo account
+
+There is no account server: `src/actions` (Astro Actions) plays its part.
+The forms (`LogInView`, `SignUpView`, `ResetPasswordView`) check their
+fields as the member types, with the rules of `src/lib/auth.ts`; each
+action checks them again, waits a moment as a real server would, and
+writes the `member` and `signed-out` cookies the header reads. Errors come
+back as codes, worded in the page's language by the browser.
+
+- Logging in accepts any address with a password of 8 characters or more.
+- Google, Apple, GitHub and Microsoft sign in without a window: the server
+  answers for the service, as the demo member.
+- Resetting the password mails nothing: the page offers the link instead.
+- The forms come back to the page they were opened from (`?redirect=`, a
+  path of the app only).
+
 ### Catalog
 
 `src/lib/deezer` is a typed client of the Deezer API: no key, its quota (50
@@ -92,14 +111,15 @@ sends no CORS headers): `src/lib/catalog/server.ts` turns its answers into
 the app's types and keeps them in a memory cache for a few minutes;
 `src/lib/catalog/client.ts` calls the app's endpoints from the islands.
 
-| Folder           | Content                                                            |
-| ---------------- | ------------------------------------------------------------------ |
-| `src/pages`      | Routes and endpoints, written with design system components only   |
-| `src/layouts`    | The document, the frame of the app, collection and error pages     |
-| `src/components` | Svelte components: the header, the player, cards, lists, views     |
-| `src/islands`    | Server islands (`server:defer`): the account, the home shelves     |
-| `src/lib`        | The Deezer client, the catalog, the stores, cookies and the player |
-| `src/middleware` | Paraglide: the locale of every request                             |
+| Folder           | Content                                                              |
+| ---------------- | -------------------------------------------------------------------- |
+| `src/pages`      | Routes and endpoints, written with design system components only     |
+| `src/layouts`    | The document, the frame of the app, collection, account, error pages |
+| `src/components` | Svelte components: the header, the player, cards, lists, views       |
+| `src/islands`    | Server islands (`server:defer`): the account, the home shelves       |
+| `src/lib`        | The Deezer client, the catalog, the stores, cookies and the player   |
+| `src/middleware` | Paraglide: the locale of every request                               |
+| `src/actions`    | The demo account's server: log in, sign up, reset the password       |
 
 ## Astro and compound components
 

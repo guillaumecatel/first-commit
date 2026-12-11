@@ -41,6 +41,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Demo account: log in, sign up and sign out (a cookie the server reads,
   the header rendered again), notifications marked as read one by one or
   all at once (a cookie too), and the bell showing new ones
+- Account pages: log in (`/login`), sign up (`/signup`) and reset the
+  password (`/reset-password`, then its mailed link), their fields checked
+  as the member types and again by Astro Actions; Google, Apple, GitHub and
+  Microsoft simulated; back to the page they were opened from, the header
+  showing the member's name
 - Play on a device: the browser's picker (Remote Playback API, AirPlay in
   Safari), or a toast saying why it cannot
 - French, English and Arabic (right to left), with Paraglide

@@ -23,14 +23,3 @@ export const setCookie = async (
   // biome-ignore lint/suspicious/noDocumentCookie: the fallback of the Cookie Store API.
   document.cookie = `${name}=${encoded}; Path=/; Max-Age=${maxAge}; SameSite=Lax`
 }
-
-/** Deletes a cookie written by `setCookie`. Resolves once deleted. */
-export const deleteCookie = async (name: string): Promise<void> => {
-  if (typeof document === 'undefined') return
-  if ('cookieStore' in globalThis) {
-    await cookieStore.delete({ name, path: '/' })
-    return
-  }
-  // biome-ignore lint/suspicious/noDocumentCookie: the fallback of the Cookie Store API.
-  document.cookie = `${name}=; Path=/; Max-Age=0; SameSite=Lax`
-}

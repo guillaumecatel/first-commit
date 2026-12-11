@@ -978,6 +978,18 @@
         "liked": {
           "title": "Liked tracks",
           "description": "The tracks you liked on Tonal."
+        },
+        "log_in": {
+          "title": "Log in",
+          "description": "Log in to Tonal to find your library and your mixes."
+        },
+        "sign_up": {
+          "title": "Sign up",
+          "description": "Create a free Tonal account."
+        },
+        "reset_password": {
+          "title": "Reset your password",
+          "description": "Choose a new password for your Tonal account."
         }
       },
       "player": {
@@ -1127,6 +1139,55 @@
       "radio": {
         "meta": "Endless, drawn anew at every listen.",
         "up_next": "Coming up"
+      },
+      "auth": {
+        "home": "Tonal, home",
+        "or": "or",
+        "continue_with": "Continue with {provider}",
+        "connecting": "Connecting to {provider}…",
+        "signed_in_with": "Signed in with {provider}",
+        "providers_hint": "Demo: these buttons sign you in without contacting the service.",
+        "name": "Name",
+        "email": "Email",
+        "password": "Password",
+        "new_password": "New password",
+        "confirm_password": "Confirm the password",
+        "password_helper": "At least {count} characters",
+        "show_password": "Show the password",
+        "hide_password": "Hide the password",
+        "error_required": "Fill in this field",
+        "error_email_invalid": "Enter an email address like name@example.com",
+        "error_password_short": "Use at least {count} characters",
+        "error_passwords_differ": "The passwords do not match",
+        "error_terms_required": "Accept the terms to create an account",
+        "error_credentials": "Incorrect email or password",
+        "error_unexpected": "Something went wrong. Try again.",
+        "log_in_title": "Log in to Tonal",
+        "log_in_description": "Welcome back: your music is waiting.",
+        "log_in_submit": "Log in",
+        "log_in_hint": "Demo: any email works with a password of {count} characters or more.",
+        "forgot_password": "Forgot your password?",
+        "no_account": "No account yet?",
+        "sign_up_link": "Sign up",
+        "sign_up_title": "Create your Tonal account",
+        "sign_up_description": "Free, with your library on every device.",
+        "sign_up_submit": "Create account",
+        "terms": "I accept the terms of use and the privacy policy",
+        "have_account": "Already have an account?",
+        "log_in_link": "Log in",
+        "reset_title": "Reset your password",
+        "reset_description": "Enter your email: we will send you a link to choose a new password.",
+        "reset_submit": "Send the link",
+        "sent_title": "Check your inbox",
+        "sent_description": "If an account uses {email}, a link to reset its password is on its way.",
+        "open_link": "Open the link (demo)",
+        "new_password_title": "Choose a new password",
+        "new_password_description": "You will use it the next time you log in.",
+        "new_password_submit": "Change password",
+        "done_title": "Password changed",
+        "done_description": "Log in with your new password.",
+        "back_to_log_in": "Back to log in",
+        "pending": "Sending…"
       }
     }
   },

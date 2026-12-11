@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { actions } from 'astro:actions'
   import { navigate } from 'astro:transitions/client'
   import * as Avatar from '@first-commit/svelte/components/avatar'
   import * as Button from '@first-commit/svelte/components/button'
@@ -15,13 +16,14 @@
 
   import {
     MAX_AGE,
+    type Member,
     NOTIFICATIONS,
     NOTIFICATIONS_COOKIE,
     type NotificationId,
-    SIGNED_OUT_COOKIE,
     serializeRead,
   } from '#/lib/account'
-  import { deleteCookie, setCookie } from '#/lib/cookies'
+  import { initials, withRedirect } from '#/lib/auth'
+  import { setCookie } from '#/lib/cookies'
   import { toaster } from '#/lib/toaster'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
@@ -31,12 +33,14 @@
     loggedIn: boolean
     /** The notifications already read, from their cookie. */
     read: NotificationId[]
+    /** Who signed in (`#/lib/account`). */
+    member: Member
   }
 
-  const { loggedIn, read: initialRead }: Props = $props()
+  const { loggedIn, read: initialRead, member }: Props = $props()
 
-  // Demo data: there is no account behind the app yet.
-  const member = { name: 'Jade Carter', initials: 'JC', plan: 'Premium' }
+  /** Every demo member has the same plan. */
+  const PLAN = 'Premium'
 
   /** Under their trigger, aligned on its end (one object, not one per render). */
   // No portal: the menus render in the header, so they persist with it
@@ -94,19 +98,22 @@
     return navigate(location.pathname + location.search, { history: 'replace' })
   }
 
-  const signIn = async () => {
-    await deleteCookie(SIGNED_OUT_COOKIE)
-    await reload()
-    toaster.create({
-      title: m[`${key}.signed_in`]({ name: member.name }),
-      type: 'info',
-    })
-  }
-
   const signOut = async () => {
-    await setCookie(SIGNED_OUT_COOKIE, '1', MAX_AGE)
+    await actions.signOut()
     await reload()
     toaster.create({ title: m[`${key}.signed_out`](), type: 'info' })
+  }
+
+  /**
+   * Points a form's link back to the page shown as it is followed: the
+   * header stays from page to page, so its links cannot say it beforehand.
+   */
+  const comeBack = (page: string) => (event: MouseEvent) => {
+    const link = event.currentTarget as HTMLAnchorElement
+    link.href = withRedirect(
+      localizeHref(page),
+      location.pathname + location.search,
+    )
   }
 </script>
 
@@ -199,7 +206,7 @@
           >
             <!-- No picture behind the demo account: its initials. -->
             <Avatar.Root size="sm">
-              <Avatar.Fallback>{member.initials}</Avatar.Fallback>
+              <Avatar.Fallback>{initials(member.name)}</Avatar.Fallback>
             </Avatar.Root>
           </Button.Root>
         {/snippet}
@@ -207,9 +214,7 @@
       <Menu.Positioner>
         <Menu.Content>
           <Menu.ItemGroup>
-            <Menu.ItemGroupLabel>
-              {member.name} · {member.plan}
-            </Menu.ItemGroupLabel>
+            <Menu.ItemGroupLabel> {member.name} · {PLAN} </Menu.ItemGroupLabel>
             <Menu.Item value="settings">
               <SettingsIcon />
               {m['examples.music-streaming-app.header.settings']()}
@@ -224,17 +229,18 @@
       </Menu.Positioner>
     </Menu.Root>
   {:else}
-    <!-- No account behind the demo: both sign the demo member in. -->
     <Button.Root
+      href={localizeHref('/login')}
       variant="ghost"
       tone="neutral"
-      onclick={signIn}
+      onclick={comeBack('/login')}
     >
       {m['examples.music-streaming-app.header.log_in']()}
     </Button.Root>
     <Button.Root
+      href={localizeHref('/signup')}
       tone="neutral"
-      onclick={signIn}
+      onclick={comeBack('/signup')}
     >
       {m['examples.music-streaming-app.header.sign_up']()}
     </Button.Root>

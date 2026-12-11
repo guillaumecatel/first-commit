@@ -978,6 +978,18 @@
         "liked": {
           "title": "المقاطع المفضّلة",
           "description": "المقاطع التي أعجبتك على Tonal."
+        },
+        "log_in": {
+          "title": "تسجيل الدخول",
+          "description": "سجّل الدخول إلى Tonal لتجد مكتبتك ومزيجاتك."
+        },
+        "sign_up": {
+          "title": "إنشاء حساب",
+          "description": "أنشئ حسابًا مجانيًا في Tonal."
+        },
+        "reset_password": {
+          "title": "إعادة تعيين كلمة المرور",
+          "description": "اختر كلمة مرور جديدة لحسابك في Tonal."
         }
       },
       "player": {
@@ -1131,6 +1143,55 @@
       "radio": {
         "meta": "تشكيلة لا تنتهي، تتجدّد مع كل استماع.",
         "up_next": "التالي"
+      },
+      "auth": {
+        "home": "Tonal، الصفحة الرئيسية",
+        "or": "أو",
+        "continue_with": "المتابعة باستخدام {provider}",
+        "connecting": "جارٍ الاتصال بـ {provider}…",
+        "signed_in_with": "تم تسجيل الدخول باستخدام {provider}",
+        "providers_hint": "عرض تجريبي: تسجّل هذه الأزرار دخولك دون الاتصال بالخدمة.",
+        "name": "الاسم",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "new_password": "كلمة المرور الجديدة",
+        "confirm_password": "تأكيد كلمة المرور",
+        "password_helper": "{count} أحرف على الأقل",
+        "show_password": "إظهار كلمة المرور",
+        "hide_password": "إخفاء كلمة المرور",
+        "error_required": "املأ هذا الحقل",
+        "error_email_invalid": "أدخل عنوان بريد مثل name@example.com",
+        "error_password_short": "استخدم {count} أحرف على الأقل",
+        "error_passwords_differ": "كلمتا المرور غير متطابقتين",
+        "error_terms_required": "وافق على الشروط لإنشاء حساب",
+        "error_credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+        "error_unexpected": "حدث خطأ. حاول مرة أخرى.",
+        "log_in_title": "تسجيل الدخول إلى Tonal",
+        "log_in_description": "مرحبًا بعودتك: موسيقاك بانتظارك.",
+        "log_in_submit": "تسجيل الدخول",
+        "log_in_hint": "عرض تجريبي: يعمل أي بريد مع كلمة مرور من {count} أحرف أو أكثر.",
+        "forgot_password": "هل نسيت كلمة المرور؟",
+        "no_account": "ليس لديك حساب بعد؟",
+        "sign_up_link": "إنشاء حساب",
+        "sign_up_title": "أنشئ حسابك في Tonal",
+        "sign_up_description": "مجاني، ومكتبتك على كل أجهزتك.",
+        "sign_up_submit": "إنشاء الحساب",
+        "terms": "أوافق على شروط الاستخدام وسياسة الخصوصية",
+        "have_account": "لديك حساب بالفعل؟",
+        "log_in_link": "تسجيل الدخول",
+        "reset_title": "إعادة تعيين كلمة المرور",
+        "reset_description": "أدخل بريدك الإلكتروني: سنرسل إليك رابطًا لاختيار كلمة مرور جديدة.",
+        "reset_submit": "إرسال الرابط",
+        "sent_title": "تحقّق من بريدك الوارد",
+        "sent_description": "إذا كان هناك حساب يستخدم {email}، فإن رابط إعادة تعيين كلمة مروره في الطريق.",
+        "open_link": "فتح الرابط (عرض تجريبي)",
+        "new_password_title": "اختر كلمة مرور جديدة",
+        "new_password_description": "ستستخدمها في المرة القادمة التي تسجّل فيها الدخول.",
+        "new_password_submit": "تغيير كلمة المرور",
+        "done_title": "تم تغيير كلمة المرور",
+        "done_description": "سجّل الدخول بكلمة مرورك الجديدة.",
+        "back_to_log_in": "العودة إلى تسجيل الدخول",
+        "pending": "جارٍ الإرسال…"
       }
     }
   },

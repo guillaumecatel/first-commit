@@ -2,7 +2,9 @@
 import AppHeaderAccount from '#/components/AppHeaderAccount.svelte'
 import { sleep } from '#/helpers'
 import {
+  MEMBER_COOKIE,
   NOTIFICATIONS_COOKIE,
+  parseMember,
   parseRead,
   SIGNED_OUT_COOKIE,
 } from '#/lib/account'
@@ -10,6 +12,7 @@ import {
 // The demo account (`#/lib/account`): signed in, unless it signed out.
 const loggedIn = !Astro.cookies.has(SIGNED_OUT_COOKIE)
 const read = parseRead(Astro.cookies.get(NOTIFICATIONS_COOKIE)?.value)
+const member = parseMember(Astro.cookies.get(MEMBER_COOKIE)?.value)
 
 await sleep(1000)
 ---
@@ -19,4 +22,5 @@ await sleep(1000)
   client:load
   {loggedIn}
   {read}
+  {member}
 />
