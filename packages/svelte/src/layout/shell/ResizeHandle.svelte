@@ -51,7 +51,21 @@
     if (size !== undefined) return size
     if (!target) return minSize
     const box = target.getBoundingClientRect()
-    return (height ? box.height : box.width) / rem()
+    return (height ? box.height : box.width) / rem() - borders()
+  }
+
+  /**
+   * Borders along the axis, in rem, of a part whose size leaves them out
+   * (`box-content`: a sidebar), so a size read back sizes it the same.
+   */
+  function borders(): number {
+    if (!target) return 0
+    const style = getComputedStyle(target)
+    if (style.boxSizing !== 'content-box') return 0
+    const [before, after] = height
+      ? [style.borderTopWidth, style.borderBottomWidth]
+      : [style.borderLeftWidth, style.borderRightWidth]
+    return (Number.parseFloat(before) + Number.parseFloat(after)) / rem()
   }
 
   /** Sets a size; below `minSize`, it snaps to collapsed or to `minSize`. */

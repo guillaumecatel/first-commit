@@ -25,8 +25,11 @@ export const styles = tv({
     header:
       'shrink-0 border-b border-border bg-surface -mt-[calc(env(safe-area-inset-top)+min(env(safe-area-inset-top),var(--ds-space-xs)))] pt-[calc(env(safe-area-inset-top)+min(env(safe-area-inset-top),var(--ds-space-xs)))]',
     body: 'flex min-h-0 flex-1',
-    // The width is the token, or the size the user resized it to.
-    sidebar: 'group/sidebar @container/sidebar relative shrink-0 border-border',
+    // The width is the token, or the size the user resized it to. It sizes
+    // the content, its border aside (`box-content`): at `minSize` (16rem,
+    // the `xs` container query), `Label` and `Expanded` still show.
+    sidebar:
+      'group/sidebar @container/sidebar relative box-content shrink-0 border-border',
     sidebarScroll: 'min-h-0 min-w-0 flex-1 overflow-y-auto',
     content: 'flex min-h-0 min-w-0 flex-1 flex-col',
     panel:

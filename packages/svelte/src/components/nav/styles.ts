@@ -23,8 +23,13 @@ export const styles = tv({
     layout: {
       vertical: {
         list: 'flex flex-col gap-3xs',
-        // In a sidebar narrowed to icons, the icon centers.
-        link: 'items-center gap-sm rounded-full text-fg-muted px-sm py-xs text-action-md hover:bg-neutral-subtle aria-[current=page]:bg-neutral-subtle @max-xs/sidebar:justify-center [&_svg]:size-icon-sm',
+        // In a sidebar narrowed to icons, the link is a circle the size of a
+        // control around its icon, in the middle of the line.
+        item: '@max-xs/sidebar:justify-center',
+        link: [
+          'items-center gap-sm rounded-full text-fg-muted px-sm py-xs text-action-md hover:bg-neutral-subtle aria-[current=page]:bg-neutral-subtle [&_svg]:size-icon-sm',
+          '@max-xs/sidebar:size-(--ds-control-height-md) @max-xs/sidebar:justify-center @max-xs/sidebar:p-0',
+        ],
       },
       tabs: {
         list: 'grid grid-flow-col auto-cols-fr',
