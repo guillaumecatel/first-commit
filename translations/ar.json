@@ -1086,7 +1086,9 @@
         "filter_artists": "الفنانون",
         "sort": "ترتيب حسب",
         "sort_recent": "المضافة حديثًا",
-        "sort_alphabetical": "أبجديًا"
+        "sort_alphabetical": "أبجديًا",
+        "empty_albums": "لا ألبومات محفوظة بعد",
+        "empty_artists": "لا فنانين متابَعين بعد"
       },
       "artist": {
         "meta": "{fans} معجب · {albums} ألبوم",

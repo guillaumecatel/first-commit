@@ -21,7 +21,7 @@ import { getLibrary } from '#/lib/catalog/server'
 import type { TrackPage } from '#/lib/catalog/types'
 import { readLibrary } from '#/lib/library'
 import { readLiked } from '#/lib/liked'
-import { readSidebar } from '#/lib/sidebar'
+import { isCollapsed, readFolded, readSidebar } from '#/lib/sidebar'
 import { m } from '#/messages/messages'
 import { deLocalizeHref } from '#/messages/runtime'
 
@@ -42,6 +42,7 @@ const { nowPlaying } = Astro.props
 const path = deLocalizeHref(Astro.url.pathname)
 const library = await getLibrary(readLibrary(Astro.cookies))
 const liked = readLiked(Astro.cookies)
+const sidebar = readSidebar(Astro.cookies)
 const current = sectionOf(path)
 ---
 
@@ -59,15 +60,21 @@ const current = sectionOf(path)
       */}
       <AppSidebar
         client:load
-        initial={readSidebar(Astro.cookies)}
+        initial={sidebar}
       >
-        <Stack.Root gap="xl">
+        {/* The full height: the library takes the room the menu leaves. */}
+        <Stack.Root
+          gap="xl"
+          style="flex: 1; min-block-size: 0"
+        >
           <MainNav {current} />
           <LibraryNav
             client:load
             initial={library}
             {liked}
             {path}
+            folded={readFolded(Astro.cookies)}
+            collapsed={isCollapsed(sidebar)}
           />
         </Stack.Root>
       </AppSidebar>

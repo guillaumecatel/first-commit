@@ -8,10 +8,9 @@
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
 
-  import { playable } from '#/helpers'
-  import { fetchTracks } from '#/lib/catalog/client'
   import type { CollectionSummary } from '#/lib/catalog/types'
-  import { play, player, togglePlaying } from '#/lib/stores/player'
+  import { playCollection, sourceOf } from '#/lib/player/collection'
+  import { player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
@@ -30,7 +29,7 @@
    * pressed): audio lines while it plays, pause under the pointer or the
    * focus, like the rows of a track list.
    */
-  const source = $derived(`${type}/${id}`)
+  const source = $derived(sourceOf(type, id))
   const loaded = $derived($player.source === source)
   const playing = $derived(loaded && $player.playing)
 
@@ -39,7 +38,7 @@
   let loading = $state(false)
 
   /** Loads its tracks (an artist: its top ones), then plays them. */
-  const playCollection = async () => {
+  const toggle = async () => {
     if (loaded) {
       togglePlaying()
       return
@@ -47,10 +46,7 @@
     if (loading) return
     loading = true
     try {
-      const [first, ...rest] = (await fetchTracks(type, id))
-        .filter((track) => track.src)
-        .map(playable)
-      if (first) play(first, rest, source)
+      await playCollection(type, id)
     } catch (error) {
       console.error(error)
     } finally {
@@ -83,7 +79,7 @@
           : m['examples.music-streaming-app.home.play']({ title })}
         aria-pressed={playing}
         aria-busy={loading}
-        onclick={playCollection}
+        onclick={toggle}
       >
         {#if playing}
           <Swap.Root swap={active}>

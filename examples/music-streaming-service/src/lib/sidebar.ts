@@ -67,3 +67,25 @@ export const toggled = (state: SidebarState): SidebarState =>
   isCollapsed(state)
     ? { size: state.expanded, expanded: state.expanded }
     : { size: SIDEBAR.collapsed, expanded: state.size }
+
+/** The groups of the library, in the sidebar, in their order. */
+export const LIBRARY_SECTIONS = ['playlist', 'album', 'artist'] as const
+
+export type LibrarySection = (typeof LIBRARY_SECTIONS)[number]
+
+/** The groups the member folded, kept for the session too. */
+export const FOLDED_COOKIE = 'library-folded'
+
+const isSection = (value: string): value is LibrarySection =>
+  (LIBRARY_SECTIONS as readonly string[]).includes(value)
+
+/** `album,artist`: unknown groups are dropped. */
+export const parseFolded = (value: string | undefined): LibrarySection[] =>
+  [...new Set((value ?? '').split(','))].filter(isSection)
+
+export const serializeFolded = (folded: readonly LibrarySection[]) =>
+  folded.join(',')
+
+export const readFolded = (cookies: {
+  get(name: string): { value: string } | undefined
+}) => parseFolded(cookies.get(FOLDED_COOKIE)?.value)

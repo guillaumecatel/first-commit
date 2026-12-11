@@ -18,6 +18,7 @@
     serializeSidebar,
     toggled,
   } from '#/lib/sidebar'
+  import { sidebarCollapsed } from '#/lib/stores/sidebar'
   import { m } from '#/messages/messages'
 
   /**
@@ -50,6 +51,8 @@
     void setCookie(SIDEBAR_COOKIE, serializeSidebar(next))
   }
 
+  $effect(() => sidebarCollapsed.set(collapsed))
+
   $effect(() => {
     // The handle resized it.
     if (size !== sidebar.size) save(resized(sidebar, size))
@@ -76,42 +79,51 @@
   maxSize={SIDEBAR.max}
   collapsedSize={SIDEBAR.collapsed}
 >
-  <!-- The button sits level with the header's first control (the logo). -->
-  <Box.Root paddingX="md">
-    <Stack.Root
-      direction="row"
-      align="center"
-      justify={collapsed ? 'center' : 'end'}
-      style={`block-size: ${BAND_HEIGHT}`}
-    >
-      <Button.Root
-        variant="ghost"
-        tone="neutral"
-        iconOnly
-        aria-label={collapsed
-          ? m[`${key}.expand_sidebar`]()
-          : m[`${key}.collapse_sidebar`]()}
-        aria-expanded={!collapsed}
-        aria-controls="app-sidebar"
-        onclick={toggle}
-      >
-        <!-- Points the other way in right-to-left languages. -->
-        <Icon.Root mirror>
-          {#if collapsed}
-            <PanelLeftOpenIcon />
-          {:else}
-            <PanelLeftCloseIcon />
-          {/if}
-        </Icon.Root>
-      </Button.Root>
-    </Stack.Root>
-  </Box.Root>
-
-  <!-- Starts at the bottom of the header's border, like the page. -->
-  <Box.Root
-    padding="md"
-    style="padding-top: var(--ds-border-width-sm)"
+  <!--
+    The full height: the button, then the menus; the library takes the
+    room left and scrolls on its own (`LibraryNav`).
+  -->
+  <Stack.Root
+    gap="none"
+    style="block-size: 100%"
   >
-    {@render children()}
-  </Box.Root>
+    <!-- The button sits level with the header's first control (the logo). -->
+    <Box.Root paddingX="md">
+      <Stack.Root
+        direction="row"
+        align="center"
+        justify={collapsed ? 'center' : 'end'}
+        style={`block-size: ${BAND_HEIGHT}`}
+      >
+        <Button.Root
+          variant="ghost"
+          tone="neutral"
+          iconOnly
+          aria-label={collapsed
+            ? m[`${key}.expand_sidebar`]()
+            : m[`${key}.collapse_sidebar`]()}
+          aria-expanded={!collapsed}
+          aria-controls="app-sidebar"
+          onclick={toggle}
+        >
+          <!-- Points the other way in right-to-left languages. -->
+          <Icon.Root mirror>
+            {#if collapsed}
+              <PanelLeftOpenIcon />
+            {:else}
+              <PanelLeftCloseIcon />
+            {/if}
+          </Icon.Root>
+        </Button.Root>
+      </Stack.Root>
+    </Box.Root>
+
+    <!-- Starts at the bottom of the header's border, like the page. -->
+    <Box.Root
+      padding="md"
+      style="padding-top: var(--ds-border-width-sm); flex: 1; min-block-size: 0; display: flex; flex-direction: column"
+    >
+      {@render children()}
+    </Box.Root>
+  </Stack.Root>
 </Shell.Sidebar>

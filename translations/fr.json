@@ -1082,7 +1082,9 @@
         "filter_artists": "Artistes",
         "sort": "Trier par",
         "sort_recent": "Ajouts récents",
-        "sort_alphabetical": "Ordre alphabétique"
+        "sort_alphabetical": "Ordre alphabétique",
+        "empty_albums": "Aucun album enregistré",
+        "empty_artists": "Aucun artiste suivi"
       },
       "artist": {
         "meta": "{fans} fans · {albums} albums",

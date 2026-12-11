@@ -12,7 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tonal rebuilt on the public Deezer API: a typed client on the server, its
   quota waited out, a memory cache, and endpoints for the islands (queue,
   search, preview)
-- App frame: resizable sidebar with the main menu and the library, a
+- App frame: resizable sidebar with the main menu and the library (its
+  playlists, albums and artists, each group folded or unfolded and kept so
+  for the session; a cover plays its collection and shows when it plays;
+  the groups scroll under the heading, their edges faded; narrowed to icons,
+  every cover, centered),
+  a
   button collapsing it to icons and opening it back, its width kept for the
   session (a cookie the server renders it with), bottom tab bar on small
   screens, a header with search as you type and the

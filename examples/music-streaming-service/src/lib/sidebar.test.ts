@@ -3,9 +3,11 @@ import { describe, expect, test } from 'bun:test'
 import {
   DEFAULT_SIDEBAR,
   isCollapsed,
+  parseFolded,
   parseSidebar,
   resized,
   SIDEBAR,
+  serializeFolded,
   serializeSidebar,
   toggled,
 } from './sidebar'
@@ -49,5 +51,16 @@ describe('resized', () => {
       size: SIDEBAR.collapsed,
       expanded: 26,
     })
+  })
+})
+
+describe('parseFolded', () => {
+  test('keeps known groups once', () => {
+    expect(parseFolded(undefined)).toEqual([])
+    expect(parseFolded('album,shows,album,artist')).toEqual(['album', 'artist'])
+  })
+
+  test('reads back what it serializes', () => {
+    expect(parseFolded(serializeFolded(['playlist']))).toEqual(['playlist'])
   })
 })
