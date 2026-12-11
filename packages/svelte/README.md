@@ -332,7 +332,8 @@ the old page.
 
 - media: `Viewport` (a click plays or pauses, a double click goes full screen)
   holding the `Video` (its children: sources and `<track kind="captions">`)
-  and the `Captions` the player draws; or `Audio`, which shows nothing;
+  and the `Captions` the player draws as plain text using the browser's WebVTT
+  parser; or `Audio`, which shows nothing;
 - `Header`: `Artwork` (decorative by default), `Info` > `Title`,
   `Description`;
 - `Controls`: `PlayTrigger`, `SeekTrigger` (`offset` in seconds, negative to

@@ -242,6 +242,31 @@
       await canvas.findByText('The tide comes in slowly.'),
     ).toBeVisible()
 
+    const track = canvasElement.querySelector('video')?.textTracks[0]
+    if (!track?.cues) throw new Error('Caption track did not load')
+    const originalCues = Array.from(track.cues)
+    const cue = new VTTCue(
+      0,
+      12,
+      '<i>A &amp; B</i>\n&lt;script&gt;safe&lt;/script&gt;',
+    )
+    try {
+      for (const original of originalCues) track.removeCue(original)
+      track.addCue(cue)
+      track.dispatchEvent(new Event('cuechange'))
+      await expect(await canvas.findByText('A & B')).toBeVisible()
+      await expect(
+        await canvas.findByText('<script>safe<' + '/script>'),
+      ).toBeVisible()
+      await expect(
+        canvasElement.querySelector('[data-part="cue"] script'),
+      ).toBeNull()
+    } finally {
+      track.removeCue(cue)
+      for (const original of originalCues) track.addCue(original)
+      track.dispatchEvent(new Event('cuechange'))
+    }
+
     // The speed cycles; its label repeats what it shows.
     await userEvent.click(
       canvas.getByRole('button', {

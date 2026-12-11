@@ -72,13 +72,14 @@ const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value))
 
 /** The text of a cue, without its tags (`<v Speaker>`, `<i>`), line by line. */
-const cueLines = (cue: TextTrackCue): string[] =>
-  'text' in cue && typeof cue.text === 'string'
-    ? cue.text
-        .replace(/<[^>]+>/g, '')
-        .split('\n')
-        .filter((line) => line.trim() !== '')
-    : []
+const cueLines = (cue: TextTrackCue): string[] => {
+  if (!('text' in cue) || typeof cue.text !== 'string') return []
+  const text =
+    typeof VTTCue !== 'undefined' && cue instanceof VTTCue
+      ? (cue.getCueAsHTML().textContent ?? '')
+      : cue.text
+  return text.split('\n').filter((line) => line.trim() !== '')
+}
 
 interface WebkitVideo extends HTMLVideoElement {
   webkitEnterFullscreen?: () => void
