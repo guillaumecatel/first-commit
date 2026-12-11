@@ -20,7 +20,7 @@
     "@first-commit/design-tokens": "workspace:*",
     "@first-commit/fonts": "workspace:*",
     "@first-commit/svelte": "workspace:*",
-    "@lucide/svelte": "1.87.0",
+    "@lucide/svelte": "1.89.0",
     "astro": "7.5.0",
     "compression": "1.8.2",
     "nanostores": "1.5.5",
