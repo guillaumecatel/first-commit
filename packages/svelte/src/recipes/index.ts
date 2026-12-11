@@ -166,6 +166,8 @@ export const inputBase = [
   'flex min-w-0 items-center rounded-(--ds-input-radius) border-(length:--ds-input-border-width) text-fg',
   'transition-control outline-none',
   'placeholder:text-control-placeholder',
+  // A search field clears through its own button: not the browser's, off the tokens.
+  '[&::-webkit-search-cancel-button]:hidden',
   'focus-visible:focus-ring-inset has-[input:focus-visible]:focus-ring-inset',
   'aria-invalid:border-danger-solid data-invalid:border-danger-solid',
   'disabled:cursor-not-allowed disabled:bg-control-bg-disabled disabled:text-fg-disabled data-disabled:cursor-not-allowed data-disabled:bg-control-bg-disabled data-disabled:text-fg-disabled',
@@ -215,7 +217,7 @@ export type InputVariants = VariantProps<typeof input>
 
 /** `<input>` inside a field box: the box draws the border and focus. */
 export const bareInput =
-  'h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-control-placeholder disabled:cursor-not-allowed'
+  'h-full min-w-0 flex-1 bg-transparent text-inherit outline-none placeholder:text-control-placeholder disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:hidden'
 
 /** Multi-line text area. */
 export const textarea = tv({
