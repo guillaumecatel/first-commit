@@ -1075,6 +1075,7 @@
         "undo": "Annuler",
         "close_toast": "Fermer",
         "link_copied": "Lien copié",
+        "link_copy_failed": "Impossible de copier le lien",
         "empty": "Votre bibliothèque est vide",
         "empty_hint": "Enregistrez des albums et des playlists, suivez des artistes : ils apparaîtront ici.",
         "explore": "Explorer",

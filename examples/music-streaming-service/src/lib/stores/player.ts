@@ -74,6 +74,20 @@ const queueOf = (upNext: Track[]) =>
     ? { queue: shuffled(upNext), ordered: upNext }
     : { queue: upNext, ordered: null }
 
+/** Keeps the remaining occurrences in their original order, even after reload. */
+const remainingInOrder = (ordered: Track[], queue: Track[]) => {
+  const remaining = new Map<string, number>()
+  for (const track of queue) {
+    remaining.set(track.id, (remaining.get(track.id) ?? 0) + 1)
+  }
+  return ordered.filter((track) => {
+    const count = remaining.get(track.id) ?? 0
+    if (count === 0) return false
+    remaining.set(track.id, count - 1)
+    return true
+  })
+}
+
 const start = (
   track: Track,
   upNext: Track[],
@@ -118,7 +132,7 @@ const advance = (index: number) => {
     current: track,
     queue,
     history: [...state.history, state.current],
-    ordered: state.ordered?.filter((item) => queue.includes(item)) ?? null,
+    ordered: state.ordered ? remainingInOrder(state.ordered, queue) : null,
     playing: true,
   })
 }

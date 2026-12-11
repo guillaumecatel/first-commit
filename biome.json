@@ -125,6 +125,18 @@
       }
     },
     {
+      "includes": [
+        "examples/music-streaming-service/src/components/LibraryNav.svelte"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "usePlaywrightValidDescribeCallback": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**/*.astro"],
       "linter": {
         "rules": {

@@ -13,14 +13,15 @@ HTML markup nor Tailwind classes, except in the document shell
 
 Run from this folder (or with `--filter` from the root):
 
-| Command             | Action                                      |
-| ------------------- | ------------------------------------------- |
-| `bun run dev`       | Dev server on `localhost:4321`              |
-| `bun run build`     | Node server build (standalone) in `dist/`   |
-| `bun run preview`   | Serves the build                            |
-| `bun run start`     | Serves the build, compressed (`server.mjs`) |
-| `bun run typecheck` | `astro check`, then `svelte-check`          |
-| `bun run test`      | Unit tests (`bun test src`)                 |
+| Command             | Action                                            |
+| ------------------- | ------------------------------------------------- |
+| `bun run dev`       | Dev server on `localhost:4321`                    |
+| `bun run build`     | Node server build (standalone) in `dist/`         |
+| `bun run preview`   | Serves the build                                  |
+| `bun run start`     | Serves the build, compressed (`server.mjs`)       |
+| `bun run typecheck` | `astro check`, then `svelte-check`                |
+| `bun run test`      | Unit tests (`bun test src`)                       |
+| `bun run test:e2e`  | Offline and clipboard browser tests (build first) |
 
 `astro check` does not type the inside of `.svelte` files thoroughly:
 `svelte-check` does. Run the one of the repository (`bun run typecheck`):
@@ -54,7 +55,9 @@ not cached. The browser may evict its cache when storage is needed.
 
 The worker also caches built assets and refreshes the offline page when the
 app is opened online. It does not run in development. To test it, build and
-start the app, visit a catalog page, then disconnect and reload it.
+start the app, visit a catalog page, then disconnect and reload it. The
+automated browser tests run against the production build with a mocked Deezer
+catalog; install Playwright's Chromium with `bunx playwright install chromium`.
 
 ## The app
 
@@ -135,6 +138,7 @@ back as codes, worded in the page's language by the browser.
 requests per 5 seconds) waited out. It runs on the server only (the API
 sends no CORS headers): `src/lib/catalog/server.ts` turns its answers into
 the app's types and keeps them in a memory cache for a few minutes;
+the cache is limited to 500 entries per server process.
 `src/lib/catalog/client.ts` calls the app's endpoints from the islands.
 
 | Folder           | Content                                                              |

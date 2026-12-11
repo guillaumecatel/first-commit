@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- CI checks translations and runs the example app's browser tests
 - The `test` task now builds workspace dependencies first, so tests run on a clean checkout
 - The Storybook app is renamed `@first-commit/storybook` (it clashed with the `storybook` dependency)
 - The `svelte-component` generator adds a `size` variant, reactive styles context and an accessibility checklist

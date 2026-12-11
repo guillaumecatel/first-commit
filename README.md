@@ -45,10 +45,11 @@ The goal: run one command to scaffold a new package or application, with everyth
 ├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
 │   ├── figma-plugin/            # Figma plugin: variables, styles and components from the tokens
-│   ├── music-streaming-service/ # Astro app built only from the design system components
 │   └── storybook/           # Token and component documentation, tests in every theme
+├── examples/
+│   └── music-streaming-service/ # Astro app built only from the design system components
 ├── packages/
-│   ├── components/          # Svelte 5 component library built on Ark UI (internal)
+│   ├── svelte/              # Svelte 5 component library built on Ark UI (internal)
 │   ├── design-tokens/       # DTCG design tokens (CSS, Tailwind, JS)
 │   ├── fonts/               # Font files, @font-face stylesheets and manifest
 │   └── tsconfigs/           # Shared TypeScript configurations
@@ -138,6 +139,7 @@ All scripts are run from the repository root.
 | `bun run build`            | Build all workspaces                                     |
 | `bun run dev`              | Start development tasks                                  |
 | `bun run test`             | Run all tests                                            |
+| `bun run check:i18n`       | Check translations and message usage                     |
 | `bun run typecheck`        | Type-check all workspaces                                |
 | `bun run lint`             | Lint with Biome                                          |
 | `bun run lint:fix`         | Lint and apply fixes                                     |
@@ -149,18 +151,22 @@ All scripts are run from the repository root.
 | `bun run version-packages` | Apply the changesets: bump versions and write changelogs |
 | `bun run nuke`             | `clean` and remove the lockfile                          |
 
+`check:i18n` fails on missing or inconsistent translations. Its unused-message
+analysis is currently incomplete where source usages cannot be resolved.
+
 ## Tests
 
-| Command                                        | What it checks                                                           |
-| ---------------------------------------------- | ------------------------------------------------------------------------ |
-| `bun run test`                                 | Everything below but visual tests, through Turborepo                     |
-| `bun run test:root`                            | Tests of the `svelte-component` generator (generates into a temp folder) |
-| `packages/*`: `bun test`                       | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
-| `packages/design-tokens`: `bun run check`      | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
-| `packages/svelte`: `bun run check:styles`      | Classes compile against the token theme and only use tokens              |
-| `packages/fonts`: `bun test`                   | Declared font files exist, weight axes match the files, CSS generation   |
-| `apps/storybook`: `bun run test`               | Play functions and axe checks of every story in every theme, coverage    |
-| `apps/storybook`: `bun run test:visual:docker` | Screenshots against the Linux baselines, in the CI's Playwright image    |
+| Command                                                | What it checks                                                           |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `bun run test`                                         | Unit, style and Storybook tests through Turborepo                        |
+| `bun run test:root`                                    | Tests of the `svelte-component` generator (generates into a temp folder) |
+| `packages/*`: `bun test`                               | Unit tests of the build scripts (`scripts/lib`), 90 % coverage threshold |
+| `packages/design-tokens`: `bun run check`              | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
+| `packages/svelte`: `bun run check:styles`              | Classes compile against the token theme and only use tokens              |
+| `packages/fonts`: `bun test`                           | Declared font files exist, weight axes match the files, CSS generation   |
+| `apps/storybook`: `bun run test`                       | Play functions and axe checks of every story in every theme, coverage    |
+| `apps/storybook`: `bun run test:visual:docker`         | Screenshots against the Linux baselines, in the CI's Playwright image    |
+| `examples/music-streaming-service`: `bun run test:e2e` | Production offline and clipboard journeys in Chromium (build first)      |
 
 `bun run typecheck` checks every workspace, then the root configs and the
 generators (`typecheck:root`, TypeScript 7), which belong to no workspace.
@@ -177,8 +183,10 @@ requests. Two updates need a manual step, which the CI flags:
 
 - **Storybook** (`@storybook/svelte-vite`, `@storybook/addon-svelte-csf`):
   regenerate the patches for the new version (`bun patch`).
-- **Playwright**: update the image tag and `PLAYWRIGHT_IMAGE_VERSION` of the
-  `visual` job, then regenerate the baselines with `test:visual:docker -u`.
+- **Playwright**: keep Storybook's `playwright` and the example's
+  `@playwright/test` versions aligned, update the image tag and
+  `PLAYWRIGHT_IMAGE_VERSION` of the `visual` job, then regenerate the
+  baselines with `test:visual:docker -u`.
 
 ## Patched dependencies
 

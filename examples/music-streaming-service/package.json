@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "start": "node server.mjs",
     "test": "bun test src",
+    "test:e2e": "playwright test",
     "typecheck": "astro check && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
@@ -28,6 +29,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@inlang/paraglide-js": "3.5.0",
+    "@playwright/test": "1.65.2",
     "@sveltejs/vite-devtools-svelte": "0.11.1",
     "@tailwindcss/vite": "4.3.5",
     "@types/bun": "1.4.5",

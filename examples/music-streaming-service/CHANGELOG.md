@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Restoring a shuffled player keeps its remaining queue when shuffle is disabled
+- Bound the catalog cache and prevent an older failed request evicting its replacement
+- Report a failed or unavailable clipboard instead of claiming the link was copied
+
 ### Added
 
 - An offline page listing up to 30 previously visited public catalog copies;

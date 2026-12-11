@@ -37,7 +37,17 @@ export const toggleInLibrary = (item: LibraryItem): boolean => {
 
 /** Copies the address of the page, and says so. */
 export const copyLink = async () => {
-  await navigator.clipboard?.writeText(location.href)
+  try {
+    if (!navigator.clipboard) throw new Error('Clipboard unavailable')
+    await navigator.clipboard.writeText(location.href)
+  } catch (error) {
+    console.error('Could not copy the link:', error)
+    toaster.create({
+      title: m['examples.music-streaming-app.library.link_copy_failed'](),
+      type: 'error',
+    })
+    return
+  }
   toaster.create({
     title: m['examples.music-streaming-app.library.link_copied'](),
     type: 'info',

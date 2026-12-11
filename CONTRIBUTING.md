@@ -48,9 +48,11 @@ Run what the CI runs before opening a pull request:
 ```bash
 bun biome ci .
 bun syncpack format --check && bun syncpack lint
+bun run check:i18n
 bun run typecheck
 bun run test
 bun run build
+(cd examples/music-streaming-service && bun run test:e2e)
 ```
 
 When the rendering may have changed, run the visual tests in the CI's

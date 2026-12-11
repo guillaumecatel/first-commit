@@ -27,7 +27,7 @@ updates:
       # the `visual` job of ci.yml (its first step fails until they match),
       # then new baselines: `bun run test:visual:docker -u` in apps/storybook.
       vitest:
-        patterns: ["vitest", "@vitest/*", "playwright"]
+        patterns: ["vitest", "@vitest/*", "playwright", "@playwright/test"]
       svelte:
         patterns: ["svelte", "svelte-check", "@sveltejs/*", "@ark-ui/*"]
       terrazzo:

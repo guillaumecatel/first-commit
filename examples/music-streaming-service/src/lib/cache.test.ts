@@ -27,4 +27,26 @@ describe('cached', () => {
     await expect(failing).rejects.toThrow('down')
     expect(await cached('a', 1000, async () => 'up')).toBe('up')
   })
+
+  test('an expired request failing does not evict its replacement', async () => {
+    let rejectOld: (reason: Error) => void = () => {}
+    const old = cached(
+      'a',
+      0,
+      () => new Promise<string>((_, reject) => (rejectOld = reject)),
+    )
+    const replacement = cached('a', 1000, async () => 'fresh')
+    rejectOld(new Error('down'))
+    await expect(old).rejects.toThrow('down')
+    expect(await replacement).toBe('fresh')
+    expect(await cached('a', 1000, async () => 'redundant')).toBe('fresh')
+  })
+
+  test('bounds the cache and evicts the oldest entry', async () => {
+    for (let index = 0; index < 501; index++) {
+      await cached(String(index), 60_000, async () => index)
+    }
+    expect(await cached('500', 60_000, async () => -1)).toBe(500)
+    expect(await cached('0', 60_000, async () => -1)).toBe(-1)
+  })
 })

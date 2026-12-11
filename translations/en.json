@@ -1075,6 +1075,7 @@
         "undo": "Undo",
         "close_toast": "Close",
         "link_copied": "Link copied",
+        "link_copy_failed": "Could not copy the link",
         "empty": "Your library is empty",
         "empty_hint": "Save albums and playlists, follow artists: they show up here.",
         "explore": "Explore",

@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 
+import { parseSaved } from '#/lib/player/saved'
+
 import {
   append,
   cycleRepeat,
@@ -8,6 +10,8 @@ import {
   play,
   player,
   previous,
+  replaceSource,
+  restore,
   setExpanded,
   setPlaying,
   shuffled,
@@ -175,6 +179,46 @@ describe('player store', () => {
     const played = player.get().current
     toggleShuffle()
     expect(player.get().queue).toEqual(upNext.filter((t) => t !== played))
+  })
+
+  test('restoring a shuffled queue keeps the remaining tracks in order', () => {
+    const [a, b, c] = tracks('a', 'b', 'c') as (typeof TRACK)[]
+    const saved = parseSaved(
+      JSON.stringify({
+        current: TRACK,
+        queue: [b, a, c],
+        ordered: [a, b, c],
+        history: [],
+        shuffle: true,
+      }),
+    )
+    expect(saved).not.toBeNull()
+    if (!saved) throw new Error('Saved player was not parsed')
+    restore(saved)
+    next()
+    toggleShuffle()
+    expect(player.get().queue).toEqual([a, c])
+  })
+
+  test('shuffle retains repeated tracks after refreshing their source', () => {
+    const repeated = { ...TRACK, id: 'repeat' }
+    const other = { ...TRACK, id: 'other' }
+    restore({
+      current: TRACK,
+      queue: [other, repeated, repeated],
+      ordered: [repeated, other, repeated],
+      history: [],
+      source: null,
+      shuffle: true,
+      repeat: 'off',
+    })
+    replaceSource('repeat', '/fresh.webm')
+    next()
+    toggleShuffle()
+    expect(player.get().queue).toEqual([
+      { ...repeated, src: '/fresh.webm' },
+      { ...repeated, src: '/fresh.webm' },
+    ])
   })
 
   test('shuffled keeps every item', () => {
