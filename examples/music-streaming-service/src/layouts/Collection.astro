@@ -4,7 +4,6 @@
  * actions), what it is about, cut to a few lines until opened, then its
  * tracks, one row each.
  */
-import * as Image from '@first-commit/svelte/components/image'
 import * as PageHeader from '@first-commit/svelte/components/page-header'
 import * as Box from '@first-commit/svelte/layout/box'
 import * as Container from '@first-commit/svelte/layout/container'
@@ -12,11 +11,13 @@ import * as Stack from '@first-commit/svelte/layout/stack'
 
 import CollectionAbout from '#/components/CollectionAbout.svelte'
 import CollectionActions from '#/components/CollectionActions.svelte'
+import Picture from '#/components/Picture.svelte'
 import TrackList from '#/components/TrackList.svelte'
 import AppHeader from '#/islands/AppHeader.astro'
 import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { type Collection, minutes } from '#/lib/catalog/types'
+import { COVER_SIZES } from '#/lib/images'
 import { readLibrary, sameRef } from '#/lib/library'
 import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
@@ -46,11 +47,12 @@ const liked = readLiked(Astro.cookies)
         <Stack.Root gap="2xl">
           <PageHeader.Root>
             <PageHeader.Media>
-              <Image.Root
+              <Picture
                 src={collection.cover}
+                sizes={COVER_SIZES}
+                priority
                 alt=""
                 ratio="square"
-                loading="eager"
                 bordered
               />
             </PageHeader.Media>

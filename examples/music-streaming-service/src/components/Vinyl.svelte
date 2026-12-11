@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { resized } from '#/lib/images'
+
   /**
    * A record: a black disc with its grooves, the cover as its label, the
    * spindle hole in the middle. It turns while the track plays and stops
@@ -105,7 +107,7 @@
       />
     {/each}
     <image
-      href={cover}
+      href={resized(cover, 480)}
       x="32"
       y="32"
       width="36"

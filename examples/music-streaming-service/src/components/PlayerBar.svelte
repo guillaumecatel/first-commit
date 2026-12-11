@@ -24,6 +24,7 @@
   import PlayerView from '#/components/PlayerView.svelte'
   import { playable } from '#/helpers'
   import type { TrackPage } from '#/lib/catalog/types'
+  import { imageSources } from '#/lib/images'
   import { listenMediaSession } from '#/lib/player/media-session'
   import { persistPlayer, restorePlayer } from '#/lib/player/persist'
   import { back } from '#/lib/player/position.svelte'
@@ -132,7 +133,8 @@
 
 {#snippet header(track: Track)}
   <MediaPlayer.Header>
-    <MediaPlayer.Artwork src={track.cover} />
+    <!-- The `media-player.artwork-size-sm` token: 2rem. -->
+    <MediaPlayer.Artwork {...imageSources(track.cover, { width: 32 })} />
     <MediaPlayer.Info>
       <MediaPlayer.Title>{track.title}</MediaPlayer.Title>
       <MediaPlayer.Description>

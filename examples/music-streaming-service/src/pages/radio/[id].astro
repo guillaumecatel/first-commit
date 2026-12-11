@@ -5,19 +5,19 @@
  * `#/lib/player/radio`).
  */
 import * as Heading from '@first-commit/svelte/components/heading'
-import * as Image from '@first-commit/svelte/components/image'
 import * as PageHeader from '@first-commit/svelte/components/page-header'
 import * as Section from '@first-commit/svelte/components/section'
 import * as Box from '@first-commit/svelte/layout/box'
 import * as Container from '@first-commit/svelte/layout/container'
 import * as Stack from '@first-commit/svelte/layout/stack'
-
+import Picture from '#/components/Picture.svelte'
 import PlayAllButton from '#/components/PlayAllButton.svelte'
 import TrackList from '#/components/TrackList.svelte'
 import AppHeader from '#/islands/AppHeader.astro'
 import App from '#/layouts/App.astro'
 import Document from '#/layouts/Document.astro'
 import { getRadio } from '#/lib/catalog/server'
+import { COVER_SIZES } from '#/lib/images'
 import { readLiked } from '#/lib/liked'
 import { m } from '#/messages/messages'
 
@@ -44,11 +44,12 @@ const key = 'examples.music-streaming-app'
         <Stack.Root gap="2xl">
           <PageHeader.Root>
             <PageHeader.Media>
-              <Image.Root
+              <Picture
                 src={radio.picture}
+                sizes={COVER_SIZES}
+                priority
                 alt=""
                 ratio="square"
-                loading="eager"
                 bordered
               />
             </PageHeader.Media>

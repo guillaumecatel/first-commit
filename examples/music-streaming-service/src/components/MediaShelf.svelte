@@ -14,9 +14,14 @@
   interface Props {
     title: string
     items: CollectionSummary[]
+    /**
+     * How many of its first covers load at once and first: the page's
+     * largest paint (the first shelf of a page, on a phone).
+     */
+    priority?: number
   }
 
-  const { title, items }: Props = $props()
+  const { title, items, priority = 0 }: Props = $props()
 
   // Page-unique: the home's shelves are server islands (see `uniqueId`).
   const headingId = uniqueId('shelf')
@@ -69,7 +74,10 @@
       <Carousel.ItemGroup>
         {#each items as item, index (`${item.type}-${item.id}`)}
           <Carousel.Item {index}>
-            <MediaCard {...item} />
+            <MediaCard
+              {...item}
+              priority={index < priority}
+            />
           </Carousel.Item>
         {/each}
       </Carousel.ItemGroup>

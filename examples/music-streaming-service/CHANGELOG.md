@@ -23,7 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   screens, a header with search as you type and the
   account menus
 - Home page: playlists, trending artists, albums, mixes, new releases,
-  rock and jazz, each shelf a server island with a skeleton of its size
+  rock and jazz: the first shelf rendered with the page, its first covers
+  loaded first; the others server islands with a skeleton of their size
 - Tooltips naming every icon-only control on hover and focus (header,
   sidebar, player, collection actions, shelves, toasts), the sidebar's links
   and covers once narrowed to icons; play, pause and what plays go without
@@ -74,6 +75,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Images at the size they are shown: covers and pictures asked of the
+  Deezer CDN in WebP at the widths of their layout (`srcset` and `sizes`,
+  a JPEG fallback), not a 1000 px JPEG scaled down in the browser; the
+  cover of a page (album, playlist, artist, radio, first home shelf) loaded
+  first, eager and with a high priority, from the HTML; an item without a
+  picture shows Deezer's default one the same way
 - No more unused preloads of server islands (a browser warning on every
   page): Astro renders some islands twice, the preload of the first leading
   nowhere, now dropped from the page; on a client navigation, the islands

@@ -3,7 +3,6 @@
   import * as Avatar from '@first-commit/svelte/components/avatar'
   import * as Button from '@first-commit/svelte/components/button'
   import * as Combobox from '@first-commit/svelte/components/combobox'
-  import * as Image from '@first-commit/svelte/components/image'
   import * as Input from '@first-commit/svelte/components/input'
   import * as Separator from '@first-commit/svelte/components/separator'
   import * as Text from '@first-commit/svelte/components/text'
@@ -27,6 +26,7 @@
   import { deLocalizeHref, localizeHref } from '#/messages/runtime'
 
   import Hint from './Hint.svelte'
+  import Picture from './Picture.svelte'
 
   /** `all`: the last row, leading to the search page. */
   type ResultType = 'track' | MediaType | 'all'
@@ -275,7 +275,7 @@
                       <Combobox.ItemText>{result.title}</Combobox.ItemText>
                     {:else}
                       <!-- The covers of the library: square and bordered, an artist round. -->
-                      <Image.Root
+                      <Picture
                         src={result.cover}
                         alt=""
                         size="md"

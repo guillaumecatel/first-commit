@@ -36,6 +36,7 @@
   import SearchIcon from '@lucide/svelte/icons/search'
 
   import type { CollectionSummary, SearchResults } from '#/lib/catalog/types'
+  import { CARD_SIZES } from '#/lib/images'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
@@ -232,7 +233,10 @@
               gap="lg"
             >
               {#each cards[kind]() as item (item.id)}
-                <MediaCard {...item} />
+                <MediaCard
+                  {...item}
+                  sizes={CARD_SIZES.grid}
+                />
               {/each}
             </Grid.Root>
           </Box.Root>

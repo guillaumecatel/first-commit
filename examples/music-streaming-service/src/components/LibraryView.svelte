@@ -13,6 +13,7 @@
   import CheckIcon from '@lucide/svelte/icons/check'
 
   import type { LibraryItem, MediaType } from '#/lib/catalog/types'
+  import { CARD_SIZES } from '#/lib/images'
   import { initLibrary, library } from '#/lib/stores/library'
   import { initLiked } from '#/lib/stores/liked'
   import { m } from '#/messages/messages'
@@ -196,6 +197,7 @@
             ? m[`${key}.playlist`]({ count: item.trackCount ?? 0 })
             : item.description}
           cover={item.cover}
+          sizes={CARD_SIZES.grid}
         />
       {/each}
     </Grid.Root>

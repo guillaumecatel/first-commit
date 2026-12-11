@@ -1,7 +1,6 @@
 <script lang="ts">
   import * as Button from '@first-commit/svelte/components/button'
   import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Image from '@first-commit/svelte/components/image'
   import * as Item from '@first-commit/svelte/components/item'
   import * as Swap from '@first-commit/svelte/components/swap'
   import * as Text from '@first-commit/svelte/components/text'
@@ -20,6 +19,7 @@
   import { m } from '#/messages/messages'
 
   import Hint from './Hint.svelte'
+  import Picture from './Picture.svelte'
 
   /**
    * The queue, in a drawer at the end of the screen: the track playing, then
@@ -70,7 +70,7 @@
     onfocusout={() => (hovered = null)}
   >
     <Item.Media>
-      <Image.Root
+      <Picture
         src={item.cover}
         alt=""
         size="md"

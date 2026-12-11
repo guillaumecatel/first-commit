@@ -18,6 +18,7 @@
   import SkipBackIcon from '@lucide/svelte/icons/skip-back'
   import SkipForwardIcon from '@lucide/svelte/icons/skip-forward'
 
+  import { resized } from '#/lib/images'
   import { back } from '#/lib/player/position.svelte'
   import { navigateFromPlayer } from '#/lib/player/track-route'
   import {
@@ -79,7 +80,7 @@
    * blurs a background: inline styles, from tokens.
    */
   const backdrop = $derived(
-    `flex: 1; background: center / cover no-repeat url("${track.cover}")`,
+    `flex: 1; background: center / cover no-repeat url("${resized(track.cover, 320)}")`,
   )
   const veil = [
     'flex: 1',

@@ -32,6 +32,10 @@ const shelves: { shelf: Shelf; genre?: number; title: string }[] = [
   { shelf: 'top-albums', genre: ROCK, title: m[`${key}.home.rock`]() },
   { shelf: 'top-playlists', genre: JAZZ, title: m[`${key}.home.jazz`]() },
 ]
+const [firstShelf, ...otherShelves] = shelves
+
+/** The covers of the first shelf a phone shows without scrolling. */
+const FIRST_COVERS = 2
 ---
 
 <Document
@@ -51,7 +55,16 @@ const shelves: { shelf: Shelf; genre?: number; title: string }[] = [
             {m[`${key}.home.greeting`]()}
           </Heading.Root>
 
-          {shelves.map(({ shelf, genre, title }) => (
+          {/*
+            The first shelf with the page: its first covers are the largest
+            paint on a phone, found in the HTML at once. The others are
+            server islands, shown as Deezer answers.
+          */}
+          <HomeShelf
+            {...firstShelf}
+            priority={FIRST_COVERS}
+          />
+          {otherShelves.map(({ shelf, genre, title }) => (
             <HomeShelf
               server:defer
               {shelf}

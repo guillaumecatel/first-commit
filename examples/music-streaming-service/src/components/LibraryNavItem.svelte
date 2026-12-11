@@ -1,5 +1,4 @@
 <script lang="ts">
-  import * as Image from '@first-commit/svelte/components/image'
   import * as Item from '@first-commit/svelte/components/item'
   import * as Link from '@first-commit/svelte/components/link'
   import * as Swap from '@first-commit/svelte/components/swap'
@@ -17,6 +16,7 @@
   import { localizeHref } from '#/messages/runtime'
 
   import Hint from './Hint.svelte'
+  import Picture from './Picture.svelte'
 
   /**
    * A row of the library in the sidebar: its cover, its title, what it is.
@@ -89,7 +89,7 @@
     onfocusout={() => (active = false)}
   >
     <Item.Media bind:ref={media}>
-      <Image.Root
+      <Picture
         src={cover}
         alt=""
         size="md"

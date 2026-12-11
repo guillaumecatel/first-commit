@@ -1,5 +1,4 @@
 <script lang="ts">
-  import * as Image from '@first-commit/svelte/components/image'
   import * as Item from '@first-commit/svelte/components/item'
   import * as Link from '@first-commit/svelte/components/link'
   import * as MediaPlayer from '@first-commit/svelte/components/media-player'
@@ -17,8 +16,8 @@
   import { play, player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
-
   import LikeButton from './LikeButton.svelte'
+  import Picture from './Picture.svelte'
 
   /**
    * Tracks, one row each (an album, a playlist, the top tracks of an
@@ -119,7 +118,7 @@
         <Table.Cell truncate>
           <Item.Root>
             <Item.Media>
-              <Image.Root
+              <Picture
                 src={track.cover}
                 alt=""
                 size="sm"

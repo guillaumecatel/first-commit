@@ -1,6 +1,5 @@
 <script lang="ts">
   import * as Button from '@first-commit/svelte/components/button'
-  import * as Image from '@first-commit/svelte/components/image'
   import * as Link from '@first-commit/svelte/components/link'
   import * as MediaCard from '@first-commit/svelte/components/media-card'
   import * as Swap from '@first-commit/svelte/components/swap'
@@ -9,14 +8,30 @@
   import PlayIcon from '@lucide/svelte/icons/play'
 
   import type { CollectionSummary } from '#/lib/catalog/types'
+  import { CARD_SIZES } from '#/lib/images'
   import { playCollection, sourceOf } from '#/lib/player/collection'
   import { player, togglePlaying } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
-  type Props = CollectionSummary
+  import Picture from './Picture.svelte'
 
-  const { id, title, description, type, cover }: Props = $props()
+  interface Props extends CollectionSummary {
+    /** The width of the card (`<img sizes>`): a shelf's by default. */
+    sizes?: string
+    /** Its cover is the page's largest paint: loaded at once and first. */
+    priority?: boolean
+  }
+
+  const {
+    id,
+    title,
+    description,
+    type,
+    cover,
+    sizes = CARD_SIZES.shelf,
+    priority = false,
+  }: Props = $props()
 
   /**
    * An artist: a round picture. An artist or a radio: what it is in place
@@ -63,12 +78,13 @@
   onfocusout={() => (active = false)}
 >
   <MediaCard.Media>
-    <Image.Root
+    <Picture
       src={cover}
+      {sizes}
+      {priority}
       alt=""
       ratio="square"
       shape={isArtist ? 'circle' : 'square'}
-      loading="eager"
       bordered
     />
     <MediaCard.Action>
