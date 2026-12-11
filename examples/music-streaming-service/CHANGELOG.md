@@ -24,6 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   account menus
 - Home page: playlists, trending artists, albums, mixes, new releases,
   rock and jazz, each shelf a server island with a skeleton of its size
+- Tooltips naming every icon-only control on hover and focus (header,
+  sidebar, player, collection actions, shelves, toasts), the sidebar's links
+  and covers once narrowed to icons; play, pause and what plays go without
 - Album and playlist pages: play, save, share, go to the artist, the track
   list; artist pages: popular tracks, albums, singles and related artists
 - Search page: tracks, artists, albums, playlists and mixes in tabs, the

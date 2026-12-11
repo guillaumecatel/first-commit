@@ -12,17 +12,27 @@
   import LibraryIcon from '@lucide/svelte/icons/library'
   import SearchIcon from '@lucide/svelte/icons/search'
 
+  import { sidebarCollapsed } from '#/lib/stores/sidebar'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
+
+  import Hint from './Hint.svelte'
 
   interface Props {
     /** Section of the page, marked as the current one. */
     current?: Section
     /** A list in the sidebar, or tabs with their icons at the bottom. */
     layout?: 'list' | 'tabs'
+    /** The sidebar narrowed to icons, as the server rendered it. */
+    collapsed?: boolean
   }
 
-  const { current, layout = 'list' }: Props = $props()
+  const { current, layout = 'list', collapsed = false }: Props = $props()
+
+  /** Icons only: each link names itself on hover. */
+  const iconsOnly = $derived(
+    layout === 'list' && ($sidebarCollapsed ?? collapsed),
+  )
 
   const SECTIONS = [
     {
@@ -48,24 +58,33 @@
   const navLayout = $derived(layout === 'tabs' ? 'tabs' : 'vertical')
 </script>
 
-<!-- Server-rendered links: no island needed. -->
+<!-- An island in the sidebar, for the names of its icons; the tabs need none. -->
 <Nav.Root label={m['examples.music-streaming-app.nav.label']()}>
   <Nav.List layout={navLayout}>
     {#each SECTIONS as section (section.id)}
       <Nav.Item>
-        <Nav.Link
-          href={localizeHref(section.href)}
-          layout={navLayout}
-          current={current === section.id}
+        <Hint
+          label={section.label()}
+          placement="right"
+          disabled={!iconsOnly}
         >
-          <section.icon aria-hidden="true" />
-          {#if layout === 'list'}
-            <!-- Hidden, still read, in a sidebar narrowed to icons. -->
-            <Shell.Label>{section.label()}</Shell.Label>
-          {:else}
-            {section.label()}
-          {/if}
-        </Nav.Link>
+          {#snippet children(props)}
+            <Nav.Link
+              {...props()}
+              href={localizeHref(section.href)}
+              layout={navLayout}
+              current={current === section.id}
+            >
+              <section.icon aria-hidden="true" />
+              {#if layout === 'list'}
+                <!-- Hidden, still read, in a sidebar narrowed to icons. -->
+                <Shell.Label>{section.label()}</Shell.Label>
+              {:else}
+                {section.label()}
+              {/if}
+            </Nav.Link>
+          {/snippet}
+        </Hint>
       </Nav.Item>
     {/each}
   </Nav.List>

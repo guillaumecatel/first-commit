@@ -12,8 +12,10 @@
   import type { Snippet } from 'svelte'
   import { cast } from '#/lib/player/cast'
   import { m } from '#/messages/messages'
+  import { localizeHref } from '#/messages/runtime'
 
   import AppHeaderSearchField from './AppHeaderSearchField.svelte'
+  import Hint from './Hint.svelte'
 
   interface Props {
     account: Snippet<[]>
@@ -38,26 +40,39 @@
         justify="between"
       >
         {#if isHome}
-          <a
-            href="/"
-            class="size-(--ds-control-height-md) rounded-full flex items-center justify-center"
-          >
-            <WavesVerticalIcon />
-            <VisuallyHidden.Root> Go to Home </VisuallyHidden.Root>
-          </a>
+          <Hint label={m['examples.music-streaming-app.nav.home']()}>
+            {#snippet children(props)}
+              <a
+                {...props()}
+                href={localizeHref('/')}
+                class="size-(--ds-control-height-md) rounded-full flex items-center justify-center"
+              >
+                <WavesVerticalIcon />
+                <VisuallyHidden.Root>
+                  {m['examples.music-streaming-app.nav.home']()}
+                </VisuallyHidden.Root>
+              </a>
+            {/snippet}
+          </Hint>
         {:else}
-          <Button.Root
-            onclick={() => history.back()}
-            variant="ghost"
-            tone="neutral"
-            iconOnly
-            aria-label={m['examples.music-streaming-app.header.back']()}
-          >
-            <!-- Points the other way in right-to-left languages. -->
-            <Icon.Root mirror>
-              <ArrowLeftIcon />
-            </Icon.Root>
-          </Button.Root>
+          <Hint label={m['examples.music-streaming-app.header.back']()}>
+            {#snippet children(props)}
+              <Button.Root
+                {...props({
+                  'aria-label': m['examples.music-streaming-app.header.back'](),
+                })}
+                onclick={() => history.back()}
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+              >
+                <!-- Points the other way in right-to-left languages. -->
+                <Icon.Root mirror>
+                  <ArrowLeftIcon />
+                </Icon.Root>
+              </Button.Root>
+            {/snippet}
+          </Hint>
         {/if}
 
         <Box.Root grow>
@@ -68,15 +83,21 @@
           direction="row"
           gap="md"
         >
-          <Button.Root
-            variant="ghost"
-            tone="neutral"
-            iconOnly
-            aria-label={m['examples.music-streaming-app.header.cast']()}
-            onclick={cast}
-          >
-            <CastIcon />
-          </Button.Root>
+          <Hint label={m['examples.music-streaming-app.header.cast']()}>
+            {#snippet children(props)}
+              <Button.Root
+                {...props({
+                  'aria-label': m['examples.music-streaming-app.header.cast'](),
+                })}
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+                onclick={cast}
+              >
+                <CastIcon />
+              </Button.Root>
+            {/snippet}
+          </Hint>
 
           {@render account()}
         </Stack.Root>

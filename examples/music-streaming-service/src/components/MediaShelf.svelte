@@ -5,7 +5,9 @@
   import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/svelte'
 
   import type { CollectionSummary } from '#/lib/catalog/types'
+  import { m } from '#/messages/messages'
 
+  import Hint from './Hint.svelte'
   import MediaCard from './MediaCard.svelte'
 
   interface Props {
@@ -16,6 +18,9 @@
   const { title, items }: Props = $props()
 
   const headingId = $props.id()
+
+  const t = (key: 'previous' | 'next') =>
+    m[`examples.music-streaming-app.shelf.${key}`]()
 </script>
 
 <Section.Root>
@@ -36,12 +41,20 @@
         </Heading.Root>
       </Section.Title>
       <Section.Actions>
-        <Carousel.PrevTrigger>
-          <ChevronLeftIcon />
-        </Carousel.PrevTrigger>
-        <Carousel.NextTrigger>
-          <ChevronRightIcon />
-        </Carousel.NextTrigger>
+        <Hint label={t('previous')}>
+          {#snippet children(props)}
+            <Carousel.PrevTrigger {...props({ 'aria-label': t('previous') })}>
+              <ChevronLeftIcon />
+            </Carousel.PrevTrigger>
+          {/snippet}
+        </Hint>
+        <Hint label={t('next')}>
+          {#snippet children(props)}
+            <Carousel.NextTrigger {...props({ 'aria-label': t('next') })}>
+              <ChevronRightIcon />
+            </Carousel.NextTrigger>
+          {/snippet}
+        </Hint>
       </Section.Actions>
     </Section.Header>
 

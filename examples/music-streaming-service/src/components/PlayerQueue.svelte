@@ -11,6 +11,8 @@
   import { player, skipTo, type Track } from '#/lib/stores/player'
   import { m } from '#/messages/messages'
 
+  import Hint from './Hint.svelte'
+
   /**
    * The queue, in a drawer at the end of the screen: the track playing, then
    * what plays next. Playing a track of the queue skips those before it.
@@ -25,7 +27,7 @@
   let { open = $bindable(false) }: Props = $props()
 
   const t = (
-    key: 'queue' | 'now_playing' | 'up_next' | 'nothing_next' | 'close',
+    key: 'queue' | 'now_playing' | 'up_next' | 'nothing_next' | 'close_queue',
   ) => m[`examples.music-streaming-app.player.${key}`]()
 
   const uid = $props.id()
@@ -122,9 +124,13 @@
         {/if}
       </Section.Root>
 
-      <Drawer.CloseTrigger aria-label={t('close')}>
-        <XIcon />
-      </Drawer.CloseTrigger>
+      <Hint label={t('close_queue')}>
+        {#snippet children(props)}
+          <Drawer.CloseTrigger {...props({ 'aria-label': t('close_queue') })}>
+            <XIcon />
+          </Drawer.CloseTrigger>
+        {/snippet}
+      </Hint>
     </Drawer.Content>
   </Drawer.Positioner>
 </Drawer.Root>

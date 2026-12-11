@@ -1022,7 +1022,8 @@
         "repeat_off": "Répéter : non",
         "repeat_all": "Répéter : tout",
         "repeat_one": "Répéter : le titre",
-        "queue": "File d'attente"
+        "queue": "File d'attente",
+        "close_queue": "Fermer la file d’attente"
       },
       "collection": {
         "play": "Lecture",
@@ -1138,7 +1139,9 @@
         "title": "Titres likés",
         "like": "J’aime {title}",
         "empty": "Aucun titre liké pour l’instant",
-        "empty_hint": "Touchez le cœur d’un titre pour le retrouver ici."
+        "empty_hint": "Touchez le cœur d’un titre pour le retrouver ici.",
+        "add": "Ajouter aux titres likés",
+        "remove": "Retirer des titres likés"
       },
       "radio": {
         "meta": "Une sélection sans fin, renouvelée à chaque écoute.",
@@ -1192,6 +1195,10 @@
         "done_description": "Connectez-vous avec votre nouveau mot de passe.",
         "back_to_log_in": "Retour à la connexion",
         "pending": "Envoi…"
+      },
+      "shelf": {
+        "previous": "Précédent",
+        "next": "Suivant"
       }
     }
   },

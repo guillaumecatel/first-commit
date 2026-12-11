@@ -21,6 +21,8 @@
   import { sidebarCollapsed } from '#/lib/stores/sidebar'
   import { m } from '#/messages/messages'
 
+  import Hint from './Hint.svelte'
+
   /**
    * The app's sidebar: the main menu and the library, under a button that
    * collapses it to icons or opens it back, in the band beside the page's
@@ -57,6 +59,10 @@
     // The handle resized it.
     if (size !== sidebar.size) save(resized(sidebar, size))
   })
+
+  const toggleLabel = $derived(
+    collapsed ? m[`${key}.expand_sidebar`]() : m[`${key}.collapse_sidebar`](),
+  )
 
   const toggle = () => {
     const next = toggled({ ...sidebar, size })
@@ -95,26 +101,33 @@
         justify={collapsed ? 'center' : 'end'}
         style={`block-size: ${BAND_HEIGHT}`}
       >
-        <Button.Root
-          variant="ghost"
-          tone="neutral"
-          iconOnly
-          aria-label={collapsed
-            ? m[`${key}.expand_sidebar`]()
-            : m[`${key}.collapse_sidebar`]()}
-          aria-expanded={!collapsed}
-          aria-controls="app-sidebar"
-          onclick={toggle}
+        <Hint
+          label={toggleLabel}
+          placement={collapsed ? 'right' : 'bottom'}
         >
-          <!-- Points the other way in right-to-left languages. -->
-          <Icon.Root mirror>
-            {#if collapsed}
-              <PanelLeftOpenIcon />
-            {:else}
-              <PanelLeftCloseIcon />
-            {/if}
-          </Icon.Root>
-        </Button.Root>
+          {#snippet children(props)}
+            <Button.Root
+              {...props({
+                'aria-label': toggleLabel,
+                'aria-expanded': !collapsed,
+                'aria-controls': 'app-sidebar',
+                onclick: toggle,
+              })}
+              variant="ghost"
+              tone="neutral"
+              iconOnly
+            >
+              <!-- Points the other way in right-to-left languages. -->
+              <Icon.Root mirror>
+                {#if collapsed}
+                  <PanelLeftOpenIcon />
+                {:else}
+                  <PanelLeftCloseIcon />
+                {/if}
+              </Icon.Root>
+            </Button.Root>
+          {/snippet}
+        </Hint>
       </Stack.Root>
     </Box.Root>
 

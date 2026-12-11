@@ -25,8 +25,11 @@
   import { initials, withRedirect } from '#/lib/auth'
   import { setCookie } from '#/lib/cookies'
   import { toaster } from '#/lib/toaster'
+  import { uniqueId } from '#/lib/unique-id'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
+
+  import Hint from './Hint.svelte'
 
   interface Props {
     /** Shows the menus; otherwise, the log in and sign up buttons. */
@@ -51,6 +54,8 @@
   const pages: Record<string, string> = { settings: '/settings' }
 
   const key = 'examples.music-streaming-app.header'
+  const notificationsId = uniqueId('notifications')
+  const accountId = uniqueId('account')
 
   /** Demo notifications, each with its icon and text. */
   const notifications = {
@@ -126,32 +131,42 @@
 >
   {#if loggedIn}
     <Menu.Root
+      ids={{ trigger: notificationsId }}
       {positioning}
       onSelect={(details) => {
         if (details.value === 'mark-all-read') markRead(NOTIFICATIONS)
         else if (isNotification(details.value)) markRead([details.value])
       }}
     >
-      <Menu.Trigger>
-        {#snippet asChild(props)}
-          <Button.Root
-            {...props({
-              'aria-label': unread.length
-                ? m[`${key}.notifications_new`]()
-                : m[`${key}.notifications`](),
-            })}
-            variant="ghost"
-            tone="neutral"
-            iconOnly
-          >
-            {#if unread.length}
-              <BellDotIcon />
-            {:else}
-              <BellIcon />
-            {/if}
-          </Button.Root>
+      <Hint
+        label={m[`${key}.notifications`]()}
+        id={notificationsId}
+      >
+        {#snippet children(hint)}
+          <Menu.Trigger>
+            {#snippet asChild(props)}
+              <Button.Root
+                {...props(
+                  hint({
+                    'aria-label': unread.length
+                      ? m[`${key}.notifications_new`]()
+                      : m[`${key}.notifications`](),
+                  }),
+                )}
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+              >
+                {#if unread.length}
+                  <BellDotIcon />
+                {:else}
+                  <BellIcon />
+                {/if}
+              </Button.Root>
+            {/snippet}
+          </Menu.Trigger>
         {/snippet}
-      </Menu.Trigger>
+      </Hint>
       <Menu.Positioner>
         <Menu.Content>
           <Menu.ItemGroup>
@@ -185,6 +200,7 @@
     </Menu.Root>
 
     <Menu.Root
+      ids={{ trigger: accountId }}
       {positioning}
       onSelect={(details) => {
         if (details.value === 'sign-out') void signOut()
@@ -192,25 +208,32 @@
         if (page) void navigate(localizeHref(page))
       }}
     >
-      <Menu.Trigger>
-        {#snippet asChild(props)}
-          <Button.Root
-            {...props({
-              'aria-label': m['examples.music-streaming-app.header.account']({
-                name: member.name,
-              }),
-            })}
-            variant="ghost"
-            tone="neutral"
-            iconOnly
-          >
-            <!-- No picture behind the demo account: its initials. -->
-            <Avatar.Root size="sm">
-              <Avatar.Fallback>{initials(member.name)}</Avatar.Fallback>
-            </Avatar.Root>
-          </Button.Root>
+      <Hint
+        label={m[`${key}.account`]({ name: member.name })}
+        id={accountId}
+      >
+        {#snippet children(hint)}
+          <Menu.Trigger>
+            {#snippet asChild(props)}
+              <Button.Root
+                {...props(
+                  hint({
+                    'aria-label': m[`${key}.account`]({ name: member.name }),
+                  }),
+                )}
+                variant="ghost"
+                tone="neutral"
+                iconOnly
+              >
+                <!-- No picture behind the demo account: its initials. -->
+                <Avatar.Root size="sm">
+                  <Avatar.Fallback>{initials(member.name)}</Avatar.Fallback>
+                </Avatar.Root>
+              </Button.Root>
+            {/snippet}
+          </Menu.Trigger>
         {/snippet}
-      </Menu.Trigger>
+      </Hint>
       <Menu.Positioner>
         <Menu.Content>
           <Menu.ItemGroup>

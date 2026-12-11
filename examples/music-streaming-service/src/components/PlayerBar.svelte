@@ -16,6 +16,7 @@
   import Volume2Icon from '@lucide/svelte/icons/volume-2'
   import VolumeXIcon from '@lucide/svelte/icons/volume-x'
 
+  import Hint from '#/components/Hint.svelte'
   import LikeButton from '#/components/LikeButton.svelte'
   import Player from '#/components/Player.svelte'
   import PlayerQueue from '#/components/PlayerQueue.svelte'
@@ -143,34 +144,49 @@
 {/snippet}
 
 {#snippet queueTrigger()}
-  <Button.Root
-    variant="ghost"
-    tone="neutral"
-    size="sm"
-    iconOnly
-    aria-label={t('queue')}
-    aria-haspopup="dialog"
-    aria-expanded={queueOpen}
-    onclick={() => {
-      queueOpen = true
-    }}
+  <Hint
+    label={t('queue')}
+    placement="top"
   >
-    <ListMusicIcon />
-  </Button.Root>
+    {#snippet children(props)}
+      <Button.Root
+        {...props({
+          'aria-label': t('queue'),
+          'aria-haspopup': 'dialog',
+          'aria-expanded': queueOpen,
+          onclick: () => {
+            queueOpen = true
+          },
+        })}
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        iconOnly
+      >
+        <ListMusicIcon />
+      </Button.Root>
+    {/snippet}
+  </Hint>
 {/snippet}
 
 {#snippet openTrigger()}
-  <Button.Root
-    data-player-open
-    variant="ghost"
-    tone="neutral"
-    size="sm"
-    iconOnly
-    aria-label={t('open')}
-    onclick={openPlayer}
+  <Hint
+    label={t('open')}
+    placement="top"
   >
-    <Maximize2Icon />
-  </Button.Root>
+    {#snippet children(props)}
+      <Button.Root
+        {...props({ 'aria-label': t('open'), onclick: openPlayer })}
+        data-player-open
+        variant="ghost"
+        tone="neutral"
+        size="sm"
+        iconOnly
+      >
+        <Maximize2Icon />
+      </Button.Root>
+    {/snippet}
+  </Hint>
 {/snippet}
 
 {#if track}
@@ -207,31 +223,49 @@
                 gap="2xs"
                 wrap={false}
               >
-                <Button.Root
-                  variant="ghost"
-                  tone="neutral"
-                  size="sm"
-                  iconOnly
-                  aria-label={m[
-                    'examples.music-streaming-app.player.previous'
-                  ]()}
-                  onclick={back}
+                <Hint
+                  label={m['examples.music-streaming-app.player.previous']()}
+                  placement="top"
                 >
-                  <SkipBackIcon fill="currentColor" />
-                </Button.Root>
+                  {#snippet children(props)}
+                    <Button.Root
+                      {...props({
+                        'aria-label':
+                          m['examples.music-streaming-app.player.previous'](),
+                        onclick: back,
+                      })}
+                      variant="ghost"
+                      tone="neutral"
+                      size="sm"
+                      iconOnly
+                    >
+                      <SkipBackIcon fill="currentColor" />
+                    </Button.Root>
+                  {/snippet}
+                </Hint>
                 <MediaPlayer.PlayTrigger children={playIcon} />
-                <Button.Root
-                  variant="ghost"
-                  tone="neutral"
-                  size="sm"
-                  iconOnly
-                  aria-label={m['examples.music-streaming-app.player.next']()}
-                  disabled={$player.queue.length === 0 &&
-                    $player.repeat !== 'all'}
-                  onclick={next}
+                <Hint
+                  label={m['examples.music-streaming-app.player.next']()}
+                  placement="top"
                 >
-                  <SkipForwardIcon fill="currentColor" />
-                </Button.Root>
+                  {#snippet children(props)}
+                    <Button.Root
+                      {...props({
+                        'aria-label':
+                          m['examples.music-streaming-app.player.next'](),
+                        onclick: next,
+                      })}
+                      variant="ghost"
+                      tone="neutral"
+                      size="sm"
+                      iconOnly
+                      disabled={$player.queue.length === 0 &&
+                        $player.repeat !== 'all'}
+                    >
+                      <SkipForwardIcon fill="currentColor" />
+                    </Button.Root>
+                  {/snippet}
+                </Hint>
               </Inline.Root>
               {@render progress()}
             </Stack.Root>
@@ -245,7 +279,19 @@
                 initial={liked}
               />
               <MediaPlayer.Controls>
-                <MediaPlayer.MuteTrigger children={muteIcon} />
+                <Hint
+                  label={m[
+                    'examples.music-streaming-app.player.controls.mute'
+                  ]()}
+                  placement="top"
+                >
+                  {#snippet children(props)}
+                    <MediaPlayer.MuteTrigger
+                      {...props()}
+                      children={muteIcon}
+                    />
+                  {/snippet}
+                </Hint>
                 <MediaPlayer.Volume />
               </MediaPlayer.Controls>
               {@render queueTrigger()}

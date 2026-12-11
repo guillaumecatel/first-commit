@@ -5,6 +5,8 @@
   import { liked, toggleLike } from '#/lib/stores/liked'
   import { m } from '#/messages/messages'
 
+  import Hint from './Hint.svelte'
+
   /**
    * Likes a track, or unlikes it: a heart, filled once liked. A toggle
    * (`aria-pressed`), so its name stays the same.
@@ -21,16 +23,26 @@
   const pressed = $derived(($liked ?? initial).includes(track.id))
 </script>
 
-<Button.Root
-  variant="ghost"
-  tone="neutral"
-  {size}
-  iconOnly
-  aria-label={m['examples.music-streaming-app.liked.like']({
-    title: track.title,
-  })}
-  aria-pressed={pressed}
-  onclick={() => toggleLike(track.id)}
+<Hint
+  label={pressed
+    ? m['examples.music-streaming-app.liked.remove']()
+    : m['examples.music-streaming-app.liked.add']()}
 >
-  <HeartIcon fill={pressed ? 'currentColor' : 'none'} />
-</Button.Root>
+  {#snippet children(props)}
+    <Button.Root
+      {...props({
+        'aria-label': m['examples.music-streaming-app.liked.like']({
+          title: track.title,
+        }),
+        'aria-pressed': pressed,
+        onclick: () => toggleLike(track.id),
+      })}
+      variant="ghost"
+      tone="neutral"
+      {size}
+      iconOnly
+    >
+      <HeartIcon fill={pressed ? 'currentColor' : 'none'} />
+    </Button.Root>
+  {/snippet}
+</Hint>

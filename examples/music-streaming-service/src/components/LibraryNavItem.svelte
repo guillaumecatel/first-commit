@@ -16,6 +16,8 @@
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
+  import Hint from './Hint.svelte'
+
   /**
    * A row of the library in the sidebar: its cover, its title, what it is.
    * Over the cover, like the cards: audio lines while it plays (pause under
@@ -55,6 +57,8 @@
   const loaded = $derived($player.source === source)
   const playing = $derived(loaded && $player.playing)
 
+  let media = $state<HTMLElement | null>(null)
+
   /** Under the pointer, or holding the focus. */
   let active = $state(false)
   let loading = $state(false)
@@ -84,7 +88,7 @@
     onfocusin={() => (active = true)}
     onfocusout={() => (active = false)}
   >
-    <Item.Media>
+    <Item.Media bind:ref={media}>
       <Image.Root
         src={cover}
         alt=""
@@ -98,14 +102,23 @@
           The cover alone, centered (no content beside it, nor its gap): it
           leads to the page; over it, only what plays.
         -->
-        <Link.Root
-          href={localizeHref(href)}
-          underline="none"
-          overlay
-          {current}
+        <Hint
+          label={title}
+          placement="right"
+          anchor={media}
         >
-          <VisuallyHidden.Root>{title}</VisuallyHidden.Root>
-        </Link.Root>
+          {#snippet children(props)}
+            <Link.Root
+              {...props()}
+              href={localizeHref(href)}
+              underline="none"
+              overlay
+              {current}
+            >
+              <VisuallyHidden.Root>{title}</VisuallyHidden.Root>
+            </Link.Root>
+          {/snippet}
+        </Hint>
       {/if}
       {#if collapsed ? loaded : collection || loaded}
         <Item.MediaOverlay

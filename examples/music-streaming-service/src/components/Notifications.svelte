@@ -5,6 +5,8 @@
   import { toaster } from '#/lib/toaster'
   import { m } from '#/messages/messages'
 
+  import Hint from './Hint.svelte'
+
   /** The toasts of the app (`#/lib/toaster`), with their action. */
 
   /**
@@ -43,11 +45,18 @@
       {#if toast().action}
         <Toast.ActionTrigger>{toast().action?.label}</Toast.ActionTrigger>
       {/if}
-      <Toast.CloseTrigger
-        aria-label={m['examples.music-streaming-app.library.close_toast']()}
-      >
-        <XIcon />
-      </Toast.CloseTrigger>
+      <Hint label={m['examples.music-streaming-app.library.close_toast']()}>
+        {#snippet children(props)}
+          <Toast.CloseTrigger
+            {...props({
+              'aria-label':
+                m['examples.music-streaming-app.library.close_toast'](),
+            })}
+          >
+            <XIcon />
+          </Toast.CloseTrigger>
+        {/snippet}
+      </Hint>
     </Toast.Root>
   {/snippet}
 </Toast.Toaster>

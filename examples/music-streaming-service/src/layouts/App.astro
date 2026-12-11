@@ -67,7 +67,11 @@ const current = sectionOf(path)
           gap="xl"
           style="flex: 1; min-block-size: 0"
         >
-          <MainNav {current} />
+          <MainNav
+            client:load
+            {current}
+            collapsed={isCollapsed(sidebar)}
+          />
           <LibraryNav
             client:load
             initial={library}

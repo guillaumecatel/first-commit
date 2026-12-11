@@ -2,7 +2,6 @@
   import { navigate } from 'astro:transitions/client'
   import * as Button from '@first-commit/svelte/components/button'
   import * as Menu from '@first-commit/svelte/components/menu'
-  import * as Tooltip from '@first-commit/svelte/components/tooltip'
   import * as Portal from '@first-commit/svelte/utilities/portal'
   import EllipsisIcon from '@lucide/svelte/icons/ellipsis'
   import HeartIcon from '@lucide/svelte/icons/heart'
@@ -16,8 +15,11 @@
   import { isSaved, library } from '#/lib/stores/library'
   import { copyLink, toggleInLibrary } from '#/lib/stores/library-actions'
   import { play, player, togglePlaying } from '#/lib/stores/player'
+  import { uniqueId } from '#/lib/unique-id'
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
+
+  import Hint from './Hint.svelte'
 
   /**
    * Actions of an album or a playlist page: play it (from its first track,
@@ -57,6 +59,8 @@
     $library ? isSaved($library, collection) : savedOnServer,
   )
 
+  const moreId = uniqueId('collection-more')
+
   const togglePlay = () => {
     const [first, ...rest] = collection.tracks.map(playable)
     if (loaded) togglePlaying()
@@ -92,50 +96,48 @@
   {/if}
 </Button.Root>
 
-<Tooltip.Root>
-  <Tooltip.Trigger>
-    {#snippet asChild(props)}
-      <Button.Root
-        {...props({
-          'aria-label': t('save'),
-          'aria-pressed': saved,
-          onclick: () => toggleInLibrary(collectionItem(collection)),
-        })}
-        variant={saved ? 'subtle' : 'ghost'}
-        tone="neutral"
-        size="lg"
-        iconOnly
-      >
-        <HeartIcon fill={saved ? 'currentColor' : 'none'} />
-      </Button.Root>
-    {/snippet}
-  </Tooltip.Trigger>
-  <Portal.Root>
-    <Tooltip.Positioner>
-      <Tooltip.Content>
-        <Tooltip.Arrow>
-          <Tooltip.ArrowTip />
-        </Tooltip.Arrow>
-        {saved ? t('unsave') : t('save')}
-      </Tooltip.Content>
-    </Tooltip.Positioner>
-  </Portal.Root>
-</Tooltip.Root>
+<Hint label={saved ? t('unsave') : t('save')}>
+  {#snippet children(props)}
+    <Button.Root
+      {...props({
+        'aria-label': t('save'),
+        'aria-pressed': saved,
+        onclick: () => toggleInLibrary(collectionItem(collection)),
+      })}
+      variant={saved ? 'subtle' : 'ghost'}
+      tone="neutral"
+      size="lg"
+      iconOnly
+    >
+      <HeartIcon fill={saved ? 'currentColor' : 'none'} />
+    </Button.Root>
+  {/snippet}
+</Hint>
 
-<Menu.Root onSelect={(details) => act(details.value)}>
-  <Menu.Trigger>
-    {#snippet asChild(props)}
-      <Button.Root
-        {...props({ 'aria-label': t('more') })}
-        variant="ghost"
-        tone="neutral"
-        size="lg"
-        iconOnly
-      >
-        <EllipsisIcon />
-      </Button.Root>
+<Menu.Root
+  ids={{ trigger: moreId }}
+  onSelect={(details) => act(details.value)}
+>
+  <Hint
+    label={t('more')}
+    id={moreId}
+  >
+    {#snippet children(hint)}
+      <Menu.Trigger>
+        {#snippet asChild(props)}
+          <Button.Root
+            {...props(hint({ 'aria-label': t('more') }))}
+            variant="ghost"
+            tone="neutral"
+            size="lg"
+            iconOnly
+          >
+            <EllipsisIcon />
+          </Button.Root>
+        {/snippet}
+      </Menu.Trigger>
     {/snippet}
-  </Menu.Trigger>
+  </Hint>
   <Portal.Root>
     <Menu.Positioner>
       <Menu.Content>

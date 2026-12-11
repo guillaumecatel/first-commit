@@ -1022,7 +1022,8 @@
         "repeat_off": "Repeat: off",
         "repeat_all": "Repeat: all",
         "repeat_one": "Repeat: track",
-        "queue": "Queue"
+        "queue": "Queue",
+        "close_queue": "Close the queue"
       },
       "collection": {
         "play": "Play",
@@ -1138,7 +1139,9 @@
         "title": "Liked tracks",
         "like": "Like {title}",
         "empty": "No liked tracks yet",
-        "empty_hint": "Tap the heart of a track to find it here."
+        "empty_hint": "Tap the heart of a track to find it here.",
+        "add": "Add to liked tracks",
+        "remove": "Remove from liked tracks"
       },
       "radio": {
         "meta": "Endless, drawn anew at every listen.",
@@ -1192,6 +1195,10 @@
         "done_description": "Log in with your new password.",
         "back_to_log_in": "Back to log in",
         "pending": "Sending…"
+      },
+      "shelf": {
+        "previous": "Previous",
+        "next": "Next"
       }
     }
   },

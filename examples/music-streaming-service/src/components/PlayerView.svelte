@@ -30,6 +30,7 @@
   import { m } from '#/messages/messages'
   import { localizeHref } from '#/messages/runtime'
 
+  import Hint from './Hint.svelte'
   import LikeButton from './LikeButton.svelte'
   import Vinyl from './Vinyl.svelte'
 
@@ -107,16 +108,20 @@
             justify="between"
             wrap={false}
           >
-            <Button.Root
-              bind:ref={closeButton}
-              variant="ghost"
-              tone="neutral"
-              iconOnly
-              aria-label={t('close')}
-              onclick={onclose}
-            >
-              <ChevronDownIcon />
-            </Button.Root>
+            <Hint label={t('close')}>
+              {#snippet children(props)}
+                <Button.Root
+                  {...props({ onclick: onclose })}
+                  bind:ref={closeButton}
+                  variant="ghost"
+                  tone="neutral"
+                  iconOnly
+                  aria-label={t('close')}
+                >
+                  <ChevronDownIcon />
+                </Button.Root>
+              {/snippet}
+            </Hint>
             <Text.Root
               variant="label-md"
               tone="muted"
@@ -180,26 +185,34 @@
               gap="sm"
               wrap={false}
             >
-              <Button.Root
-                variant={$player.shuffle ? 'subtle' : 'ghost'}
-                tone="neutral"
-                iconOnly
-                aria-label={t('shuffle')}
-                aria-pressed={$player.shuffle}
-                onclick={toggleShuffle}
-              >
-                <ShuffleIcon />
-              </Button.Root>
-              <Button.Root
-                variant="ghost"
-                tone="neutral"
-                size="lg"
-                iconOnly
-                aria-label={t('previous')}
-                onclick={back}
-              >
-                <SkipBackIcon fill="currentColor" />
-              </Button.Root>
+              <Hint label={t('shuffle')}>
+                {#snippet children(props)}
+                  <Button.Root
+                    {...props({ onclick: toggleShuffle })}
+                    variant={$player.shuffle ? 'subtle' : 'ghost'}
+                    tone="neutral"
+                    iconOnly
+                    aria-label={t('shuffle')}
+                    aria-pressed={$player.shuffle}
+                  >
+                    <ShuffleIcon />
+                  </Button.Root>
+                {/snippet}
+              </Hint>
+              <Hint label={t('previous')}>
+                {#snippet children(props)}
+                  <Button.Root
+                    {...props({ onclick: back })}
+                    variant="ghost"
+                    tone="neutral"
+                    size="lg"
+                    iconOnly
+                    aria-label={t('previous')}
+                  >
+                    <SkipBackIcon fill="currentColor" />
+                  </Button.Root>
+                {/snippet}
+              </Hint>
               <Button.Root
                 size="lg"
                 iconOnly
@@ -214,32 +227,40 @@
                   <PlayIcon fill="currentColor" />
                 {/if}
               </Button.Root>
-              <Button.Root
-                variant="ghost"
-                tone="neutral"
-                size="lg"
-                iconOnly
-                aria-label={t('next')}
-                disabled={$player.queue.length === 0 &&
-                  $player.repeat !== 'all'}
-                onclick={next}
-              >
-                <SkipForwardIcon fill="currentColor" />
-              </Button.Root>
-              <Button.Root
-                variant={$player.repeat === 'off' ? 'ghost' : 'subtle'}
-                tone="neutral"
-                iconOnly
-                aria-label={t(`repeat_${$player.repeat}`)}
-                aria-pressed={$player.repeat !== 'off'}
-                onclick={cycleRepeat}
-              >
-                {#if $player.repeat === 'one'}
-                  <Repeat1Icon />
-                {:else}
-                  <RepeatIcon />
-                {/if}
-              </Button.Root>
+              <Hint label={t('next')}>
+                {#snippet children(props)}
+                  <Button.Root
+                    {...props({ onclick: next })}
+                    variant="ghost"
+                    tone="neutral"
+                    size="lg"
+                    iconOnly
+                    aria-label={t('next')}
+                    disabled={$player.queue.length === 0 &&
+                      $player.repeat !== 'all'}
+                  >
+                    <SkipForwardIcon fill="currentColor" />
+                  </Button.Root>
+                {/snippet}
+              </Hint>
+              <Hint label={t(`repeat_${$player.repeat}`)}>
+                {#snippet children(props)}
+                  <Button.Root
+                    {...props({ onclick: cycleRepeat })}
+                    variant={$player.repeat === 'off' ? 'ghost' : 'subtle'}
+                    tone="neutral"
+                    iconOnly
+                    aria-label={t(`repeat_${$player.repeat}`)}
+                    aria-pressed={$player.repeat !== 'off'}
+                  >
+                    {#if $player.repeat === 'one'}
+                      <Repeat1Icon />
+                    {:else}
+                      <RepeatIcon />
+                    {/if}
+                  </Button.Root>
+                {/snippet}
+              </Hint>
             </Inline.Root>
           </Stack.Root>
         </Stack.Root>
