@@ -7,6 +7,13 @@
       "source": "astrolicious/agent-skills",
       "sourceType": "github"
     },
+    "cognitive-psychology-ux": {
+      "commit": "8d73b162b6049d4504bc9f2e0ceb1b57fb79cd63",
+      "computedHash": "5a9cbb10291e3428e03e76fe96d59aab29f982db9ff87e0a117f3f4b6b5d8545",
+      "skillPath": "skills/cognitive-psychology-ux/SKILL.md",
+      "source": "phazurlabs/sumi",
+      "sourceType": "github"
+    },
     "infra-ci-cd-docker": {
       "commit": "845a1f2833eedc494bb82e3172710c06cab547a1",
       "computedHash": "2d1d9e2360552a7a13c17d9aac74af517105138ac24e007f9140a8983bc6e2e0",
