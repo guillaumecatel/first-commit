@@ -14,7 +14,7 @@ export const MAX_AGE = 60 * 60 * 24 * 365
 
 export const THEMES = ['system', 'light', 'dark', 'high-contrast'] as const
 export const DENSITIES = ['comfortable', 'compact'] as const
-export const BRANDS = ['default', 'alt'] as const
+export const BRANDS = ['bauhaus', 'alt'] as const
 export const MOTIONS = ['system', 'reduced'] as const
 
 export interface Preferences {
@@ -27,7 +27,7 @@ export interface Preferences {
 export const DEFAULT_PREFERENCES: Preferences = {
   theme: 'system',
   density: 'comfortable',
-  brand: 'default',
+  brand: 'bauhaus',
   motion: 'system',
 }
 
@@ -71,7 +71,7 @@ export const preferenceAttributes = (
   'data-theme': preferences.theme === 'system' ? undefined : preferences.theme,
   'data-density':
     preferences.density === 'comfortable' ? undefined : preferences.density,
-  'data-brand': preferences.brand === 'default' ? undefined : preferences.brand,
+  'data-brand': preferences.brand === 'bauhaus' ? undefined : preferences.brand,
   'data-motion':
     preferences.motion === 'system' ? undefined : preferences.motion,
 })

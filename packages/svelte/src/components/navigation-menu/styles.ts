@@ -34,7 +34,7 @@ export const styles = tv({
       'inline-flex items-center text-fg-muted transition-layout data-[state=open]:rotate-180 [&_svg]:size-icon-sm',
     link: [
       `${listItem} no-underline hover:bg-neutral-subtle focus-visible:focus-ring`,
-      'data-current:text-accent-fg',
+      'data-current:text-action-fg',
       // A top-level link (direct child of an item) matches the triggers.
       '[[data-part=item]>&]:h-(--ds-navigation-menu-height) [[data-part=item]>&]:px-(--ds-navigation-menu-padding-x) [[data-part=item]>&]:text-action-md',
     ],

@@ -12,11 +12,11 @@
     },
     "selection": {
       "$type": "color",
-      "$value": "{color.accent.solid}"
+      "$value": "{color.action.solid}"
     },
     "handle": {
       "$type": "color",
-      "$value": "{color.accent.solid}"
+      "$value": "{color.action.solid}"
     },
     "overlay": {
       "$type": "color",

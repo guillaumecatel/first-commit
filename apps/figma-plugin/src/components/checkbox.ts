@@ -39,7 +39,11 @@ export function checkboxColors(
     }
   }
   if (checked !== 'false') {
-    return { bg: 'checkbox.bg-checked', mark: 'checkbox.fg-checked' }
+    return {
+      bg: 'checkbox.bg-checked',
+      border: 'checkbox.border-checked',
+      mark: 'checkbox.fg-checked',
+    }
   }
   return {
     bg: 'color.control.bg',

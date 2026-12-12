@@ -102,7 +102,7 @@ export const card: ComponentDefinition = {
         footer.appendChild(
           instanceOf(
             buttons,
-            { variant: 'solid', tone: 'accent', size: 'sm' },
+            { variant: 'solid', tone: 'action', size: 'sm' },
             { Label: 'Save' },
           ),
         )

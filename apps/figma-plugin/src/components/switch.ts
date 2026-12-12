@@ -39,6 +39,13 @@ export const switchComponent: ComponentDefinition = {
         })
         draw.radius(track, 'radius.full')
         draw.fill(track, on ? 'switch.track-bg-checked' : 'switch.track-bg')
+        if (on) {
+          draw.stroke(
+            track,
+            'switch.track-border-checked',
+            'control.border-width',
+          )
+        }
         if (state === 'focus') draw.focusRing(track)
         if (state === 'disabled') draw.disabled(track)
 

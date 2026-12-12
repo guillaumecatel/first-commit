@@ -14,7 +14,15 @@ export interface ContrastPair {
   largeText?: boolean
 }
 
-const TONES = ['accent', 'neutral', 'danger', 'warning', 'success', 'info']
+const TONES = [
+  'action',
+  'accent',
+  'neutral',
+  'danger',
+  'warning',
+  'success',
+  'info',
+]
 const SURFACES = [
   'color.bg.canvas',
   'color.bg.subtle',
@@ -94,8 +102,15 @@ export const contrastPairs: ContrastPair[] = [
   ]),
   // Solid elements identified by their background alone (checked checkbox,
   // slider range, selected tab indicator…). Warning solids are light by
-  // design and always carry an icon or text.
-  ...TONES.filter((tone) => tone !== 'warning').flatMap((tone) =>
-    ui(`color.${tone}.solid`, ['color.bg.canvas', 'color.surface.default']),
+  // design and always carry an icon or text; accent solids may be light too
+  // (acid green), their edge or their track identifies them.
+  ...TONES.filter((tone) => tone !== 'warning' && tone !== 'accent').flatMap(
+    (tone) =>
+      ui(`color.${tone}.solid`, ['color.bg.canvas', 'color.surface.default']),
   ),
+  ...ui('color.accent.edge', SURFACES),
+  ...ui('color.accent.solid', [
+    'color.accent.track',
+    'color.accent.track-loaded',
+  ]),
 ]

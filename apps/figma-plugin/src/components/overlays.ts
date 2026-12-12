@@ -454,7 +454,10 @@ export const progress: ComponentDefinition = {
         track.clipsContent = true
         draw.bind(track, 'height', `progress.track-size.${size}`)
         draw.radius(track, 'progress.radius')
-        draw.fill(track, 'color.control.track')
+        draw.fill(
+          track,
+          tone === 'accent' ? 'color.accent.track' : 'color.control.track',
+        )
         const range = draw.frame({ name: 'Range' })
         draw.radius(range, 'radius.full')
         draw.fill(range, PROGRESS_TONES[tone as keyof typeof PROGRESS_TONES])

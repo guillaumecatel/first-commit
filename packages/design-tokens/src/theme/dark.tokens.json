@@ -100,36 +100,80 @@
         "$description": "Unfilled track of sliders, progress bars and switches."
       }
     },
-    "accent": {
-      "$description": "Brand accent: primary actions, selection, links.",
+    "action": {
+      "$description": "What people click: buttons, navigation, selected rows. The brand sets its ink (`palette.action`).",
       "solid": {
-        "$value": "{palette.neutral.50}",
+        "$value": "{palette.action.dark.solid}",
         "$description": "Background of solid (high emphasis) elements."
       },
       "solid-hover": {
-        "$value": "{palette.neutral.200}"
+        "$value": "{palette.action.dark.solid-hover}"
       },
       "solid-active": {
-        "$value": "{palette.neutral.300}"
+        "$value": "{palette.action.dark.solid-active}"
       },
       "on-solid": {
-        "$value": "{palette.neutral.950}",
+        "$value": "{palette.action.dark.on-solid}",
         "$description": "Text and icons on the solid background."
       },
       "subtle": {
-        "$value": "{palette.brand.950}",
+        "$value": "{palette.action.dark.subtle}",
         "$description": "Background of subtle (low emphasis) elements."
       },
       "subtle-hover": {
-        "$value": "{palette.brand.900}"
+        "$value": "{palette.action.dark.subtle-hover}"
       },
       "fg": {
-        "$value": "{palette.brand.300}",
+        "$value": "{palette.action.dark.fg}",
         "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
       },
       "border": {
-        "$value": "{palette.brand.500}",
+        "$value": "{palette.action.dark.border}",
         "$description": "Border of outlined elements in this tone."
+      }
+    },
+    "accent": {
+      "$description": "Touches of color: checked, selected, in progress, unread. Never the background of an action.",
+      "solid": {
+        "$value": "{palette.accent.dark.solid}",
+        "$description": "Background of solid (high emphasis) elements."
+      },
+      "solid-hover": {
+        "$value": "{palette.accent.dark.solid-hover}"
+      },
+      "solid-active": {
+        "$value": "{palette.accent.dark.solid-active}"
+      },
+      "on-solid": {
+        "$value": "{palette.accent.dark.on-solid}",
+        "$description": "Text and icons on the solid background."
+      },
+      "subtle": {
+        "$value": "{palette.accent.dark.subtle}",
+        "$description": "Background of subtle (low emphasis) elements."
+      },
+      "subtle-hover": {
+        "$value": "{palette.accent.dark.subtle-hover}"
+      },
+      "fg": {
+        "$value": "{palette.accent.dark.fg}",
+        "$description": "Text and icons in this tone, on canvas, surfaces and the subtle background."
+      },
+      "border": {
+        "$value": "{palette.accent.dark.border}",
+        "$description": "Border of outlined elements in this tone."
+      },
+      "edge": {
+        "$value": "{palette.accent.dark.edge}",
+        "$description": "Outline of a solid accent shape without text (checkbox, switch, slider thumb): 3:1 against the background, whatever the accent."
+      },
+      "track": {
+        "$value": "{palette.accent.dark.track}",
+        "$description": "Unfilled part beside an accent fill (progress, slider): 3:1 against it."
+      },
+      "track-loaded": {
+        "$value": "{palette.accent.dark.track-loaded}",
+        "$description": "Part of the track already loaded (media)."
       }
     },
     "neutral": {
@@ -293,7 +337,7 @@
       }
     },
     "focus-ring": {
-      "$value": "{palette.brand.400}",
+      "$value": "{palette.accent.dark.focus}",
       "$description": "Focus indicator (3:1 against the background)."
     },
     "backdrop": {

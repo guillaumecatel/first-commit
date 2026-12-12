@@ -56,6 +56,9 @@ have changed.
   `packages/svelte`: `bun run check:styles` enforces it.
 - A `text-<style>` utility sets the font family of its typography style: do not
   pair it with `font-sans`, `font-mono` or `font-display`.
+- The default brand, `bauhaus`, is about 80% monochrome. `action` (buttons,
+  navigation, selected rows) is the ink each brand sets; `accent` is a touch of
+  color for states (checked, in progress, unread, focus), never a button.
 - Change the look through tokens, not component classes. Removing or renaming
   a token is a breaking change.
 - Accessibility target: WCAG 2.2 AA. New color pairs go in

@@ -198,7 +198,7 @@
                 <Item.Actions>
                   <!-- A dot, in the accent color; read as "unread". -->
                   <Box.Root
-                    style="inline-size: var(--ds-space-xs); block-size: var(--ds-space-xs); border-radius: 50%; background: var(--ds-color-accent-solid)"
+                    style="inline-size: var(--ds-space-xs); block-size: var(--ds-space-xs); border-radius: 50%; border: var(--ds-border-width-md) solid var(--ds-color-accent-edge); background: var(--ds-color-accent-solid)"
                   >
                     <VisuallyHidden.Root>
                       {m[

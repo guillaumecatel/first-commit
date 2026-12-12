@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The default style of the settings is named Bauhaus, with an acid green
+  accent for the states; the logo is ink on acid green, the app icons acid
+  green on black
+
 ### Fixed
 
 - Restoring a shuffled player keeps its remaining queue when shuffle is disabled

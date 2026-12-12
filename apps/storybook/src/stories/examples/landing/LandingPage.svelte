@@ -222,7 +222,7 @@
           >
             <Card.Header>
               <span
-                class="mb-sm inline-flex size-avatar-md items-center justify-center rounded-xl bg-accent-solid text-accent-on-solid"
+                class="mb-sm inline-flex size-avatar-md items-center justify-center rounded-xl bg-action-solid text-action-on-solid"
               >
                 <Icon.Root><featured.icon /></Icon.Root>
               </span>
@@ -260,7 +260,7 @@
               class="w-full transition-control hover:border-border-strong hover:shadow-md"
             >
               <span
-                class="inline-flex size-avatar-md items-center justify-center rounded-xl bg-accent-subtle text-accent-fg"
+                class="inline-flex size-avatar-md items-center justify-center rounded-xl bg-action-subtle text-action-fg"
               >
                 <Icon.Root><feature.icon /></Icon.Root>
               </span>

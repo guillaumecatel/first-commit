@@ -40,12 +40,15 @@ an HTML attribute:
 | Setting | Values                           | Attribute      |
 | ------- | -------------------------------- | -------------- |
 | Theme   | `light`, `dark`, `high-contrast` | `data-theme`   |
-| Brand   | `default`, `alt`                 | `data-brand`   |
+| Brand   | `bauhaus`, `alt`                 | `data-brand`   |
 | Density | `comfortable`, `compact`         | `data-density` |
 | Motion  | `no-preference`, `reduced`       | `data-motion`  |
 
-A brand sets its color ramp, its corners and its fonts in one file of
-[`packages/design-tokens/src/brand`](./packages/design-tokens/src/brand).
+A brand sets the ink of its actions, its accent color, its corners and its fonts
+in one file of
+[`packages/design-tokens/src/brand`](./packages/design-tokens/src/brand). The
+default one, `bauhaus`, is mostly monochrome: buttons are ink, and color only
+marks a state.
 
 ## What I try to hold to
 

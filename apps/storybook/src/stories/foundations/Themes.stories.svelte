@@ -73,7 +73,7 @@
   {#snippet template()}
     <div class="grid gap-lg md:grid-cols-2">
       {#each [
-        { theme: 'light', brand: 'default', density: 'comfortable' },
+        { theme: 'light', brand: 'bauhaus', density: 'comfortable' },
         { theme: 'dark', brand: 'alt', density: 'compact' },
       ] as root (root.theme)}
         <section

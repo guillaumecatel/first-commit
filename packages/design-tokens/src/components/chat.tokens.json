@@ -53,11 +53,11 @@
       "outgoing": {
         "bg": {
           "$type": "color",
-          "$value": "{color.accent.solid}"
+          "$value": "{color.action.solid}"
         },
         "fg": {
           "$type": "color",
-          "$value": "{color.accent.on-solid}"
+          "$value": "{color.action.on-solid}"
         }
       }
     },

@@ -66,6 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The default brand is `bauhaus`; buttons and navigation use the `action` role,
+  the color is left to states
 - Layout components (`Shell`, `Box`, `Container`, `Grid`, `Inline`,
   `Show`, `Stack`) in their own `Layout` section (`src/stories/layout`), and
   `VisuallyHidden` in `Utilities`; the visual baselines follow their new ids

@@ -198,7 +198,7 @@
             <Button.Root
               size="sm"
               variant={subscribed ? 'subtle' : 'solid'}
-              tone={subscribed ? 'neutral' : 'accent'}
+              tone={subscribed ? 'neutral' : 'action'}
               aria-pressed={subscribed}
               onclick={() => (subscribed = !subscribed)}
             >

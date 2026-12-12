@@ -39,7 +39,7 @@ export const styles = tv({
     resizeHandle: [
       'absolute z-(--ds-z-raised) touch-none select-none',
       'after:absolute after:bg-transparent after:transition-control',
-      'hover:after:bg-border-strong data-dragging:after:bg-accent-solid',
+      'hover:after:bg-border-strong data-dragging:after:bg-accent-edge',
       focusRing,
     ],
     label: '@max-xs/sidebar:sr-only',

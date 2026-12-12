@@ -167,7 +167,7 @@ export const editable: ComponentDefinition = {
           root.appendChild(
             instanceOf(
               buttons,
-              { variant: 'solid', tone: 'accent', size: 'sm' },
+              { variant: 'solid', tone: 'action', size: 'sm' },
               { Label: 'Save' },
             ),
           )
@@ -412,6 +412,13 @@ export const datePickerCell: ComponentDefinition = {
                 ? 'color.neutral.subtle'
                 : undefined,
         )
+        if (state === 'selected') {
+          draw.stroke(
+            root,
+            'date-picker.cell-border-selected',
+            'control.border-width',
+          )
+        }
         const fg: Record<(typeof DATE_CELL_STATES)[number], string> = {
           default: 'color.fg.default',
           hover: 'color.fg.default',

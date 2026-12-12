@@ -22,7 +22,7 @@
     },
     "fill": {
       "$type": "color",
-      "$value": "{color.accent.solid}"
+      "$value": "{color.action.solid}"
     },
     "empty": {
       "$type": "color",

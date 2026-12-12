@@ -16,7 +16,7 @@
   type Args = ComponentProps<typeof Button.Root>
 
   const VARIANTS = ['solid', 'outline', 'subtle', 'ghost'] as const
-  const TONES = ['accent', 'neutral', 'danger'] as const
+  const TONES = ['action', 'neutral', 'danger'] as const
 
   const { Story } = defineMeta({
     title: 'Components/Button',
@@ -32,7 +32,7 @@
     args: {
       onclick: fn(),
       variant: 'solid',
-      tone: 'accent',
+      tone: 'action',
       size: 'md',
       disabled: false,
     },

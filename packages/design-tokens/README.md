@@ -112,7 +112,7 @@ Four orthogonal modifiers, each applied with a data attribute:
 | Modifier  | Contexts                         | Attribute      | System fallback                            |
 | --------- | -------------------------------- | -------------- | ------------------------------------------ |
 | `theme`   | `light`, `dark`, `high-contrast` | `data-theme`   | `prefers-color-scheme`, `prefers-contrast` |
-| `brand`   | `default`, `alt`                 | `data-brand`   | —                                          |
+| `brand`   | `bauhaus`, `alt`                 | `data-brand`   | —                                          |
 | `density` | `comfortable`, `compact`         | `data-density` | —                                          |
 | `motion`  | `no-preference`, `reduced`       | `data-motion`  | `prefers-reduced-motion`                   |
 
@@ -127,6 +127,18 @@ Any element with `data-theme` is a theme root: themes can be nested. Put
 `data-brand`, `data-density` and `data-motion` on a theme root or one of its
 ancestors.
 
+## Action and accent
+
+The interface is mostly monochrome: about 80% ink on neutral surfaces.
+
+- `color.action.*` is what people click or where they are: buttons, navigation,
+  current page, selected rows. The theme reads it from `palette.action.<theme>.*`,
+  which every brand defines: a neutral ink in `bauhaus`, its own teal in `alt`.
+- `color.accent.*` is the touch of color: checked, in progress, picked date,
+  unread, focus, logo. It never fills a button. Each brand maps it per theme in
+  `palette.accent`: the color stays the same in every theme; `accent.edge` (an ink
+  outline in `bauhaus`) and `accent.track` keep it readable on white.
+
 ## Source structure
 
 ```text
@@ -134,7 +146,7 @@ src/
 ├── foundation/          # Primitives: palette, spacing, sizes, type scale, easing, z-index
 ├── semantic/            # Theme-independent semantic tokens: typography styles, control and surface base
 ├── components/          # Component tokens, one file per family (aliases of semantic tokens)
-├── brand/               # brand modifier: brand ramp, radius scale, font families
+├── brand/               # brand modifier: ink of the actions, accent ramp, radius scale, font families
 ├── density/             # density modifier: control sizes, surface insets
 ├── motion/              # motion modifier: durations
 ├── theme/               # theme modifier: semantic colors, shadows, focus ring width
@@ -146,8 +158,8 @@ The three layers:
 
 1. **Primitives** (`foundation/`) — raw scales, never used by components.
 2. **Semantic** — roles: `color.fg.muted`, `color.danger.solid`,
-   `control.height.md`, `typography.label.md`. Every tone (`accent`, `neutral`,
-   `danger`, `warning`, `success`, `info`) has the same color roles.
+   `control.height.md`, `typography.label.md`. Every tone (`action`,
+   `accent`, `neutral`, `danger`, `warning`, `success`, `info`) has the same color roles.
 3. **Component** (`components/`) — `button.height.md → {control.height.md}`.
    Override one to restyle a component family only.
 

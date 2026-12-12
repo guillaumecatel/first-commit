@@ -23,8 +23,8 @@ JSON, and [Terrazzo](https://terrazzo.app) builds them into CSS variables
 - **Primitives** are raw scales. They are never used by a component: the
   palette is not even exposed as Tailwind utilities.
 - **Semantic** tokens describe a role (`color.fg.muted`, `color.danger.solid`)
-  rather than a value. Every color role exists for the six tones `accent`,
-  `neutral`, `danger`, `warning`, `success` and `info`, with the same structure
+  rather than a value. Every color role exists for the seven tones `action`,
+  `accent`, `neutral`, `danger`, `warning`, `success` and `info`, with the same structure
   (`solid`, `solid-hover`, `solid-active`, `on-solid`, `subtle`, `subtle-hover`,
   `fg`, `border`), so a `tone` variant works the same way on every component.
 - **Component** tokens alias a semantic token by default. Override one to
@@ -41,7 +41,7 @@ one owns its own tokens, so they combine freely:
 | Modifier | Contexts | Owns | Attribute |
 | --- | --- | --- | --- |
 | `theme` | `light`, `dark`, `high-contrast` | Semantic colors, shadows, focus ring width | `data-theme` |
-| `brand` | `default`, `alt` | Brand ramp, radius scale, font families | `data-brand` |
+| `brand` | `bauhaus`, `alt` | Ink of the actions, accent ramp, radius scale, font families | `data-brand` |
 | `density` | `comfortable`, `compact` | Control sizes, surface insets | `data-density` |
 | `motion` | `no-preference`, `reduced` | Durations | `data-motion` |
 
@@ -67,7 +67,7 @@ semantic tokens, or the component tokens through CSS variables:
 ```svelte
 <div class="rounded-(--ds-card-radius) bg-surface p-inset-md text-body-md text-fg">
   <p class="text-fg-muted">…</p>
-  <button class="h-(--ds-button-height-md) bg-accent-solid text-accent-on-solid">…</button>
+  <button class="h-(--ds-button-height-md) bg-action-solid text-action-on-solid">…</button>
 </div>
 ```
 

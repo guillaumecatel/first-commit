@@ -1119,7 +1119,7 @@
         "density_compact": "Compact",
         "brand": "Style",
         "brand_hint": "Accent color, corners and typefaces.",
-        "brand_default": "Studio",
+        "brand_bauhaus": "Bauhaus",
         "brand_alt": "Alternate",
         "motion": "Reduce motion",
         "motion_hint": "Fewer animations; off, your system decides.",

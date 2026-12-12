@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The default brand is named `bauhaus`, mostly monochrome; each brand sets the
+  ink of its actions, apart from its accent color (acid green for `bauhaus`)
 - The project is renamed from First Commit to `guillaumecatel`, and the package
   scope from `@first-commit` to `@guillaumecatel`
 - One typeface for the whole project, Instrument Sans (SIL Open Font License),

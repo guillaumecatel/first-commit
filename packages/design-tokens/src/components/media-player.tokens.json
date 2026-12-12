@@ -129,12 +129,12 @@
       },
       "track": {
         "$type": "color",
-        "$value": "{color.control.track}"
+        "$value": "{color.accent.track}"
       },
       "buffered": {
         "$description": "Part of the seek bar already loaded.",
         "$type": "color",
-        "$value": "{color.neutral.subtle-hover}"
+        "$value": "{color.accent.track-loaded}"
       },
       "range": {
         "$type": "color",

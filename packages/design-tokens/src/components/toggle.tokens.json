@@ -36,11 +36,11 @@
     },
     "bg-pressed": {
       "$type": "color",
-      "$value": "{color.accent.subtle-hover}"
+      "$value": "{color.action.subtle-hover}"
     },
     "fg-pressed": {
       "$type": "color",
-      "$value": "{color.accent.fg}"
+      "$value": "{color.action.fg}"
     }
   }
 }

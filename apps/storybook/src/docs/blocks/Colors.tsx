@@ -14,6 +14,7 @@ const GROUPS = [
   ['Text', 'color.fg.'],
   ['Borders', 'color.border.'],
   ['Controls', 'color.control.'],
+  ['Action', 'color.action.'],
   ['Accent', 'color.accent.'],
   ['Neutral', 'color.neutral.'],
   ['Danger', 'color.danger.'],

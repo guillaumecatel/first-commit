@@ -26,7 +26,7 @@
       href="/"
       class="flex items-center gap-xs rounded-md text-heading-sm text-fg {focusRing}"
     >
-      <span class="text-accent-fg"
+      <span class="text-action-fg"
         ><Icon.Root><OrbitIcon /></Icon.Root></span
       >
       {PRODUCT.name}

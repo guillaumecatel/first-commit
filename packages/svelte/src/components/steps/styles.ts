@@ -10,12 +10,12 @@ export const styles = tv({
     indicator: [
       'inline-flex size-(--ds-steps-indicator-size) shrink-0 items-center justify-center rounded-full border-(length:--ds-border-width-md) border-control-border bg-control-bg',
       'text-label-sm text-fg-muted tabular-nums transition-control',
-      'data-current:border-(--ds-steps-indicator-bg-complete) data-current:text-accent-fg',
-      'data-complete:border-transparent data-complete:bg-(--ds-steps-indicator-bg-complete) data-complete:text-accent-on-solid',
+      'data-current:border-(--ds-steps-indicator-bg-complete) data-current:text-action-fg',
+      'data-complete:border-transparent data-complete:bg-(--ds-steps-indicator-bg-complete) data-complete:text-action-on-solid',
     ],
     item: 'relative flex flex-1 items-center gap-(--ds-steps-gap) last:flex-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start',
     list: 'flex w-full items-center gap-(--ds-steps-gap) data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start',
-    nextTrigger: button({ variant: 'solid', tone: 'accent', size: 'sm' }),
+    nextTrigger: button({ variant: 'solid', tone: 'action', size: 'sm' }),
     prevTrigger: button({ variant: 'outline', tone: 'neutral', size: 'sm' }),
     progress:
       'h-(--ds-steps-separator-thickness) w-full overflow-hidden rounded-full bg-control-track [&>div]:h-full [&>div]:bg-(--ds-steps-separator-complete)',

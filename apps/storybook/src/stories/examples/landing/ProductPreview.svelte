@@ -170,7 +170,7 @@
     <span class="text-body-sm text-fg-muted">{m.preview_design_invoice()}</span>
     <span class="flex gap-xs">
       <span
-        class="rounded-full bg-accent-solid px-sm py-3xs text-action-sm text-accent-on-solid"
+        class="rounded-full bg-action-solid px-sm py-3xs text-action-sm text-action-on-solid"
         >{m.preview_approve()}</span
       >
       <span

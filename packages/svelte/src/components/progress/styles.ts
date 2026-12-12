@@ -7,11 +7,11 @@ export const styles = tv({
     root: 'grid w-full grid-cols-[1fr_auto] items-center gap-x-sm gap-y-2xs',
     circle: 'col-span-2',
     circleRange: 'stroke-(--range) transition-layout [stroke-linecap:round]',
-    circleTrack: 'stroke-control-track',
+    circleTrack: 'stroke-(--track)',
     label,
     range: 'h-full rounded-full bg-(--range) transition-layout',
     track:
-      'col-span-2 w-full overflow-hidden rounded-(--ds-progress-radius) bg-control-track',
+      'col-span-2 w-full overflow-hidden rounded-(--ds-progress-radius) bg-(--track)',
     valueText: 'justify-self-end text-caption text-fg-muted tabular-nums',
     view: 'col-span-2 text-body-sm text-fg-muted',
   },
@@ -31,10 +31,18 @@ export const styles = tv({
       },
     },
     tone: {
-      accent: { root: '[--range:var(--ds-color-accent-solid)]' },
-      success: { root: '[--range:var(--ds-color-success-solid)]' },
-      danger: { root: '[--range:var(--ds-color-danger-solid)]' },
-      neutral: { root: '[--range:var(--ds-color-neutral-solid)]' },
+      accent: {
+        root: '[--range:var(--ds-color-accent-solid)] [--track:var(--ds-color-accent-track)]',
+      },
+      success: {
+        root: '[--range:var(--ds-color-success-solid)] [--track:var(--ds-color-control-track)]',
+      },
+      danger: {
+        root: '[--range:var(--ds-color-danger-solid)] [--track:var(--ds-color-control-track)]',
+      },
+      neutral: {
+        root: '[--range:var(--ds-color-neutral-solid)] [--track:var(--ds-color-control-track)]',
+      },
     },
   },
   defaultVariants: { size: 'md', tone: 'accent' },

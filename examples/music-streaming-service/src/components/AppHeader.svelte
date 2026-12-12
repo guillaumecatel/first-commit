@@ -8,7 +8,6 @@
   import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
   import { ArrowLeftIcon } from '@lucide/svelte'
   import CastIcon from '@lucide/svelte/icons/cast'
-  import WavesVerticalIcon from '@lucide/svelte/icons/waves-vertical'
   import type { Snippet } from 'svelte'
   import { cast } from '#/lib/player/cast'
   import { m } from '#/messages/messages'
@@ -16,6 +15,7 @@
 
   import AppHeaderSearchField from './AppHeaderSearchField.svelte'
   import Hint from './Hint.svelte'
+  import Logo from './Logo.svelte'
 
   interface Props {
     account: Snippet<[]>
@@ -47,7 +47,7 @@
                 href={localizeHref('/')}
                 class="size-(--ds-control-height-md) rounded-full flex items-center justify-center"
               >
-                <WavesVerticalIcon />
+                <Logo />
                 <VisuallyHidden.Root>
                   {m['examples.music-streaming-app.nav.home']()}
                 </VisuallyHidden.Root>

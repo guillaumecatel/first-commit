@@ -8,13 +8,13 @@ Font files of this monorepo, in `woff2` (web) and `ttf` (desktop,
 canvas, p5), with generated `@font-face` stylesheets for the variable and
 static faces, and a typed manifest of the families.
 
-| Family              | Use                                                       | Styles         | Static weights | Variable axis  |
-| ------------------- | --------------------------------------------------------- | -------------- | -------------- | -------------- |
-| Instrument Sans     | The typeface of the default brand: headings, text, labels | Normal, italic | 400–700 (4)    | `wght` 400–700 |
-| Geist Mono          | Code                                                      | Normal, italic | 100–900 (9)    | `wght` 100–900 |
-| Geist               | Available for a brand                                     | Normal, italic | 100–900 (9)    | `wght` 100–900 |
-| Hanken Grotesk      | Available for a brand                                     | Normal, italic | 100–900 (9)    | `wght` 100–900 |
-| Bricolage Grotesque | Available for a brand, at its best in large titles        | Normal         | 200–800 (7)    | `wght` 200–800 |
+| Family              | Use                                                         | Styles         | Static weights | Variable axis  |
+| ------------------- | ----------------------------------------------------------- | -------------- | -------------- | -------------- |
+| Instrument Sans     | The typeface of the `bauhaus` brand: headings, text, labels | Normal, italic | 400–700 (4)    | `wght` 400–700 |
+| Geist Mono          | Code                                                        | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Geist               | Available for a brand                                       | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Hanken Grotesk      | Available for a brand                                       | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Bricolage Grotesque | Available for a brand, at its best in large titles          | Normal         | 200–800 (7)    | `wght` 200–800 |
 
 Every family is under the SIL Open Font License (`files/<slug>/LICENSE.txt`),
 which allows redistributing the files. None of them covers Arabic, which falls

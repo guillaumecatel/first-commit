@@ -204,12 +204,12 @@
   },
   "modifiers": {
     "brand": {
-      "description": "Brand personality: accent ramp, corner radius and font families.",
-      "default": "default",
+      "description": "Brand personality: ink of the actions, accent ramp, corner radius and font families.",
+      "default": "bauhaus",
       "contexts": {
-        "default": [
+        "bauhaus": [
           {
-            "$ref": "brand/default.tokens.json"
+            "$ref": "brand/bauhaus.tokens.json"
           }
         ],
         "alt": [

@@ -60,7 +60,7 @@ export interface FontFaceSource {
   file: string
 }
 
-/** The typeface of the design system (default brand). */
+/** The typeface of the design system (`bauhaus` brand). */
 export const instrumentSans = {
   name: 'Instrument Sans',
   slug: 'instrument-sans',

@@ -28,3 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   drawn again on the next run; errors name the component
 - Tests building every component against a fake Figma API with the real
   tokens, and comparing the Button colors with the recipe of the code
+
+### Changed
+
+- Buttons, navigation and selected rows use the `action` role; the `accent` tone
+  of Button is renamed `action`

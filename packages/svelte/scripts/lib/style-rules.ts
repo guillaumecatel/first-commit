@@ -12,7 +12,7 @@ export const RUNTIME_VARS = [
   /^--(trigger|viewport)-(width|height|x|y)$/,
   /^--(size|thickness|radius|percent)$/,
   /^--(arrow-size|arrow-background|transition-duration|transition-timing-function)$/,
-  /^--(thumb-size|range|toc-depth|marquee-spacing|slide-from)$/,
+  /^--(thumb-size|range|track|toc-depth|marquee-spacing|slide-from)$/,
   /^--tour-z-index$/,
   // Responsive values of the layout components, set inline (`--layout-gap-md`).
   /^--layout-[a-z]+(-[a-z]+)*(-(sm|md|lg|xl|2xl))?$/,
@@ -47,7 +47,7 @@ const NUMERIC_UTILITY =
  * Background and border tokens have no contrast guarantee as text.
  */
 const NON_TEXT_COLOR =
-  /(^|:)text-((accent|neutral|danger|warning|success|info)-(solid|solid-hover|solid-active|subtle|subtle-hover|border)|border(-strong)?|bg-[\w-]+|surface(-[\w-]+)?|control-(bg|bg-hover|bg-disabled|border|border-hover|track)|focus-ring|backdrop)$/
+  /(^|:)text-((action|accent|neutral|danger|warning|success|info)-(solid|solid-hover|solid-active|subtle|subtle-hover|border|edge|track|track-loaded)|border(-strong)?|bg-[\w-]+|surface(-[\w-]+)?|control-(bg|bg-hover|bg-disabled|border|border-hover|track)|focus-ring|backdrop)$/
 
 /** Markers that are not utilities by themselves. */
 const MARKERS = /^(group|peer)(\/[\w-]+)?$/

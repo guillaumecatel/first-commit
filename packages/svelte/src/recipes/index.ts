@@ -39,7 +39,8 @@ export const button = tv({
       ghost: 'border-transparent',
     },
     tone: {
-      accent: '',
+      /** The ink of the brand (`color.action.*`). */
+      action: '',
       neutral: '',
       danger: '',
     },
@@ -66,9 +67,9 @@ export const button = tv({
 
     {
       variant: 'solid',
-      tone: 'accent',
+      tone: 'action',
       class:
-        'bg-accent-solid text-accent-on-solid hover:bg-accent-solid-hover active:bg-accent-solid-active',
+        'bg-action-solid text-action-on-solid hover:bg-action-solid-hover active:bg-action-solid-active',
     },
     {
       variant: 'solid',
@@ -85,9 +86,9 @@ export const button = tv({
 
     {
       variant: 'outline',
-      tone: 'accent',
+      tone: 'action',
       class:
-        'border-accent-border bg-transparent text-accent-fg hover:bg-accent-subtle active:bg-accent-subtle-hover',
+        'border-action-border bg-transparent text-action-fg hover:bg-action-subtle active:bg-action-subtle-hover',
     },
     {
       variant: 'outline',
@@ -104,8 +105,8 @@ export const button = tv({
 
     {
       variant: 'subtle',
-      tone: 'accent',
-      class: 'bg-accent-subtle text-accent-fg hover:bg-accent-subtle-hover',
+      tone: 'action',
+      class: 'bg-action-subtle text-action-fg hover:bg-action-subtle-hover',
     },
     {
       variant: 'subtle',
@@ -120,9 +121,9 @@ export const button = tv({
 
     {
       variant: 'ghost',
-      tone: 'accent',
+      tone: 'action',
       class:
-        'bg-transparent text-accent-fg hover:bg-accent-subtle active:bg-accent-subtle-hover',
+        'bg-transparent text-action-fg hover:bg-action-subtle active:bg-action-subtle-hover',
     },
     {
       variant: 'ghost',
@@ -139,7 +140,7 @@ export const button = tv({
   ],
   defaultVariants: {
     variant: 'solid',
-    tone: 'accent',
+    tone: 'action',
     size: 'md',
     placement: 'inline',
     iconOnly: false,

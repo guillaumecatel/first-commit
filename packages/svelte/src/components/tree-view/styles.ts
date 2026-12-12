@@ -7,7 +7,7 @@ const row = [
   'pe-(--ds-tree-view-padding-x)',
   'text-body-sm text-fg outline-none transition-control',
   'hover:bg-neutral-subtle focus-visible:focus-ring-inset',
-  'data-selected:bg-accent-subtle data-selected:text-accent-fg',
+  'data-selected:bg-action-subtle data-selected:text-action-fg',
   'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled',
 ].join(' ')
 
@@ -25,7 +25,7 @@ export const styles = tv({
     branchTrigger: 'inline-flex items-center',
     item: `${row} ps-[calc(var(--ds-tree-view-padding-x)+var(--ds-size-icon-sm)+var(--ds-tree-view-gap)+var(--ds-tree-view-indent)*(var(--depth,1)-1))]`,
     itemIndicator:
-      'inline-flex items-center text-accent-fg [&_svg]:size-icon-sm',
+      'inline-flex items-center text-action-fg [&_svg]:size-icon-sm',
     itemText: 'flex-1 truncate',
     label,
     nodeCheckbox:

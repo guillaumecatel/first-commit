@@ -56,15 +56,15 @@ Show/Hide console**.
 
 One collection per set and modifier of the resolver, one mode per context:
 
-| Collection   | Modes                            | Tokens                                       |
-| ------------ | -------------------------------- | -------------------------------------------- |
-| `Primitives` | —                                | Palette, spacing and size scales, type scale |
-| `Theme`      | `light`, `dark`, `high-contrast` | Semantic colors, shadow colors               |
-| `Brand`      | `default`, `alt`                 | Brand ramp, radii, font families             |
-| `Density`    | `comfortable`, `compact`         | Control sizes, surface insets                |
-| `Motion`     | `no-preference`, `reduced`       | Durations                                    |
-| `Semantic`   | —                                | Control and surface base                     |
-| `Components` | —                                | Component tokens (`button.height.md`…)       |
+| Collection   | Modes                            | Tokens                                                   |
+| ------------ | -------------------------------- | -------------------------------------------------------- |
+| `Primitives` | —                                | Palette, spacing and size scales, type scale             |
+| `Theme`      | `light`, `dark`, `high-contrast` | Semantic colors, shadow colors                           |
+| `Brand`      | `bauhaus`, `alt`                 | Brand ramp, action and accent inks, radii, font families |
+| `Density`    | `comfortable`, `compact`         | Control sizes, surface insets                            |
+| `Motion`     | `no-preference`, `reduced`       | Durations                                                |
+| `Semantic`   | —                                | Control and surface base                                 |
+| `Components` | —                                | Component tokens (`button.height.md`…)                   |
 
 To preview a theme, select a frame and change its `Theme` mode in the
 **Layer** section of the right panel: it is Figma's `data-theme="dark"`. The

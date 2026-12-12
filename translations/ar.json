@@ -1123,7 +1123,7 @@
         "density_compact": "مضغوطة",
         "brand": "النمط",
         "brand_hint": "لون التمييز والزوايا والخطوط.",
-        "brand_default": "استوديو",
+        "brand_bauhaus": "باوهاوس",
         "brand_alt": "بديل",
         "motion": "تقليل الحركة",
         "motion_hint": "حركات أقل؛ عند الإيقاف يقرر نظامك.",

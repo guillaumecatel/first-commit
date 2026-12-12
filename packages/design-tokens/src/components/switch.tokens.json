@@ -40,6 +40,10 @@
     "thumb-checked": {
       "$type": "color",
       "$value": "{color.accent.on-solid}"
+    },
+    "track-border-checked": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
     }
   }
 }

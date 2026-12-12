@@ -38,7 +38,8 @@ Make the design system legally and visually ready to be reused.
       the apps and the Figma plugin
 - [ ] Remove the Satoshi files from the Git history: their license forbids
       redistribution
-- [ ] Make the brand drive the primary actions: today they stay neutral
+- [x] Let each brand set the ink of its actions, apart from its accent color;
+      name the default brand `bauhaus`, mostly monochrome
 - [ ] Set the letter spacing in `em`, so large titles keep their rhythm on
       small screens
 - [ ] Write one rule for corners and apply it everywhere

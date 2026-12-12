@@ -44,7 +44,7 @@ export const STATUSES: Option<OrderStatus>[] = [
 export const STATUS_TONE = {
   pending: 'warning',
   processing: 'info',
-  shipped: 'accent',
+  shipped: 'neutral',
   delivered: 'success',
   cancelled: 'danger',
 } as const

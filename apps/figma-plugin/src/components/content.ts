@@ -421,12 +421,12 @@ export const mediaCard: ComponentDefinition = {
         action.counterAxisSizingMode = 'FIXED'
         draw.size(action, 'button.height.md')
         draw.radius(action, 'button.radius')
-        draw.fill(action, 'color.accent.solid')
+        draw.fill(action, 'color.action.solid')
         action.appendChild(
           iconInstance(draw, icon, {
             name: 'Icon',
             size: 'button.icon-size.md',
-            color: 'color.accent.on-solid',
+            color: 'color.action.on-solid',
           }),
         )
         // With a mouse, the action shows on hover only.

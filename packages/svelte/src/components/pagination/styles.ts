@@ -10,7 +10,7 @@ export const styles = tv({
     ellipsis:
       'inline-flex items-center justify-center text-fg-muted [&_svg]:size-icon-sm',
     firstTrigger: navItem,
-    item: `${navItem} tabular-nums data-selected:bg-accent-solid data-selected:text-accent-on-solid data-selected:hover:bg-accent-solid-hover`,
+    item: `${navItem} tabular-nums data-selected:bg-action-solid data-selected:text-action-on-solid data-selected:hover:bg-action-solid-hover`,
     lastTrigger: navItem,
     nextTrigger: navItem,
     prevTrigger: navItem,

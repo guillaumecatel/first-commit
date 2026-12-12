@@ -20,7 +20,7 @@ export const styles = tv({
     hiddenSelect: '',
     indicator:
       'ms-auto inline-flex shrink-0 items-center text-fg-muted transition-layout data-[state=open]:rotate-180 [&_svg]:size-icon-sm',
-    item: `${listItem} data-[state=checked]:text-accent-fg`,
+    item: `${listItem} data-[state=checked]:text-action-fg`,
     itemGroup: 'flex flex-col',
     itemGroupLabel: listItemGroupLabel,
     itemIndicator: listItemIndicator,

@@ -59,7 +59,7 @@
       compact: m['examples.music-streaming-app.settings.density_compact'],
     },
     brand: {
-      default: m['examples.music-streaming-app.settings.brand_default'],
+      bauhaus: m['examples.music-streaming-app.settings.brand_bauhaus'],
       alt: m['examples.music-streaming-app.settings.brand_alt'],
     },
   } as const

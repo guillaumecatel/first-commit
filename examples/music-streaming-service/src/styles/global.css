@@ -1,14 +1,14 @@
 @import "@guillaumecatel/design-tokens/tailwind.css";
 
 /*
- * The typeface of the default brand's tokens (Instrument Sans), as Astro's
+ * The typeface of the Bauhaus brand's tokens (Instrument Sans), as Astro's
  * font API serves it (`astro.config.ts`): its `@font-face`, under a name of
  * its own, and a fallback font adjusted to its metrics, so the text does not
  * move when it loads. The app shows no code, so it does not load the mono
  * family. The other brand keeps its families.
  */
 :root:not([data-brand]),
-[data-brand="default"] {
+[data-brand="bauhaus"] {
   --ds-font-family-sans: var(--font-instrument-sans);
   --ds-font-family-display: var(--font-instrument-sans);
   --ds-font-family-label: var(--font-instrument-sans);

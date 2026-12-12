@@ -70,6 +70,206 @@
       },
       "$type": "color",
       "$description": "Brand ramp: primary accent of the brand."
+    },
+    "action": {
+      "$type": "color",
+      "$description": "Ink of the actions (buttons, navigation, selected rows) in each theme, read by `color.action.*`. Each brand decides: neutral ink or its own color.",
+      "light": {
+        "solid": {
+          "$value": "{palette.brand.600}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.700}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.800}"
+        },
+        "on-solid": {
+          "$value": "{palette.white}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.50}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.100}"
+        },
+        "fg": {
+          "$value": "{palette.brand.700}"
+        },
+        "border": {
+          "$value": "{palette.brand.300}"
+        }
+      },
+      "dark": {
+        "solid": {
+          "$value": "{palette.brand.400}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.300}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.200}"
+        },
+        "on-solid": {
+          "$value": "{palette.neutral.950}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.950}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.900}"
+        },
+        "fg": {
+          "$value": "{palette.brand.300}"
+        },
+        "border": {
+          "$value": "{palette.brand.500}"
+        }
+      },
+      "high-contrast": {
+        "solid": {
+          "$value": "{palette.brand.800}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.900}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.950}"
+        },
+        "on-solid": {
+          "$value": "{palette.white}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.50}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.100}"
+        },
+        "fg": {
+          "$value": "{palette.brand.900}"
+        },
+        "border": {
+          "$value": "{palette.brand.800}"
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$description": "Touches of color in each theme, read by `color.accent.*` and the focus ring. Each brand decides how its ramp stays readable.",
+      "light": {
+        "solid": {
+          "$value": "{palette.brand.600}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.700}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.800}"
+        },
+        "on-solid": {
+          "$value": "{palette.white}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.50}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.100}"
+        },
+        "fg": {
+          "$value": "{palette.brand.700}"
+        },
+        "border": {
+          "$value": "{palette.brand.300}"
+        },
+        "edge": {
+          "$value": "{palette.brand.600}"
+        },
+        "track": {
+          "$value": "{palette.neutral.200}"
+        },
+        "track-loaded": {
+          "$value": "{palette.neutral.300}"
+        },
+        "focus": {
+          "$value": "{palette.brand.600}"
+        }
+      },
+      "dark": {
+        "solid": {
+          "$value": "{palette.brand.400}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.300}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.200}"
+        },
+        "on-solid": {
+          "$value": "{palette.neutral.950}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.950}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.900}"
+        },
+        "fg": {
+          "$value": "{palette.brand.300}"
+        },
+        "border": {
+          "$value": "{palette.brand.500}"
+        },
+        "edge": {
+          "$value": "{palette.brand.400}"
+        },
+        "track": {
+          "$value": "{palette.neutral.700}"
+        },
+        "track-loaded": {
+          "$value": "{palette.neutral.600}"
+        },
+        "focus": {
+          "$value": "{palette.brand.400}"
+        }
+      },
+      "high-contrast": {
+        "solid": {
+          "$value": "{palette.brand.800}"
+        },
+        "solid-hover": {
+          "$value": "{palette.brand.900}"
+        },
+        "solid-active": {
+          "$value": "{palette.brand.950}"
+        },
+        "on-solid": {
+          "$value": "{palette.white}"
+        },
+        "subtle": {
+          "$value": "{palette.brand.50}"
+        },
+        "subtle-hover": {
+          "$value": "{palette.brand.100}"
+        },
+        "fg": {
+          "$value": "{palette.brand.900}"
+        },
+        "border": {
+          "$value": "{palette.brand.800}"
+        },
+        "edge": {
+          "$value": "{palette.brand.800}"
+        },
+        "track": {
+          "$value": "{palette.neutral.300}"
+        },
+        "track-loaded": {
+          "$value": "{palette.neutral.400}"
+        },
+        "focus": {
+          "$value": "{palette.neutral.950}"
+        }
+      }
     }
   },
   "radius": {
