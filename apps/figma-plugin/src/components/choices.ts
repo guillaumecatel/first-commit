@@ -385,7 +385,7 @@ export const slider: ComponentDefinition = {
         header.appendChild(
           await draw.text('40', {
             name: 'Value',
-            style: 'typography.code.sm',
+            style: 'typography.caption',
             color: 'color.fg.muted',
           }),
         )

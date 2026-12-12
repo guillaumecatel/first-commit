@@ -133,7 +133,7 @@
 
 <Story
   name="Numeric"
-  args={{ numeric: true, variant: 'code-sm', tone: 'muted' }}
+  args={{ numeric: true, variant: 'caption', tone: 'muted' }}
 >
   {#snippet template(args)}
     <div class="flex flex-col items-end gap-3xs">

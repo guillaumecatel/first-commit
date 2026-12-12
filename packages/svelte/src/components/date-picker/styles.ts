@@ -12,7 +12,7 @@ import {
 
 const cell = [
   'inline-flex w-full min-w-(--ds-date-picker-cell-size) h-(--ds-date-picker-cell-size) cursor-pointer items-center justify-center rounded-(--ds-date-picker-cell-radius)',
-  'text-code-sm text-fg tabular-nums outline-none transition-control',
+  'text-caption text-fg tabular-nums outline-none transition-control',
   'hover:bg-neutral-subtle data-focus:focus-ring-inset',
   'data-today:font-semibold data-today:text-accent-fg',
   'data-in-range:rounded-none data-in-range:bg-(--ds-date-picker-cell-bg-range)',

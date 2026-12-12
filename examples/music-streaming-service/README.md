@@ -167,6 +167,5 @@ component, compound components) are composed in a Svelte island
 
 ## Fonts
 
-Satoshi is under the ITF Free Font License, which forbids redistribution: the
-repository and the app stay private. Check the license before deploying the
-app publicly.
+Instrument Sans (SIL Open Font License), from `@guillaumecatel/fonts`, served
+and preloaded by Astro's font API (`astro.config.ts`).

@@ -39,7 +39,9 @@ function SemanticTables() {
     const value = contrast(token, canvas)
     return (
       <>
-        <span className="text-code-sm text-fg">{value.toFixed(2)}:1</span>
+        <span className="text-caption text-fg tabular-nums">
+          {value.toFixed(2)}:1
+        </span>
         <span className="block text-caption text-fg-muted">
           {value >= 4.5
             ? 'Text AA'
@@ -98,7 +100,7 @@ function PaletteRamps() {
                 className="flex flex-col gap-3xs"
               >
                 {swatch(token)}
-                <span className="text-code-sm text-fg">
+                <span className="text-caption text-fg tabular-nums">
                   {token.id.split('.')[2]}
                 </span>
                 <span className="text-caption text-fg-muted">

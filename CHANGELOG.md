@@ -56,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The project is renamed from First Commit to `guillaumecatel`, and the package
   scope from `@first-commit` to `@guillaumecatel`
+- One typeface for the whole project, Instrument Sans (SIL Open Font License),
+  in place of Satoshi and Geist Mono; Geist Mono stays for code
 - The technical reference (structure, scripts, tests, updates) moves from the
   README to `CONTRIBUTING.md`
 - README rewritten around the purpose of the repository: what it contains, how

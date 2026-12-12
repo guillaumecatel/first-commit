@@ -92,8 +92,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   first, eager and with a high priority, from the HTML; an item without a
   picture shows Deezer's default one the same way
 - A lighter first load on a phone: the fonts served by Astro's font API,
-  Satoshi preloaded from the HTML and a fallback font adjusted to its
-  metrics, Geist Mono only where it shows; a stylesheet a third smaller,
+  Instrument Sans preloaded from the HTML and a fallback font adjusted to
+  its metrics, no other family loaded; a stylesheet a third smaller,
   with the classes of the design system's modules the app imports alone (a
   test keeps the list); the notifications and the account menu hydrated
   once the page is idle; each island with its own messages only, named in

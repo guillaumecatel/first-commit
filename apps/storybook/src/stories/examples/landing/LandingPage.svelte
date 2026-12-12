@@ -292,7 +292,7 @@
         {#each STEPS as step, index (step.title)}
           <li class="flex flex-col gap-sm border-t border-border-strong pt-lg">
             <span class="flex items-center gap-sm">
-              <span class="text-code-sm text-fg-subtle"
+              <span class="text-caption text-fg-subtle tabular-nums"
                 >{pad(index + 1, 2)}</span
               >
               <span class="text-fg"

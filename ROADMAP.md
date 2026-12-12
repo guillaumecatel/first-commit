@@ -31,10 +31,10 @@ Make the design system legally and visually ready to be reused.
 
 - [x] Rename the project from First Commit to `guillaumecatel`: the package
       scope, the metadata and the documentation
-- [ ] Rename the GitHub repository, so its README becomes my profile page
-- [ ] Choose one typeface under an open-source license, for headings, text and
-      labels
-- [ ] Replace Satoshi and Geist Mono with it, in the tokens, the fonts package,
+- [x] Rename the GitHub repository, so its README becomes my profile page
+- [x] Choose one typeface under an open-source license, for headings, text and
+      labels: Instrument Sans
+- [x] Replace Satoshi and Geist Mono with it, in the tokens, the fonts package,
       the apps and the Figma plugin
 - [ ] Remove the Satoshi files from the Git history: their license forbids
       redistribution

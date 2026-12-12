@@ -1,4 +1,5 @@
-@import "@guillaumecatel/fonts/css";
+@import "@guillaumecatel/fonts/css/instrument-sans";
+@import "@guillaumecatel/fonts/css/geist-mono";
 @import "@guillaumecatel/design-tokens/tailwind.css";
 
 @source "../../node_modules/@guillaumecatel/svelte";

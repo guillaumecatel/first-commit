@@ -40,7 +40,7 @@ describe('units', () => {
 
   test('keeps the first family of a font stack', () => {
     expect(firstFamily(['Geist Mono', 'monospace'])).toBe('Geist Mono')
-    expect(firstFamily('Satoshi')).toBe('Satoshi')
+    expect(firstFamily('Instrument Sans')).toBe('Instrument Sans')
     expect(() => firstFamily([])).toThrow()
   })
 })

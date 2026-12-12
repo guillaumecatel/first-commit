@@ -11,7 +11,7 @@ import {
   fontPath,
   fontStack,
   geistMono,
-  satoshi,
+  instrumentSans,
 } from './families'
 
 const root = join(import.meta.dir, '..')
@@ -87,14 +87,18 @@ describe.each(families.map((family) => [family.name, family] as const))(
 describe('fontFaces', () => {
   it('returns one variable face per style', () => {
     expect(
-      fontFaces(satoshi).map(({ file, style, weight }) => ({
+      fontFaces(instrumentSans).map(({ file, style, weight }) => ({
         file,
         style,
         weight,
       })),
     ).toEqual([
-      { file: 'Satoshi-Variable', style: 'normal', weight: [300, 900] },
-      { file: 'Satoshi-VariableItalic', style: 'italic', weight: [300, 900] },
+      { file: 'InstrumentSans-Variable', style: 'normal', weight: [400, 700] },
+      {
+        file: 'InstrumentSans-VariableItalic',
+        style: 'italic',
+        weight: [400, 700],
+      },
     ])
   })
 
@@ -109,18 +113,22 @@ describe('fontFaces', () => {
   })
 
   it('throws for a family without variable faces', () => {
-    const fixed = { ...satoshi, variable: undefined }
-    expect(() => fontFaces(fixed)).toThrow('Satoshi has no variable faces')
-    expect(fontFaces(fixed, { variable: false })).toHaveLength(10)
+    const fixed = { ...instrumentSans, variable: undefined }
+    expect(() => fontFaces(fixed)).toThrow(
+      'Instrument Sans has no variable faces',
+    )
+    expect(fontFaces(fixed, { variable: false })).toHaveLength(8)
   })
 })
 
 describe('fontFile', () => {
   it('prefers the variable file', () => {
-    expect(fontFile(satoshi)).toBe('files/satoshi/Satoshi-Variable.woff2')
+    expect(fontFile(instrumentSans)).toBe(
+      'files/instrument-sans/InstrumentSans-Variable.woff2',
+    )
     expect(
-      fontFile(satoshi, { weight: 700, style: 'italic', format: 'ttf' }),
-    ).toBe('files/satoshi/Satoshi-VariableItalic.ttf')
+      fontFile(instrumentSans, { weight: 700, style: 'italic', format: 'ttf' }),
+    ).toBe('files/instrument-sans/InstrumentSans-VariableItalic.ttf')
   })
 
   it('returns a static file on request', () => {
@@ -130,28 +138,30 @@ describe('fontFile', () => {
   })
 
   it('throws for a weight the family does not ship', () => {
-    expect(() => fontFile(satoshi, { weight: 100 })).toThrow(
-      'Satoshi has no normal face of weight 100',
+    expect(() => fontFile(instrumentSans, { weight: 100 })).toThrow(
+      'Instrument Sans has no normal face of weight 100',
     )
-    expect(() => fontFile(satoshi, { weight: 600, variable: false })).toThrow()
+    expect(() =>
+      fontFile(instrumentSans, { weight: 800, variable: false }),
+    ).toThrow()
   })
 
   it('defaults to the static files when there is no variable font', () => {
-    expect(fontFile({ ...satoshi, variable: undefined })).toBe(
-      'files/satoshi/Satoshi-Regular.woff2',
+    expect(fontFile({ ...instrumentSans, variable: undefined })).toBe(
+      'files/instrument-sans/InstrumentSans-Regular.woff2',
     )
   })
 })
 
 describe('fontFaceCss', () => {
   it('writes one @font-face per face, with the weight range', () => {
-    expect(fontFaceCss(fontFaces(satoshi).slice(0, 1))).toBe(
+    expect(fontFaceCss(fontFaces(instrumentSans).slice(0, 1))).toBe(
       [
         '@font-face {',
-        '  font-family: "Satoshi";',
-        '  src: url("../files/satoshi/Satoshi-Variable.woff2") format("woff2");',
+        '  font-family: "Instrument Sans";',
+        '  src: url("../files/instrument-sans/InstrumentSans-Variable.woff2") format("woff2");',
         '  font-style: normal;',
-        '  font-weight: 300 900;',
+        '  font-weight: 400 700;',
         '  font-display: swap;',
         '}',
       ].join('\n'),

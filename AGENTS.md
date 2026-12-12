@@ -100,8 +100,9 @@ have changed.
 
 ### Fonts
 
-- Satoshi is under the ITF Free Font License, which forbids redistribution:
-  the repository and `@guillaumecatel/fonts` must stay private while it ships.
+- One typeface, Instrument Sans, for headings, text and labels. Geist Mono is
+  for code only: figures use a sans style with `tabular-nums`.
+- Only add families whose license allows redistribution (SIL OFL).
 - Add a family by following "Adding a family" in `packages/fonts/README.md`.
 
 ### Git and releases

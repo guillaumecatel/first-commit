@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Locale.Provider` around every story
 - Mock messages in English, French and Arabic for the text of every story,
   helper and example; play functions query elements by their message
-- Satoshi and Geist Mono from `@guillaumecatel/fonts`; visual tests wait for the
+- Instrument Sans and Geist Mono from `@guillaumecatel/fonts`; visual tests wait for the
   web fonts before taking a screenshot
 - Examples in the monochrome studio style: audio player, video platform,
   design agency, art museum, blog, music label, music festival and e-commerce,

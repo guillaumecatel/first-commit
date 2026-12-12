@@ -168,7 +168,7 @@ async function tryLoad(font: FontName): Promise<boolean> {
  * family and weight it resolves from the variables: only then are they bound.
  *
  * Figma may list a font it cannot load, such as a static font whose legacy
- * name tables give each weight its own family ("Satoshi Medium"): the legacy
+ * name tables give each weight its own family ("Geist Medium"): the legacy
  * family is tried next, then the fallback family.
  */
 async function loadFont(

@@ -442,7 +442,7 @@ export const progress: ComponentDefinition = {
         header.appendChild(
           await draw.text('60%', {
             name: 'Value',
-            style: 'typography.code.sm',
+            style: 'typography.caption',
             color: 'color.fg.muted',
           }),
         )

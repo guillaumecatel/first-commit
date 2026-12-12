@@ -186,7 +186,7 @@
           "letterSpacing": "{letter-spacing.wider}",
           "textTransform": "uppercase"
         },
-        "$description": "Labels of fields, legends, badges and short metadata: uppercase mono with open letter spacing. Not for button text: use `action`."
+        "$description": "Labels of fields, legends, badges and short metadata: uppercase with open letter spacing. Not for button text: use `action`."
       },
       "sm": {
         "$value": {
@@ -229,7 +229,7 @@
           "lineHeight": "{line-height.tight}",
           "letterSpacing": "{letter-spacing.normal}"
         },
-        "$description": "Large figures that change in place: a timer, a counter."
+        "$description": "Large monospaced text: a code to copy, a reference."
       },
       "md": {
         "$value": {

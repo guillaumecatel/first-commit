@@ -43,7 +43,7 @@ const typography = (extension: unknown, fontSizeAlias = 'font-size.6xl') => ({
   id: 'typography.display',
   $type: 'typography',
   $value: {
-    fontFamily: ['Satoshi'],
+    fontFamily: ['Instrument Sans'],
     fontSize: { value: 4, unit: 'rem' },
     fontWeight: 500,
     lineHeight: 1,

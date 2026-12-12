@@ -186,7 +186,7 @@ export function instanceOf(
   return instance
 }
 
-/** Label of a field (`label` recipe): uppercase mono. */
+/** Label of a field (`label` recipe): uppercase. */
 export function fieldLabel(draw: Draw, text: string, disabled = false) {
   return draw.text(text, {
     name: 'Label',

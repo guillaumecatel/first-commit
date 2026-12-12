@@ -281,7 +281,7 @@
                   href="#{post.id}"
                   class="group flex gap-md py-sm {focusRing}"
                 >
-                  <span class="text-code-sm text-fg-subtle"
+                  <span class="text-caption text-fg-subtle tabular-nums"
                     >{pad(index + 1, 2)}</span
                   >
                   <span

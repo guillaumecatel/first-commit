@@ -100,7 +100,7 @@ export const styles = tv({
      * width, so numbers line up in the column.
      */
     numeric: {
-      true: { cell: 'text-code-sm tabular-nums' },
+      true: { cell: 'text-caption tabular-nums' },
       false: {},
     },
     /** The column shows from this breakpoint up. */

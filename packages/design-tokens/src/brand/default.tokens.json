@@ -128,7 +128,7 @@
     "$type": "fontFamily",
     "sans": {
       "$value": [
-        "Satoshi",
+        "Instrument Sans",
         "ui-sans-serif",
         "system-ui",
         "-apple-system",
@@ -142,7 +142,7 @@
     },
     "display": {
       "$value": [
-        "Satoshi",
+        "Instrument Sans",
         "ui-sans-serif",
         "system-ui",
         "-apple-system",
@@ -164,17 +164,19 @@
         "Liberation Mono",
         "monospace"
       ],
-      "$description": "Code and tabular data."
+      "$description": "Code. Figures use the sans family with `tabular-nums`."
     },
     "label": {
       "$value": [
-        "Geist Mono",
-        "ui-monospace",
-        "SFMono-Regular",
-        "Menlo",
-        "Consolas",
-        "Liberation Mono",
-        "monospace"
+        "Instrument Sans",
+        "ui-sans-serif",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
       ],
       "$description": "Labels and overlines: small uppercase text."
     }

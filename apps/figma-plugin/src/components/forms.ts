@@ -424,7 +424,7 @@ export const datePickerCell: ComponentDefinition = {
         root.appendChild(
           await draw.text('12', {
             name: 'Day',
-            style: 'typography.code.sm',
+            style: 'typography.caption',
             color: fg[state],
           }),
         )

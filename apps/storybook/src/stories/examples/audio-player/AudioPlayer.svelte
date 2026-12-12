@@ -263,7 +263,7 @@
   const gutterStart = 'ps-lg md:ps-2xl'
   const gutterEnd = 'pe-lg md:pe-2xl'
   const cover = 'border border-border'
-  const meta = 'text-code-sm text-fg-subtle tabular-nums'
+  const meta = 'text-caption text-fg-subtle tabular-nums'
 </script>
 
 <!-- Play and pause icons, swapped with the playback state. -->

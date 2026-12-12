@@ -20,9 +20,8 @@ desktop app.
 2. In Figma: **Plugins → Development → Import plugin from manifest…**, then
    pick `apps/figma-plugin/manifest.json`.
 3. Install the fonts of the tokens on your computer: the `.ttf` files of
-   `packages/fonts/files` (Satoshi, Geist Mono). A missing family is replaced
-   by Inter and reported. Satoshi's license forbids redistributing it: do not
-   share the files outside the team.
+   `packages/fonts/files` (Instrument Sans, Geist Mono). A missing family is
+   replaced by Inter and reported.
 
 ## Commands
 

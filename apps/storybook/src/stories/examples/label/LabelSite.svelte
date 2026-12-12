@@ -109,7 +109,7 @@
             <li
               class="flex items-center gap-md border-b border-border py-xs text-body-sm"
             >
-              <span class="text-code-sm text-fg-subtle"
+              <span class="text-caption text-fg-subtle tabular-nums"
                 >{pad(index + 1, 2)}</span
               >
               <span class="flex-1">{track.title}</span>

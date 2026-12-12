@@ -8,12 +8,25 @@ Font files of this monorepo, in `woff2` (web) and `ttf` (desktop,
 canvas, p5), with generated `@font-face` stylesheets for the variable and
 static faces, and a typed manifest of the families.
 
-| Family     | Use                                      | Static weights | Variable axis  | License                                                 |
-| ---------- | ---------------------------------------- | -------------- | -------------- | ------------------------------------------------------- |
-| Geist Mono | Labels, overlines, code and tabular data | 100–900 (9)    | `wght` 100–900 | [SIL Open Font License](./files/geist-mono/LICENSE.txt) |
-| Satoshi    | Headings, running text and buttons       | 300–900 (5)    | `wght` 300–900 | [ITF Free Font License](./files/satoshi/LICENSE.txt)    |
+| Family              | Use                                                       | Styles         | Static weights | Variable axis  |
+| ------------------- | --------------------------------------------------------- | -------------- | -------------- | -------------- |
+| Instrument Sans     | The typeface of the default brand: headings, text, labels | Normal, italic | 400–700 (4)    | `wght` 400–700 |
+| Geist Mono          | Code                                                      | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Geist               | Available for a brand                                     | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Hanken Grotesk      | Available for a brand                                     | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Bricolage Grotesque | Available for a brand, at its best in large titles        | Normal         | 200–800 (7)    | `wght` 200–800 |
 
-Every family ships normal and italic faces.
+Every family is under the SIL Open Font License (`files/<slug>/LICENSE.txt`),
+which allows redistributing the files. None of them covers Arabic, which falls
+back to the system fonts.
+
+The variable files of Instrument Sans also have a width axis (`wdth` 75–100),
+and those of Bricolage Grotesque a width and an optical size axis (`opsz`
+12–96, applied by the browser from the font size). The stylesheets declare the
+weight axis only.
+
+To use another family for a brand, change the `font-family.*` tokens of the
+brand (`packages/design-tokens/src/brand`) and import its stylesheet.
 
 ## Package status
 
@@ -28,12 +41,6 @@ through the workspace protocol.
 }
 ```
 
-> [!WARNING]
-> Satoshi is licensed under the ITF Free Font License, which forbids
-> redistributing the files (section 02), including through a public repository
-> or package registry. Keep this repository and package private, or remove
-> Satoshi before making them public. Geist Mono (OFL) can be redistributed.
-
 ## Stylesheets
 
 `dist/css/` is generated from the manifest at build time (`postinstall` and
@@ -45,19 +52,19 @@ through the `font-family.*` design tokens.
 @import "@guillaumecatel/fonts/css";
 
 /* One family. */
-@import "@guillaumecatel/fonts/css/satoshi";
+@import "@guillaumecatel/fonts/css/instrument-sans";
 
 /* Static faces, one file per weight and style. */
 @import "@guillaumecatel/fonts/css/all-static";
 @import "@guillaumecatel/fonts/css/geist-mono-static";
 ```
 
-| Export              | Faces                                          |
-| ------------------- | ---------------------------------------------- |
-| `css`               | Every family, variable                         |
-| `css/all-static`    | Every family, static                           |
-| `css/<slug>`        | One family, variable (`geist-mono`, `satoshi`) |
-| `css/<slug>-static` | One family, static                             |
+| Export              | Faces                                    |
+| ------------------- | ---------------------------------------- |
+| `css`               | Every family, variable                   |
+| `css/all-static`    | Every family, static                     |
+| `css/<slug>`        | One family, variable (`instrument-sans`) |
+| `css/<slug>-static` | One family, static                       |
 
 Prefer the variable faces: two files per family instead of one per weight and
 style, and any weight of the axis (`font-weight: 550`). The static faces are
@@ -73,13 +80,13 @@ The files are exported as `@guillaumecatel/fonts/files/<slug>/<file>`:
 
 ```
 files/
-├── satoshi/
-│   ├── Satoshi-Variable.woff2 / .ttf
-│   ├── Satoshi-VariableItalic.woff2 / .ttf
-│   ├── Satoshi-<Weight>.woff2 / .ttf         # Light, Regular, Medium, Bold, Black
-│   ├── Satoshi-<Weight>Italic.woff2 / .ttf   # Satoshi-Italic for the regular weight
+├── instrument-sans/
+│   ├── InstrumentSans-Variable.woff2 / .ttf
+│   ├── InstrumentSans-VariableItalic.woff2 / .ttf
+│   ├── InstrumentSans-<Weight>.woff2 / .ttf         # Regular, Medium, SemiBold, Bold
+│   ├── InstrumentSans-<Weight>Italic.woff2 / .ttf   # InstrumentSans-Italic for the regular weight
 │   └── LICENSE.txt
-└── geist-mono/
+└── geist/, hanken-grotesk/, bricolage-grotesque/, geist-mono/
     └── …
 ```
 
@@ -95,14 +102,14 @@ import {
   fontFile,
   fontStack,
   geistMono,
-  satoshi,
+  instrumentSans,
 } from '@guillaumecatel/fonts'
 
-fontFile(satoshi) // 'files/satoshi/Satoshi-Variable.woff2'
-fontFile(satoshi, { weight: 700, style: 'italic', format: 'ttf' }) // 'files/satoshi/Satoshi-VariableItalic.ttf'
+fontFile(instrumentSans) // 'files/instrument-sans/InstrumentSans-Variable.woff2'
+fontFile(instrumentSans, { weight: 700, style: 'italic', format: 'ttf' }) // 'files/instrument-sans/InstrumentSans-VariableItalic.ttf'
 fontFile(geistMono, { weight: 500, variable: false }) // 'files/geist-mono/GeistMono-Medium.woff2'
 fontStack(geistMono) // '"Geist Mono", monospace'
-fontFaces(satoshi) // [{ family, style: 'normal', weight: [300, 900], variable: true, file: 'Satoshi-Variable' }, …]
+fontFaces(instrumentSans) // [{ family, style: 'normal', weight: [400, 700], variable: true, file: 'InstrumentSans-Variable' }, …]
 ```
 
 `fontFaceCss(faces, { base, display })` writes the `@font-face` rules of any
@@ -123,13 +130,13 @@ import '@guillaumecatel/fonts/css'
 Load the `ttf` file through the bundler, which returns its URL:
 
 ```ts
-import satoshiUrl from '@guillaumecatel/fonts/files/satoshi/Satoshi-Variable.ttf?url'
+import fontUrl from '@guillaumecatel/fonts/files/instrument-sans/InstrumentSans-Variable.ttf?url'
 
-let satoshi: p5.Font
+let font: p5.Font
 
 p.setup = async () => {
-  satoshi = await p.loadFont(satoshiUrl)
-  p.textFont(satoshi)
+  font = await p.loadFont(fontUrl)
+  p.textFont(font)
 }
 ```
 
@@ -139,8 +146,9 @@ p.setup = async () => {
    `<Prefix>-<Weight>[Italic]` (`Regular` → `<Prefix>-Italic` in italic) and
    `<Prefix>-Variable[Italic]`, each in `woff2` and `ttf`, with its license as
    `LICENSE.txt`.
-2. Declare it in `src/families.ts` and add it to `families`.
-3. `bun run build` writes its stylesheets; `bun test` checks that every declared
+2. Check that its license allows redistribution (SIL Open Font License).
+3. Declare it in `src/families.ts` and add it to `families`.
+4. `bun run build` writes its stylesheets; `bun test` checks that every declared
    file exists, that no file is left undeclared, and that the declared weight
    axis matches the `fvar` table of the variable files.
 

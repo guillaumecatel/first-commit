@@ -168,7 +168,7 @@
               <li
                 class="grid gap-xs border-b border-border py-md md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-lg"
               >
-                <span class="text-code-sm text-fg-subtle"
+                <span class="text-caption text-fg-subtle tabular-nums"
                   >{pad(index + 2, 2)}</span
                 >
                 <h3 class="text-heading-xl md:text-heading-2xl">

@@ -37,5 +37,5 @@ CI workflows). Reports about the following are especially welcome:
   GitHub Actions are pinned to a commit SHA.
 - Third-party agent skills (`.agents/skills`) are pinned by commit and hash in
   `skills-lock.json`; review their scripts before running them.
-- Font files keep their license; the Satoshi license forbids redistributing
-  it, so the repository stays private while it ships.
+- Font files keep their license: only families that can be redistributed (SIL
+  Open Font License) are added.

@@ -158,7 +158,7 @@
         "Liberation Mono",
         "monospace"
       ],
-      "$description": "Code and tabular data."
+      "$description": "Code. Figures use the sans family with `tabular-nums`."
     },
     "label": {
       "$value": [

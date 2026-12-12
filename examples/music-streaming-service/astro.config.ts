@@ -4,8 +4,7 @@ import {
   type FontFamily,
   fontFaces,
   fontPath,
-  geistMono,
-  satoshi,
+  instrumentSans,
 } from '@guillaumecatel/fonts'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
@@ -68,10 +67,7 @@ export default defineConfig({
     mode: 'standalone',
   }),
   integrations: [svelte()],
-  fonts: [
-    font(satoshi, '--font-satoshi'),
-    font(geistMono, '--font-geist-mono'),
-  ],
+  fonts: [font(instrumentSans, '--font-instrument-sans')],
   vite: {
     environments: {
       client: {
