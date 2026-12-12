@@ -217,7 +217,6 @@
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions: the open button opens it from the keyboard. -->
       <Box.Root
         bind:ref={bar}
-        surface="default"
         border="top"
         paddingX="lg"
         paddingY="sm"

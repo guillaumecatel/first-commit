@@ -84,7 +84,7 @@
       {priority}
       alt=""
       ratio="square"
-      shape={isArtist ? 'circle' : 'square'}
+      shape={isArtist ? 'circle' : 'rounded'}
       bordered
     />
     <MediaCard.Action>

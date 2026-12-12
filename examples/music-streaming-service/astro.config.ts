@@ -4,6 +4,7 @@ import {
   type FontFamily,
   fontFaces,
   fontPath,
+  geist,
   instrumentSans,
 } from '@guillaumecatel/fonts'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
@@ -67,7 +68,10 @@ export default defineConfig({
     mode: 'standalone',
   }),
   integrations: [svelte()],
-  fonts: [font(instrumentSans, '--font-instrument-sans')],
+  fonts: [
+    font(instrumentSans, '--font-instrument-sans'),
+    font(geist, '--font-geist'),
+  ],
   vite: {
     environments: {
       client: {

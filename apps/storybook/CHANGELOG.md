@@ -27,16 +27,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Local images in `public/images`, so stories and tests do not depend on the
   network
 - README documenting scripts and story conventions
-- Toolbar for the theme, brand, density and motion modifiers, applied on
-  `<html>` and to the docs pages; side-by-side themes layout
+- Toolbar for the theme, mode, contrast, density and motion, applied on
+  `<html>` and to the docs pages; side-by-side modes layout
 - Foundations pages in MDX (architecture, colors, typography, spacing, radius
   and elevation, motion, component tokens, themes)
-- Play functions and accessibility checks run once per theme (light, dark,
-  high contrast), with coverage thresholds on the component library
+- Play functions and accessibility checks run once per scheme (light and dark, in
+  standard, high and low contrast), with coverage thresholds on the component library
 - Visual regression project with committed Linux baselines, run in the CI's
   Playwright image by `bun run test:visual:docker` from any OS
 - ERP administration and SaaS landing page examples (`src/stories/examples`),
-  with a theme toggle built with `Swap`
+  with a mode toggle built with `Swap`
 - Components catalog (`Components/All`) discovered from the story files
 - Lucide icons (`@lucide/svelte`) in the stories and examples, and stories
   showing icons in buttons, badges, menus, tabs and avatars
@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Locale.Provider` around every story
 - Mock messages in English, French and Arabic for the text of every story,
   helper and example; play functions query elements by their message
-- Instrument Sans and Geist Mono from `@guillaumecatel/fonts`; visual tests wait for the
+- Instrument Sans, Geist and Geist Mono from `@guillaumecatel/fonts`; visual tests wait for the
   web fonts before taking a screenshot
 - Examples in the monochrome studio style: audio player, video platform,
   design agency, art museum, blog, music label, music festival and e-commerce,
@@ -66,7 +66,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The default brand is `bauhaus`; buttons and navigation use the `action` role,
+- The **Theme** menu chooses the identity (bauhaus, cherry-blossom); **Mode** and
+  **Contrast** are separate menus. Visual baselines add the dark high contrast, and
+  `Foundations/Themes` shows every mode and contrast
+- The default theme is `bauhaus`; buttons and navigation use the `action` role,
   the color is left to states
 - Layout components (`Shell`, `Box`, `Container`, `Grid`, `Inline`,
   `Show`, `Stack`) in their own `Layout` section (`src/stories/layout`), and

@@ -158,3 +158,5 @@ results/
 
 # Data files of the third-party skills (pinned in skills-lock.json).
 !.agents/skills/**/*.csv
+
+inspirations/

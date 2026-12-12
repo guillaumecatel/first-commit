@@ -2,7 +2,7 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
   "name": "Design System",
   "version": "2025.10",
-  "description": "Primitives, semantic and component tokens, themed by four orthogonal modifiers: brand, density, motion and theme.",
+  "description": "Primitives, semantic and component tokens, themed by four orthogonal modifiers: theme, scheme (mode and contrast), density and motion.",
   "resolutionOrder": [
     {
       "$ref": "#/sets/foundation"
@@ -14,7 +14,7 @@
       "$ref": "#/sets/components"
     },
     {
-      "$ref": "#/modifiers/brand"
+      "$ref": "#/modifiers/theme"
     },
     {
       "$ref": "#/modifiers/density"
@@ -23,7 +23,7 @@
       "$ref": "#/modifiers/motion"
     },
     {
-      "$ref": "#/modifiers/theme"
+      "$ref": "#/modifiers/scheme"
     }
   ],
   "sets": {
@@ -203,18 +203,54 @@
     }
   },
   "modifiers": {
-    "brand": {
-      "description": "Brand personality: ink of the actions, accent ramp, corner radius and font families.",
+    "theme": {
+      "description": "Identity of a project: neutral and accent ramps, ink of the actions in every scheme, corner radius and font families.",
       "default": "bauhaus",
       "contexts": {
         "bauhaus": [
           {
-            "$ref": "brand/bauhaus.tokens.json"
+            "$ref": "themes/bauhaus/identity.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/light/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/light/high.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/light/low.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/dark/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/dark/high.tokens.json"
+          },
+          {
+            "$ref": "themes/bauhaus/dark/low.tokens.json"
           }
         ],
-        "alt": [
+        "cherry-blossom": [
           {
-            "$ref": "brand/alt.tokens.json"
+            "$ref": "themes/cherry-blossom/identity.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/light/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/light/high.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/light/low.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/dark/standard.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/dark/high.tokens.json"
+          },
+          {
+            "$ref": "themes/cherry-blossom/dark/low.tokens.json"
           }
         ]
       }
@@ -251,23 +287,38 @@
         ]
       }
     },
-    "theme": {
-      "description": "Color theme: semantic colors, shadows and focus indicator.",
+    "scheme": {
+      "description": "Mode and contrast, `<mode>` or `<mode>-<contrast>`: semantic colors, shadows and focus indicator. Both decide every color, so they are one modifier here and two attributes in the CSS (`data-mode`, `data-contrast`).",
       "default": "light",
       "contexts": {
         "light": [
           {
-            "$ref": "theme/light.tokens.json"
+            "$ref": "schemes/light/standard.tokens.json"
+          }
+        ],
+        "light-high": [
+          {
+            "$ref": "schemes/light/high.tokens.json"
+          }
+        ],
+        "light-low": [
+          {
+            "$ref": "schemes/light/low.tokens.json"
           }
         ],
         "dark": [
           {
-            "$ref": "theme/dark.tokens.json"
+            "$ref": "schemes/dark/standard.tokens.json"
           }
         ],
-        "high-contrast": [
+        "dark-high": [
           {
-            "$ref": "theme/high-contrast.tokens.json"
+            "$ref": "schemes/dark/high.tokens.json"
+          }
+        ],
+        "dark-low": [
+          {
+            "$ref": "schemes/dark/low.tokens.json"
           }
         ]
       }

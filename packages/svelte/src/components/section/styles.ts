@@ -10,7 +10,7 @@ export const styles = tv({
     root: 'flex min-w-0 flex-col gap-md',
     header:
       'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-md gap-y-3xs',
-    title: 'col-start-1 text-balance text-fg',
+    title: 'col-start-1 text-balance text-fg-heading',
     description: 'col-start-1 text-body-sm text-fg-muted',
     actions: 'col-start-2 row-start-1 flex items-center gap-2xs',
     content: 'min-w-0',

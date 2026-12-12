@@ -3,8 +3,8 @@
  *
  * Why not `@terrazzo/plugin-tailwind`? It writes the *resolved value* of each
  * token in `@theme` (`--color-accent: var(--ds-palette-brand-600)`), so a
- * semantic token is computed once on `:root` and can no longer follow a theme,
- * brand or density applied on a nested element.
+ * semantic token is computed once on `:root` and can no longer follow a mode,
+ * theme or density applied on a nested element.
  *
  * This plugin maps every Tailwind theme variable to the runtime CSS variable of
  * the token instead, inside `@theme inline`:
@@ -13,7 +13,8 @@
  *
  * Utilities then read `var(--ds-…)` directly (`.bg-accent-solid { background-color:
  * var(--ds-color-accent-solid) }`), and `tokens.css` decides the value per
- * `[data-theme]`, `[data-brand]`, `[data-density]` and `[data-motion]`.
+ * `[data-theme]`, `[data-mode]`, `[data-contrast]`, `[data-density]` and
+ * `[data-motion]`.
  */
 import { readFileSync } from 'node:fs'
 import { relative } from 'node:path'

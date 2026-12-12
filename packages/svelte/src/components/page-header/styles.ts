@@ -20,7 +20,7 @@ export const styles = tv({
     ],
     content: 'flex min-w-0 flex-col gap-md',
     eyebrow: 'text-overline text-fg-muted',
-    title: 'text-display-lg text-balance text-fg',
+    title: 'text-display-lg text-balance text-fg-heading',
     meta: 'text-body-sm text-fg-muted',
     actions: 'flex flex-wrap items-center gap-xs',
   },

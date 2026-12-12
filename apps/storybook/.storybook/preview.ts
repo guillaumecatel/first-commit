@@ -1,4 +1,8 @@
-import { defaults, modifiers } from '@guillaumecatel/design-tokens/modifiers'
+import {
+  defaults,
+  modifiers,
+  schemes,
+} from '@guillaumecatel/design-tokens/modifiers'
 import type { Decorator, Preview } from '@storybook/svelte-vite'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { addons } from 'storybook/preview-api'
@@ -19,15 +23,16 @@ const languageName = (locale: string) =>
   new Intl.DisplayNames([locale], { type: 'language' }).of(locale) ?? locale
 
 const ICONS: Record<string, string> = {
-  theme: 'mirror',
-  brand: 'paintbrush',
+  theme: 'paintbrush',
+  mode: 'mirror',
+  contrast: 'contrast',
   density: 'component',
   motion: 'play',
 }
 
 /*
  * One toolbar menu per design token modifier, generated from the resolver, so
- * a new theme or brand shows up here without touching Storybook.
+ * a new theme shows up here without touching Storybook.
  */
 const globalTypes: Preview['globalTypes'] = {
   ...Object.fromEntries(
@@ -63,13 +68,14 @@ const globalTypes: Preview['globalTypes'] = {
     },
   },
   layout: {
-    description: 'Render the story once, or once per theme side by side',
+    description:
+      'Render the story once, or once per mode and contrast side by side',
     toolbar: {
       title: 'Layout',
       icon: 'sidebyside',
       items: [
-        { value: 'single', title: 'Single theme' },
-        { value: 'themes', title: 'All themes side by side' },
+        { value: 'single', title: 'Single mode' },
+        { value: 'schemes', title: 'All modes side by side' },
       ],
       dynamicTitle: true,
     },
@@ -77,12 +83,13 @@ const globalTypes: Preview['globalTypes'] = {
 }
 
 /*
- * The Vitest projects set `STORYBOOK_THEME` to run every story, with its play
- * function and accessibility checks, in each theme, and `STORYBOOK_MOTION` to
+ * The Vitest projects set `STORYBOOK_SCHEME` to run every story, with its play
+ * function and accessibility checks, in each mode and contrast, and `STORYBOOK_MOTION` to
  * `reduced` so enter/exit animations do not race the assertions.
  */
-const initialTheme =
-  (import.meta.env.STORYBOOK_THEME as string | undefined) ?? defaults.theme
+const initialScheme = schemes.find(
+  ({ name }) => name === import.meta.env.STORYBOOK_SCHEME,
+)
 const initialMotion =
   (import.meta.env.STORYBOOK_MOTION as string | undefined) ?? defaults.motion
 
@@ -111,7 +118,7 @@ const applyModifiers = ({ globals }: { globals: Record<string, string> }) => {
   for (const { name, attribute } of modifiers) {
     if (globals[name]) root.setAttribute(attribute, globals[name])
   }
-  // Read by the Foundations docs blocks (one column, or one per theme).
+  // Read by the Foundations docs blocks (one column, or one per scheme).
   root.setAttribute('data-docs-layout', globals.layout ?? 'single')
   applyLocale(globals.locale)
 }
@@ -133,7 +140,7 @@ const withTheme: Decorator = (_, context) => ({
 
 /*
  * Visual regression (`bun run test:visual`): after its play function, every
- * story tagged `visual` is compared to its baseline screenshot, per theme.
+ * story tagged `visual` is compared to its baseline screenshot, per scheme.
  */
 const afterEach: Preview['afterEach'] = async ({ canvasElement, id, tags }) => {
   const matchScreenshot = (
@@ -154,7 +161,8 @@ const preview: Preview = {
   afterEach,
   initialGlobals: {
     ...defaults,
-    theme: initialTheme,
+    mode: initialScheme?.mode ?? defaults.mode,
+    contrast: initialScheme?.contrast ?? defaults.contrast,
     motion: initialMotion,
     layout: 'single',
     locale: baseLocale,

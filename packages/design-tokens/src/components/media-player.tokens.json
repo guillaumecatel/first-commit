@@ -116,7 +116,7 @@
       "fg": {
         "$description": "Icons and text of the controls (contained, minimal).",
         "$type": "color",
-        "$value": "{color.fg.default}"
+        "$value": "{color.fg.icon}"
       },
       "fg-muted": {
         "$description": "Times.",

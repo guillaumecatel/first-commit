@@ -60,7 +60,7 @@ export interface FontFaceSource {
   file: string
 }
 
-/** The typeface of the design system (`bauhaus` brand). */
+/** The typeface of the design system (`bauhaus` theme). */
 export const instrumentSans = {
   name: 'Instrument Sans',
   slug: 'instrument-sans',
@@ -72,6 +72,7 @@ export const instrumentSans = {
   variable: { weight: [400, 700] },
 } as const satisfies FontFamily
 
+/** The typeface of the `cherry-blossom` theme. */
 export const geist = {
   name: 'Geist',
   slug: 'geist',

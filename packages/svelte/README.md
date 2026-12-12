@@ -139,7 +139,7 @@ Roots take the variant props of their styles, shared with every part:
 | `tone`    | `action`, `neutral`, `danger` for `button`; `accent` and the status tones elsewhere | `button`, `badge`, `progress`, `spinner`, `text`                                                                                                                                                                                                                                                                                                                         |
 | `variant` | `solid`, `outline`, `subtle`, `ghost`                                               | `button`, `badge`, `card`                                                                                                                                                                                                                                                                                                                                                |
 
-Sizes follow the density (`data-density`), tones follow the theme.
+Sizes follow the density (`data-density`), tones follow the theme, the mode and the contrast.
 
 ```svelte
 <Select.Root
@@ -392,8 +392,8 @@ Tailwind's output order.
 
 ## Accessibility checklist
 
-Every story runs its play function and axe in the light, dark and high-contrast
-themes. Before adding or changing a component, check:
+Every story runs its play function and axe in the light and dark modes, each in
+standard, high and low contrast. Before adding or changing a component, check:
 
 - **Keyboard** — every interaction works with the keyboard; a play function
   covers the main path.

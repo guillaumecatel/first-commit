@@ -94,7 +94,7 @@
         alt=""
         size="md"
         ratio="square"
-        shape={round ? 'circle' : 'square'}
+        shape={round ? 'circle' : 'rounded'}
         bordered
       />
       {#if collapsed}

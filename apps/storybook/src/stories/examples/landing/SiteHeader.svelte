@@ -8,7 +8,7 @@
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import XIcon from '@lucide/svelte/icons/x'
   import { m } from '../../../translations/messages.js'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import { NAVIGATION, PRODUCT } from './data'
 
   let menuOpen = $state(false)
@@ -50,7 +50,7 @@
     </nav>
 
     <div class="ms-auto flex items-center gap-xs">
-      <ThemeToggle />
+      <ModeToggle />
     </div>
     <div class="hidden items-center gap-xs md:flex">
       <a

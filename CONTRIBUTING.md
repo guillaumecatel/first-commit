@@ -110,7 +110,7 @@ Changes to the tooling and the workspace setup go in the root
 ├── .claude/skills           # Link to .agents/skills for Claude Code
 ├── apps/
 │   ├── figma-plugin/            # Figma plugin: variables, styles and components from the tokens
-│   └── storybook/           # Token and component documentation, tests in every theme
+│   └── storybook/           # Token and component documentation, tests in every scheme
 ├── examples/
 │   └── music-streaming-service/ # Astro app built only from the design system components
 ├── packages/
@@ -196,7 +196,7 @@ analysis is currently incomplete where source usages cannot be resolved.
 | `packages/design-tokens`: `bun run check`              | Terrazzo lint, token architecture and WCAG 2.2 AA contrast               |
 | `packages/svelte`: `bun run check:styles`              | Classes compile against the token theme and only use tokens              |
 | `packages/fonts`: `bun test`                           | Declared font files exist, weight axes match the files, CSS generation   |
-| `apps/storybook`: `bun run test`                       | Play functions and axe checks of every story in every theme, coverage    |
+| `apps/storybook`: `bun run test`                       | Play functions and axe checks of every story in every scheme, coverage   |
 | `apps/storybook`: `bun run test:visual:docker`         | Screenshots against the Linux baselines, in the CI's Playwright image    |
 | `examples/music-streaming-service`: `bun run test:e2e` | Production offline and clipboard journeys in Chromium (build first)      |
 

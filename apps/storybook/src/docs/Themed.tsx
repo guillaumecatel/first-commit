@@ -1,4 +1,4 @@
-import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
+import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
 import { Unstyled } from '@storybook/addon-docs/blocks'
 import {
   createContext,
@@ -19,8 +19,6 @@ import { type Token, tokensFor } from './tokens'
 type Globals = Record<string, string | undefined>
 
 const LAYOUT_ATTRIBUTE = 'data-docs-layout'
-
-const THEMES = modifiers.find((m) => m.name === 'theme')?.contexts ?? []
 
 const readGlobals = (): Globals => {
   const root = document.documentElement
@@ -54,22 +52,22 @@ function useGlobals(): Globals {
 
 const GlobalsContext = createContext<Globals>({})
 
-/** Resolved tokens of the theme the block is rendered in. */
+/** Resolved tokens of the theme and mode the block is rendered in. */
 export function useTokens(): Token[] {
   const globals = useContext(GlobalsContext)
   return useMemo(() => tokensFor(globals), [globals])
 }
 
 /**
- * Renders its content once, or once per theme side by side when the toolbar
- * layout is "All themes side by side". The columns wrap on narrow screens.
+ * Renders its content once, or once per mode and contrast when the toolbar
+ * layout is "All modes side by side". The columns wrap on narrow screens.
  * `Unstyled` keeps the MDX typography (tables, code, headings) out of the
  * blocks, which are styled with the design tokens.
  */
 export function Themed({ children }: { children: ReactNode }) {
   const globals = useGlobals()
 
-  if (globals.layout !== 'themes') {
+  if (globals.layout !== 'schemes') {
     return (
       <Unstyled>
         <GlobalsContext.Provider value={globals}>
@@ -82,17 +80,20 @@ export function Themed({ children }: { children: ReactNode }) {
   return (
     <Unstyled>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,var(--ds-layout-width-xs)),1fr))] gap-lg">
-        {THEMES.map((theme) => (
+        {schemes.map(({ name, mode, contrast }) => (
           <GlobalsContext.Provider
-            key={theme}
-            value={{ ...globals, theme }}
+            key={name}
+            value={{ ...globals, mode, contrast }}
           >
             <section
-              data-theme={theme}
-              aria-label={`Theme: ${theme}`}
+              data-mode={mode}
+              data-contrast={contrast}
+              aria-label={`${mode}, ${contrast} contrast`}
               className="flex min-w-0 flex-col gap-md rounded-lg border border-border bg-bg-canvas p-lg text-fg"
             >
-              <p className="text-caption text-fg-muted">{theme}</p>
+              <p className="text-caption text-fg-muted">
+                {mode}, {contrast} contrast
+              </p>
               {children}
             </section>
           </GlobalsContext.Provider>

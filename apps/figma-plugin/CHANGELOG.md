@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prototype interactions: hover, press and click change the variants
 - "Regenerate components" command, pointing the existing instances to the new
   components
-- "Themes" page previewing the components in every Theme × Density mode, and
+- "Themes" page previewing the components in every Scheme × Density mode, and
   an end message naming the modes refused by the Figma plan
 - Fonts Figma lists but cannot load fall back without stopping the sync
 - A failed run leaves nothing half drawn, and a component left unfinished is
@@ -31,5 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The `Theme` collection holds the themes (bauhaus, cherry-blossom) and the new `Scheme`
+  collection their modes and contrasts, dark high contrast and both low contrasts
+  included. A file made by an earlier version is migrated by renaming its
+  collections, so the layers keep their bindings
 - Buttons, navigation and selected rows use the `action` role; the `accent` tone
   of Button is renamed `action`

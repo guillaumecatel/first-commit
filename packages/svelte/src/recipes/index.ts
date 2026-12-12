@@ -39,7 +39,7 @@ export const button = tv({
       ghost: 'border-transparent',
     },
     tone: {
-      /** The ink of the brand (`color.action.*`). */
+      /** The ink of the theme (`color.action.*`). */
       action: '',
       neutral: '',
       danger: '',
@@ -108,10 +108,18 @@ export const button = tv({
       tone: 'action',
       class: 'bg-action-subtle text-action-fg hover:bg-action-subtle-hover',
     },
+    // An icon alone has its own color: the theme may tint it.
     {
       variant: 'subtle',
       tone: 'neutral',
+      iconOnly: false,
       class: 'bg-neutral-subtle text-fg hover:bg-neutral-subtle-hover',
+    },
+    {
+      variant: 'subtle',
+      tone: 'neutral',
+      iconOnly: true,
+      class: 'bg-neutral-subtle text-fg-icon hover:bg-neutral-subtle-hover',
     },
     {
       variant: 'subtle',
@@ -128,8 +136,16 @@ export const button = tv({
     {
       variant: 'ghost',
       tone: 'neutral',
+      iconOnly: false,
       class:
         'bg-transparent text-fg hover:bg-neutral-subtle active:bg-neutral-subtle-hover',
+    },
+    {
+      variant: 'ghost',
+      tone: 'neutral',
+      iconOnly: true,
+      class:
+        'bg-transparent text-fg-icon hover:bg-neutral-subtle active:bg-neutral-subtle-hover',
     },
     {
       variant: 'ghost',

@@ -12,8 +12,8 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { date, price } from '../shared/format'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import NewsletterForm from '../shared/NewsletterForm.svelte'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import { DAYS, FAQ, FESTIVAL, PASSES } from './data'
 
   let day = $state('friday')
@@ -73,7 +73,7 @@
       </ul>
     </nav>
     <div class="flex items-center gap-xs">
-      <ThemeToggle />
+      <ModeToggle />
       <a
         href="#tickets"
         class={button({ size: 'sm' })}

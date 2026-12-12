@@ -115,18 +115,25 @@ const toColor = (value: ColorValue) =>
     value.alpha ?? 1,
   )
 
-/** WCAG 2.2 AA threshold of a pair: 3:1 for large text and UI, else 4.5:1. */
-export const threshold = (pair: ContrastPair) => (pair.largeText ? 3 : 4.5)
+export type ContrastLevel = 'AA' | 'AAA'
+
+/**
+ * WCAG 2.2 threshold of a pair: 3:1 for large text and UI, else 4.5:1, or 7:1
+ * at level AAA (which sets nothing more for UI).
+ */
+export const threshold = (pair: ContrastPair, level: ContrastLevel = 'AA') =>
+  pair.largeText ? 3 : level === 'AAA' ? 7 : 4.5
 
 /** WCAG 2 contrast ratio of two DTCG color values. */
 export const contrast = (foreground: ColorValue, background: ColorValue) =>
   toColor(foreground).contrast(toColor(background), 'WCAG21')
 
-/** Pairs of a resolved token set failing WCAG 2.2 AA. */
+/** Pairs of a resolved token set failing a level of WCAG 2.2. */
 export function contrastErrors(
   tokens: TokenSet,
   pairs: readonly ContrastPair[],
   context: string,
+  level: ContrastLevel = 'AA',
 ): string[] {
   const errors: string[] = []
   for (const pair of pairs) {
@@ -139,10 +146,10 @@ export function contrastErrors(
       continue
     }
     const ratio = contrast(fg.$value as ColorValue, bg.$value as ColorValue)
-    if (ratio < threshold(pair)) {
+    if (ratio < threshold(pair, level)) {
       errors.push(
         `contrast [${context}] ${pair.foreground} on ${pair.background}: ` +
-          `${ratio.toFixed(2)}:1, expected ${threshold(pair)}:1`,
+          `${ratio.toFixed(2)}:1, expected ${threshold(pair, level)}:1`,
       )
     }
   }

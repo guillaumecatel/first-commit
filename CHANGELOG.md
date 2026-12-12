@@ -32,9 +32,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `apps/figma-plugin` workspace: a Figma plugin syncing the design tokens into variables and styles, and generating components bound to them
 
 - Token-driven design system:
-  - `@guillaumecatel/design-tokens`: primitive, semantic and component tokens; theme (light, dark, high contrast), brand, density and motion modifiers applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
+  - `@guillaumecatel/design-tokens`: primitive, semantic and component tokens; themes, light and dark modes, contrasts, density and motion applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
   - `@guillaumecatel/svelte`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
-  - Storybook: theme, brand, density and motion toolbar, side-by-side themes, Foundations documentation pages, tests in every theme, visual regression project
+  - Storybook: theme, mode, contrast, density and motion toolbar, side-by-side modes, Foundations documentation pages, tests in every scheme, visual regression project
 - CI job reporting the design token diff of every pull request
 - Changesets to version the packages
 - CI workflow: lint, typecheck, tests and build; visual regression tests in the
@@ -54,12 +54,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The default brand is named `bauhaus`, mostly monochrome; each brand sets the
+- A theme is an identity (`data-theme`: `bauhaus`, `cherry-blossom`) with a light and a dark
+  mode (`data-mode`), each in standard, high and low contrast (`data-contrast`).
+  It replaces the former `theme` (light, dark, high contrast) and `brand`
+- The default theme is named `bauhaus`, mostly monochrome; each theme sets the
   ink of its actions, apart from its accent color (acid green for `bauhaus`)
 - The project is renamed from First Commit to `guillaumecatel`, and the package
   scope from `@first-commit` to `@guillaumecatel`
-- One typeface for the whole project, Instrument Sans (SIL Open Font License),
-  in place of Satoshi and Geist Mono; Geist Mono stays for code
+- One typeface for the project, Instrument Sans (SIL Open Font License), in
+  place of Satoshi and Geist Mono; Geist Mono stays for code, and the
+  `cherry-blossom` theme has its own, Geist
 - The technical reference (structure, scripts, tests, updates) moves from the
   README to `CONTRIBUTING.md`
 - README rewritten around the purpose of the repository: what it contains, how

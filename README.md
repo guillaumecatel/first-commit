@@ -5,7 +5,7 @@ start my projects from.
 
 I got tired of writing the same configuration for every new idea, so I keep it
 here once: design tokens, accessible components, a Storybook, a Figma plugin, and
-the tests and CI around them. For a new project, I change the brand and keep
+the tests and CI around them. For a new project, I change the theme and keep
 the rest.
 
 It is also where I practice what I care about: design systems, accessibility,
@@ -31,29 +31,31 @@ performance, SEO, and code that AI agents can work with.
 The examples show the components in real situations. They are also a reference
 for AI agents: how a page is composed here, not only what a button looks like.
 
-## Changing the brand
+## Changing the theme
 
-Tokens have three layers: primitives, semantic roles, then components. Four
-independent settings change the result without touching a component, each with
-an HTML attribute:
+Tokens have three layers: primitives, semantic roles, then components. A few
+settings change the result without touching a component, each with an HTML
+attribute:
 
-| Setting | Values                           | Attribute      |
-| ------- | -------------------------------- | -------------- |
-| Theme   | `light`, `dark`, `high-contrast` | `data-theme`   |
-| Brand   | `bauhaus`, `alt`                 | `data-brand`   |
-| Density | `comfortable`, `compact`         | `data-density` |
-| Motion  | `no-preference`, `reduced`       | `data-motion`  |
+| Setting  | Values                      | Attribute       |
+| -------- | --------------------------- | --------------- |
+| Theme    | `bauhaus`, `cherry-blossom` | `data-theme`    |
+| Mode     | `light`, `dark`             | `data-mode`     |
+| Contrast | `standard`, `high`, `low`   | `data-contrast` |
+| Density  | `comfortable`, `compact`    | `data-density`  |
+| Motion   | `no-preference`, `reduced`  | `data-motion`   |
 
-A brand sets the ink of its actions, its accent color, its corners and its fonts
-in one file of
-[`packages/design-tokens/src/brand`](./packages/design-tokens/src/brand). The
+A theme is an identity: its inks, accent color, corners and fonts, in light and
+dark and in each contrast. It is one folder of
+[`packages/design-tokens/src/themes`](./packages/design-tokens/src/themes). The
 default one, `bauhaus`, is mostly monochrome: buttons are ink, and color only
 marks a state.
 
 ## What I try to hold to
 
 - **Accessible by default.** The target is WCAG 2.2 AA. Contrast is checked
-  when the tokens are built, and every story runs an axe check in three themes.
+  when the tokens are built, and every story runs an axe check in light and dark,
+  in three contrasts.
 - **Design decisions live in tokens.** Components accept no raw color or
   length, and a script enforces it.
 - **Fast pages.** Astro renders the HTML; Svelte runs only where the page needs
@@ -93,7 +95,7 @@ described in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Roadmap
 
-1. **Foundation**: one open-source typeface, a brand that reaches every
+1. **Foundation**: one open-source typeface, a theme that reaches every
    component, a clearer visual hierarchy
 2. **Showcase**: right-to-left fixes, Storybook and Tonal online
 3. **Releases**: tagged versions and automated publishing

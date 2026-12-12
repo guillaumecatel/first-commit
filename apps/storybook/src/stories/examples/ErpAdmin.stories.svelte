@@ -136,24 +136,24 @@
 />
 
 <Story
-  name="Theme toggle"
+  name="Mode toggle"
   args={{ layout: 'split' }}
   play={async ({ canvas, canvasElement, userEvent }) => {
     const html = canvasElement.ownerDocument.documentElement
-    const initial = html.dataset.theme
+    const initial = html.dataset.mode
     const toggle = canvas.getByRole('button', {
-      name: m.theme_toggle_label(),
+      name: m.mode_toggle_label(),
     })
     const dark = toggle.getAttribute('aria-pressed') === 'true'
 
     // The Swap turns the sun into a moon and the page follows.
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute('aria-pressed', String(!dark))
-    await expect(html.dataset.theme).toBe(dark ? 'light' : 'dark')
+    await expect(html.dataset.mode).toBe(dark ? 'light' : 'dark')
 
-    // Toggling back restores the toolbar theme.
+    // Toggling back restores the toolbar mode.
     await userEvent.click(toggle)
     await expect(toggle).toHaveAttribute('aria-pressed', String(dark))
-    await expect(html.dataset.theme).toBe(initial ?? 'light')
+    await expect(html.dataset.mode).toBe(initial ?? 'light')
   }}
 />

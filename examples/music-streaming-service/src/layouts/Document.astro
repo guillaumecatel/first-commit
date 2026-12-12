@@ -3,7 +3,11 @@ import { Font } from 'astro:assets'
 import { ClientRouter } from 'astro:transitions'
 
 import { CONFIG } from '#/config'
-import { preferenceAttributes, readPreferences } from '#/lib/preferences'
+import {
+  BAR_COLORS,
+  preferenceAttributes,
+  readPreferences,
+} from '#/lib/preferences'
 
 import {
   baseLocale,
@@ -48,18 +52,19 @@ const {
 const locale = getLocale()
 const dir = getTextDirection(locale)
 
-// The member's theme, density, brand and motion (the settings page), set
-// on `<html>` by the server: the page shows in them from its first frame.
+// The member's theme, mode, contrast, density and motion (the settings
+// page), set on `<html>` by the server: the page shows in them from its first frame.
 const preferences = readPreferences(Astro.cookies)
 const modifiers = preferenceAttributes(preferences)
-/** The browser's bar: the theme chosen, or the system's. */
+/** The browser's bar: the canvas of the theme, in the mode chosen or the system's. */
+const bar = BAR_COLORS[preferences.theme]
 const barColors: { color: string; media?: string }[] =
-  preferences.theme === 'system'
+  preferences.mode === 'system'
     ? [
-        { color: '#ffffff', media: '(prefers-color-scheme: light)' },
-        { color: '#000000', media: '(prefers-color-scheme: dark)' },
+        { color: bar.light, media: '(prefers-color-scheme: light)' },
+        { color: bar.dark, media: '(prefers-color-scheme: dark)' },
       ]
-    : [{ color: preferences.theme === 'dark' ? '#000000' : '#ffffff' }]
+    : [{ color: bar[preferences.mode] }]
 
 const pageTitle = title ? `${title} · ${CONFIG.app.name}` : CONFIG.app.name
 
@@ -94,12 +99,17 @@ const structuredData = jsonLd
     >
     <title>{pageTitle}</title>
     <!--
-      The font (`astro.config.ts`): Instrument Sans, the text of every page,
-      loaded from the start, its upright face only.
+      The fonts (`astro.config.ts`): the one of the theme, the text of every
+      page, is loaded from the start, its upright face only. The other one
+      is declared, for a change of theme in the settings.
     -->
     <Font
       cssVariable="--font-instrument-sans"
-      preload={[{ style: 'normal' }]}
+      preload={preferences.theme === 'bauhaus' && [{ style: 'normal' }]}
+    />
+    <Font
+      cssVariable="--font-geist"
+      preload={preferences.theme === 'cherry-blossom' && [{ style: 'normal' }]}
     />
     <meta
       name="description"

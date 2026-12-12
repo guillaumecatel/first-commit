@@ -77,7 +77,7 @@
 
   /*
    * The backdrop: the cover fills the view, blurred and veiled by the
-   * canvas so the text keeps its contrast in every theme. No component
+   * canvas so the text keeps its contrast in every mode. No component
    * blurs a background: inline styles, from tokens.
    */
   const backdrop = $derived(

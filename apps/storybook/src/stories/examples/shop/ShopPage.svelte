@@ -12,8 +12,8 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { price } from '../shared/format'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import NewsletterForm from '../shared/NewsletterForm.svelte'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import {
     CATEGORIES,
     type Category,
@@ -104,7 +104,7 @@
         aria-label={m.common_search()}
         ><SearchIcon /></Button.Root
       >
-      <ThemeToggle />
+      <ModeToggle />
       <a
         href="#sign-in"
         class="hidden md:inline {link}"

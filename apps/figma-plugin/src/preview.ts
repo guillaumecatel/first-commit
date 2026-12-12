@@ -1,9 +1,11 @@
 /**
  * "Themes" page: the default variant of every component in each combination
- * of the Theme and Density modes. It shows at a glance whether the modes
+ * of the Scheme (mode and contrast) and Density modes. It shows at a glance whether the modes
  * follow the tokens. The page is generated: its previews are replaced on
  * every run, other layers are kept.
  */
+import { figmaTokens } from '@guillaumecatel/design-tokens/figma'
+
 import type { Draw } from './draw'
 
 const PAGE = 'Themes'
@@ -14,7 +16,7 @@ const WIDTH = 960
 const SPACING = 80
 
 /** Modifier collections previewed, every mode of each. */
-const AXES = ['Theme', 'Density'] as const
+const AXES = ['Scheme', 'Density'] as const
 
 export interface PreviewResult {
   /** Combinations left out because a mode is missing. */
@@ -43,16 +45,14 @@ export async function previewModes(
     if (node.getPluginData(MARK)) node.remove()
   }
 
-  const theme = draw.lib.collection(AXES[0])
+  const scheme = draw.lib.collection(AXES[0])
   const density = draw.lib.collection(AXES[1])
   const skipped: string[] = []
-  const expected = {
-    Theme: ['light', 'dark', 'high-contrast'],
-    Density: ['comfortable', 'compact'],
-  }
   for (const axis of AXES) {
     const available = modeNames(draw.lib.collection(axis))
-    for (const mode of expected[axis]) {
+    const expected =
+      figmaTokens.collections.find((c) => c.name === axis)?.modes ?? []
+    for (const mode of expected) {
       if (!available.includes(mode)) skipped.push(`${axis}/${mode}`)
     }
   }
@@ -61,9 +61,9 @@ export async function previewModes(
   for (const densityMode of modeNames(density)) {
     let x = 0
     let rowHeight = 0
-    for (const themeMode of modeNames(theme)) {
+    for (const schemeMode of modeNames(scheme)) {
       const frame = draw.frame({
-        name: `${themeMode} · ${densityMode}`,
+        name: `${schemeMode} · ${densityMode}`,
         direction: 'VERTICAL',
         align: 'MIN',
       })
@@ -76,7 +76,7 @@ export async function previewModes(
       draw.bind(frame, 'itemSpacing', 'space.xl')
       draw.radius(frame, 'radius.lg')
       for (const [collection, mode] of [
-        [theme, themeMode],
+        [scheme, schemeMode],
         [density, densityMode],
       ] as const) {
         const modeId = collection.modes.find((m) => m.name === mode)?.modeId
@@ -85,7 +85,7 @@ export async function previewModes(
       }
 
       frame.appendChild(
-        await draw.text(`Theme: ${themeMode} · Density: ${densityMode}`, {
+        await draw.text(`Scheme: ${schemeMode} · Density: ${densityMode}`, {
           name: 'Title',
           style: 'typography.heading.sm',
           color: 'color.fg.default',

@@ -321,7 +321,7 @@ function generateStory(
 </script>
 
 <!--
-  Accessibility checklist (axe runs on every story, in every theme):
+  Accessibility checklist (axe runs on every story, in every scheme):
   - [ ] Keyboard: every interaction works with the keyboard (Tab, arrows,
         Enter/Space, Escape); a play function covers the main path.
   - [ ] Name: every interactive part has an accessible name (label, aria-label).

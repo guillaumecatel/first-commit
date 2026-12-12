@@ -27,6 +27,7 @@
       src="/images/liked.svg"
       alt=""
       ratio="square"
+      shape="rounded"
       loading="eager"
       bordered
     />

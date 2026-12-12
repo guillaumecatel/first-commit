@@ -33,7 +33,8 @@
   /** Page width and gutters shared by every section. */
   const container = 'mx-auto w-full max-w-(--breakpoint-xl) px-md md:px-xl'
   const section = 'scroll-mt-5xl py-4xl md:py-5xl'
-  const sectionTitle = 'text-heading-2xl text-balance text-fg md:text-display'
+  const sectionTitle =
+    'text-heading-2xl text-balance text-fg-heading md:text-display'
   const sectionLead = 'text-body-lg text-fg-muted'
   const footerLink = `rounded-sm text-body-sm text-fg-muted transition-control hover:text-fg ${focusRing}`
 
@@ -106,7 +107,7 @@
           </a>
           <h1
             id="hero-title"
-            class="text-display text-balance text-fg lg:text-display-lg"
+            class="text-display text-balance text-fg-heading lg:text-display-lg"
           >
             {m.landing_hero_title()}
             <span class="text-fg-muted">{m.landing_hero_title_accent()}</span>
@@ -299,17 +300,17 @@
                 ><Icon.Root><step.icon /></Icon.Root></span
               >
             </span>
-            <h3 class="text-heading-sm text-fg">{step.title()}</h3>
+            <h3 class="text-heading-sm text-fg-heading">{step.title()}</h3>
             <p class="text-body-md text-fg-muted">{step.description()}</p>
           </li>
         {/each}
       </ol>
     </section>
 
-    <!-- Results: a nested dark theme root -->
+    <!-- Results: a nested dark mode root -->
     <section
       aria-labelledby="results-title"
-      data-theme="dark"
+      data-mode="dark"
       class="bg-bg-canvas text-fg"
     >
       <div class="{container} {section} flex flex-col gap-2xl">
@@ -472,14 +473,14 @@
       </Accordion.Root>
     </section>
 
-    <!-- Call to action: a nested dark theme root -->
+    <!-- Call to action: a nested dark mode root -->
     <section
       id="get-started"
       aria-labelledby="cta-title"
       class="{container} pb-4xl md:pb-5xl"
     >
       <div
-        data-theme="dark"
+        data-mode="dark"
         class="bg-bg-canvas text-fg"
       >
         <div class="flex flex-col gap-lg px-md py-4xl md:px-3xl">

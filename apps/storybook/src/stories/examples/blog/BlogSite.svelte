@@ -9,8 +9,8 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { at, date, pad } from '../shared/format'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import NewsletterForm from '../shared/NewsletterForm.svelte'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import {
     BLOG,
     CATEGORIES,
@@ -98,7 +98,7 @@
           </li>
         </ul>
       </nav>
-      <ThemeToggle />
+      <ModeToggle />
     </div>
   </header>
 

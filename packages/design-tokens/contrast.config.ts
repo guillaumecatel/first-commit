@@ -1,7 +1,9 @@
 /**
- * Color pairs that must meet WCAG 2.2 level AA in every theme and brand.
+ * Color pairs that must meet WCAG 2.2 level AA in every theme and scheme, low
+ * contrast included.
  *
- * - Text: 4.5:1 (1.4.3 Contrast Minimum).
+ * - Text: 4.5:1 (1.4.3 Contrast Minimum), 7:1 in high contrast (1.4.6 Contrast
+ *   Enhanced, level AAA).
  * - Large text and non-text UI (borders of controls, focus indicators, state
  *   indicators): 3:1 (1.4.3 and 1.4.11 Non-text Contrast). Flagged `largeText`,
  *   which is the 3:1 threshold of Terrazzo's `a11y/min-contrast` rule.
@@ -31,6 +33,8 @@ const SURFACES = [
   'color.surface.overlay',
 ]
 
+const FRAME = ['color.bg.frame', 'color.bg.bar']
+
 const text = (foreground: string, backgrounds: string[]): ContrastPair[] =>
   backgrounds.map((background) => ({ foreground, background }))
 
@@ -42,6 +46,19 @@ export const contrastPairs: ContrastPair[] = [
   ...text('color.fg.default', [...SURFACES, 'color.surface.sunken']),
   ...text('color.fg.muted', [...SURFACES, 'color.surface.sunken']),
   ...text('color.fg.subtle', SURFACES),
+  // Titles and lone icons, on every surface.
+  ...text('color.fg.heading', [...SURFACES, ...FRAME]),
+  ...text('color.fg.icon', [
+    ...SURFACES,
+    ...FRAME,
+    'color.neutral.subtle',
+    'color.neutral.subtle-hover',
+  ]),
+  // The frame of an application (sidebars, bottom bar): text, pages.
+  ...text('color.fg.default', FRAME),
+  ...text('color.fg.muted', FRAME),
+  ...text('color.fg.subtle', FRAME),
+  ...text('color.action.fg', FRAME),
   ...text('color.fg.inverse', ['color.neutral.solid']),
 
   // Controls.
@@ -83,7 +100,7 @@ export const contrastPairs: ContrastPair[] = [
   ...text('color.media.fg-muted', ['color.media.bg']),
 
   // Focus indicator, drawn outside the element.
-  ...ui('color.focus-ring', SURFACES),
+  ...ui('color.focus-ring', [...SURFACES, ...FRAME]),
 
   // Tones.
   ...TONES.flatMap((tone) => [
@@ -108,7 +125,7 @@ export const contrastPairs: ContrastPair[] = [
     (tone) =>
       ui(`color.${tone}.solid`, ['color.bg.canvas', 'color.surface.default']),
   ),
-  ...ui('color.accent.edge', SURFACES),
+  ...ui('color.accent.edge', [...SURFACES, ...FRAME]),
   ...ui('color.accent.solid', [
     'color.accent.track',
     'color.accent.track-loaded',

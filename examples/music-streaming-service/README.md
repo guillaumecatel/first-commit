@@ -78,7 +78,7 @@ catalog; install Playwright's Chromium with `bunx playwright install chromium`.
 | `/artist/[id]`    | An artist: popular tracks, albums, singles, related artists                             |
 | `/radio/[id]`     | A mix: endless, more tracks drawn as it plays                                           |
 | `/track/[id]`     | The player opened on a track (see below)                                                |
-| `/settings`       | Theme, density, style, motion and language                                              |
+| `/settings`       | Theme, mode, contrast, density, motion and language                                     |
 | `/login`          | Log in: email and password, or Google, Apple, GitHub, Microsoft (simulated)             |
 | `/signup`         | Create the account: name, email, password and the terms, or a service                   |
 | `/reset-password` | The address to mail a link to, then the new password (`?token=`)                        |
@@ -119,8 +119,8 @@ player and the library.
 - The player's logic is pure and unit tested (`player.test.ts`).
 - The library, the liked tracks and the preferences live in cookies
   (`library`, `liked`, `preferences`), so the server renders them: the sidebar with its
-  library, the page in its theme with no flash (`data-theme`,
-  `data-density`, `data-brand` and `data-motion` on `<html>`).
+  library, the page in its theme and mode with no flash (`data-theme`,
+  `data-mode`, `data-contrast`, `data-density` and `data-motion` on `<html>`).
 
 ### Demo account
 
@@ -167,5 +167,6 @@ component, compound components) are composed in a Svelte island
 
 ## Fonts
 
-Instrument Sans (SIL Open Font License), from `@guillaumecatel/fonts`, served
-and preloaded by Astro's font API (`astro.config.ts`).
+The typeface of each theme (Instrument Sans, Geist; SIL Open Font License), from
+`@guillaumecatel/fonts`, served by Astro's font API (`astro.config.ts`), which
+preloads the one of the theme shown.

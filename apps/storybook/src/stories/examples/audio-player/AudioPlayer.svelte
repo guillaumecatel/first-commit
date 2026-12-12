@@ -35,7 +35,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { at, duration, number, pad } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import {
     APP,
     COLLECTIONS,
@@ -777,7 +777,7 @@
     class="flex items-center justify-between border-b border-border px-lg py-xs lg:hidden"
   >
     <p class="text-heading-sm">{APP.name}</p>
-    <ThemeToggle />
+    <ModeToggle />
   </header>
 
   <Splitter.Root
@@ -802,7 +802,7 @@
             {#if !compact}
               <p class="text-heading-sm">{APP.name}</p>
             {/if}
-            <ThemeToggle />
+            <ModeToggle />
           </div>
           {@render navigation(false)}
           <section

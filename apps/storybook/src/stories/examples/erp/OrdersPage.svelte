@@ -105,7 +105,7 @@
   <div class="flex flex-wrap items-end justify-between gap-md">
     <div class="flex flex-col gap-3xs">
       <p class="text-label-sm text-fg-muted">{m.erp_sales()}</p>
-      <h1 class="text-heading-lg text-fg">{m.erp_nav_orders()}</h1>
+      <h1 class="text-heading-lg text-fg-heading">{m.erp_nav_orders()}</h1>
     </div>
 
     <Button.Root onclick={() => (dialogOpen = true)}>
@@ -250,7 +250,7 @@
     <div class="flex flex-wrap items-end gap-md">
       <h2
         id="orders-title"
-        class="me-auto text-heading-sm text-fg"
+        class="me-auto text-heading-sm text-fg-heading"
       >
         {m.erp_orders()}
       </h2>

@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The default style of the settings is named Bauhaus, with an acid green
+- The settings choose the theme (Bauhaus, Cherry Blossom), the mode (system, light,
+  dark) and the contrast (system, high, soft) separately; a high
+  contrast is available in dark, and follows the system
+- Covers follow the corners of the theme: square in Bauhaus, round in Cherry Blossom
+- The default theme of the settings is named Bauhaus, with an acid green
   accent for the states; the logo is ink on acid green, the app icons acid
   green on black
 

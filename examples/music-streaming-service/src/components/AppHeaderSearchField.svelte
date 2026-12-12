@@ -280,7 +280,7 @@
                         alt=""
                         size="md"
                         ratio="square"
-                        shape={result.type === 'artist' ? 'circle' : 'square'}
+                        shape={result.type === 'artist' ? 'circle' : 'rounded'}
                         bordered
                       />
                       <Stack.Root gap="none">

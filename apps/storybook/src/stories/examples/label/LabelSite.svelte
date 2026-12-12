@@ -36,9 +36,9 @@
   const link = `rounded-sm text-label-sm transition-control hover:text-fg-muted ${focusRing}`
 </script>
 
-<!-- A label of the night: the page is a nested dark theme root. -->
+<!-- A label of the night: the page is a nested dark mode root. -->
 <div
-  data-theme="dark"
+  data-mode="dark"
   class="min-h-dvh bg-bg-canvas text-fg"
 >
   <header

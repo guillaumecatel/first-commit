@@ -94,7 +94,7 @@ export const previewUrl = (
   storyId: string,
   globals: Record<string, unknown>,
 ) => {
-  const forwarded = ['theme', 'brand', 'density', 'motion']
+  const forwarded = ['theme', 'mode', 'contrast', 'density', 'motion']
     .filter((name) => typeof globals[name] === 'string')
     .map((name) => `${name}:${globals[name]}`)
     .join(';')

@@ -5,7 +5,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { pad } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import {
     DISCIPLINES,
     disciplineLabel,
@@ -92,7 +92,7 @@
           >
         </li>
       </ul>
-      <ThemeToggle />
+      <ModeToggle />
     </nav>
   </header>
 

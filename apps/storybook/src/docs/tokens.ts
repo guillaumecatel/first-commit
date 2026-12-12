@@ -1,9 +1,12 @@
 /**
  * Helpers of the Foundations pages: read the resolved tokens of the current
- * theme and brand, format their values and compute WCAG contrast ratios.
+ * theme, mode and contrast, format their values and compute WCAG contrast ratios.
  */
 import { resolver } from '@guillaumecatel/design-tokens'
-import { defaults } from '@guillaumecatel/design-tokens/modifiers'
+import {
+  type ModifierContexts,
+  resolverInput,
+} from '@guillaumecatel/design-tokens/modifiers'
 
 export interface Token {
   id: string
@@ -15,15 +18,16 @@ export interface Token {
 
 type Globals = Record<string, string | undefined>
 
-/** Every token of the current theme, brand and density. */
+/** Every token of the current theme, mode, contrast and density. */
 export function tokensFor(globals: Globals = {}): Token[] {
-  const input = {
-    theme: globals.theme ?? defaults.theme,
-    brand: globals.brand ?? defaults.brand,
-    density: globals.density ?? defaults.density,
-  }
+  const { theme, mode, contrast, density } = globals
+  const choices = Object.fromEntries(
+    Object.entries({ theme, mode, contrast, density }).filter(
+      ([, value]) => value !== undefined,
+    ),
+  ) as Partial<ModifierContexts>
   const set = resolver.apply(
-    input as Parameters<typeof resolver.apply>[0],
+    resolverInput(choices) as Parameters<typeof resolver.apply>[0],
   ) as unknown as Record<string, Omit<Token, 'id'>>
   return Object.entries(set).map(([id, token]) => ({ id, ...token }))
 }

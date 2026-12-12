@@ -9,7 +9,7 @@ export const styles = tv({
       'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch',
     ],
     indicator: [
-      '-z-(--ds-z-raised) rounded-[calc(var(--ds-segment-group-radius)-var(--ds-segment-group-padding))] bg-(--ds-segment-group-indicator) shadow-xs',
+      '-z-(--ds-z-raised) rounded-[calc(var(--ds-segment-group-radius)-var(--ds-segment-group-padding))] bg-(--ds-segment-group-indicator) shadow-xs inset-ring inset-ring-(--ds-segment-group-indicator-border)',
       'w-(--width) h-(--height) top-(--top) left-(--left) [--transition-duration:var(--ds-duration-normal)] [--transition-timing-function:var(--ds-easing-standard)]',
     ],
     item: [

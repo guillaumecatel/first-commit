@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
+  import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
   import * as Badge from '@guillaumecatel/svelte/components/badge'
   import * as Button from '@guillaumecatel/svelte/components/button'
   import * as Card from '@guillaumecatel/svelte/components/card'
@@ -16,7 +16,7 @@
       docs: {
         description: {
           component:
-            'Each modifier is applied with a data attribute on a theme root (`<html>` by default): `data-theme`, `data-brand`, `data-density`, `data-motion`. Nested theme roots are supported: put `data-theme` on any element, with `data-brand` / `data-density` on the same element or an ancestor.',
+            'A theme is an identity (`data-theme`); each one has a light and a dark mode (`data-mode`), in standard, high or low contrast (`data-contrast`). Density and motion combine with all of them. Any element with `data-mode` is a mode root: put the other attributes on it or on an ancestor.',
         },
       },
     },
@@ -69,22 +69,42 @@
   {/snippet}
 </Story>
 
-<Story name="Nested theme roots">
+<Story name="Modes and contrasts">
   {#snippet template()}
-    <div class="grid gap-lg md:grid-cols-2">
-      {#each [
-        { theme: 'light', brand: 'bauhaus', density: 'comfortable' },
-        { theme: 'dark', brand: 'alt', density: 'compact' },
-      ] as root (root.theme)}
+    <div class="grid gap-lg md:grid-cols-3">
+      {#each schemes as { name, mode, contrast } (name)}
         <section
-          data-theme={root.theme}
-          data-brand={root.brand}
-          data-density={root.density}
-          aria-label={`${root.theme}, ${root.brand} brand, ${root.density}`}
+          data-mode={mode}
+          data-contrast={contrast}
+          aria-label={`${mode}, ${contrast} contrast`}
           class="flex flex-col gap-sm rounded-lg bg-bg-canvas p-lg text-fg"
         >
           <p class="text-caption text-fg-muted">
-            data-theme="{root.theme}" data-brand="{root.brand}" data-density="{root.density}"
+            data-mode="{mode}" data-contrast="{contrast}"
+          </p>
+          {@render sample()}
+        </section>
+      {/each}
+    </div>
+  {/snippet}
+</Story>
+
+<Story name="Nested mode roots">
+  {#snippet template()}
+    <div class="grid gap-lg md:grid-cols-2">
+      {#each [
+        { theme: 'bauhaus', mode: 'light', density: 'comfortable' },
+        { theme: 'cherry-blossom', mode: 'dark', density: 'compact' },
+      ] as root (root.theme)}
+        <section
+          data-theme={root.theme}
+          data-mode={root.mode}
+          data-density={root.density}
+          aria-label={`${root.theme} theme, ${root.mode}, ${root.density}`}
+          class="flex flex-col gap-sm rounded-lg bg-bg-canvas p-lg text-fg"
+        >
+          <p class="text-caption text-fg-muted">
+            data-theme="{root.theme}" data-mode="{root.mode}" data-density="{root.density}"
           </p>
           {@render sample()}
         </section>

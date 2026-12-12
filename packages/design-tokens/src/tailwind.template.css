@@ -20,7 +20,7 @@
 
 /*
  * Tailwind theme → design tokens. `inline` makes utilities read the `--ds-*`
- * variables directly, so they follow the closest theme root.
+ * variables directly, so they follow the closest mode root.
  */
 @theme inline {
   /* @tz-theme */
@@ -29,27 +29,37 @@
 /*
  * Typography styles: Tailwind's `--text-*` theme sets the size, line height,
  * letter spacing and weight; these utilities add the font family of the style,
- * so `text-label-md` uses the label font of the brand.
+ * so `text-label-md` uses the label font of the theme.
  */
 /* @tz-utilities */
 
-/* Theme variants, for the rare styles a semantic token cannot express. */
+/* Mode and contrast variants, for the rare styles a semantic token cannot express. */
 @custom-variant dark {
-  &:where([data-theme="dark"], [data-theme="dark"] *) {
+  &:where([data-mode="dark"], [data-mode="dark"] *) {
     @slot;
   }
   @media (prefers-color-scheme: dark) {
-    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+    &:where(:root:not([data-mode]), :root:not([data-mode]) *) {
       @slot;
     }
   }
 }
 @custom-variant high-contrast {
-  &:where([data-theme="high-contrast"], [data-theme="high-contrast"] *) {
+  &:where([data-contrast="high"], [data-contrast="high"] *) {
     @slot;
   }
   @media (prefers-contrast: more) {
-    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+    &:where(:root:not([data-contrast]), :root:not([data-contrast]) *) {
+      @slot;
+    }
+  }
+}
+@custom-variant low-contrast {
+  &:where([data-contrast="low"], [data-contrast="low"] *) {
+    @slot;
+  }
+  @media (prefers-contrast: less) {
+    &:where(:root:not([data-contrast]), :root:not([data-contrast]) *) {
       @slot;
     }
   }

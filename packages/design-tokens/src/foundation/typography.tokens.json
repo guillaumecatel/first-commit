@@ -126,55 +126,5 @@
     "relaxed": {
       "$value": 1.65
     }
-  },
-  "letter-spacing": {
-    "$type": "dimension",
-    "$description": "Tracking. Large type is tracked tighter, uppercase labels wider.",
-    "compressed": {
-      "$value": {
-        "value": -0.25,
-        "unit": "rem"
-      },
-      "$description": "Poster headlines (≥ 5rem)."
-    },
-    "tightest": {
-      "$value": {
-        "value": -0.125,
-        "unit": "rem"
-      },
-      "$description": "Display headlines."
-    },
-    "tighter": {
-      "$value": {
-        "value": -0.046875,
-        "unit": "rem"
-      },
-      "$description": "Large headings."
-    },
-    "tight": {
-      "$value": {
-        "value": -0.015625,
-        "unit": "rem"
-      }
-    },
-    "normal": {
-      "$value": {
-        "value": 0,
-        "unit": "rem"
-      }
-    },
-    "wide": {
-      "$value": {
-        "value": 0.025,
-        "unit": "rem"
-      }
-    },
-    "wider": {
-      "$value": {
-        "value": 0.0625,
-        "unit": "rem"
-      },
-      "$description": "Uppercase labels and overlines."
-    }
   }
 }

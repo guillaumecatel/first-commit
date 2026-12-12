@@ -81,6 +81,7 @@
         alt=""
         size="md"
         ratio="square"
+        shape="rounded"
         bordered
       />
       <Item.MediaOverlay

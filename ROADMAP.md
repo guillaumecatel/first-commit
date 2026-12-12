@@ -18,7 +18,8 @@ The repository has two roles:
 
 ## Already there
 
-- Design tokens with themes, brands, densities and reduced motion
+- Design tokens with themes, light and dark modes, contrasts, densities and
+  reduced motion
 - Svelte 5 components, documented and tested in Storybook
 - Figma plugin generated from the same tokens
 - Tonal, a complete example application
@@ -38,21 +39,23 @@ Make the design system legally and visually ready to be reused.
       the apps and the Figma plugin
 - [ ] Remove the Satoshi files from the Git history: their license forbids
       redistribution
-- [x] Let each brand set the ink of its actions, apart from its accent color;
-      name the default brand `bauhaus`, mostly monochrome
+- [x] Let each theme set the ink of its actions, apart from its accent color;
+      name the default theme `bauhaus`, mostly monochrome
+- [x] Make a theme an identity, with a light and a dark mode, each in standard,
+      high and low contrast
 - [ ] Set the letter spacing in `em`, so large titles keep their rhythm on
       small screens
 - [ ] Write one rule for corners and apply it everywhere
 - [ ] Review the hierarchy: page titles, section titles, form controls
 
-**Done when** three very different brands work without changing a component.
+**Done when** three very different themes work without changing a component.
 
 ## 2. Showcase
 
 Make the work visible and solid in real conditions.
 
 - [ ] Fix the right-to-left layout of Tonal in Arabic
-- [ ] Test what the CI does not see yet: right-to-left, the second brand, the
+- [ ] Test what the CI does not see yet: right-to-left, the second theme, the
       compact density, small screens and the example pages
 - [ ] Cover Tonal's main journeys end to end: play, search, sign in
 - [ ] Add the missing common components: alert, breadcrumb, empty state

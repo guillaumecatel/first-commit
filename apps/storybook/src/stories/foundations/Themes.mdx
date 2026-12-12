@@ -6,22 +6,41 @@ import * as ThemesStories from './Themes.stories.svelte'
 
 # Themes
 
-Each modifier is applied with a data attribute on a theme root (`<html>` by
-default): `data-theme`, `data-brand`, `data-density`, `data-motion`. Switch
-them in the toolbar.
+A theme is an identity, not a color mode: each one comes in light and dark, and
+each mode in three contrasts.
+
+| Level | Values | Attribute |
+| --- | --- | --- |
+| Theme | `bauhaus`, `cherry-blossom` | `data-theme` |
+| Mode | `light`, `dark` | `data-mode` |
+| Contrast | `standard`, `high`, `low` | `data-contrast` |
+
+Density (`data-density`) and motion (`data-motion`) combine with all of them.
+Switch them in the toolbar.
 
 ## Current theme
 
-The components follow the modifiers of `<html>`.
+The components follow the attributes of `<html>`.
 
 <Canvas
   of={ThemesStories.CurrentTheme}
   sourceState="none"
 />
 
-## Nested theme roots
+## Modes and contrasts
 
-Put `data-theme` on any element, with `data-brand` / `data-density` on the same
-element or an ancestor, to theme a part of the page differently.
+High contrast reaches 7:1 on text (WCAG AAA). Low contrast is softer for the
+eyes, and still meets AA. Without `data-mode` or `data-contrast`, the page
+follows the system (`prefers-color-scheme`, `prefers-contrast`).
 
-<Canvas of={ThemesStories.NestedThemeRoots} />
+<Canvas
+  of={ThemesStories.ModesAndContrasts}
+  sourceState="none"
+/>
+
+## Nested mode roots
+
+Put `data-mode` on any element, with the other attributes on the same element
+or an ancestor, to theme a part of the page differently.
+
+<Canvas of={ThemesStories.NestedModeRoots} />

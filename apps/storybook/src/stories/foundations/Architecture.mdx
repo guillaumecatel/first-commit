@@ -5,7 +5,7 @@ import { Meta } from '@storybook/addon-docs/blocks'
 # Design token architecture
 
 Every visual decision of the components comes from a design token. Changing a
-token restyles every component that uses it, in every theme; components never
+token restyles every component that uses it, in every theme and mode; components never
 hard-code a color, a size or a duration.
 
 The tokens live in `packages/design-tokens/src` as [DTCG](https://www.designtokens.org/)
@@ -17,7 +17,7 @@ JSON, and [Terrazzo](https://terrazzo.app) builds them into CSS variables
 | Layer | Folder | Example | Who uses it |
 | --- | --- | --- | --- |
 | **Primitives** | `foundation/` | `palette.blue.600`, `space.md`, `font-size.lg` | Semantic tokens only |
-| **Semantic** | `theme/`, `semantic/`, `brand/`, `density/`, `motion/` | `color.accent.solid`, `control.height.md`, `typography.body.md` | Components and applications |
+| **Semantic** | `semantic/`, `themes/`, `schemes/`, `density/`, `motion/` | `color.accent.solid`, `control.height.md`, `typography.body.md` | Components and applications |
 | **Component** | `components/` | `button.height.md → {control.height.md}` | One component family |
 
 - **Primitives** are raw scales. They are never used by a component: the
@@ -33,29 +33,32 @@ JSON, and [Terrazzo](https://terrazzo.app) builds them into CSS variables
   styles every field (input, select, combobox, number, password, date, tags…),
   `popover.*` every floating surface, `list-item.*` every option.
 
-## Four modifiers
+## Theme, mode, contrast
 
-The resolver (`tokens.resolver.json`) combines four orthogonal modifiers. Each
-one owns its own tokens, so they combine freely:
+A theme is an identity. It has a light and a dark mode, and each mode has three
+contrasts. Density and motion combine with all of them:
 
-| Modifier | Contexts | Owns | Attribute |
+| Choice | Contexts | Sets | Attribute |
 | --- | --- | --- | --- |
-| `theme` | `light`, `dark`, `high-contrast` | Semantic colors, shadows, focus ring width | `data-theme` |
-| `brand` | `bauhaus`, `alt` | Ink of the actions, accent ramp, radius scale, font families | `data-brand` |
+| `theme` | `bauhaus`, `cherry-blossom` | Backgrounds, neutral and accent ramps, ink of the actions, radius scale, font families, tracking | `data-theme` |
+| `mode` | `light`, `dark` | Semantic colors, shadows | `data-mode` |
+| `contrast` | `standard`, `high`, `low` | Semantic colors, focus ring width | `data-contrast` |
 | `density` | `comfortable`, `compact` | Control sizes, surface insets | `data-density` |
 | `motion` | `no-preference`, `reduced` | Durations | `data-motion` |
 
 ```html
-<html data-theme="dark" data-brand="alt" data-density="compact">
+<html data-theme="cherry-blossom" data-mode="dark" data-contrast="high">
 ```
 
-- Without `data-theme`, the page follows `prefers-color-scheme` and, for a
-  light preference, `prefers-contrast` (the high-contrast theme is light; the
-  dark theme is kept for a dark preference). Without `data-motion`, the page
-  follows `prefers-reduced-motion`.
-- Any element with `data-theme` is a *theme root*: nested themes work (try the
-  **Layout → All themes side by side** toolbar menu). Put `data-brand`,
-  `data-density` and `data-motion` on a theme root or one of its ancestors.
+- Without `data-mode`, `data-contrast` or `data-motion`, the page follows
+  `prefers-color-scheme`, `prefers-contrast` or `prefers-reduced-motion`. Each
+  one is independent: choosing the dark mode keeps the contrast of the system.
+- Any element with `data-mode` is a *mode root*: nested modes work (try the
+  **Layout → All modes side by side** toolbar menu). Put the other attributes on
+  a mode root or one of its ancestors.
+- Mode and contrast both decide every color, so the resolver
+  (`tokens.resolver.json`) holds them in one modifier, `scheme` (`light`,
+  `light-high`, `dark-low`…). A token belongs to a single modifier.
 - Content rendered in a portal (dialogs, popovers, toasts) follows the `<html>`
   element.
 
@@ -80,15 +83,16 @@ exist. `bun run test` in `packages/svelte` also rejects hard-coded values
 
 - **Contrast**: `packages/design-tokens/contrast.config.ts` lists the color pairs
   that must meet WCAG 2.2 AA (4.5:1 for text, 3:1 for UI and large text). The
-  build fails when one fails, in any theme and brand.
+  build fails when one fails, in any theme, mode and contrast. Text must reach
+  7:1 (AAA) in high contrast, and low contrast never goes under AA.
 - **Focus**: every interactive element shows the `focus-ring` outline (an
-  outline, so it survives forced colors mode). Its width grows in the
-  high-contrast theme.
+  outline, so it survives forced colors mode). Its width grows in
+  high contrast.
 - **Target size**: `size.target-min` (24px, WCAG 2.5.8) extends the hit area of
   small controls (`target-min` utility).
 - **Motion**: durations drop to 0 for reduced motion.
 - **Tests**: every story runs its interaction and accessibility (axe) tests in
-  the light, dark and high-contrast themes.
+  the light and dark modes, in their three contrasts.
 
 ## Adding or changing a token
 

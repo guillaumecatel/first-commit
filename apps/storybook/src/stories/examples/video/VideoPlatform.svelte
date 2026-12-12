@@ -16,7 +16,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { ago, compact, duration } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import { CATEGORIES, FEATURED, PLATFORM, VIDEOS, type Video } from './data'
 
   let playing = $state(false)
@@ -80,7 +80,7 @@
       </form>
     </search>
     <div class="ms-auto flex items-center gap-xs md:ms-0">
-      <ThemeToggle />
+      <ModeToggle />
       <Button.Root
         variant="outline"
         tone="neutral"

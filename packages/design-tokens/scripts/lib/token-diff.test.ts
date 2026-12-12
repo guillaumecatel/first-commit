@@ -26,20 +26,20 @@ const resolver = (sets: Record<string, TokenSet>): Resolver => ({
 
 describe('inputKey', () => {
   test('is independent of the input order', () => {
-    expect(inputKey({ theme: 'dark', brand: 'acme' })).toBe(
-      'brand=acme, theme=dark',
+    expect(inputKey({ theme: 'acme', scheme: 'dark' })).toBe(
+      'scheme=dark, theme=acme',
     )
   })
 })
 
 describe('diffTokens', () => {
   const base = resolver({
-    'theme=light': { a: token(1), b: token(2), gone: token(3) },
-    'theme=dark': { a: token(1), b: token(4), gone: token(3) },
+    'scheme=light': { a: token(1), b: token(2), gone: token(3) },
+    'scheme=dark': { a: token(1), b: token(4), gone: token(3) },
   })
   const head = resolver({
-    'theme=light': { a: token(1), b: token(5), fresh: token(6) },
-    'theme=dark': { a: token(1), b: token(4), fresh: token(6) },
+    'scheme=light': { a: token(1), b: token(5), fresh: token(6) },
+    'scheme=dark': { a: token(1), b: token(4), fresh: token(6) },
   })
 
   test('finds added, removed and changed tokens per permutation', () => {
@@ -47,22 +47,22 @@ describe('diffTokens', () => {
     expect([...diff.added]).toEqual(['fresh'])
     expect([...diff.removed]).toEqual(['gone'])
     expect([...diff.changed.keys()]).toEqual(['b'])
-    expect(diff.changed.get('b')?.get('theme=light')).toBe('2 → 5')
+    expect(diff.changed.get('b')?.get('scheme=light')).toBe('2 → 5')
     expect(diff.permutations).toBe(2)
   })
 
   test('compares aliases rather than resolved values', () => {
     const diff = diffTokens(
-      resolver({ 'theme=light': { a: token(1, 'x') } }),
-      resolver({ 'theme=light': { a: token(1, 'y') } }),
+      resolver({ 'scheme=light': { a: token(1, 'x') } }),
+      resolver({ 'scheme=light': { a: token(1, 'y') } }),
     )
-    expect(diff.changed.get('a')?.get('theme=light')).toBe('{x} → {y}')
+    expect(diff.changed.get('a')?.get('scheme=light')).toBe('{x} → {y}')
   })
 
   test('falls back to the base default for a new modifier', () => {
     const diff = diffTokens(
-      resolver({ 'theme=light': { a: token(1) } }),
-      resolver({ 'density=compact, theme=light': { a: token(1) } }),
+      resolver({ 'scheme=light': { a: token(1) } }),
+      resolver({ 'density=compact, scheme=light': { a: token(1) } }),
     )
     expect(diff.added.size + diff.removed.size + diff.changed.size).toBe(0)
   })
@@ -99,8 +99,8 @@ describe('renderReport', () => {
           [
             'b',
             new Map([
-              ['theme=light', '1 → 2'],
-              ['theme=dark', '1 → 2'],
+              ['scheme=light', '1 → 2'],
+              ['scheme=dark', '1 → 2'],
             ]),
           ],
         ]),
@@ -119,9 +119,9 @@ describe('renderReport', () => {
     const report = renderReport({
       added: new Set(),
       removed: new Set(),
-      changed: new Map([['b', new Map([['theme=dark', '1 → 2']])]]),
+      changed: new Map([['b', new Map([['scheme=dark', '1 → 2']])]]),
       permutations: 2,
     })
-    expect(report).toContain('| `b` | theme=dark: 1 → 2 | — |')
+    expect(report).toContain('| `b` | scheme=dark: 1 → 2 | — |')
   })
 })

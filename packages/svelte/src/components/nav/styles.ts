@@ -13,8 +13,8 @@ export const styles = tv({
     list: '',
     item: 'flex',
     link: [
-      'flex w-full transition-control hover:text-fg',
-      'aria-[current=page]:text-fg',
+      'flex w-full transition-control not-aria-[current=page]:hover:text-fg',
+      'aria-[current=page]:text-action-fg',
       focusRing,
     ],
   },
@@ -27,7 +27,7 @@ export const styles = tv({
         // control around its icon, in the middle of the line.
         item: '@max-xs/sidebar:justify-center',
         link: [
-          'items-center gap-sm rounded-full text-fg-muted px-sm py-xs text-action-md hover:bg-neutral-subtle aria-[current=page]:bg-neutral-subtle [&_svg]:size-icon-sm',
+          'items-center gap-sm rounded-full text-fg-muted px-sm py-xs text-action-md hover:bg-neutral-subtle aria-[current=page]:bg-action-subtle [&_svg]:size-icon-sm',
           '@max-xs/sidebar:size-(--ds-control-height-md) @max-xs/sidebar:justify-center @max-xs/sidebar:p-0',
         ],
       },

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
+  import { modifiers, schemes } from '@guillaumecatel/design-tokens/modifiers'
   import * as Locale from '@guillaumecatel/svelte/utilities/locale'
   import type { Snippet } from 'svelte'
 
@@ -8,16 +8,15 @@
   interface Props {
     /** Selected context of every modifier, from the toolbar globals. */
     contexts: Record<string, string>
-    /** `single` renders the story once; `themes` once per theme, side by side. */
-    layout: 'single' | 'themes'
+    /** `single` renders the story once; `schemes` once per mode and contrast,
+     *  side by side. */
+    layout: 'single' | 'schemes'
     /** Locale of the toolbar, already applied to Paraglide and <html>. */
     locale: string
     children: Snippet
   }
 
   let { contexts, layout, locale, children }: Props = $props()
-
-  const themes = modifiers.find((m) => m.name === 'theme')?.contexts ?? []
 
   // Applied on <html>, so portalled content (dialogs, popovers, toasts) is
   // themed too.
@@ -48,15 +47,16 @@
 {/key}
 
 {#snippet story()}
-  {#if layout === 'themes'}
+  {#if layout === 'schemes'}
     <div class="grid gap-lg md:grid-cols-3">
-      {#each themes as theme (theme)}
+      {#each schemes as { name, mode, contrast } (name)}
         <section
-          data-theme={theme}
-          aria-label={`Theme: ${theme}`}
+          data-mode={mode}
+          data-contrast={contrast}
+          aria-label={`${mode}, ${contrast} contrast`}
           class="flex flex-col gap-md rounded-lg border border-border bg-bg-canvas p-lg text-fg"
         >
-          <p class="text-caption text-fg-muted">{theme}</p>
+          <p class="text-caption text-fg-muted">{mode}, {contrast} contrast</p>
           {@render children()}
         </section>
       {/each}

@@ -10,11 +10,11 @@ static faces, and a typed manifest of the families.
 
 | Family              | Use                                                         | Styles         | Static weights | Variable axis  |
 | ------------------- | ----------------------------------------------------------- | -------------- | -------------- | -------------- |
-| Instrument Sans     | The typeface of the `bauhaus` brand: headings, text, labels | Normal, italic | 400–700 (4)    | `wght` 400–700 |
+| Instrument Sans     | The typeface of the `bauhaus` theme: headings, text, labels | Normal, italic | 400–700 (4)    | `wght` 400–700 |
 | Geist Mono          | Code                                                        | Normal, italic | 100–900 (9)    | `wght` 100–900 |
-| Geist               | Available for a brand                                       | Normal, italic | 100–900 (9)    | `wght` 100–900 |
-| Hanken Grotesk      | Available for a brand                                       | Normal, italic | 100–900 (9)    | `wght` 100–900 |
-| Bricolage Grotesque | Available for a brand, at its best in large titles          | Normal         | 200–800 (7)    | `wght` 200–800 |
+| Geist               | The typeface of the `cherry-blossom` theme                  | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Hanken Grotesk      | Available for a theme                                       | Normal, italic | 100–900 (9)    | `wght` 100–900 |
+| Bricolage Grotesque | Available for a theme, at its best in large titles          | Normal         | 200–800 (7)    | `wght` 200–800 |
 
 Every family is under the SIL Open Font License (`files/<slug>/LICENSE.txt`),
 which allows redistributing the files. None of them covers Arabic, which falls
@@ -25,8 +25,8 @@ and those of Bricolage Grotesque a width and an optical size axis (`opsz`
 12–96, applied by the browser from the font size). The stylesheets declare the
 weight axis only.
 
-To use another family for a brand, change the `font-family.*` tokens of the
-brand (`packages/design-tokens/src/brand`) and import its stylesheet.
+To use another family for a theme, change the `font-family.*` tokens of its
+identity (`packages/design-tokens/src/themes/<name>/identity.tokens.json`) and import its stylesheet.
 
 ## Package status
 

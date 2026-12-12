@@ -15,7 +15,7 @@
   import UserIcon from '@lucide/svelte/icons/user'
   import XIcon from '@lucide/svelte/icons/x'
   import { m } from '../../../translations/messages.js'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import { NAVIGATION, ORDERS, type Order, type PageId } from './data'
   import Navigation from './Navigation.svelte'
   import OrdersPage from './OrdersPage.svelte'
@@ -97,7 +97,7 @@
       Acme ERP <span aria-hidden="true">/</span>
       <span class="text-fg">{pageLabel}</span>
     </p>
-    <ThemeToggle />
+    <ModeToggle />
     <Button.Root
       variant="ghost"
       tone="neutral"

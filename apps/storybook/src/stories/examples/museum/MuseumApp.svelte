@@ -15,7 +15,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { date, pad, price } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import {
     EXHIBITION,
     MEDIA,
@@ -80,7 +80,7 @@
       >{MUSEUM.name}</a
     >
     <p class="hidden {overline} md:block">{m.museum_open_today()}</p>
-    <ThemeToggle />
+    <ModeToggle />
   </header>
 
   <main class="flex-1">
