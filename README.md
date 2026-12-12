@@ -101,4 +101,4 @@ Details, and what is out of scope for now: [ROADMAP.md](./ROADMAP.md).
 
 ## License
 
-[MIT](./LICENSE) © [Guillaume Catel](https://first-commit.site)
+[MIT](./LICENSE) © [Guillaume Catel](https://guillaumecatel.com)

@@ -7,7 +7,7 @@ privately:
 
 - with GitHub's private vulnerability reporting ("Security" tab, "Report a
   vulnerability"), when it is enabled on the repository;
-- otherwise by email to [contact@first-commit.site](mailto:contact@first-commit.site).
+- otherwise by email to [hello@guillaumecatel.com](mailto:hello@guillaumecatel.com).
 
 Include a description of the issue, the steps to reproduce it, the affected
 workspace or file, and its potential impact. We aim to acknowledge reports
