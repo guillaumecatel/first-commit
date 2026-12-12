@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Carousel from '@first-commit/svelte/components/carousel'
-  import * as Section from '@first-commit/svelte/components/section'
-  import * as Skeleton from '@first-commit/svelte/components/skeleton'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Carousel from '@guillaumecatel/svelte/components/carousel'
+  import * as Section from '@guillaumecatel/svelte/components/section'
+  import * as Skeleton from '@guillaumecatel/svelte/components/skeleton'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   interface Props {
     /** Announced to assistive technologies while the shelf loads. */

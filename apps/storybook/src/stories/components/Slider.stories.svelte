@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Slider from '@first-commit/svelte/components/slider'
+  import * as Slider from '@guillaumecatel/svelte/components/slider'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

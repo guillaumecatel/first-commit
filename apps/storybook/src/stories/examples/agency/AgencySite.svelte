@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as ToggleGroup from '@first-commit/svelte/components/toggle-group'
-  import { focusRing } from '@first-commit/svelte/recipes'
+  import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
+  import { focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'

@@ -1,10 +1,10 @@
-# @first-commit/design-tokens
+# @guillaumecatel/design-tokens
 
-![Tested build helpers line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/design-tokens.svg)
+![Tested build helpers line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/design-tokens.svg)
 
 Line coverage of build helpers loaded by Bun unit tests, not of the tokens.
 
-Design tokens of the First Commit design system: the single source of truth for
+Design tokens of this repository: the single source of truth for
 every color, size, typography style, radius, shadow and duration of the
 components.
 
@@ -14,15 +14,15 @@ theme and a typed JavaScript resolver.
 
 ## Package status
 
-This package is private: it is only consumed inside the First Commit monorepo
-(by `@first-commit/svelte` and the Storybook app). It is still built, so
+This package is private: it is only consumed inside this monorepo
+(by `@guillaumecatel/svelte` and the Storybook app). It is still built, so
 the generated outputs are tested like a published package. `tailwindcss` is a
 peer dependency: `tokens.tailwind.css` imports it.
 
 ```json
 {
   "dependencies": {
-    "@first-commit/design-tokens": "workspace:*"
+    "@guillaumecatel/design-tokens": "workspace:*"
   }
 }
 ```
@@ -32,7 +32,7 @@ peer dependency: `tokens.tailwind.css` imports it.
 ### Tailwind (recommended)
 
 ```css
-@import "@first-commit/design-tokens/tailwind.css";
+@import "@guillaumecatel/design-tokens/tailwind.css";
 ```
 
 It imports Tailwind, the token variables, and a theme made of the tokens only:
@@ -74,14 +74,14 @@ The template also defines:
 ### CSS only
 
 ```css
-@import "@first-commit/design-tokens/css";
+@import "@guillaumecatel/design-tokens/css";
 ```
 
 ### JavaScript
 
 ```ts
-import { resolver } from '@first-commit/design-tokens'
-import { defaults, modifiers } from '@first-commit/design-tokens/modifiers'
+import { resolver } from '@guillaumecatel/design-tokens'
+import { defaults, modifiers } from '@guillaumecatel/design-tokens/modifiers'
 
 const tokens = resolver.apply({ theme: 'dark', brand: 'alt' })
 tokens['color.accent.solid'].$value // { colorSpace: 'oklch', components: [...] }
@@ -91,7 +91,7 @@ modifiers // [{ name: 'theme', attribute: 'data-theme', contexts: ['light', 'dar
 
 ### Figma
 
-`@first-commit/design-tokens/figma` exports the tokens as Figma variables, text
+`@guillaumecatel/design-tokens/figma` exports the tokens as Figma variables, text
 styles and effect styles, read by the Figma plugin (`apps/figma-plugin`):
 
 | Figma                | Tokens                                                                                                                                             |
@@ -153,14 +153,14 @@ The three layers:
 
 ## Fluid typography
 
-A typography token with the `dev.first-commit.fluid` extension grows with the
+A typography token with the `dev.guillaumecatel.fluid` extension grows with the
 viewport, from its `min` font size at `breakpoint.sm` to its own font size at
 `breakpoint.xl`:
 
 ```json
 "display": {
   "$value": { "fontSize": "{font-size.6xl}", "…": "…" },
-  "$extensions": { "dev.first-commit.fluid": { "min": "{font-size.4xl}" } }
+  "$extensions": { "dev.guillaumecatel.fluid": { "min": "{font-size.4xl}" } }
 }
 ```
 
@@ -225,4 +225,4 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
 
 ## License
 
-[MIT](./LICENSE) © First Commit
+[MIT](./LICENSE) © Guillaume Catel

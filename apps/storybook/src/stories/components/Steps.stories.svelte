@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Steps from '@first-commit/svelte/components/steps'
+  import * as Steps from '@guillaumecatel/svelte/components/steps'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

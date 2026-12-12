@@ -1,5 +1,5 @@
 {
-  "name": "@first-commit/storybook",
+  "name": "@guillaumecatel/storybook",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -14,12 +14,12 @@
     "typecheck": "bun run i18n && svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json"
   },
   "dependencies": {
-    "@first-commit/design-tokens": "workspace:*",
-    "@first-commit/fonts": "workspace:*",
-    "@first-commit/svelte": "workspace:*"
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "@guillaumecatel/fonts": "workspace:*",
+    "@guillaumecatel/svelte": "workspace:*"
   },
   "devDependencies": {
-    "@first-commit/tsconfigs": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
     "@inlang/paraglide-js": "3.5.0",
     "@lucide/svelte": "1.87.0",
     "@storybook/addon-a11y": "10.6.10",

@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
-  "name": "First Commit Design System",
+  "name": "Design System",
   "version": "2025.10",
   "description": "Primitives, semantic and component tokens, themed by four orthogonal modifiers: brand, density, motion and theme.",
   "resolutionOrder": [

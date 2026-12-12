@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Carousel from '@first-commit/svelte/components/carousel'
+  import * as Carousel from '@guillaumecatel/svelte/components/carousel'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import PauseIcon from '@lucide/svelte/icons/pause'

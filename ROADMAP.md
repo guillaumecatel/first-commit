@@ -1,0 +1,105 @@
+# Roadmap
+
+What I plan to do here, in order. Each phase ends with a result I can check,
+and the next one builds on it. There are no dates: this is a personal project.
+
+## Goal
+
+Start my projects, personal or for a client, from a base that is accessible,
+fast, easy to rebrand and clear to AI agents, without writing the
+configuration again.
+
+The repository has two roles:
+
+- **Template**: the packages, Storybook, the Figma plugin and the tooling.
+  Anyone can copy them, so everything in them must be free to redistribute.
+- **Portfolio**: my own projects. They use the template and are never copied
+  with it.
+
+## Already there
+
+- Design tokens with themes, brands, densities and reduced motion
+- Svelte 5 components, documented and tested in Storybook
+- Figma plugin generated from the same tokens
+- Tonal, a complete example application
+- CI: lint, types, tests, visual regression and token diff
+- Generators for a TypeScript package and a Svelte component
+
+## 1. Foundation
+
+Make the design system legally and visually ready to be reused.
+
+- [x] Rename the project from First Commit to `guillaumecatel`: the package
+      scope, the metadata and the documentation
+- [ ] Rename the GitHub repository, so its README becomes my profile page
+- [ ] Choose one typeface under an open-source license, for headings, text and
+      labels
+- [ ] Replace Satoshi and Geist Mono with it, in the tokens, the fonts package,
+      the apps and the Figma plugin
+- [ ] Remove the Satoshi files from the Git history: their license forbids
+      redistribution
+- [ ] Make the brand drive the primary actions: today they stay neutral
+- [ ] Set the letter spacing in `em`, so large titles keep their rhythm on
+      small screens
+- [ ] Write one rule for corners and apply it everywhere
+- [ ] Review the hierarchy: page titles, section titles, form controls
+
+**Done when** three very different brands work without changing a component.
+
+## 2. Showcase
+
+Make the work visible and solid in real conditions.
+
+- [ ] Fix the right-to-left layout of Tonal in Arabic
+- [ ] Test what the CI does not see yet: right-to-left, the second brand, the
+      compact density, small screens and the example pages
+- [ ] Cover Tonal's main journeys end to end: play, search, sign in
+- [ ] Add the missing common components: alert, breadcrumb, empty state
+- [ ] Set performance, accessibility and SEO budgets in the CI
+- [ ] Put Storybook and Tonal online
+- [ ] Add screenshots, live links and the main design decisions to the README
+
+**Done when** someone can judge the project without cloning it.
+
+## 3. Releases
+
+- [ ] Upgrade to Storybook 11, with its patches
+- [ ] Publish a first tagged version from the pending changesets
+- [ ] Automate releases and deployments
+
+**Done when** a version can be named, installed and compared with the next one.
+
+## 4. Generators and references
+
+- [ ] Application generator: Astro with Svelte
+- [ ] More package templates, when a project needs one
+- [ ] `inspirations/`: references for AI agents, one note per site (its link,
+      what works, what to keep). Screenshots stay out of Git: they belong to
+      their authors
+- [ ] `projects/`: a home for my own projects, apart from the examples
+
+**Done when** a new application starts with the design system, the tests and
+the CI in one command.
+
+## 5. CLI
+
+```bash
+bunx guillaumecatel@latest   # planned, not published yet
+```
+
+- [ ] Ask for the project name, the package scope and the parts to include
+- [ ] Copy a tagged version of the template, without my projects
+- [ ] Rename the packages and the metadata
+- [ ] Check in the CI that a generated project installs, builds and passes its
+      tests
+
+**Done when** a client project starts in a few minutes, under its own name.
+
+## Not for now
+
+- **React components**: only when a project needs them. The tokens already work
+  with any framework.
+- **Updating existing projects from the CLI**: it creates projects first;
+  keeping them in sync is another problem.
+- **Publishing the packages to npm**: they are used from source, inside the
+  monorepo.

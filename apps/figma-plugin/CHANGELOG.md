@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An LCOV report and a badge for code loaded by the unit tests
 - "Sync tokens" command: variable collections and modes, variables, text
-  styles and effect styles from `@first-commit/design-tokens/figma`, updated in
+  styles and effect styles from `@guillaumecatel/design-tokens/figma`, updated in
   place so the bindings survive a token change
 - "Generate components" command: Icon, Button, Badge, Input, Avatar, Checkbox,
   Switch and Card as component sets, every fill, stroke, size, spacing, radius,

@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as ToggleGroup from '@first-commit/svelte/components/toggle-group'
+  import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
   import TextAlignCenterIcon from '@lucide/svelte/icons/text-align-center'
   import TextAlignEndIcon from '@lucide/svelte/icons/text-align-end'
   import TextAlignStartIcon from '@lucide/svelte/icons/text-align-start'

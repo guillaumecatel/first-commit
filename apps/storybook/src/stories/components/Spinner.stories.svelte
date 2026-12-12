@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Spinner from '@first-commit/svelte/components/spinner'
+  import * as Spinner from '@guillaumecatel/svelte/components/spinner'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

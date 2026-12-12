@@ -1,15 +1,15 @@
 {
-  "name": "@first-commit/svelte",
+  "name": "@guillaumecatel/svelte",
   "version": "0.0.1",
-  "description": "Svelte 5 component library of the First Commit design system, built on Ark UI and styled with the design tokens.",
+  "description": "Svelte 5 component library of the design system, built on Ark UI and styled with the design tokens.",
   "type": "module",
   "license": "MIT",
   "private": true,
-  "author": "First Commit",
-  "homepage": "https://github.com/guillaumecatel/first-commit/tree/main/packages/svelte#readme",
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/svelte#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/guillaumecatel/first-commit.git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
     "directory": "packages/svelte"
   },
   "keywords": [
@@ -435,11 +435,11 @@
   },
   "dependencies": {
     "@ark-ui/svelte": "5.25.2",
-    "@first-commit/design-tokens": "workspace:*",
+    "@guillaumecatel/design-tokens": "workspace:*",
     "tailwind-variants": "4.1.0"
   },
   "devDependencies": {
-    "@first-commit/tsconfigs": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
     "@types/bun": "1.4.5",
     "svelte": "5.60.0",
     "svelte-check": "4.7.9",

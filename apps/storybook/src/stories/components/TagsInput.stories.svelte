@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as TagsInput from '@first-commit/svelte/components/tags-input'
+  import * as TagsInput from '@guillaumecatel/svelte/components/tags-input'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

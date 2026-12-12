@@ -1,10 +1,10 @@
 <script lang="ts">
   import { actions } from 'astro:actions'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as Spinner from '@first-commit/svelte/components/spinner'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as Spinner from '@guillaumecatel/svelte/components/spinner'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import {
     type Errors,

@@ -6,12 +6,12 @@
    * reads to render the next page in it (see `#/lib/preferences`). The
    * language is the URL's: choosing one loads the page at its address.
    */
-  import * as Item from '@first-commit/svelte/components/item'
-  import * as Section from '@first-commit/svelte/components/section'
-  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
-  import * as Separator from '@first-commit/svelte/components/separator'
-  import * as Switch from '@first-commit/svelte/components/switch'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Item from '@guillaumecatel/svelte/components/item'
+  import * as Section from '@guillaumecatel/svelte/components/section'
+  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
+  import * as Separator from '@guillaumecatel/svelte/components/separator'
+  import * as Switch from '@guillaumecatel/svelte/components/switch'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { setCookie } from '#/lib/cookies'
   import {

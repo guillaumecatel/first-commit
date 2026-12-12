@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as RatingGroup from '@first-commit/svelte/components/rating-group'
+  import * as RatingGroup from '@guillaumecatel/svelte/components/rating-group'
   import StarIcon from '@lucide/svelte/icons/star'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

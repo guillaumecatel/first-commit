@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Splitter from '@first-commit/svelte/components/splitter'
+  import * as Splitter from '@guillaumecatel/svelte/components/splitter'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -1,5 +1,5 @@
 ---
-"@first-commit/svelte": minor
+"@guillaumecatel/svelte": minor
 ---
 
 Component fixes and additions from the design system review.

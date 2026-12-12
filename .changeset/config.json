@@ -7,8 +7,8 @@
   "updateInternalDependencies": "patch",
   "privatePackages": { "version": true, "tag": false },
   "ignore": [
-    "@first-commit/figma-plugin",
-    "@first-commit/music-streaming-service",
-    "@first-commit/storybook"
+    "@guillaumecatel/figma-plugin",
+    "@guillaumecatel/music-streaming-service",
+    "@guillaumecatel/storybook"
   ]
 }

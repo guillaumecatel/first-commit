@@ -20,7 +20,7 @@
       docs: {
         description: {
           component:
-            'Every component of `@first-commit/svelte`, discovered from the story files: adding a story adds it here. The layout components have their own page (`Layout/All`).',
+            'Every component of `@guillaumecatel/svelte`, discovered from the story files: adding a story adds it here. The layout components have their own page (`Layout/All`).',
         },
       },
     },

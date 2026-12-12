@@ -92,7 +92,7 @@ export default function tailwindTheme(options: TailwindThemeOptions): Plugin {
     options.utilitiesPlaceholder ?? '/* @tz-utilities */'
 
   return {
-    name: 'first-commit:tailwind-theme',
+    name: 'guillaumecatel:tailwind-theme',
     enforce: 'post',
     async build({ getTransforms, outputFile, context: { logger } }) {
       const template = readFileSync(options.template, 'utf8')

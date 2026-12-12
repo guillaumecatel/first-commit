@@ -2,9 +2,9 @@
   lang="ts"
   module
 >
-  import * as Avatar from '@first-commit/svelte/components/avatar'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Comment from '@first-commit/svelte/components/comment'
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Comment from '@guillaumecatel/svelte/components/comment'
   import HeartIcon from '@lucide/svelte/icons/heart'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, userEvent, waitFor, within } from 'storybook/test'

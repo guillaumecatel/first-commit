@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Chat from '@first-commit/svelte/components/chat'
+  import * as Chat from '@guillaumecatel/svelte/components/chat'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, userEvent, waitFor, within } from 'storybook/test'
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
+  import * as Button from '@guillaumecatel/svelte/components/button'
   import HeartIcon from '@lucide/svelte/icons/heart'
 
   import { liked, toggleLike } from '#/lib/stores/liked'

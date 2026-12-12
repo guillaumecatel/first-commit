@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   hiding the replies) and `Components/Chat` (a conversation, sending with
   Enter, typing indicator); their demos live in `src/helpers`
 - Initial Storybook setup with Vite, Svelte and Tailwind CSS
-- Stories for every `@first-commit/svelte` component and the `portal`
+- Stories for every `@guillaumecatel/svelte` component and the `portal`
   utility, with autodocs, variants and controlled (`bind:`) examples
 - Play functions testing the behavior of each component, run by Vitest in
   Chromium through `@storybook/addon-vitest`
@@ -46,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Locale.Provider` around every story
 - Mock messages in English, French and Arabic for the text of every story,
   helper and example; play functions query elements by their message
-- Satoshi and Geist Mono from `@first-commit/fonts`; visual tests wait for the
+- Satoshi and Geist Mono from `@guillaumecatel/fonts`; visual tests wait for the
   web fonts before taking a screenshot
 - Examples in the monochrome studio style: audio player, video platform,
   design agency, art museum, blog, music label, music festival and e-commerce,

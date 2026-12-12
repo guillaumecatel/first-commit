@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as NavigationMenu from '@first-commit/svelte/components/navigation-menu'
+  import * as NavigationMenu from '@guillaumecatel/svelte/components/navigation-menu'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'

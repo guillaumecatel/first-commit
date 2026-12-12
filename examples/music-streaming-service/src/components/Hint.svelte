@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Tooltip from '@first-commit/svelte/components/tooltip'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Tooltip from '@guillaumecatel/svelte/components/tooltip'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import type { ComponentProps } from 'svelte'
 
   import { uniqueId } from '#/lib/unique-id'

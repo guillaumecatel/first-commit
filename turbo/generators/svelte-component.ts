@@ -293,7 +293,7 @@ function generateStory(
   lang="ts"
   module
 >
-  import * as ${ns} from '@first-commit/svelte/components/${component}'
+  import * as ${ns} from '@guillaumecatel/svelte/components/${component}'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

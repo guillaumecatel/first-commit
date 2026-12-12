@@ -1,5 +1,5 @@
 /**
- * Switch: `switch/styles.ts` of `@first-commit/svelte`. The track is twice
+ * Switch: `switch/styles.ts` of `@guillaumecatel/svelte`. The track is twice
  * the thumb plus its padding, as in the code: a spacer of the thumb size
  * stands where the thumb goes when it is checked.
  */

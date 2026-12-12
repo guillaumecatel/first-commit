@@ -1,6 +1,6 @@
-# @first-commit/figma-plugin
+# @guillaumecatel/figma-plugin
 
-Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/figma-plugin.svg)
+Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/figma-plugin.svg)
 
 This covers only code loaded by the tests, not the plugin's behavior in Figma.
 
@@ -26,7 +26,7 @@ desktop app.
 
 ## Commands
 
-**Plugins → Development → First Commit**:
+**Plugins → Development → guillaumecatel**:
 
 | Command                 | What it does                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------ |
@@ -144,7 +144,7 @@ What Figma cannot express:
 
 - `manifest.json` — the plugin, its three commands, no network access.
 - `scripts/build.ts` — bundles `src/main.ts` with Bun; the tokens of
-  `@first-commit/design-tokens/figma` are inlined.
+  `@guillaumecatel/design-tokens/figma` are inlined.
 - `src/tokens.ts` — syncs the collections, variables and styles.
 - `src/draw.ts` — auto-layout frames, text and bindings; component sets laid
   out in a grid; component properties.

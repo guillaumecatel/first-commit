@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Image from '@first-commit/svelte/components/image'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as MediaCard from '@first-commit/svelte/components/media-card'
+  import * as Image from '@guillaumecatel/svelte/components/image'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as MediaCard from '@guillaumecatel/svelte/components/media-card'
 
   import { liked as likedStore } from '#/lib/stores/liked'
   import { m } from '#/messages/messages'

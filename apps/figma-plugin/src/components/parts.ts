@@ -101,7 +101,7 @@ export function fieldBox(
   }
 }
 
-const GROW = 'first-commit:grow'
+const GROW = 'guillaumecatel:grow'
 
 /**
  * Takes the free width of its auto-layout parent (text truncated). Figma only

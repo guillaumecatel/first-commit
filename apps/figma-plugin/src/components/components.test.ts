@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { figmaTokens } from '@first-commit/design-tokens/figma'
+import { figmaTokens } from '@guillaumecatel/design-tokens/figma'
 
 import { Draw } from '../draw'
 import type { Library } from '../tokens'

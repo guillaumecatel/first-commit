@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Toast from '@first-commit/svelte/components/toast'
+  import * as Toast from '@guillaumecatel/svelte/components/toast'
   import XIcon from '@lucide/svelte/icons/x'
 
   import { toaster } from '#/lib/toaster'

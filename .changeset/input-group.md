@@ -1,5 +1,5 @@
 ---
-"@first-commit/svelte": minor
+"@guillaumecatel/svelte": minor
 ---
 
 `Input.Group`, `Input.Control` and `Input.Addon`: an input with an icon or a

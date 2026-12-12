@@ -5,8 +5,10 @@ Instructions for AI coding agents working in this repository. Humans: see
 
 ## Project
 
-First Commit is a GitHub template to bootstrap large projects, starting with a
-token-driven design system. It is a Bun + Turborepo monorepo:
+`guillaumecatel` is the repository Guillaume starts projects from (experiments and
+client work) and a public portfolio. At its center is a token-driven design
+system that each project rebrands. It is a Bun + Turborepo monorepo; what comes
+next is in [ROADMAP.md](./ROADMAP.md):
 
 | Workspace                          | What it is                                                                           |
 | ---------------------------------- | ------------------------------------------------------------------------------------ |
@@ -69,7 +71,7 @@ have changed.
   examples use Lucide (`@lucide/svelte`).
 - Modules live in the folder of their group (`src/components/<name>`,
   `src/layout/<name>`, `src/utilities/<name>`) and are imported by that path
-  (`@first-commit/svelte/components/button`).
+  (`@guillaumecatel/svelte/components/button`).
 
 ### Storybook
 
@@ -99,7 +101,7 @@ have changed.
 ### Fonts
 
 - Satoshi is under the ITF Free Font License, which forbids redistribution:
-  the repository and `@first-commit/fonts` must stay private while it ships.
+  the repository and `@guillaumecatel/fonts` must stay private while it ships.
 - Add a family by following "Adding a family" in `packages/fonts/README.md`.
 
 ### Git and releases
@@ -121,4 +123,4 @@ have changed.
 - `.agents/skills` (linked as `.claude/skills`) holds third-party skills,
   pinned in `skills-lock.json`. Do not edit them by hand; Biome ignores them.
 - When a skill disagrees with this file or a workspace README (package manager,
-  linter, naming), this repository wins: Bun, Biome, `@first-commit/*`.
+  linter, naming), this repository wins: Bun, Biome, `@guillaumecatel/*`.

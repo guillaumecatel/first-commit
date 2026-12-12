@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

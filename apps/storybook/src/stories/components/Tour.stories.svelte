@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Tour from '@first-commit/svelte/components/tour'
+  import * as Tour from '@guillaumecatel/svelte/components/tour'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

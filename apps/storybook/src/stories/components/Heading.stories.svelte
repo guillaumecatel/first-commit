@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Heading from '@first-commit/svelte/components/heading'
+  import * as Heading from '@guillaumecatel/svelte/components/heading'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

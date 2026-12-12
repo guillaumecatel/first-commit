@@ -7,7 +7,7 @@
  * screens), so they cover none of the header's buttons:
  * `Notifications.svelte` keeps `--app-footer-height` to the footer's height.
  */
-import * as Toast from '@first-commit/svelte/components/toast'
+import * as Toast from '@guillaumecatel/svelte/components/toast'
 
 const SPACE = 'var(--ds-space-lg)'
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Field from '@first-commit/svelte/components/field'
+  import * as Field from '@guillaumecatel/svelte/components/field'
   import type { HTMLInputAttributes } from 'svelte/elements'
 
   interface Props {

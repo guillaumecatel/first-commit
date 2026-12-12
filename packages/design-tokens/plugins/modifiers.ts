@@ -15,7 +15,7 @@ export default function modifiersPlugin({
   const base = filename.replace(/\.js$/, '')
 
   return {
-    name: 'first-commit:modifiers',
+    name: 'guillaumecatel:modifiers',
     async build({ outputFile }) {
       const entries = Object.entries(modifiers).map(([name, contexts]) => ({
         name,

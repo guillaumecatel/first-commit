@@ -1,5 +1,5 @@
 /**
- * Entry point of the plugin. Two commands (Plugins → First Commit):
+ * Entry point of the plugin. Two commands (Plugins → guillaumecatel):
  *
  * - "Sync tokens": variables, text styles and effect styles;
  * - "Generate components": the same, then the missing components on the

@@ -1,6 +1,6 @@
 ---
-"@first-commit/svelte": minor
-"@first-commit/design-tokens": minor
+"@guillaumecatel/svelte": minor
+"@guillaumecatel/design-tokens": minor
 ---
 
 `Section.Content` can `bleed` into the gutters of its `Container` and `fade`

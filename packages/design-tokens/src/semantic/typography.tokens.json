@@ -13,7 +13,7 @@
       },
       "$description": "Poster headlines: one word or a short line across the page. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
       "$extensions": {
-        "dev.first-commit.fluid": {
+        "dev.guillaumecatel.fluid": {
           "min": "{font-size.6xl}"
         }
       }
@@ -28,7 +28,7 @@
       },
       "$description": "Hero headlines of editorial and marketing pages. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
       "$extensions": {
-        "dev.first-commit.fluid": {
+        "dev.guillaumecatel.fluid": {
           "min": "{font-size.5xl}"
         }
       }
@@ -43,7 +43,7 @@
       },
       "$description": "Hero and marketing headlines. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
       "$extensions": {
-        "dev.first-commit.fluid": {
+        "dev.guillaumecatel.fluid": {
           "min": "{font-size.4xl}"
         }
       }

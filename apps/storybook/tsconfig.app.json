@@ -1,5 +1,5 @@
 {
-  "extends": "@first-commit/tsconfigs/svelte",
+  "extends": "@guillaumecatel/tsconfigs/svelte",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "types": ["svelte", "vite/client"],

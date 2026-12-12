@@ -1,9 +1,9 @@
 {
-  "name": "First Commit",
-  "scope": "@first-commit",
-  "author": "First Commit",
+  "name": "guillaumecatel",
+  "scope": "@guillaumecatel",
+  "author": "Guillaume Catel",
   "email": "contact@first-commit.site",
   "website": "https://first-commit.site",
-  "repository": "https://github.com/guillaumecatel/first-commit",
+  "repository": "https://github.com/guillaumecatel/guillaumecatel",
   "license": "MIT"
 }

@@ -23,13 +23,13 @@ export interface Entry {
   storyId: string
   docsId: string
   stories: number
-  /** `@first-commit/svelte/<module>` imported by the story file (`components/badge`). */
+  /** `@guillaumecatel/svelte/<module>` imported by the story file (`components/badge`). */
   modules: string[]
 }
 
 /** Modules imported by a story source (`components/badge`, `layout/box`). */
 export const importedModules = (source: string): string[] =>
-  [...source.matchAll(/from '@first-commit\/svelte\/([\w/-]+)'/g)].flatMap(
+  [...source.matchAll(/from '@guillaumecatel\/svelte\/([\w/-]+)'/g)].flatMap(
     (match) => match[1] ?? [],
   )
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { FigmaVariable } from '@first-commit/design-tokens/figma'
+import type { FigmaVariable } from '@guillaumecatel/design-tokens/figma'
 
 import { fontIndex, styleForWeight } from './fonts'
 import { scopesOf } from './scopes'

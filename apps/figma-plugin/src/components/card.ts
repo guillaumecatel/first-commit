@@ -1,5 +1,5 @@
 /**
- * Card: `card/styles.ts` of `@first-commit/svelte`, with its header,
+ * Card: `card/styles.ts` of `@guillaumecatel/svelte`, with its header,
  * body and footer parts. The footer holds Button instances.
  */
 import { type Draw, property } from '../draw'

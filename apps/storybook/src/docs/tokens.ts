@@ -2,8 +2,8 @@
  * Helpers of the Foundations pages: read the resolved tokens of the current
  * theme and brand, format their values and compute WCAG contrast ratios.
  */
-import { resolver } from '@first-commit/design-tokens'
-import { defaults } from '@first-commit/design-tokens/modifiers'
+import { resolver } from '@guillaumecatel/design-tokens'
+import { defaults } from '@guillaumecatel/design-tokens/modifiers'
 
 export interface Token {
   id: string

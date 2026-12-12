@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as HoverCard from '@first-commit/svelte/components/hover-card'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as HoverCard from '@guillaumecatel/svelte/components/hover-card'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -1,4 +1,4 @@
-import { modifiers } from '@first-commit/design-tokens/modifiers'
+import { modifiers } from '@guillaumecatel/design-tokens/modifiers'
 import { create } from 'storybook/theming/create'
 
 type ThemeVars = ReturnType<typeof create>

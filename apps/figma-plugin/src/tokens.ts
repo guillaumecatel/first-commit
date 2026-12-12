@@ -13,7 +13,7 @@ import {
   type FigmaTokens,
   type FigmaValue,
   figmaTokens,
-} from '@first-commit/design-tokens/figma'
+} from '@guillaumecatel/design-tokens/figma'
 
 import { fontIndex, styleForWeight } from './lib/fonts'
 import { scopesOf } from './lib/scopes'

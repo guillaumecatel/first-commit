@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Pagination from '@first-commit/svelte/components/pagination'
-  import { focusRing } from '@first-commit/svelte/recipes'
+  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
+  import { focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'

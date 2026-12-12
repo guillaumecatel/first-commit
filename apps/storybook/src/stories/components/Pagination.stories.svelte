@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Pagination from '@first-commit/svelte/components/pagination'
+  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import ChevronsLeftIcon from '@lucide/svelte/icons/chevrons-left'

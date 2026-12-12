@@ -2,11 +2,11 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Image from '@first-commit/svelte/components/image'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as MediaCard from '@first-commit/svelte/components/media-card'
-  import * as Grid from '@first-commit/svelte/layout/grid'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Image from '@guillaumecatel/svelte/components/image'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as MediaCard from '@guillaumecatel/svelte/components/media-card'
+  import * as Grid from '@guillaumecatel/svelte/layout/grid'
   import PlayIcon from '@lucide/svelte/icons/play'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, waitFor } from 'storybook/test'

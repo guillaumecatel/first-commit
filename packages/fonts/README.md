@@ -1,10 +1,10 @@
-# @first-commit/fonts
+# @guillaumecatel/fonts
 
-![Tested code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/fonts.svg)
+![Tested code line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/fonts.svg)
 
 Line coverage of the code loaded by Bun unit tests, not of the font files.
 
-Font files of the First Commit monorepo, in `woff2` (web) and `ttf` (desktop,
+Font files of this monorepo, in `woff2` (web) and `ttf` (desktop,
 canvas, p5), with generated `@font-face` stylesheets for the variable and
 static faces, and a typed manifest of the families.
 
@@ -17,13 +17,13 @@ Every family ships normal and italic faces.
 
 ## Package status
 
-This package is private: it is only consumed inside the First Commit monorepo,
+This package is private: it is only consumed inside this monorepo,
 through the workspace protocol.
 
 ```json
 {
   "dependencies": {
-    "@first-commit/fonts": "workspace:*"
+    "@guillaumecatel/fonts": "workspace:*"
   }
 }
 ```
@@ -42,14 +42,14 @@ through the `font-family.*` design tokens.
 
 ```css
 /* Every family, variable faces: one file per style covers every weight. */
-@import "@first-commit/fonts/css";
+@import "@guillaumecatel/fonts/css";
 
 /* One family. */
-@import "@first-commit/fonts/css/satoshi";
+@import "@guillaumecatel/fonts/css/satoshi";
 
 /* Static faces, one file per weight and style. */
-@import "@first-commit/fonts/css/all-static";
-@import "@first-commit/fonts/css/geist-mono-static";
+@import "@guillaumecatel/fonts/css/all-static";
+@import "@guillaumecatel/fonts/css/geist-mono-static";
 ```
 
 | Export              | Faces                                          |
@@ -69,7 +69,7 @@ rewrites them.
 
 ## Files
 
-The files are exported as `@first-commit/fonts/files/<slug>/<file>`:
+The files are exported as `@guillaumecatel/fonts/files/<slug>/<file>`:
 
 ```
 files/
@@ -96,7 +96,7 @@ import {
   fontStack,
   geistMono,
   satoshi,
-} from '@first-commit/fonts'
+} from '@guillaumecatel/fonts'
 
 fontFile(satoshi) // 'files/satoshi/Satoshi-Variable.woff2'
 fontFile(satoshi, { weight: 700, style: 'italic', format: 'ttf' }) // 'files/satoshi/Satoshi-VariableItalic.ttf'
@@ -114,7 +114,7 @@ Import the stylesheet in a layout; Vite bundles the files:
 
 ```astro
 ---
-import '@first-commit/fonts/css'
+import '@guillaumecatel/fonts/css'
 ---
 ```
 
@@ -123,7 +123,7 @@ import '@first-commit/fonts/css'
 Load the `ttf` file through the bundler, which returns its URL:
 
 ```ts
-import satoshiUrl from '@first-commit/fonts/files/satoshi/Satoshi-Variable.ttf?url'
+import satoshiUrl from '@guillaumecatel/fonts/files/satoshi/Satoshi-Variable.ttf?url'
 
 let satoshi: p5.Font
 
@@ -155,5 +155,5 @@ p.setup = async () => {
 
 ## License
 
-The package code is [MIT](./LICENSE) © First Commit. The fonts keep their own
+The package code is [MIT](./LICENSE) © Guillaume Catel. The fonts keep their own
 licenses, in `files/<slug>/LICENSE.txt`.

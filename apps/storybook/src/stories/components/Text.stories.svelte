@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Text from '@first-commit/svelte/components/text'
+  import * as Text from '@guillaumecatel/svelte/components/text'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

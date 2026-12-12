@@ -2,7 +2,7 @@
  * Scopes of a variable: the Figma fields whose pickers list it. Primitives get
  * none, so designers pick semantic and component tokens, as the components do.
  */
-import type { FigmaVariable } from '@first-commit/design-tokens/figma'
+import type { FigmaVariable } from '@guillaumecatel/design-tokens/figma'
 
 type Scope = VariableScope
 

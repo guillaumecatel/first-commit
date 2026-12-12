@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Marquee from '@first-commit/svelte/components/marquee'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Marquee from '@guillaumecatel/svelte/components/marquee'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

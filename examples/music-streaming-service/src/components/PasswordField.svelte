@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Field from '@first-commit/svelte/components/field'
-  import * as PasswordInput from '@first-commit/svelte/components/password-input'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Field from '@guillaumecatel/svelte/components/field'
+  import * as PasswordInput from '@guillaumecatel/svelte/components/password-input'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import EyeIcon from '@lucide/svelte/icons/eye'
   import EyeOffIcon from '@lucide/svelte/icons/eye-off'
   import type { Snippet } from 'svelte'

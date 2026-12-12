@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Badge from '@first-commit/svelte/components/badge'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
   import CircleAlertIcon from '@lucide/svelte/icons/circle-alert'
   import CircleCheckIcon from '@lucide/svelte/icons/circle-check'
   import SparklesIcon from '@lucide/svelte/icons/sparkles'

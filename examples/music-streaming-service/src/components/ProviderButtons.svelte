@@ -1,11 +1,11 @@
 <script lang="ts">
   import { actions } from 'astro:actions'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Separator from '@first-commit/svelte/components/separator'
-  import * as Spinner from '@first-commit/svelte/components/spinner'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Separator from '@guillaumecatel/svelte/components/separator'
+  import * as Spinner from '@guillaumecatel/svelte/components/spinner'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { PROVIDER_NAMES, PROVIDERS, type Provider } from '#/lib/auth'
   import { completeSignIn, errorMessage } from '#/lib/sign-in'

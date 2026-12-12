@@ -2,9 +2,9 @@
   lang="ts"
   module
 >
-  import * as Skeleton from '@first-commit/svelte/components/skeleton'
-  import * as Grid from '@first-commit/svelte/layout/grid'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Skeleton from '@guillaumecatel/svelte/components/skeleton'
+  import * as Grid from '@guillaumecatel/svelte/layout/grid'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

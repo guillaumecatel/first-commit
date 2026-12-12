@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as MediaPlayer from '@first-commit/svelte/components/media-player'
+  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
   import CaptionsIcon from '@lucide/svelte/icons/captions'
   import CaptionsOffIcon from '@lucide/svelte/icons/captions-off'
   import MaximizeIcon from '@lucide/svelte/icons/maximize'

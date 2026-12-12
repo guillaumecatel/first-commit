@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `ROADMAP.md`: the goal of the repository and its next phases
 - Coverage badges generated from test reports and published by CI after a
   successful `main` run, with their scope listed in the READMEs
 - Bun workspaces monorepo (`apps/*`, `packages/*`) with Turborepo pipeline
@@ -19,29 +20,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `pre-commit`: Biome (with auto-fix) on staged files, Syncpack when a `package.json` changes
   - `commit-msg`: Commitlint with Conventional Commits
 - Syncpack configuration to keep dependency versions consistent across workspaces
-- `@first-commit/tsconfigs` package with `base` and `bun-library` presets
+- `@guillaumecatel/tsconfigs` package with `base` and `bun-library` presets
 - Turborepo generator with a `typescript-package` template and shared templates (README, LICENSE, CHANGELOG)
 - `meta.json` holding project metadata (scope, author, license) used by generators
 - Root scripts: `build`, `dev`, `test`, `typecheck`, `lint`, `format`, `gen`, `clean`, `nuke`
 - README documenting setup, generators, scripts and git workflow
 - MIT license
-- `@first-commit/svelte`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
+- `@guillaumecatel/svelte`: Svelte 5 component library wrapping Ark UI components and the `portal` utility
 - Storybook app documenting every component, with interaction tests and blocking accessibility checks
 - Turborepo generator with a `svelte-component` template, wrapping an Ark UI component following the library conventions
 - `apps/figma-plugin` workspace: a Figma plugin syncing the design tokens into variables and styles, and generating components bound to them
 
 - Token-driven design system:
-  - `@first-commit/design-tokens`: primitive, semantic and component tokens; theme (light, dark, high contrast), brand, density and motion modifiers applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
-  - `@first-commit/svelte`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
+  - `@guillaumecatel/design-tokens`: primitive, semantic and component tokens; theme (light, dark, high contrast), brand, density and motion modifiers applied with data attributes; strict Tailwind theme; WCAG 2.2 AA contrast and architecture checks at build time; token diff script
+  - `@guillaumecatel/svelte`: every component styled from the tokens, with `size`, `tone` and `variant` props, shared recipes, a style checker, and new primitives (`button`, `input`, `textarea`, `badge`, `card`, `text`, `heading`, `icon`, `spinner`, `separator`)
   - Storybook: theme, brand, density and motion toolbar, side-by-side themes, Foundations documentation pages, tests in every theme, visual regression project
 - CI job reporting the design token diff of every pull request
 - Changesets to version the packages
 - CI workflow: lint, typecheck, tests and build; visual regression tests in the
   Playwright image; commit messages; Playwright browsers cached per version
 - Dependabot for npm dependencies and GitHub Actions, grouped by ecosystem
-- `@first-commit/tsconfigs` presets `bun`, `node` and `svelte`, used by every
+- `@guillaumecatel/tsconfigs` presets `bun`, `node` and `svelte`, used by every
   workspace and the root
-- `@first-commit/fonts`: font files, `@font-face` stylesheets and a typed
+- `@guillaumecatel/fonts`: font files, `@font-face` stylesheets and a typed
   manifest of the families
 - AI agent support: `AGENTS.md` (imported by `CLAUDE.md`) and agent skills for
   the stack in `.agents/skills`, pinned in `skills-lock.json` and ignored by
@@ -53,14 +54,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The project is renamed from First Commit to `guillaumecatel`, and the package
+  scope from `@first-commit` to `@guillaumecatel`
+- The technical reference (structure, scripts, tests, updates) moves from the
+  README to `CONTRIBUTING.md`
+- README rewritten around the purpose of the repository: what it contains, how
+  a brand changes it, its principles
 - CI checks translations and runs the example app's browser tests
 - The `test` task now builds workspace dependencies first, so tests run on a clean checkout
-- The Storybook app is renamed `@first-commit/storybook` (it clashed with the `storybook` dependency)
+- The Storybook app is renamed `@guillaumecatel/storybook` (it clashed with the `storybook` dependency)
 - The `svelte-component` generator adds a `size` variant, reactive styles context and an accessibility checklist
 - Dependencies are pinned to exact versions and GitHub Actions to commit SHAs
-- `@first-commit/svelte` is internal: no build step, exports point to the sources
+- `@guillaumecatel/svelte` is internal: no build step, exports point to the sources
 - The generated packages pass `syncpack lint`
 - Biome no longer formats `.changeset/*.md` (it broke their front matter)
 - `nuke` no longer fails without a lockfile
 
-[Unreleased]: https://github.com/guillaumecatel/first-commit/commits/main
+[Unreleased]: https://github.com/guillaumecatel/guillaumecatel/commits/main

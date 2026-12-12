@@ -1,15 +1,15 @@
 {
-  "name": "@first-commit/design-tokens",
+  "name": "@guillaumecatel/design-tokens",
   "version": "0.0.0",
   "description": "A modular design token pipeline for validating, transforming, and distributing DTCG-compliant tokens across platforms and design systems.",
   "type": "module",
   "license": "MIT",
   "private": true,
-  "author": "First Commit",
-  "homepage": "https://github.com/guillaumecatel/first-commit/tree/main/packages/design-tokens#readme",
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/design-tokens#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/guillaumecatel/first-commit.git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
     "directory": "packages/design-tokens"
   },
   "main": "./dist/tokens.js",
@@ -57,7 +57,7 @@
     "@terrazzo/token-types": "2.11.0"
   },
   "devDependencies": {
-    "@first-commit/tsconfigs": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
     "@terrazzo/cli": "2.11.0",
     "@terrazzo/plugin-css": "2.11.0",
     "@terrazzo/plugin-js": "2.11.0",

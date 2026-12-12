@@ -1,10 +1,10 @@
-# @first-commit/storybook
+# @guillaumecatel/storybook
 
-Svelte components: ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg)
+Svelte components: ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg)
 
 This badge measures the Svelte component library, not Storybook itself.
 
-Documentation and test bench of the `@first-commit/svelte` library, built
+Documentation and test bench of the `@guillaumecatel/svelte` library, built
 with [Storybook](https://storybook.js.org) for Svelte and Vite.
 
 This app is private and is not deployed: it consumes the components and the
@@ -23,7 +23,7 @@ Run them from this folder, or through Turborepo from the repository root.
 | `bun run test:visual:docker` | Same, in the CI's Playwright Docker image (`-u` to update the committed baselines)                  |
 | `bun run typecheck`          | Type-check the stories and the Storybook config                                                     |
 
-Stories import `@first-commit/svelte` from its sources (`src/`): Vite
+Stories import `@guillaumecatel/svelte` from its sources (`src/`): Vite
 compiles them, with hot reload. The design tokens are built on install and by
 Turborepo before `dev`, `test` and `build`.
 
@@ -37,7 +37,7 @@ bunx playwright install chromium
 
 The toolbar has one menu per design token modifier — **Theme** (light, dark,
 high contrast), **Brand**, **Density**, **Motion** — generated from
-`@first-commit/design-tokens/modifiers`, and a **Layout** menu rendering the
+`@guillaumecatel/design-tokens/modifiers`, and a **Layout** menu rendering the
 story once per theme, side by side. The decorator (`.storybook/ThemeRoot.svelte`)
 applies the modifiers as data attributes on `<html>`, so portalled content is
 themed too.
@@ -119,7 +119,7 @@ docs, examples and tests can be read in every locale:
 The Foundations pages are MDX files whose token tables and samples are React
 components (`src/docs/blocks`): Storybook's docs renderer is React, whatever
 the stories' framework. They read the tokens from
-`@first-commit/design-tokens` and follow the toolbar modifiers like the
+`@guillaumecatel/design-tokens` and follow the toolbar modifiers like the
 stories: `.storybook/ThemedDocsContainer.ts` rebuilds the docs theme from the
 computed tokens. React and React DOM are dev dependencies of this app for that
 purpose only; components and stories stay Svelte.

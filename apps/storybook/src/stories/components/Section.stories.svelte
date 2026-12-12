@@ -2,14 +2,14 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Carousel from '@first-commit/svelte/components/carousel'
-  import * as Image from '@first-commit/svelte/components/image'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as MediaCard from '@first-commit/svelte/components/media-card'
-  import * as Section from '@first-commit/svelte/components/section'
-  import * as Container from '@first-commit/svelte/layout/container'
-  import * as Grid from '@first-commit/svelte/layout/grid'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Carousel from '@guillaumecatel/svelte/components/carousel'
+  import * as Image from '@guillaumecatel/svelte/components/image'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as MediaCard from '@guillaumecatel/svelte/components/media-card'
+  import * as Section from '@guillaumecatel/svelte/components/section'
+  import * as Container from '@guillaumecatel/svelte/layout/container'
+  import * as Grid from '@guillaumecatel/svelte/layout/grid'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import PlayIcon from '@lucide/svelte/icons/play'

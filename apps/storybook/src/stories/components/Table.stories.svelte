@@ -2,9 +2,9 @@
   lang="ts"
   module
 >
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as Table from '@first-commit/svelte/components/table'
-  import * as Grid from '@first-commit/svelte/layout/grid'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as Table from '@guillaumecatel/svelte/components/table'
+  import * as Grid from '@guillaumecatel/svelte/layout/grid'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
 

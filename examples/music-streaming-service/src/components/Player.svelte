@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as MediaPlayer from '@first-commit/svelte/components/media-player'
+  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
   import type { Snippet } from 'svelte'
 
   import { fetchPreview } from '#/lib/catalog/client'

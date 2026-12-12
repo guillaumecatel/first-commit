@@ -1,11 +1,11 @@
 /**
- * Fluid typography: a typography token with the `dev.first-commit.fluid`
+ * Fluid typography: a typography token with the `dev.guillaumecatel.fluid`
  * extension grows with the viewport, from its `min` font size at
  * `breakpoint.sm` to its own font size at `breakpoint.xl`:
  *
  *   "display": {
  *     "$value": { "fontSize": "{font-size.6xl}", … },
- *     "$extensions": { "dev.first-commit.fluid": { "min": "{font-size.4xl}" } }
+ *     "$extensions": { "dev.guillaumecatel.fluid": { "min": "{font-size.4xl}" } }
  *   }
  *
  * becomes, in CSS:
@@ -19,7 +19,7 @@
 import type css from '@terrazzo/plugin-css'
 import { transformCSSValue } from '@terrazzo/token-tools/css'
 
-export const FLUID_EXTENSION = 'dev.first-commit.fluid'
+export const FLUID_EXTENSION = 'dev.guillaumecatel.fluid'
 
 /** Viewport range of the fluid sizes. */
 export const FLUID_RANGE = { from: 'breakpoint.sm', to: 'breakpoint.xl' }

@@ -1,5 +1,5 @@
 /**
- * Button: `button` recipe of `@first-commit/svelte` (`recipes/index.ts`).
+ * Button: `button` recipe of `@guillaumecatel/svelte` (`recipes/index.ts`).
  */
 import { property } from '../draw'
 import { iconInstance } from './icon'
@@ -117,7 +117,7 @@ export function buttonBackground(
 export const button: ComponentDefinition = {
   name: 'Button',
   description:
-    'Button. Code: `<Button variant tone size>` from @first-commit/svelte.',
+    'Button. Code: `<Button variant tone size>` from @guillaumecatel/svelte.',
   dependencies: ['Icon'],
   async build(draw, built) {
     const icon = dependency<ComponentNode>(built, 'Icon')

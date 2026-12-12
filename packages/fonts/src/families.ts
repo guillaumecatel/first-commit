@@ -1,5 +1,5 @@
 /**
- * Font families of the First Commit monorepo: the files live in
+ * Font families of this monorepo: the files live in
  * `files/<slug>/`, the stylesheets are generated into `dist/` from this
  * manifest, and the helpers below give their paths to other tools (Astro's
  * font API, p5's `loadFont`, a canvas, a PDF renderer…).
@@ -139,9 +139,9 @@ export const fontPath = (face: FontFaceSource, format: FontFormat): string =>
  * that weight. For tools that load one file per face, such as p5:
  *
  * ```ts
- * import { fontFile, satoshi } from '@first-commit/fonts'
+ * import { fontFile, satoshi } from '@guillaumecatel/fonts'
  *
- * const url = import.meta.resolve(`@first-commit/fonts/${fontFile(satoshi, { format: 'ttf' })}`)
+ * const url = import.meta.resolve(`@guillaumecatel/fonts/${fontFile(satoshi, { format: 'ttf' })}`)
  * ```
  */
 export const fontFile = (

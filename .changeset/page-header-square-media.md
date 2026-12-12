@@ -1,5 +1,5 @@
 ---
-"@first-commit/svelte": minor
+"@guillaumecatel/svelte": minor
 ---
 
 Page header: from `@lg`, the visual is square and as tall as the text, its

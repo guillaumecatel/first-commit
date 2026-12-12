@@ -1,5 +1,5 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
+  import * as Button from '@guillaumecatel/svelte/components/button'
 
   import { type ArtistPage, artistItem } from '#/lib/catalog/types'
   import { isSaved, library } from '#/lib/stores/library'

@@ -51,7 +51,7 @@ export default function figmaPlugin({
   const base = filename.replace(/\.js$/, '')
 
   return {
-    name: 'first-commit:figma',
+    name: 'guillaumecatel:figma',
     async build({ resolver, outputFile }) {
       const apply = (input: Record<string, string>) =>
         resolver.apply({ ...DEFAULT_INPUT, ...input }) as unknown as Record<

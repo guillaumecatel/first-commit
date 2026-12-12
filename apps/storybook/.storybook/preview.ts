@@ -1,4 +1,4 @@
-import { defaults, modifiers } from '@first-commit/design-tokens/modifiers'
+import { defaults, modifiers } from '@guillaumecatel/design-tokens/modifiers'
 import type { Decorator, Preview } from '@storybook/svelte-vite'
 import { GLOBALS_UPDATED, SET_GLOBALS } from 'storybook/internal/core-events'
 import { addons } from 'storybook/preview-api'
