@@ -182,7 +182,7 @@ export const shadowColorId = (id: string, index: number): string =>
 
 /**
  * Effect style of a shadow token, and the variables of its layer colors, one
- * value per mode: a shadow is darker in the dark theme. The geometry must be
+ * value per mode: a shadow is darker in the dark mode. The geometry must be
  * the same in every mode.
  */
 export function effectStyle(

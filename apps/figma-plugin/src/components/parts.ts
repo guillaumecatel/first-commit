@@ -101,7 +101,7 @@ export function fieldBox(
   }
 }
 
-const GROW = 'first-commit:grow'
+const GROW = 'guillaumecatel:grow'
 
 /**
  * Takes the free width of its auto-layout parent (text truncated). Figma only
@@ -186,7 +186,7 @@ export function instanceOf(
   return instance
 }
 
-/** Label of a field (`label` recipe): uppercase mono. */
+/** Label of a field (`label` recipe): uppercase. */
 export function fieldLabel(draw: Draw, text: string, disabled = false) {
   return draw.text(text, {
     name: 'Label',

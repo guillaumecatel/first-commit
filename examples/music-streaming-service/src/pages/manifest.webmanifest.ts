@@ -16,7 +16,7 @@ export const GET: APIRoute = () => {
     display: 'standalone',
     background_color: '#000000',
     theme_color: '#000000',
-    // White waves on black: the whole square, then within the safe zone
+    // Acid green waves on black: the whole square, then within the safe zone
     // of the masks (round, squircle) of Android.
     icons: [
       { src: '/icon-192.png', type: 'image/png', sizes: '192x192' },

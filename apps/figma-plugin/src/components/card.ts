@@ -1,5 +1,5 @@
 /**
- * Card: `card/styles.ts` of `@first-commit/svelte`, with its header,
+ * Card: `card/styles.ts` of `@guillaumecatel/svelte`, with its header,
  * body and footer parts. The footer holds Button instances.
  */
 import { type Draw, property } from '../draw'
@@ -56,6 +56,7 @@ export const card: ComponentDefinition = {
           draw.stroke(root, 'color.border.default', 'border-width.sm')
         }
         if (variant === 'elevated') await draw.shadow(root, 'card.shadow')
+        if (variant === 'outline') await draw.shadow(root, 'surface.shadow')
 
         const header = draw.frame({
           name: 'Header',
@@ -66,7 +67,7 @@ export const card: ComponentDefinition = {
         const title = await fillText(draw, 'Card title', {
           name: 'Title',
           style: 'typography.heading.sm',
-          color: 'color.fg.default',
+          color: 'color.fg.heading',
         })
         const description = await fillText(draw, 'A short description.', {
           name: 'Description',
@@ -102,7 +103,7 @@ export const card: ComponentDefinition = {
         footer.appendChild(
           instanceOf(
             buttons,
-            { variant: 'solid', tone: 'accent', size: 'sm' },
+            { variant: 'solid', tone: 'action', size: 'sm' },
             { Label: 'Save' },
           ),
         )

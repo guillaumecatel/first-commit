@@ -2,10 +2,10 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Stack from '@first-commit/svelte/layout/stack'
-  import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
+  import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
   import Trash2Icon from '@lucide/svelte/icons/trash-2'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'

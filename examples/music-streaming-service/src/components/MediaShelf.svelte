@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Carousel from '@first-commit/svelte/components/carousel'
-  import * as Heading from '@first-commit/svelte/components/heading'
-  import * as Section from '@first-commit/svelte/components/section'
+  import * as Carousel from '@guillaumecatel/svelte/components/carousel'
+  import * as Heading from '@guillaumecatel/svelte/components/heading'
+  import * as Section from '@guillaumecatel/svelte/components/section'
   import { ChevronLeftIcon, ChevronRightIcon } from '@lucide/svelte'
 
   import type { CollectionSummary } from '#/lib/catalog/types'

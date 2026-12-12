@@ -1,16 +1,16 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Field from '@first-commit/svelte/components/field'
-  import * as Icon from '@first-commit/svelte/components/icon'
-  import * as Menu from '@first-commit/svelte/components/menu'
-  import * as Slider from '@first-commit/svelte/components/slider'
-  import * as Splitter from '@first-commit/svelte/components/splitter'
-  import * as Swap from '@first-commit/svelte/components/swap'
-  import * as Toggle from '@first-commit/svelte/components/toggle'
-  import * as Tooltip from '@first-commit/svelte/components/tooltip'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as Field from '@guillaumecatel/svelte/components/field'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
+  import * as Menu from '@guillaumecatel/svelte/components/menu'
+  import * as Slider from '@guillaumecatel/svelte/components/slider'
+  import * as Splitter from '@guillaumecatel/svelte/components/splitter'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+  import * as Toggle from '@guillaumecatel/svelte/components/toggle'
+  import * as Tooltip from '@guillaumecatel/svelte/components/tooltip'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import ArrowLeftIcon from '@lucide/svelte/icons/arrow-left'
   import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
   import ClockIcon from '@lucide/svelte/icons/clock-3'
@@ -35,7 +35,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { at, duration, number, pad } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import {
     APP,
     COLLECTIONS,
@@ -263,7 +263,7 @@
   const gutterStart = 'ps-lg md:ps-2xl'
   const gutterEnd = 'pe-lg md:pe-2xl'
   const cover = 'border border-border'
-  const meta = 'text-code-sm text-fg-subtle tabular-nums'
+  const meta = 'text-caption text-fg-subtle tabular-nums'
 </script>
 
 <!-- Play and pause icons, swapped with the playback state. -->
@@ -777,7 +777,7 @@
     class="flex items-center justify-between border-b border-border px-lg py-xs lg:hidden"
   >
     <p class="text-heading-sm">{APP.name}</p>
-    <ThemeToggle />
+    <ModeToggle />
   </header>
 
   <Splitter.Root
@@ -802,7 +802,7 @@
             {#if !compact}
               <p class="text-heading-sm">{APP.name}</p>
             {/if}
-            <ThemeToggle />
+            <ModeToggle />
           </div>
           {@render navigation(false)}
           <section

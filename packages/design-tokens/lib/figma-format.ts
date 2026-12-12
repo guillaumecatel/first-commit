@@ -64,7 +64,7 @@ export interface FigmaTextStyle {
 }
 
 export interface FigmaShadowLayer {
-  /** Variable holding the color of this layer in every theme. */
+  /** Variable holding the color of this layer in every scheme. */
   color: string
   offsetX: number
   offsetY: number

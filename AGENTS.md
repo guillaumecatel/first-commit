@@ -5,19 +5,21 @@ Instructions for AI coding agents working in this repository. Humans: see
 
 ## Project
 
-First Commit is a GitHub template to bootstrap large projects, starting with a
-token-driven design system. It is a Bun + Turborepo monorepo:
+`guillaumecatel` is the repository Guillaume starts projects from (experiments and
+client work) and a public portfolio. At its center is a token-driven design
+system that each project rebrands. It is a Bun + Turborepo monorepo; what comes
+next is in [ROADMAP.md](./ROADMAP.md):
 
-| Workspace                          | What it is                                                                           |
-| ---------------------------------- | ------------------------------------------------------------------------------------ |
-| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS  |
-| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                         |
-| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                  |
-| `packages/tsconfigs`               | Shared TypeScript presets                                                            |
-| `apps/storybook`                   | Storybook 10: docs, Vitest browser tests in 3 themes, visual baselines, i18n toolbar |
-| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components    |
-| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components    |
-| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                               |
+| Workspace                          | What it is                                                                          |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| `packages/design-tokens`           | DTCG tokens built by Terrazzo into CSS variables, a strict Tailwind v4 theme and JS |
+| `packages/svelte`                  | Svelte 5 components wrapping Ark UI, styled only with tokens                        |
+| `packages/fonts`                   | Font files, generated `@font-face` stylesheets and a typed manifest                 |
+| `packages/tsconfigs`               | Shared TypeScript presets                                                           |
+| `apps/storybook`                   | Storybook 10: docs, Vitest tests in 6 schemes, visual baselines, i18n toolbar       |
+| `apps/figma-plugin`                | Figma plugin generating the library: token variables, styles and bound components   |
+| `examples/music-streaming-service` | Tonal: an Astro app on the Deezer API, composed from the design system components   |
+| `turbo/generators`                 | `typescript-package` and `svelte-component` generators                              |
 
 Each workspace has a README with the details: read it before changing that
 workspace.
@@ -31,7 +33,7 @@ Run from the root unless stated otherwise. Bun is the only package manager
 | --------------------------------------------------- | ------------------------------------------------------------- |
 | `bun install`                                       | Install, build the tokens and fonts, set up the git hooks     |
 | `bun run typecheck`                                 | Every workspace, then the root configs and generators         |
-| `bun run test`                                      | Unit tests, token and style checks, every story in 3 themes   |
+| `bun run test`                                      | Unit tests, token and style checks, every story in 6 schemes  |
 | `bun run build`                                     | Build every workspace                                         |
 | `bun biome ci .`                                    | Lint and format check (as in the CI)                          |
 | `bun run check:i18n`                                | Lint the translations                                         |
@@ -54,9 +56,18 @@ have changed.
   `packages/svelte`: `bun run check:styles` enforces it.
 - A `text-<style>` utility sets the font family of its typography style: do not
   pair it with `font-sans`, `font-mono` or `font-display`.
+- A theme is an identity (`data-theme`: `bauhaus`, `cherry-blossom`), one folder of
+  `packages/design-tokens/src/themes`. It has modes (`data-mode`: `light`,
+  `dark`), and each mode has contrasts (`data-contrast`: `standard`, `high`,
+  `low`). A mode in one contrast is a scheme (`dark-high`). Never call light or
+  dark a theme.
+- The default theme, `bauhaus`, is about 80% monochrome. `action` (buttons,
+  navigation, selected rows) is the ink each theme sets; `accent` is a touch of
+  color for states (checked, in progress, unread, focus), never a button.
 - Change the look through tokens, not component classes. Removing or renaming
   a token is a breaking change.
-- Accessibility target: WCAG 2.2 AA. New color pairs go in
+- Accessibility target: WCAG 2.2 AA in every scheme, low contrast included, and
+  7:1 for text (AAA) in high contrast. New color pairs go in
   `packages/design-tokens/contrast.config.ts`.
 
 ### Components
@@ -69,7 +80,7 @@ have changed.
   examples use Lucide (`@lucide/svelte`).
 - Modules live in the folder of their group (`src/components/<name>`,
   `src/layout/<name>`, `src/utilities/<name>`) and are imported by that path
-  (`@first-commit/svelte/components/button`).
+  (`@guillaumecatel/svelte/components/button`).
 
 ### Storybook
 
@@ -98,8 +109,10 @@ have changed.
 
 ### Fonts
 
-- Satoshi is under the ITF Free Font License, which forbids redistribution:
-  the repository and `@first-commit/fonts` must stay private while it ships.
+- One typeface per theme, for headings, text and labels: Instrument Sans
+  (`bauhaus`), Geist (`cherry-blossom`). Geist Mono is for code only: figures
+  use a sans style with `tabular-nums`.
+- Only add families whose license allows redistribution (SIL OFL).
 - Add a family by following "Adding a family" in `packages/fonts/README.md`.
 
 ### Git and releases
@@ -121,4 +134,4 @@ have changed.
 - `.agents/skills` (linked as `.claude/skills`) holds third-party skills,
   pinned in `skills-lock.json`. Do not edit them by hand; Biome ignores them.
 - When a skill disagrees with this file or a workspace README (package manager,
-  linter, naming), this repository wins: Bun, Biome, `@first-commit/*`.
+  linter, naming), this repository wins: Bun, Biome, `@guillaumecatel/*`.

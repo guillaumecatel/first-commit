@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import XIcon from '@lucide/svelte/icons/x'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, within } from 'storybook/test'

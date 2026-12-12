@@ -1,5 +1,5 @@
 ---
-'@first-commit/svelte': patch
+'@guillaumecatel/svelte': patch
 ---
 
 Hide the browser's clear button in search fields (`type="search"`): it is drawn

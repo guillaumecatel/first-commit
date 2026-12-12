@@ -12,11 +12,11 @@ import {
 
 const cell = [
   'inline-flex w-full min-w-(--ds-date-picker-cell-size) h-(--ds-date-picker-cell-size) cursor-pointer items-center justify-center rounded-(--ds-date-picker-cell-radius)',
-  'text-code-sm text-fg tabular-nums outline-none transition-control',
+  'text-caption text-fg tabular-nums outline-none transition-control',
   'hover:bg-neutral-subtle data-focus:focus-ring-inset',
   'data-today:font-semibold data-today:text-accent-fg',
   'data-in-range:rounded-none data-in-range:bg-(--ds-date-picker-cell-bg-range)',
-  'data-selected:bg-(--ds-date-picker-cell-bg-selected) data-selected:text-(--ds-date-picker-cell-fg-selected) data-selected:hover:bg-(--ds-date-picker-cell-bg-selected)',
+  'data-selected:inset-ring data-selected:inset-ring-(--ds-date-picker-cell-border-selected) data-selected:bg-(--ds-date-picker-cell-bg-selected) data-selected:text-(--ds-date-picker-cell-fg-selected) data-selected:hover:bg-(--ds-date-picker-cell-bg-selected)',
   'data-range-start:rounded-(--ds-date-picker-cell-radius) data-range-end:rounded-(--ds-date-picker-cell-radius)',
   'data-outside-range:text-fg-subtle',
   'data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent',

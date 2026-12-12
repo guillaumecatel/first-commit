@@ -1,5 +1,5 @@
 /**
- * Button: `button` recipe of `@first-commit/svelte` (`recipes/index.ts`).
+ * Button: `button` recipe of `@guillaumecatel/svelte` (`recipes/index.ts`).
  */
 import { property } from '../draw'
 import { iconInstance } from './icon'
@@ -7,7 +7,7 @@ import { type ComponentDefinition, dependency } from './types'
 
 export const BUTTON_AXES = {
   variant: ['solid', 'outline', 'subtle', 'ghost'],
-  tone: ['accent', 'neutral', 'danger'],
+  tone: ['action', 'neutral', 'danger'],
   size: ['sm', 'md', 'lg'],
   state: ['default', 'hover', 'active', 'focus', 'disabled'],
 } as const
@@ -28,11 +28,11 @@ export interface ButtonColors {
 /** Colors of each variant and tone, as in the compound variants. */
 export const BUTTON_COLORS: Record<Variant, Record<Tone, ButtonColors>> = {
   solid: {
-    accent: {
-      bg: 'color.accent.solid',
-      fg: 'color.accent.on-solid',
-      hover: 'color.accent.solid-hover',
-      active: 'color.accent.solid-active',
+    action: {
+      bg: 'color.action.solid',
+      fg: 'color.action.on-solid',
+      hover: 'color.action.solid-hover',
+      active: 'color.action.solid-active',
     },
     neutral: {
       bg: 'color.neutral.solid',
@@ -48,11 +48,11 @@ export const BUTTON_COLORS: Record<Variant, Record<Tone, ButtonColors>> = {
     },
   },
   outline: {
-    accent: {
-      border: 'color.accent.border',
-      fg: 'color.accent.fg',
-      hover: 'color.accent.subtle',
-      active: 'color.accent.subtle-hover',
+    action: {
+      border: 'color.action.border',
+      fg: 'color.action.fg',
+      hover: 'color.action.subtle',
+      active: 'color.action.subtle-hover',
     },
     neutral: {
       border: 'color.control.border',
@@ -69,10 +69,10 @@ export const BUTTON_COLORS: Record<Variant, Record<Tone, ButtonColors>> = {
     },
   },
   subtle: {
-    accent: {
-      bg: 'color.accent.subtle',
-      fg: 'color.accent.fg',
-      hover: 'color.accent.subtle-hover',
+    action: {
+      bg: 'color.action.subtle',
+      fg: 'color.action.fg',
+      hover: 'color.action.subtle-hover',
     },
     neutral: {
       bg: 'color.neutral.subtle',
@@ -86,10 +86,10 @@ export const BUTTON_COLORS: Record<Variant, Record<Tone, ButtonColors>> = {
     },
   },
   ghost: {
-    accent: {
-      fg: 'color.accent.fg',
-      hover: 'color.accent.subtle',
-      active: 'color.accent.subtle-hover',
+    action: {
+      fg: 'color.action.fg',
+      hover: 'color.action.subtle',
+      active: 'color.action.subtle-hover',
     },
     neutral: {
       fg: 'color.fg.default',
@@ -117,7 +117,7 @@ export function buttonBackground(
 export const button: ComponentDefinition = {
   name: 'Button',
   description:
-    'Button. Code: `<Button variant tone size>` from @first-commit/svelte.',
+    'Button. Code: `<Button variant tone size>` from @guillaumecatel/svelte.',
   dependencies: ['Icon'],
   async build(draw, built) {
     const icon = dependency<ComponentNode>(built, 'Icon')

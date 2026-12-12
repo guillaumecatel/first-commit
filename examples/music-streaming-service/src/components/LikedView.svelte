@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Heading from '@first-commit/svelte/components/heading'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Heading from '@guillaumecatel/svelte/components/heading'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import type { CollectionTrack } from '#/lib/catalog/types'
   import { initLiked, liked as likedStore } from '#/lib/stores/liked'

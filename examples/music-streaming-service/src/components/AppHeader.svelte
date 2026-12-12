@@ -1,14 +1,13 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Icon from '@first-commit/svelte/components/icon'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Container from '@first-commit/svelte/layout/container'
-  import * as Stack from '@first-commit/svelte/layout/stack'
-  import * as Headroom from '@first-commit/svelte/utilities/headroom'
-  import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Container from '@guillaumecatel/svelte/layout/container'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
+  import * as Headroom from '@guillaumecatel/svelte/utilities/headroom'
+  import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
   import { ArrowLeftIcon } from '@lucide/svelte'
   import CastIcon from '@lucide/svelte/icons/cast'
-  import WavesVerticalIcon from '@lucide/svelte/icons/waves-vertical'
   import type { Snippet } from 'svelte'
   import { cast } from '#/lib/player/cast'
   import { m } from '#/messages/messages'
@@ -16,6 +15,7 @@
 
   import AppHeaderSearchField from './AppHeaderSearchField.svelte'
   import Hint from './Hint.svelte'
+  import Logo from './Logo.svelte'
 
   interface Props {
     account: Snippet<[]>
@@ -47,7 +47,7 @@
                 href={localizeHref('/')}
                 class="size-(--ds-control-height-md) rounded-full flex items-center justify-center"
               >
-                <WavesVerticalIcon />
+                <Logo />
                 <VisuallyHidden.Root>
                   {m['examples.music-streaming-app.nav.home']()}
                 </VisuallyHidden.Root>

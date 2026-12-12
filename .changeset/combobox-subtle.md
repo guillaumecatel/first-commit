@@ -1,6 +1,6 @@
 ---
-"@first-commit/design-tokens": minor
-"@first-commit/svelte": minor
+"@guillaumecatel/design-tokens": minor
+"@guillaumecatel/svelte": minor
 ---
 
 Quiet comboboxes, roomier options and a read-only fix.

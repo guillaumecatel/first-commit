@@ -1,10 +1,10 @@
-# @first-commit/storybook
+# @guillaumecatel/storybook
 
-Svelte components: ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg)
+Svelte components: ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg)
 
 This badge measures the Svelte component library, not Storybook itself.
 
-Documentation and test bench of the `@first-commit/svelte` library, built
+Documentation and test bench of the `@guillaumecatel/svelte` library, built
 with [Storybook](https://storybook.js.org) for Svelte and Vite.
 
 This app is private and is not deployed: it consumes the components and the
@@ -14,16 +14,16 @@ design tokens through the workspace protocol.
 
 Run them from this folder, or through Turborepo from the repository root.
 
-| Script                       | Description                                                                                         |
-| ---------------------------- | --------------------------------------------------------------------------------------------------- |
-| `bun run dev`                | Start Storybook on http://localhost:6006                                                            |
-| `bun run build`              | Build the static Storybook into `storybook-static/`                                                 |
-| `bun run test`               | Run every story as a test in Chromium, in each theme (Vitest, with coverage)                        |
-| `bun run test:visual`        | Compare the stories tagged `visual` with their baseline screenshots, in each theme (`-u` to update) |
-| `bun run test:visual:docker` | Same, in the CI's Playwright Docker image (`-u` to update the committed baselines)                  |
-| `bun run typecheck`          | Type-check the stories and the Storybook config                                                     |
+| Script                       | Description                                                                                        |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| `bun run dev`                | Start Storybook on http://localhost:6006                                                           |
+| `bun run build`              | Build the static Storybook into `storybook-static/`                                                |
+| `bun run test`               | Run every story as a test in Chromium, in each mode and contrast (Vitest, with coverage)           |
+| `bun run test:visual`        | Compare the stories tagged `visual` with their baseline screenshots, in each mode (`-u` to update) |
+| `bun run test:visual:docker` | Same, in the CI's Playwright Docker image (`-u` to update the committed baselines)                 |
+| `bun run typecheck`          | Type-check the stories and the Storybook config                                                    |
 
-Stories import `@first-commit/svelte` from its sources (`src/`): Vite
+Stories import `@guillaumecatel/svelte` from its sources (`src/`): Vite
 compiles them, with hot reload. The design tokens are built on install and by
 Turborepo before `dev`, `test` and `build`.
 
@@ -35,22 +35,25 @@ bunx playwright install chromium
 
 ## Themes
 
-The toolbar has one menu per design token modifier — **Theme** (light, dark,
-high contrast), **Brand**, **Density**, **Motion** — generated from
-`@first-commit/design-tokens/modifiers`, and a **Layout** menu rendering the
-story once per theme, side by side. The decorator (`.storybook/ThemeRoot.svelte`)
+The toolbar has one menu per choice of the design tokens — **Theme** (the
+identity: bauhaus, cherry-blossom), **Mode** (light, dark), **Contrast** (standard, high,
+low), **Density**, **Motion** — generated from
+`@guillaumecatel/design-tokens/modifiers`, and a **Layout** menu rendering the
+story once per mode and contrast, side by side. The decorator (`.storybook/ThemeRoot.svelte`)
 applies the modifiers as data attributes on `<html>`, so portalled content is
 themed too.
 
-`bun run test` runs every story three times (Vitest projects `storybook`,
-`storybook:dark`, `storybook:high-contrast`): play functions and axe checks,
-contrast included, must pass in every theme. Tests run with reduced motion so
+`bun run test` runs every story six times, once per mode and contrast (Vitest
+projects `storybook`, `storybook:light-high`, `storybook:light-low`,
+`storybook:dark`…): play functions and axe checks, contrast included, must pass
+in all of them. Tests run with reduced motion so
 enter and exit animations do not race the assertions.
 
 ### Visual regression
 
 Stories tagged `visual` (the building-block components and the theme sample)
-are compared with baseline screenshots in each theme. Screenshots depend on the
+are compared with baseline screenshots in light and dark, in standard and high
+contrast (low contrast only softens the standard one). Screenshots depend on the
 operating system, fonts and browser version, so the committed baselines are the
 Linux ones, made in the Playwright image the CI runs (`visual` job):
 
@@ -86,7 +89,7 @@ examples with `m`:
   import { m } from '../../translations/messages.js'
 </script>
 
-<Button.Root aria-label={m.theme_toggle_label()}>…</Button.Root>
+<Button.Root aria-label={m.mode_toggle_label()}>…</Button.Root>
 ```
 
 The **Language** toolbar menu lists the locales, each in its own name. The
@@ -95,7 +98,7 @@ Arabic), wraps the story in `Locale.Provider` so the components follow the
 locale and text direction, and renders the story again when the locale
 changes. A story can set its locale with `globals={{ locale: 'ar' }}`. Tests
 run in the base locale: query translated elements by their message
-(`{ name: m.theme_toggle_label() }`), so the play functions pass in every
+(`{ name: m.mode_toggle_label() }`), so the play functions pass in every
 language.
 
 The stories, helpers and examples take their text from mock messages, so the
@@ -119,14 +122,14 @@ docs, examples and tests can be read in every locale:
 The Foundations pages are MDX files whose token tables and samples are React
 components (`src/docs/blocks`): Storybook's docs renderer is React, whatever
 the stories' framework. They read the tokens from
-`@first-commit/design-tokens` and follow the toolbar modifiers like the
+`@guillaumecatel/design-tokens` and follow the toolbar modifiers like the
 stories: `.storybook/ThemedDocsContainer.ts` rebuilds the docs theme from the
 computed tokens. React and React DOM are dev dependencies of this app for that
 purpose only; components and stories stay Svelte.
 
 Docs pages are styled with the design tokens too: `preview.css` widens
 `.sbdocs-content` (Storybook's docs container class) for the side-by-side
-theme layout. That selector is Storybook's internal markup: check it when
+layout. That selector is Storybook's internal markup: check it when
 upgrading Storybook.
 
 ## Icons

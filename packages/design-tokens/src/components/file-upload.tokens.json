@@ -24,7 +24,7 @@
     },
     "dropzone-border-active": {
       "$type": "color",
-      "$value": "{color.accent.solid}"
+      "$value": "{color.accent.edge}"
     },
     "dropzone-bg-active": {
       "$type": "color",

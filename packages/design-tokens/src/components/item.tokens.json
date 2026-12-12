@@ -3,7 +3,7 @@
   "item": {
     "$description": "Media objects (a thumbnail, a title and a description) listed as rows: a library, a queue.",
     "radius": {
-      "$description": "Corners of an interactive row's highlight (hover, current). Rounded in every brand, like the navigation pills, so the highlight reads as soft around its thumbnail.",
+      "$description": "Corners of an interactive row's highlight (hover, current). Rounded in every theme, like the navigation pills, so the highlight reads as soft around its thumbnail.",
       "$type": "dimension",
       "$value": { "value": 0.375, "unit": "rem" }
     }

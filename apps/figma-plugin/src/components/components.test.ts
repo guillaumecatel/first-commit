@@ -5,7 +5,7 @@
  */
 import { beforeAll, describe, expect, test } from 'bun:test'
 
-import { figmaTokens } from '@first-commit/design-tokens/figma'
+import { figmaTokens } from '@guillaumecatel/design-tokens/figma'
 
 import { Draw } from '../draw'
 import type { Library } from '../tokens'
@@ -213,7 +213,7 @@ describe('components', () => {
     const button = built.get('Button')
     expect(button?.children).toHaveLength(4 * 3 * 3 * 5)
     expect(button?.children[0]?.name).toBe(
-      'variant=solid, tone=accent, size=sm, state=default',
+      'variant=solid, tone=action, size=sm, state=default',
     )
   })
 
@@ -243,7 +243,7 @@ describe('components', () => {
     const button = built.get('Button') as Fake
     const byName = (name: string) =>
       button.children.find((c) => c.name === name) as Fake
-    const base = 'variant=solid, tone=accent, size=md'
+    const base = 'variant=solid, tone=action, size=md'
     const reactions = byName(`${base}, state=default`).reactions as {
       trigger: { type: string }
       actions: { destinationId: string }[]

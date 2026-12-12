@@ -10,7 +10,7 @@ export const styles = tv({
       'w-[calc(var(--thumb-size)*2+var(--ds-switch-track-padding)*2)]',
       'transition-control target-min',
       'data-focus-visible:focus-ring',
-      'data-[state=checked]:bg-(--ds-switch-track-bg-checked)',
+      'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-(--ds-switch-track-border-checked) data-[state=checked]:bg-(--ds-switch-track-bg-checked)',
       'data-invalid:outline-danger-solid',
       'data-disabled:opacity-(--ds-opacity-disabled)',
     ],

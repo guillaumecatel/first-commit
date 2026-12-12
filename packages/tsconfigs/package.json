@@ -1,15 +1,15 @@
 {
-  "name": "@first-commit/tsconfigs",
+  "name": "@guillaumecatel/tsconfigs",
   "version": "0.0.0",
-  "description": "Shared TypeScript configurations for packages and apps of the First Commit monorepo.",
+  "description": "Shared TypeScript configurations for packages and apps of this monorepo.",
   "type": "module",
   "license": "MIT",
   "private": true,
-  "author": "First Commit",
-  "homepage": "https://github.com/guillaumecatel/first-commit/tree/main/packages/tsconfigs#readme",
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/tsconfigs#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/guillaumecatel/first-commit.git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
     "directory": "packages/tsconfigs"
   },
   "files": [

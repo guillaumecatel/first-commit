@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Toc from '@first-commit/svelte/components/toc'
+  import * as Toc from '@guillaumecatel/svelte/components/toc'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -21,9 +21,9 @@ export function listItemColors(state: State): { bg?: string; fg: string } {
     case 'highlighted':
       return { bg: 'color.neutral.subtle', fg: 'color.fg.default' }
     case 'checked':
-      return { fg: 'color.accent.fg' }
+      return { fg: 'color.action.fg' }
     case 'selected':
-      return { bg: 'color.accent.subtle', fg: 'color.accent.fg' }
+      return { bg: 'color.action.subtle', fg: 'color.action.fg' }
     case 'disabled':
       return { fg: 'color.fg.disabled' }
     default:

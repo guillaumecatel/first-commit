@@ -1,14 +1,14 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/svelte/components/badge'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Card from '@first-commit/svelte/components/card'
-  import * as Dialog from '@first-commit/svelte/components/dialog'
-  import * as Field from '@first-commit/svelte/components/field'
-  import * as Input from '@first-commit/svelte/components/input'
-  import * as NumberInput from '@first-commit/svelte/components/number-input'
-  import * as Pagination from '@first-commit/svelte/components/pagination'
-  import * as Progress from '@first-commit/svelte/components/progress'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Card from '@guillaumecatel/svelte/components/card'
+  import * as Dialog from '@guillaumecatel/svelte/components/dialog'
+  import * as Field from '@guillaumecatel/svelte/components/field'
+  import * as Input from '@guillaumecatel/svelte/components/input'
+  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
+  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
+  import * as Progress from '@guillaumecatel/svelte/components/progress'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import MinusIcon from '@lucide/svelte/icons/minus'
@@ -105,7 +105,7 @@
   <div class="flex flex-wrap items-end justify-between gap-md">
     <div class="flex flex-col gap-3xs">
       <p class="text-label-sm text-fg-muted">{m.erp_sales()}</p>
-      <h1 class="text-heading-lg text-fg">{m.erp_nav_orders()}</h1>
+      <h1 class="text-heading-lg text-fg-heading">{m.erp_nav_orders()}</h1>
     </div>
 
     <Button.Root onclick={() => (dialogOpen = true)}>
@@ -250,7 +250,7 @@
     <div class="flex flex-wrap items-end gap-md">
       <h2
         id="orders-title"
-        class="me-auto text-heading-sm text-fg"
+        class="me-auto text-heading-sm text-fg-heading"
       >
         {m.erp_orders()}
       </h2>

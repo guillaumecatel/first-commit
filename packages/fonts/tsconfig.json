@@ -1,5 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "@first-commit/tsconfigs/bun-library",
+  "extends": "@guillaumecatel/tsconfigs/bun-library",
   "include": ["src", "scripts"]
 }

@@ -21,6 +21,10 @@
     "cell-bg-range": {
       "$type": "color",
       "$value": "{color.accent.subtle}"
+    },
+    "cell-border-selected": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
     }
   }
 }

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/svelte/components/badge'
-  import * as Card from '@first-commit/svelte/components/card'
-  import * as Icon from '@first-commit/svelte/components/icon'
-  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
-  import { button } from '@first-commit/svelte/recipes'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Card from '@guillaumecatel/svelte/components/card'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
+  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
+  import { button } from '@guillaumecatel/svelte/recipes'
   import CheckIcon from '@lucide/svelte/icons/check'
   import { m } from '../../../translations/messages.js'
   import { getLocale } from '../../../translations/runtime.js'
@@ -45,7 +45,7 @@
           variant={plan.featured ? 'elevated' : 'outline'}
           size="lg"
           class="w-full {plan.featured
-            ? 'outline-(length:--ds-border-width-md) outline-accent-solid'
+            ? 'outline-(length:--ds-border-width-md) outline-action-solid'
             : ''}"
         >
           <Card.Header>
@@ -85,7 +85,7 @@
             <ul class="flex flex-col gap-xs">
               {#each plan.features as feature (feature)}
                 <li class="flex items-start gap-xs text-body-sm text-fg">
-                  <span class="text-accent-fg"
+                  <span class="text-action-fg"
                     ><Icon.Root size="sm"><CheckIcon /></Icon.Root></span
                   >
                   {feature()}
@@ -98,7 +98,7 @@
             href={plan.price ? '#get-started' : '#contact-sales'}
             class={button({
               variant: plan.featured ? 'solid' : 'outline',
-              tone: plan.featured ? 'accent' : 'neutral',
+              tone: plan.featured ? 'action' : 'neutral',
             })}
             aria-label={m.pricing_cta_label({
               cta: plan.cta(),

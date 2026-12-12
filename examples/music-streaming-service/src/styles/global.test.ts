@@ -5,9 +5,9 @@ import { Glob } from 'bun'
 
 const SRC = new URL('..', import.meta.url).pathname
 const MODULE =
-  /@first-commit\/svelte\/((?:components|layout|utilities)\/[a-z-]+)/g
+  /@guillaumecatel\/svelte\/((?:components|layout|utilities)\/[a-z-]+)/g
 const SOURCE =
-  /@source "\.\.\/\.\.\/node_modules\/@first-commit\/svelte\/src\/([a-z-/]+)";/g
+  /@source "\.\.\/\.\.\/node_modules\/@guillaumecatel\/svelte\/src\/([a-z-/]+)";/g
 
 /** The design system's modules imported by the app's files. */
 const imported = () => {

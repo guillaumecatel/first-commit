@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as PinInput from '@first-commit/svelte/components/pin-input'
+  import * as PinInput from '@guillaumecatel/svelte/components/pin-input'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

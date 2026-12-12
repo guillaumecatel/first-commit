@@ -1,14 +1,14 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Icon from '@first-commit/svelte/components/icon'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import MenuIcon from '@lucide/svelte/icons/menu'
   import OrbitIcon from '@lucide/svelte/icons/orbit'
   import XIcon from '@lucide/svelte/icons/x'
   import { m } from '../../../translations/messages.js'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import { NAVIGATION, PRODUCT } from './data'
 
   let menuOpen = $state(false)
@@ -26,7 +26,7 @@
       href="/"
       class="flex items-center gap-xs rounded-md text-heading-sm text-fg {focusRing}"
     >
-      <span class="text-accent-fg"
+      <span class="text-action-fg"
         ><Icon.Root><OrbitIcon /></Icon.Root></span
       >
       {PRODUCT.name}
@@ -50,7 +50,7 @@
     </nav>
 
     <div class="ms-auto flex items-center gap-xs">
-      <ThemeToggle />
+      <ModeToggle />
     </div>
     <div class="hidden items-center gap-xs md:flex">
       <a

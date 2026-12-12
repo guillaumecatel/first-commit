@@ -1,5 +1,5 @@
 ---
-"@first-commit/svelte": patch
+"@guillaumecatel/svelte": patch
 ---
 
 Shell: `Main` and the scrolling area of `Panel` isolate their stacking. A

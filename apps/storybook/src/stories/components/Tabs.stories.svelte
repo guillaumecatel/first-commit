@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Tabs from '@first-commit/svelte/components/tabs'
+  import * as Tabs from '@guillaumecatel/svelte/components/tabs'
   import CreditCardIcon from '@lucide/svelte/icons/credit-card'
   import KeyRoundIcon from '@lucide/svelte/icons/key-round'
   import UserIcon from '@lucide/svelte/icons/user'

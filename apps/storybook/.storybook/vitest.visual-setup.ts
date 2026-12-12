@@ -12,11 +12,12 @@ declare global {
     | undefined
 }
 
-// One baseline per story and theme: the theme projects share the test files.
-const theme = (import.meta.env.STORYBOOK_THEME as string | undefined) ?? 'light'
+// One baseline per story and scheme: the scheme projects share the test files.
+const scheme =
+  (import.meta.env.STORYBOOK_SCHEME as string | undefined) ?? 'light'
 
 globalThis.__matchScreenshot = async (element, storyId) => {
   // Screenshots are taken once the web fonts are loaded, not in a fallback.
   await document.fonts.ready
-  await expect.element(element).toMatchScreenshot(`${storyId}--${theme}`)
+  await expect.element(element).toMatchScreenshot(`${storyId}--${scheme}`)
 }

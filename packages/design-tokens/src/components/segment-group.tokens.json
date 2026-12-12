@@ -45,6 +45,10 @@
     "indicator": {
       "$type": "color",
       "$value": "{color.surface.raised}"
+    },
+    "indicator-border": {
+      "$type": "color",
+      "$value": "{color.control.subtle-border}"
     }
   }
 }

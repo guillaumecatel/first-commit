@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 
-import type { FigmaVariable } from '@first-commit/design-tokens/figma'
+import type { FigmaVariable } from '@guillaumecatel/design-tokens/figma'
 
 import { fontIndex, styleForWeight } from './fonts'
 import { scopesOf } from './scopes'
@@ -64,11 +64,11 @@ describe('reactions', () => {
 })
 
 describe('styleForWeight', () => {
-  const satoshi = ['Light', 'Regular', 'Medium', 'Bold', 'Black', 'Italic']
+  const styles = ['Light', 'Regular', 'Medium', 'Bold', 'Black', 'Italic']
 
   test('finds the style of a weight', () => {
-    expect(styleForWeight(500, satoshi)).toBe('Medium')
-    expect(styleForWeight(700, satoshi)).toBe('Bold')
+    expect(styleForWeight(500, styles)).toBe('Medium')
+    expect(styleForWeight(700, styles)).toBe('Bold')
   })
 
   test('matches spellings that vary by foundry', () => {
@@ -77,7 +77,7 @@ describe('styleForWeight', () => {
   })
 
   test('falls back to the closest weight, heavier first', () => {
-    expect(styleForWeight(600, satoshi)).toBe('Bold')
+    expect(styleForWeight(600, styles)).toBe('Bold')
     expect(styleForWeight(400, ['Light', 'Medium'])).toBe('Medium')
   })
 

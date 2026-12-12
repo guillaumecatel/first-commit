@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Collapsible from '@first-commit/svelte/components/collapsible'
+  import * as Collapsible from '@guillaumecatel/svelte/components/collapsible'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn, waitFor } from 'storybook/test'

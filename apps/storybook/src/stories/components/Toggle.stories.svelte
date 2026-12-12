@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Toggle from '@first-commit/svelte/components/toggle'
+  import * as Toggle from '@guillaumecatel/svelte/components/toggle'
   import LetterBIcon from '@lucide/svelte/icons/letter-b'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

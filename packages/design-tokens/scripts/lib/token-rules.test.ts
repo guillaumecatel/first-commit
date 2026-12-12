@@ -128,4 +128,19 @@ describe('contrast', () => {
     )
     expect(errors[1]).toBe('contrast: unknown token missing')
   })
+
+  test('asks for 7:1 on text at level AAA, and nothing more for UI', () => {
+    const tokens = {
+      fg: { $type: 'color', $value: srgb(0.4, 0.4, 0.4) },
+      bg: { $type: 'color', $value: WHITE },
+    }
+    const pairs = [
+      { foreground: 'fg', background: 'bg' },
+      { foreground: 'fg', background: 'bg', largeText: true },
+    ]
+    expect(contrastErrors(tokens, pairs, 'light')).toEqual([])
+    expect(contrastErrors(tokens, pairs, 'light-high', 'AAA')).toEqual([
+      expect.stringContaining('expected 7:1'),
+    ])
+  })
 })

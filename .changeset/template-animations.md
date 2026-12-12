@@ -1,5 +1,5 @@
 ---
-"@first-commit/design-tokens": minor
+"@guillaumecatel/design-tokens": minor
 ---
 
 Tailwind theme: `animate-swap-in` / `animate-swap-out` (parameterized by

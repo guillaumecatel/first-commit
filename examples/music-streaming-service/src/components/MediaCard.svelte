@@ -1,8 +1,8 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as MediaCard from '@first-commit/svelte/components/media-card'
-  import * as Swap from '@first-commit/svelte/components/swap'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as MediaCard from '@guillaumecatel/svelte/components/media-card'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
   import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
@@ -84,7 +84,7 @@
       {priority}
       alt=""
       ratio="square"
-      shape={isArtist ? 'circle' : 'square'}
+      shape={isArtist ? 'circle' : 'rounded'}
       bordered
     />
     <MediaCard.Action>

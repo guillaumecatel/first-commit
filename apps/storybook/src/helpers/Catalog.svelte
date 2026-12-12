@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/svelte/components/badge'
-  import * as Input from '@first-commit/svelte/components/input'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Input from '@guillaumecatel/svelte/components/input'
 
   import { canPreview, type Entry, previewUrl } from './catalog'
 

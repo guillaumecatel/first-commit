@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Item from '@first-commit/svelte/components/item'
-  import * as Swap from '@first-commit/svelte/components/swap'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as Item from '@guillaumecatel/svelte/components/item'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import AudioLinesIcon from '@lucide/svelte/icons/audio-lines'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
@@ -81,6 +81,7 @@
         alt=""
         size="md"
         ratio="square"
+        shape="rounded"
         bordered
       />
       <Item.MediaOverlay

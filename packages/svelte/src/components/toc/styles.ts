@@ -14,7 +14,7 @@ export const styles = tv({
     link: [
       'block w-full rounded-(--ds-radius-xs) py-(--ds-toc-padding-y) ps-[calc(var(--ds-toc-indent)*(var(--toc-depth)+1))]',
       'text-body-sm text-fg-muted no-underline outline-none transition-control hover:text-fg focus-visible:focus-ring',
-      'data-active:text-accent-fg data-active:font-medium',
+      'data-active:text-action-fg data-active:font-medium',
     ],
     list: 'relative flex flex-col border-s border-border',
     nav: 'flex shrink-0 flex-col gap-md',

@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Icon from '@first-commit/svelte/components/icon'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import StarIcon from '@lucide/svelte/icons/star'
   import { defineMeta } from '@storybook/addon-svelte-csf'

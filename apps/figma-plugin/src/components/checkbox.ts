@@ -1,5 +1,5 @@
 /**
- * Checkbox: `checkbox/styles.ts` of `@first-commit/svelte`.
+ * Checkbox: `checkbox/styles.ts` of `@guillaumecatel/svelte`.
  */
 import type { Draw } from '../draw'
 import { property } from '../draw'
@@ -39,7 +39,11 @@ export function checkboxColors(
     }
   }
   if (checked !== 'false') {
-    return { bg: 'checkbox.bg-checked', mark: 'checkbox.fg-checked' }
+    return {
+      bg: 'checkbox.bg-checked',
+      border: 'checkbox.border-checked',
+      mark: 'checkbox.fg-checked',
+    }
   }
   return {
     bg: 'color.control.bg',

@@ -1,11 +1,10 @@
-import { modifiers } from '@first-commit/design-tokens/modifiers'
 import { create } from 'storybook/theming/create'
 
 type ThemeVars = ReturnType<typeof create>
 
 /*
  * Docs pages render in the preview iframe, where the design tokens follow the
- * toolbar modifiers (`data-theme`, `data-brand`… on <html>). Storybook's docs
+ * toolbar modifiers (`data-theme`, `data-mode`… on <html>). Storybook's docs
  * theme must hold literal sRGB colors (it runs them through `polished`, which
  * reads neither `var()` nor `oklch()`): resolve the tokens in the browser and
  * convert them through a canvas.
@@ -31,12 +30,8 @@ export const createDocsTheme = (): ThemeVars => {
     toRgb(styles.getPropertyValue(`--ds-${name}`).trim())
   const font = (name: string) => styles.getPropertyValue(`--ds-${name}`).trim()
 
-  const theme = root.getAttribute(
-    modifiers.find((m) => m.name === 'theme')?.attribute ?? 'data-theme',
-  )
-
   return create({
-    base: theme === 'dark' ? 'dark' : 'light',
+    base: root.dataset.mode === 'dark' ? 'dark' : 'light',
 
     colorPrimary: token('color-accent-solid'),
     colorSecondary: token('color-accent-solid'),

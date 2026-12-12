@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as NumberInput from '@first-commit/svelte/components/number-input'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import MinusIcon from '@lucide/svelte/icons/minus'
   import PlusIcon from '@lucide/svelte/icons/plus'
   import SearchIcon from '@lucide/svelte/icons/search'
@@ -12,8 +12,8 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { price } from '../shared/format'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import NewsletterForm from '../shared/NewsletterForm.svelte'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import {
     CATEGORIES,
     type Category,
@@ -104,7 +104,7 @@
         aria-label={m.common_search()}
         ><SearchIcon /></Button.Root
       >
-      <ThemeToggle />
+      <ModeToggle />
       <a
         href="#sign-in"
         class="hidden md:inline {link}"

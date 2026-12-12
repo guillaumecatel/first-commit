@@ -1,9 +1,9 @@
 ---
-"@first-commit/svelte": minor
-"@first-commit/design-tokens": minor
+"@guillaumecatel/svelte": minor
+"@guillaumecatel/design-tokens": minor
 ---
 
-Add `MediaPlayer` (`@first-commit/svelte/components/media-player`), a compound
+Add `MediaPlayer` (`@guillaumecatel/svelte/components/media-player`), a compound
 audio and video player: media, captions drawn from a WebVTT track, a header
 (artwork, title, description) and controls (play, skip, mute, captions,
 speed, picture in picture, full screen, seek and volume sliders, times). Its

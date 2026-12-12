@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Text from '@first-commit/svelte/components/text'
+  import * as Text from '@guillaumecatel/svelte/components/text'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'
@@ -133,7 +133,7 @@
 
 <Story
   name="Numeric"
-  args={{ numeric: true, variant: 'code-sm', tone: 'muted' }}
+  args={{ numeric: true, variant: 'caption', tone: 'muted' }}
 >
   {#snippet template(args)}
     <div class="flex flex-col items-end gap-3xs">

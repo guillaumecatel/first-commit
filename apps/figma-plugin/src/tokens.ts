@@ -13,9 +13,10 @@ import {
   type FigmaTokens,
   type FigmaValue,
   figmaTokens,
-} from '@first-commit/design-tokens/figma'
+} from '@guillaumecatel/design-tokens/figma'
 
 import { fontIndex, styleForWeight } from './lib/fonts'
+import { migrateCollections } from './lib/migrate'
 import { scopesOf } from './lib/scopes'
 
 /** Collection of the primitives: hidden from the pickers. */
@@ -26,14 +27,14 @@ const FALLBACK_FAMILY = 'Inter'
 
 export interface Library {
   collection(name: string): VariableCollection
-  /** Mode ID of a context (`Theme`, `dark`). */
+  /** Mode ID of a context (`Scheme`, `dark`). */
   mode(collection: string, mode: string): string | undefined
   variable(id: string): Variable
   /** Text style of a typography token (`typography.action.md`). */
   textStyle(id: string): TextStyle
   /** Effect style of a shadow token, aliases included (`card.shadow`). */
   effectStyle(id: string): EffectStyle
-  /** Modes Figma refused (`Theme/dark`): the plan limits the modes. */
+  /** Modes Figma refused (`Scheme/dark`): the plan limits the modes. */
   refusedModes: string[]
   warnings: string[]
 }
@@ -42,6 +43,7 @@ const key = (collectionId: string, name: string) => `${collectionId}/${name}`
 
 async function syncCollections(tokens: FigmaTokens, refusedModes: string[]) {
   const existing = await figma.variables.getLocalVariableCollectionsAsync()
+  migrateCollections(existing)
   const collections = new Map<string, VariableCollection>()
   const modes = new Map<string, string>()
 
@@ -168,7 +170,7 @@ async function tryLoad(font: FontName): Promise<boolean> {
  * family and weight it resolves from the variables: only then are they bound.
  *
  * Figma may list a font it cannot load, such as a static font whose legacy
- * name tables give each weight its own family ("Satoshi Medium"): the legacy
+ * name tables give each weight its own family ("Geist Medium"): the legacy
  * family is tried next, then the fallback family.
  */
 async function loadFont(

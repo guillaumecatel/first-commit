@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Chat from '@first-commit/svelte/components/chat'
+  import * as Chat from '@guillaumecatel/svelte/components/chat'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, userEvent, waitFor, within } from 'storybook/test'
 
@@ -31,6 +31,9 @@
   const fullSource = {
     docs: { source: { code: chatSource, language: 'svelte' } },
   }
+
+  /** A fixed time, minutes after the last message: screenshots show it. */
+  const now = () => new Date('2026-12-07T09:20:00')
 </script>
 
 <Story
@@ -70,7 +73,7 @@
   }}
 >
   {#snippet template()}
-    <ChatExample />
+    <ChatExample {now} />
   {/snippet}
 </Story>
 
@@ -80,6 +83,9 @@
   tags={['!autodocs']}
 >
   {#snippet template()}
-    <ChatExample typing={false} />
+    <ChatExample
+      typing={false}
+      {now}
+    />
   {/snippet}
 </Story>

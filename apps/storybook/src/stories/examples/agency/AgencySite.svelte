@@ -1,11 +1,11 @@
 <script lang="ts">
-  import * as ToggleGroup from '@first-commit/svelte/components/toggle-group'
-  import { focusRing } from '@first-commit/svelte/recipes'
+  import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
+  import { focusRing } from '@guillaumecatel/svelte/recipes'
 
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { pad } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import {
     DISCIPLINES,
     disciplineLabel,
@@ -92,7 +92,7 @@
           >
         </li>
       </ul>
-      <ThemeToggle />
+      <ModeToggle />
     </nav>
   </header>
 

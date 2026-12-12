@@ -14,6 +14,7 @@ const GROUPS = [
   ['Text', 'color.fg.'],
   ['Borders', 'color.border.'],
   ['Controls', 'color.control.'],
+  ['Action', 'color.action.'],
   ['Accent', 'color.accent.'],
   ['Neutral', 'color.neutral.'],
   ['Danger', 'color.danger.'],
@@ -39,13 +40,17 @@ function SemanticTables() {
     const value = contrast(token, canvas)
     return (
       <>
-        <span className="text-code-sm text-fg">{value.toFixed(2)}:1</span>
+        <span className="text-caption text-fg tabular-nums">
+          {value.toFixed(2)}:1
+        </span>
         <span className="block text-caption text-fg-muted">
-          {value >= 4.5
-            ? 'Text AA'
-            : value >= 3
-              ? 'UI / large text AA'
-              : 'Decorative only'}
+          {value >= 7
+            ? 'Text AAA'
+            : value >= 4.5
+              ? 'Text AA'
+              : value >= 3
+                ? 'UI / large text AA'
+                : 'Decorative only'}
         </span>
       </>
     )
@@ -77,7 +82,11 @@ function SemanticTables() {
 }
 
 function PaletteRamps() {
-  const tokens = byPrefix(useTokens(), 'palette.')
+  // `palette.<ramp>.<step>`: `palette.action.*` and `palette.accent.*`, the inks
+  // of the theme, go one level deeper and show in the semantic colors.
+  const tokens = byPrefix(useTokens(), 'palette.').filter(
+    (t) => t.id.split('.').length === 3,
+  )
   const ramps = [
     ...new Set(tokens.map((t) => t.id.split('.')[1] ?? '')),
   ].filter((ramp) => ramp && !['white', 'black'].includes(ramp))
@@ -98,7 +107,7 @@ function PaletteRamps() {
                 className="flex flex-col gap-3xs"
               >
                 {swatch(token)}
-                <span className="text-code-sm text-fg">
+                <span className="text-caption text-fg tabular-nums">
                   {token.id.split('.')[2]}
                 </span>
                 <span className="text-caption text-fg-muted">

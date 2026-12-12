@@ -4,9 +4,9 @@ import {
   type FontFamily,
   fontFaces,
   fontPath,
-  geistMono,
-  satoshi,
-} from '@first-commit/fonts'
+  geist,
+  instrumentSans,
+} from '@guillaumecatel/fonts'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { svelteDevtools } from '@sveltejs/vite-devtools-svelte'
 import tailwindcss from '@tailwindcss/vite'
@@ -15,14 +15,16 @@ import { defineConfig, fontProviders } from 'astro/config'
 import routes from './routes'
 
 /**
- * A family of `@first-commit/fonts` for Astro's font API: its variable
+ * A family of `@guillaumecatel/fonts` for Astro's font API: its variable
  * faces, served from `_astro/fonts` with a fallback font adjusted to its
  * metrics. `<Font>` (`Document.astro`) writes their `@font-face` and
  * preloads them.
  */
 const font = (family: FontFamily, cssVariable: `--font-${string}`) => {
   const [first, ...rest] = fontFaces(family).map((face) => ({
-    src: [`@first-commit/fonts/${fontPath(face, 'woff2')}`] satisfies [string],
+    src: [`@guillaumecatel/fonts/${fontPath(face, 'woff2')}`] satisfies [
+      string,
+    ],
     weight: Array.isArray(face.weight)
       ? face.weight.join(' ')
       : String(face.weight),
@@ -67,8 +69,8 @@ export default defineConfig({
   }),
   integrations: [svelte()],
   fonts: [
-    font(satoshi, '--font-satoshi'),
-    font(geistMono, '--font-geist-mono'),
+    font(instrumentSans, '--font-instrument-sans'),
+    font(geist, '--font-geist'),
   ],
   vite: {
     environments: {

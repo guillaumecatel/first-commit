@@ -39,7 +39,8 @@ export const button = tv({
       ghost: 'border-transparent',
     },
     tone: {
-      accent: '',
+      /** The ink of the theme (`color.action.*`). */
+      action: '',
       neutral: '',
       danger: '',
     },
@@ -66,9 +67,9 @@ export const button = tv({
 
     {
       variant: 'solid',
-      tone: 'accent',
+      tone: 'action',
       class:
-        'bg-accent-solid text-accent-on-solid hover:bg-accent-solid-hover active:bg-accent-solid-active',
+        'bg-action-solid text-action-on-solid hover:bg-action-solid-hover active:bg-action-solid-active',
     },
     {
       variant: 'solid',
@@ -85,9 +86,9 @@ export const button = tv({
 
     {
       variant: 'outline',
-      tone: 'accent',
+      tone: 'action',
       class:
-        'border-accent-border bg-transparent text-accent-fg hover:bg-accent-subtle active:bg-accent-subtle-hover',
+        'border-action-border bg-transparent text-action-fg hover:bg-action-subtle active:bg-action-subtle-hover',
     },
     {
       variant: 'outline',
@@ -104,13 +105,21 @@ export const button = tv({
 
     {
       variant: 'subtle',
-      tone: 'accent',
-      class: 'bg-accent-subtle text-accent-fg hover:bg-accent-subtle-hover',
+      tone: 'action',
+      class: 'bg-action-subtle text-action-fg hover:bg-action-subtle-hover',
+    },
+    // An icon alone has its own color: the theme may tint it.
+    {
+      variant: 'subtle',
+      tone: 'neutral',
+      iconOnly: false,
+      class: 'bg-neutral-subtle text-fg hover:bg-neutral-subtle-hover',
     },
     {
       variant: 'subtle',
       tone: 'neutral',
-      class: 'bg-neutral-subtle text-fg hover:bg-neutral-subtle-hover',
+      iconOnly: true,
+      class: 'bg-neutral-subtle text-fg-icon hover:bg-neutral-subtle-hover',
     },
     {
       variant: 'subtle',
@@ -120,15 +129,23 @@ export const button = tv({
 
     {
       variant: 'ghost',
-      tone: 'accent',
+      tone: 'action',
       class:
-        'bg-transparent text-accent-fg hover:bg-accent-subtle active:bg-accent-subtle-hover',
+        'bg-transparent text-action-fg hover:bg-action-subtle active:bg-action-subtle-hover',
     },
     {
       variant: 'ghost',
       tone: 'neutral',
+      iconOnly: false,
       class:
         'bg-transparent text-fg hover:bg-neutral-subtle active:bg-neutral-subtle-hover',
+    },
+    {
+      variant: 'ghost',
+      tone: 'neutral',
+      iconOnly: true,
+      class:
+        'bg-transparent text-fg-icon hover:bg-neutral-subtle active:bg-neutral-subtle-hover',
     },
     {
       variant: 'ghost',
@@ -139,7 +156,7 @@ export const button = tv({
   ],
   defaultVariants: {
     variant: 'solid',
-    tone: 'accent',
+    tone: 'action',
     size: 'md',
     placement: 'inline',
     iconOnly: false,

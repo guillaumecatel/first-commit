@@ -290,7 +290,7 @@ async function cell(
       style: header
         ? 'typography.overline'
         : numeric
-          ? 'typography.code.sm'
+          ? 'typography.caption'
           : 'typography.body.sm',
       color: header ? 'color.fg.muted' : 'color.fg.default',
     }),
@@ -421,12 +421,12 @@ export const mediaCard: ComponentDefinition = {
         action.counterAxisSizingMode = 'FIXED'
         draw.size(action, 'button.height.md')
         draw.radius(action, 'button.radius')
-        draw.fill(action, 'color.accent.solid')
+        draw.fill(action, 'color.action.solid')
         action.appendChild(
           iconInstance(draw, icon, {
             name: 'Icon',
             size: 'button.icon-size.md',
-            color: 'color.accent.on-solid',
+            color: 'color.action.on-solid',
           }),
         )
         // With a mouse, the action shows on hover only.
@@ -679,7 +679,7 @@ export const timer: ComponentDefinition = {
         area.appendChild(
           await draw.text(':', {
             name: 'Separator',
-            style: 'typography.code.xl',
+            style: 'typography.heading.xl',
             color: 'color.fg.muted',
           }),
         )
@@ -689,7 +689,7 @@ export const timer: ComponentDefinition = {
       part.appendChild(
         await draw.text(value, {
           name: 'Value',
-          style: 'typography.code.xl',
+          style: 'typography.heading.xl',
           color: 'color.fg.default',
         }),
       )

@@ -29,7 +29,7 @@ export const styles = tv({
     // the content, its border aside (`box-content`): at `minSize` (16rem,
     // the `xs` container query), `Label` and `Expanded` still show.
     sidebar:
-      'group/sidebar @container/sidebar relative box-content shrink-0 border-border',
+      'group/sidebar @container/sidebar relative box-content shrink-0 border-border bg-bg-frame',
     sidebarScroll: 'min-h-0 min-w-0 flex-1 overflow-y-auto',
     content: 'flex min-h-0 min-w-0 flex-1 flex-col',
     panel:
@@ -39,7 +39,7 @@ export const styles = tv({
     resizeHandle: [
       'absolute z-(--ds-z-raised) touch-none select-none',
       'after:absolute after:bg-transparent after:transition-control',
-      'hover:after:bg-border-strong data-dragging:after:bg-accent-solid',
+      'hover:after:bg-border-strong data-dragging:after:bg-accent-edge',
       focusRing,
     ],
     label: '@max-xs/sidebar:sr-only',
@@ -79,7 +79,7 @@ export const styles = tv({
           'fixed inset-0 z-(--ds-z-overlay) flex flex-col overflow-y-auto bg-bg-canvas pt-[calc(env(safe-area-inset-top)+min(env(safe-area-inset-top),var(--ds-space-xs)))] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)]',
       },
       // Under the home indicator, the surface of a player or a tab bar.
-      false: { footer: 'bg-surface' },
+      false: { footer: 'bg-bg-bar' },
     },
     /** Edge of its part the resize handle sits on. */
     edge: {

@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as ImageCropper from '@first-commit/svelte/components/image-cropper'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as ImageCropper from '@guillaumecatel/svelte/components/image-cropper'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

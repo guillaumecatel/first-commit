@@ -1,5 +1,5 @@
 {
-  "name": "@first-commit/music-streaming-service-example",
+  "name": "@guillaumecatel/music-streaming-service-example",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -17,9 +17,9 @@
   "dependencies": {
     "@astrojs/node": "11.2.0",
     "@astrojs/svelte": "9.1.7",
-    "@first-commit/design-tokens": "workspace:*",
-    "@first-commit/fonts": "workspace:*",
-    "@first-commit/svelte": "workspace:*",
+    "@guillaumecatel/design-tokens": "workspace:*",
+    "@guillaumecatel/fonts": "workspace:*",
+    "@guillaumecatel/svelte": "workspace:*",
     "@lucide/svelte": "1.87.0",
     "astro": "7.5.0",
     "compression": "1.8.2",

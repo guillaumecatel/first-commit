@@ -209,8 +209,8 @@ export const paginationItem: ComponentDefinition = {
           root,
           on
             ? state === 'hover'
-              ? 'color.accent.solid-hover'
-              : 'color.accent.solid'
+              ? 'color.action.solid-hover'
+              : 'color.action.solid'
             : state === 'hover'
               ? 'color.neutral.subtle'
               : undefined,
@@ -220,7 +220,7 @@ export const paginationItem: ComponentDefinition = {
           await draw.text('1', {
             name: 'Label',
             style: ACTION_STYLES[size],
-            color: on ? 'color.accent.on-solid' : 'color.fg.default',
+            color: on ? 'color.action.on-solid' : 'color.fg.default',
           }),
         )
         return root
@@ -305,9 +305,9 @@ export const step: ComponentDefinition = {
             style: 'typography.label.sm',
             color:
               status === 'complete'
-                ? 'color.accent.on-solid'
+                ? 'color.action.on-solid'
                 : status === 'current'
-                  ? 'color.accent.fg'
+                  ? 'color.action.fg'
                   : 'color.fg.muted',
           }),
         )
@@ -413,7 +413,7 @@ export const accordionItem: ComponentDefinition = {
                 state === 'disabled'
                   ? 'color.fg.disabled'
                   : state === 'hover'
-                    ? 'color.accent.fg'
+                    ? 'color.action.fg'
                     : 'color.fg.default',
             }),
           ),
@@ -790,7 +790,7 @@ async function tocLink(
   const label = await draw.text(text, {
     name: 'Text',
     style: 'typography.body.sm',
-    color: active ? 'color.accent.fg' : 'color.fg.muted',
+    color: active ? 'color.action.fg' : 'color.fg.muted',
   })
   if (depth === 2) {
     const inner = draw.frame({ name: 'Depth 2' })
@@ -863,7 +863,7 @@ export const treeItem: ComponentDefinition = {
       async ({ kind, open, state }) => {
         const fg =
           state === 'selected'
-            ? 'color.accent.fg'
+            ? 'color.action.fg'
             : state === 'disabled'
               ? 'color.fg.disabled'
               : 'color.fg.default'
@@ -877,7 +877,7 @@ export const treeItem: ComponentDefinition = {
         draw.fill(
           root,
           state === 'selected'
-            ? 'color.accent.subtle'
+            ? 'color.action.subtle'
             : state === 'hover'
               ? 'color.neutral.subtle'
               : undefined,
@@ -1029,7 +1029,7 @@ export const pageHeader: ComponentDefinition = {
         actions.appendChild(
           instanceOf(
             buttons,
-            { variant: 'solid', tone: 'accent', size: 'md' },
+            { variant: 'solid', tone: 'action', size: 'md' },
             { Label: 'Play' },
           ),
         )

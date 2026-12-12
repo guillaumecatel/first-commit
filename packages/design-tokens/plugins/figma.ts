@@ -3,8 +3,8 @@
  * styles, read by the Figma plugin (`apps/figma-plugin`).
  *
  * Every set and modifier becomes a variable collection, and every context of a
- * modifier a mode: switching the `Theme` collection of a frame to `dark` is
- * Figma's `data-theme="dark"`. Aliases are kept, so Figma shows the same chain
+ * modifier a mode: switching the `Scheme` collection of a frame to `dark-high` is
+ * Figma's `data-mode="dark" data-contrast="high"`. Aliases are kept, so Figma shows the same chain
  * as the CSS (`button.height.md → control.height.md → …`).
  */
 import { readFileSync } from 'node:fs'
@@ -31,7 +31,7 @@ type Owner = keyof typeof owners
 const COLLECTIONS: { owner: Owner; name: string }[] = [
   { owner: 'foundation', name: 'Primitives' },
   { owner: 'theme', name: 'Theme' },
-  { owner: 'brand', name: 'Brand' },
+  { owner: 'scheme', name: 'Scheme' },
   { owner: 'density', name: 'Density' },
   { owner: 'motion', name: 'Motion' },
   { owner: 'semantic', name: 'Semantic' },
@@ -51,7 +51,7 @@ export default function figmaPlugin({
   const base = filename.replace(/\.js$/, '')
 
   return {
-    name: 'first-commit:figma',
+    name: 'guillaumecatel:figma',
     async build({ resolver, outputFile }) {
       const apply = (input: Record<string, string>) =>
         resolver.apply({ ...DEFAULT_INPUT, ...input }) as unknown as Record<

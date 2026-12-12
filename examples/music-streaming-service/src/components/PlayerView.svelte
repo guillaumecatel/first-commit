@@ -1,14 +1,14 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Heading from '@first-commit/svelte/components/heading'
-  import * as Link from '@first-commit/svelte/components/link'
-  import * as MediaPlayer from '@first-commit/svelte/components/media-player'
-  import * as Swap from '@first-commit/svelte/components/swap'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Container from '@first-commit/svelte/layout/container'
-  import * as Inline from '@first-commit/svelte/layout/inline'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Heading from '@guillaumecatel/svelte/components/heading'
+  import * as Link from '@guillaumecatel/svelte/components/link'
+  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Container from '@guillaumecatel/svelte/layout/container'
+  import * as Inline from '@guillaumecatel/svelte/layout/inline'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
@@ -77,7 +77,7 @@
 
   /*
    * The backdrop: the cover fills the view, blurred and veiled by the
-   * canvas so the text keeps its contrast in every theme. No component
+   * canvas so the text keeps its contrast in every mode. No component
    * blurs a background: inline styles, from tokens.
    */
   const backdrop = $derived(

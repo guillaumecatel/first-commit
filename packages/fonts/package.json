@@ -1,15 +1,15 @@
 {
-  "name": "@first-commit/fonts",
+  "name": "@guillaumecatel/fonts",
   "version": "0.0.0",
   "description": "Font files (woff2, ttf), @font-face stylesheets for the variable and static faces, and a typed manifest of the font families.",
   "type": "module",
   "license": "MIT",
   "private": true,
-  "author": "First Commit",
-  "homepage": "https://github.com/guillaumecatel/first-commit/tree/main/packages/fonts#readme",
+  "author": "Guillaume Catel",
+  "homepage": "https://github.com/guillaumecatel/guillaumecatel/tree/main/packages/fonts#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/guillaumecatel/first-commit.git",
+    "url": "https://github.com/guillaumecatel/guillaumecatel.git",
     "directory": "packages/fonts"
   },
   "main": "./dist/index.js",
@@ -36,7 +36,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "devDependencies": {
-    "@first-commit/tsconfigs": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
     "@types/bun": "1.4.5",
     "typescript": "6.0.3"
   }

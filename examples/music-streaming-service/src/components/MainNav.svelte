@@ -6,8 +6,8 @@
 </script>
 
 <script lang="ts">
-  import * as Nav from '@first-commit/svelte/components/nav'
-  import * as Shell from '@first-commit/svelte/layout/shell'
+  import * as Nav from '@guillaumecatel/svelte/components/nav'
+  import * as Shell from '@guillaumecatel/svelte/layout/shell'
   import HouseIcon from '@lucide/svelte/icons/house'
   import LibraryIcon from '@lucide/svelte/icons/library'
   import SearchIcon from '@lucide/svelte/icons/search'

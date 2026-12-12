@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Badge from '@first-commit/svelte/components/badge'
-  import * as Inline from '@first-commit/svelte/layout/inline'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

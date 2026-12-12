@@ -18,7 +18,7 @@ export const styles = tv({
     ],
     empty: 'px-(--ds-list-item-padding-x) py-sm text-body-sm text-fg-muted',
     input: `${input({ size: 'sm' })} mb-2xs`,
-    item: `${listItem} data-[state=checked]:bg-accent-subtle data-[state=checked]:text-accent-fg`,
+    item: `${listItem} data-[state=checked]:bg-action-subtle data-[state=checked]:text-action-fg`,
     itemGroup: 'flex flex-col',
     itemGroupLabel: listItemGroupLabel,
     itemIndicator: listItemIndicator,

@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Image from '@first-commit/svelte/components/image'
-  import * as Inline from '@first-commit/svelte/layout/inline'
+  import * as Image from '@guillaumecatel/svelte/components/image'
+  import * as Inline from '@guillaumecatel/svelte/layout/inline'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import * as Avatar from '@first-commit/svelte/components/avatar'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Field from '@first-commit/svelte/components/field'
-  import * as Slider from '@first-commit/svelte/components/slider'
-  import * as Toggle from '@first-commit/svelte/components/toggle'
-  import * as ToggleGroup from '@first-commit/svelte/components/toggle-group'
-  import { focusRing } from '@first-commit/svelte/recipes'
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Field from '@guillaumecatel/svelte/components/field'
+  import * as Slider from '@guillaumecatel/svelte/components/slider'
+  import * as Toggle from '@guillaumecatel/svelte/components/toggle'
+  import * as ToggleGroup from '@guillaumecatel/svelte/components/toggle-group'
+  import { focusRing } from '@guillaumecatel/svelte/recipes'
   import MaximizeIcon from '@lucide/svelte/icons/maximize'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
@@ -16,7 +16,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { ago, compact, duration } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import { CATEGORIES, FEATURED, PLATFORM, VIDEOS, type Video } from './data'
 
   let playing = $state(false)
@@ -80,7 +80,7 @@
       </form>
     </search>
     <div class="ms-auto flex items-center gap-xs md:ms-0">
-      <ThemeToggle />
+      <ModeToggle />
       <Button.Root
         variant="outline"
         tone="neutral"
@@ -198,7 +198,7 @@
             <Button.Root
               size="sm"
               variant={subscribed ? 'subtle' : 'solid'}
-              tone={subscribed ? 'neutral' : 'accent'}
+              tone={subscribed ? 'neutral' : 'action'}
               aria-pressed={subscribed}
               onclick={() => (subscribed = !subscribed)}
             >

@@ -1,17 +1,17 @@
-# @first-commit/svelte
+# @guillaumecatel/svelte
 
-Components (Storybook): ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-components.svg)
+Components (Storybook): ![Component line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-components.svg)
 
-Scripts and utilities (Bun): ![Unit line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/svelte-unit.svg)
+Scripts and utilities (Bun): ![Unit line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/svelte-unit.svg)
 
 The Bun figure covers only files loaded by its unit tests.
 
-Svelte 5 component library of the First Commit design system.
+Svelte 5 component library of the design system.
 
 Components wrap [Ark UI](https://ark-ui.com/docs/overview/introduction) headless
 primitives: Ark UI owns behavior, state and accessibility, this package adds the
 design system styles and a consistent API. Every style comes from
-[`@first-commit/design-tokens`](../design-tokens): changing a token restyles the
+[`@guillaumecatel/design-tokens`](../design-tokens): changing a token restyles the
 components, in every theme.
 
 ## Package status
@@ -25,7 +25,7 @@ Add it to another workspace package with:
 ```json
 {
   "dependencies": {
-    "@first-commit/svelte": "workspace:*"
+    "@guillaumecatel/svelte": "workspace:*"
   }
 }
 ```
@@ -34,8 +34,8 @@ Add it to another workspace package with:
 design tokens' Tailwind theme and scan the components:
 
 ```css
-@import "@first-commit/design-tokens/tailwind.css";
-@source "../node_modules/@first-commit/svelte";
+@import "@guillaumecatel/design-tokens/tailwind.css";
+@source "../node_modules/@guillaumecatel/svelte";
 ```
 
 ## Scripts
@@ -61,7 +61,7 @@ imported per icon:
 
 ```svelte
 <script lang="ts">
-  import * as Icon from '@first-commit/svelte/components/icon'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
   import BellIcon from '@lucide/svelte/icons/bell'
 </script>
 
@@ -73,14 +73,14 @@ imported per icon:
 Each module is exposed as a subpath export and follows the Ark UI compound
 component anatomy. Modules live in the folder of their group in `src`, and
 their import path follows it: `src/components/button` is
-`@first-commit/svelte/components/button`, `src/layout/box`
-`@first-commit/svelte/layout/box`, `src/utilities/portal`
-`@first-commit/svelte/utilities/portal`. The shared recipes are
-`@first-commit/svelte/recipes`.
+`@guillaumecatel/svelte/components/button`, `src/layout/box`
+`@guillaumecatel/svelte/layout/box`, `src/utilities/portal`
+`@guillaumecatel/svelte/utilities/portal`. The shared recipes are
+`@guillaumecatel/svelte/recipes`.
 
 ```svelte
 <script lang="ts">
-  import * as Collapsible from '@first-commit/svelte/components/collapsible'
+  import * as Collapsible from '@guillaumecatel/svelte/components/collapsible'
 
   let open = $state(false)
 </script>
@@ -133,13 +133,13 @@ Stories and live documentation live in the `storybook` app
 
 Roots take the variant props of their styles, shared with every part:
 
-| Prop      | Values                                                                                | Components                                                                                                                                                                                                                                                                                                                                                               |
-| --------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `size`    | `sm`, `md`, `lg`                                                                      | buttons, every field (`input`, `select`, `combobox`, `number-input`, `password-input`, `pin-input`, `tags-input`, `date-picker`, `editable`, `field`), `checkbox`, `radio-group`, `switch`, `slider`, `rating-group`, `segment-group`, `toggle`, `toggle-group`, `tabs`, `pagination`, `progress`, `dialog`, `card`, `spinner`, `avatar` (`xs`…`xl`), `icon` (`xs`…`xl`) |
-| `tone`    | `accent`, `neutral`, `danger` (+ `warning`, `success`, `info` for `badge` and `text`) | `button`, `badge`, `progress`, `spinner`, `text`                                                                                                                                                                                                                                                                                                                         |
-| `variant` | `solid`, `outline`, `subtle`, `ghost`                                                 | `button`, `badge`, `card`                                                                                                                                                                                                                                                                                                                                                |
+| Prop      | Values                                                                              | Components                                                                                                                                                                                                                                                                                                                                                               |
+| --------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `size`    | `sm`, `md`, `lg`                                                                    | buttons, every field (`input`, `select`, `combobox`, `number-input`, `password-input`, `pin-input`, `tags-input`, `date-picker`, `editable`, `field`), `checkbox`, `radio-group`, `switch`, `slider`, `rating-group`, `segment-group`, `toggle`, `toggle-group`, `tabs`, `pagination`, `progress`, `dialog`, `card`, `spinner`, `avatar` (`xs`…`xl`), `icon` (`xs`…`xl`) |
+| `tone`    | `action`, `neutral`, `danger` for `button`; `accent` and the status tones elsewhere | `button`, `badge`, `progress`, `spinner`, `text`                                                                                                                                                                                                                                                                                                                         |
+| `variant` | `solid`, `outline`, `subtle`, `ghost`                                               | `button`, `badge`, `card`                                                                                                                                                                                                                                                                                                                                                |
 
-Sizes follow the density (`data-density`), tones follow the theme.
+Sizes follow the density (`data-density`), tones follow the theme, the mode and the contrast.
 
 ```svelte
 <Select.Root
@@ -370,7 +370,7 @@ the theme's `color.media.*` (the colors around a video, whatever the theme).
   `text-fg-muted`, `p-md`, `text-label-md`) and component tokens through CSS
   variables (`h-(--ds-input-height-md)`, `rounded-(--ds-popover-radius)`).
 - Shared looks come from the recipes in `src/recipes` (also exported as
-  `@first-commit/svelte/recipes`): `button`, `trigger`, `iconTrigger`,
+  `@guillaumecatel/svelte/recipes`): `button`, `trigger`, `iconTrigger`,
   `input`, `textarea`, `popover`, `listContent`, `listItem`, `backdrop`,
   `label`, `helperText`, `errorText`…
 - States use the Ark UI data attributes (`data-[state=checked]:`,
@@ -392,8 +392,8 @@ Tailwind's output order.
 
 ## Accessibility checklist
 
-Every story runs its play function and axe in the light, dark and high-contrast
-themes. Before adding or changing a component, check:
+Every story runs its play function and axe in the light and dark modes, each in
+standard, high and low contrast. Before adding or changing a component, check:
 
 - **Keyboard** — every interaction works with the keyboard; a play function
   covers the main path.

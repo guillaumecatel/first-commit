@@ -3,7 +3,7 @@ import { tv } from 'tailwind-variants/lite'
 import type { ResponsiveClasses } from '../../utils/responsive'
 import type { Size } from './size'
 
-export const styles = tv({ base: 'text-fg text-balance' })
+export const styles = tv({ base: 'text-fg-heading text-balance' })
 
 /** Text style of each size, at each breakpoint (listed in full for Tailwind). */
 export const sizes: ResponsiveClasses<Size> = {

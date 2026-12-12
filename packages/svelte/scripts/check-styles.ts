@@ -46,7 +46,7 @@ const walk = (dir: string): string[] =>
 
 const tokensPackage = dirname(
   fileURLToPath(
-    import.meta.resolve('@first-commit/design-tokens/package.json'),
+    import.meta.resolve('@guillaumecatel/design-tokens/package.json'),
   ),
 )
 const tailwindPackage = dirname(

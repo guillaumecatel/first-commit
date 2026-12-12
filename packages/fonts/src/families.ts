@@ -1,5 +1,5 @@
 /**
- * Font families of the First Commit monorepo: the files live in
+ * Font families of this monorepo: the files live in
  * `files/<slug>/`, the stylesheets are generated into `dist/` from this
  * manifest, and the helpers below give their paths to other tools (Astro's
  * font API, p5's `loadFont`, a canvas, a PDF renderer…).
@@ -8,7 +8,7 @@
  * matter of copying its files and declaring it here:
  *
  * - static faces: `<prefix>-<Weight>` and `<prefix>-<Weight>Italic`, the
- *   regular italic being `<prefix>-Italic` (`Satoshi-Bold`, `Satoshi-Italic`);
+ *   regular italic being `<prefix>-Italic` (`Geist-Bold`, `Geist-Italic`);
  * - variable faces: `<prefix>-Variable` and `<prefix>-VariableItalic`;
  * - each in `woff2` (web) and `ttf` (desktop, canvas, p5).
  */
@@ -60,17 +60,54 @@ export interface FontFaceSource {
   file: string
 }
 
-export const satoshi = {
-  name: 'Satoshi',
-  slug: 'satoshi',
-  prefix: 'Satoshi',
+/** The typeface of the design system (`bauhaus` theme). */
+export const instrumentSans = {
+  name: 'Instrument Sans',
+  slug: 'instrument-sans',
+  prefix: 'InstrumentSans',
   fallback: 'sans-serif',
-  license: 'ITF Free Font License 2.0',
+  license: 'SIL Open Font License 1.1',
   styles: ['normal', 'italic'],
-  weights: [300, 400, 500, 700, 900],
-  variable: { weight: [300, 900] },
+  weights: [400, 500, 600, 700],
+  variable: { weight: [400, 700] },
 } as const satisfies FontFamily
 
+/** The typeface of the `cherry-blossom` theme. */
+export const geist = {
+  name: 'Geist',
+  slug: 'geist',
+  prefix: 'Geist',
+  fallback: 'sans-serif',
+  license: 'SIL Open Font License 1.1',
+  styles: ['normal', 'italic'],
+  weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+  variable: { weight: [100, 900] },
+} as const satisfies FontFamily
+
+export const hankenGrotesk = {
+  name: 'Hanken Grotesk',
+  slug: 'hanken-grotesk',
+  prefix: 'HankenGrotesk',
+  fallback: 'sans-serif',
+  license: 'SIL Open Font License 1.1',
+  styles: ['normal', 'italic'],
+  weights: [100, 200, 300, 400, 500, 600, 700, 800, 900],
+  variable: { weight: [100, 900] },
+} as const satisfies FontFamily
+
+/** No italic: the browser slants the upright faces. */
+export const bricolageGrotesque = {
+  name: 'Bricolage Grotesque',
+  slug: 'bricolage-grotesque',
+  prefix: 'BricolageGrotesque',
+  fallback: 'sans-serif',
+  license: 'SIL Open Font License 1.1',
+  styles: ['normal'],
+  weights: [200, 300, 400, 500, 600, 700, 800],
+  variable: { weight: [200, 800] },
+} as const satisfies FontFamily
+
+/** For code only. */
 export const geistMono = {
   name: 'Geist Mono',
   slug: 'geist-mono',
@@ -82,7 +119,13 @@ export const geistMono = {
   variable: { weight: [100, 900] },
 } as const satisfies FontFamily
 
-export const families: readonly FontFamily[] = [satoshi, geistMono]
+export const families: readonly FontFamily[] = [
+  instrumentSans,
+  geist,
+  hankenGrotesk,
+  bricolageGrotesque,
+  geistMono,
+]
 
 const staticFile = (
   family: FontFamily,
@@ -139,9 +182,9 @@ export const fontPath = (face: FontFaceSource, format: FontFormat): string =>
  * that weight. For tools that load one file per face, such as p5:
  *
  * ```ts
- * import { fontFile, satoshi } from '@first-commit/fonts'
+ * import { fontFile, instrumentSans } from '@guillaumecatel/fonts'
  *
- * const url = import.meta.resolve(`@first-commit/fonts/${fontFile(satoshi, { format: 'ttf' })}`)
+ * const url = import.meta.resolve(`@guillaumecatel/fonts/${fontFile(instrumentSans, { format: 'ttf' })}`)
  * ```
  */
 export const fontFile = (

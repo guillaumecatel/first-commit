@@ -32,7 +32,7 @@
     },
     "track": {
       "$type": "color",
-      "$value": "{color.control.track}"
+      "$value": "{color.accent.track}"
     },
     "range": {
       "$type": "color",
@@ -40,11 +40,11 @@
     },
     "thumb": {
       "$type": "color",
-      "$value": "{color.control.bg}"
+      "$value": "{color.accent.solid}"
     },
     "thumb-border": {
       "$type": "color",
-      "$value": "{color.accent.solid}"
+      "$value": "{color.accent.edge}"
     }
   }
 }

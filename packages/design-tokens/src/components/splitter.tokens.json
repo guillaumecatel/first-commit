@@ -16,7 +16,7 @@
     },
     "handle-active": {
       "$type": "color",
-      "$value": "{color.accent.solid}"
+      "$value": "{color.action.solid}"
     }
   }
 }

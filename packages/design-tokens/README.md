@@ -1,10 +1,10 @@
-# @first-commit/design-tokens
+# @guillaumecatel/design-tokens
 
-![Tested build helpers line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/design-tokens.svg)
+![Tested build helpers line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/design-tokens.svg)
 
 Line coverage of build helpers loaded by Bun unit tests, not of the tokens.
 
-Design tokens of the First Commit design system: the single source of truth for
+Design tokens of this repository: the single source of truth for
 every color, size, typography style, radius, shadow and duration of the
 components.
 
@@ -14,15 +14,15 @@ theme and a typed JavaScript resolver.
 
 ## Package status
 
-This package is private: it is only consumed inside the First Commit monorepo
-(by `@first-commit/svelte` and the Storybook app). It is still built, so
+This package is private: it is only consumed inside this monorepo
+(by `@guillaumecatel/svelte` and the Storybook app). It is still built, so
 the generated outputs are tested like a published package. `tailwindcss` is a
 peer dependency: `tokens.tailwind.css` imports it.
 
 ```json
 {
   "dependencies": {
-    "@first-commit/design-tokens": "workspace:*"
+    "@guillaumecatel/design-tokens": "workspace:*"
   }
 }
 ```
@@ -32,7 +32,7 @@ peer dependency: `tokens.tailwind.css` imports it.
 ### Tailwind (recommended)
 
 ```css
-@import "@first-commit/design-tokens/tailwind.css";
+@import "@guillaumecatel/design-tokens/tailwind.css";
 ```
 
 It imports Tailwind, the token variables, and a theme made of the tokens only:
@@ -45,8 +45,8 @@ Tailwind's default palette, spacing scale, radii and shadows are removed, so
 | `p-*`, `gap-*`, `m-*`               | `space.*` — `p-md`, `gap-sm` · `inset.*` — `p-inset-md`                               |
 | `size-*`, `w-*`, `h-*`              | `size.*` — `size-icon-md`, `min-h-target-min`                                         |
 | `max-w-layout-*`                    | `layout-width.*`                                                                      |
-| `rounded-*`                         | `radius.*` (from the brand)                                                           |
-| `shadow-*`                          | `shadow.*` (from the theme)                                                           |
+| `rounded-*`                         | `radius.*` (from the theme)                                                           |
+| `shadow-*`                          | `shadow.*` (from the mode)                                                            |
 | `text-*` (styles)                   | `typography.*` — `text-body-md`, `text-heading-lg`, `text-label-sm`                   |
 | `font-*`                            | `font-family.*`, `font-weight.*`                                                      |
 | `leading-*`, `tracking-*`, `ease-*` | `line-height.*`, `letter-spacing.*`, `easing.*`                                       |
@@ -69,75 +69,130 @@ The template also defines:
 - `target-min` — extends the hit area to 24px (WCAG 2.2, 2.5.8);
 - `transition-control`, `transition-layout` and `animate-*` utilities driven by
   the duration and easing tokens;
-- the `dark`, `high-contrast` and `compact` variants.
+- the `dark`, `high-contrast`, `low-contrast` and `compact` variants.
 
 ### CSS only
 
 ```css
-@import "@first-commit/design-tokens/css";
+@import "@guillaumecatel/design-tokens/css";
 ```
 
 ### JavaScript
 
 ```ts
-import { resolver } from '@first-commit/design-tokens'
-import { defaults, modifiers } from '@first-commit/design-tokens/modifiers'
+import { resolver } from '@guillaumecatel/design-tokens'
+import {
+  modifiers,
+  resolverInput,
+} from '@guillaumecatel/design-tokens/modifiers'
 
-const tokens = resolver.apply({ theme: 'dark', brand: 'alt' })
+const tokens = resolver.apply(
+  resolverInput({ theme: 'cherry-blossom', mode: 'dark', contrast: 'high' }),
+)
 tokens['color.accent.solid'].$value // { colorSpace: 'oklch', components: [...] }
 
-modifiers // [{ name: 'theme', attribute: 'data-theme', contexts: ['light', 'dark', 'high-contrast'], default: 'light' }, …]
+modifiers // [{ name: 'mode', attribute: 'data-mode', contexts: ['light', 'dark'], default: 'light' }, …]
 ```
 
 ### Figma
 
-`@first-commit/design-tokens/figma` exports the tokens as Figma variables, text
+`@guillaumecatel/design-tokens/figma` exports the tokens as Figma variables, text
 styles and effect styles, read by the Figma plugin (`apps/figma-plugin`):
 
 | Figma                | Tokens                                                                                                                                             |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Variable collections | One per set and modifier: `Primitives`, `Theme`, `Brand`, `Density`, `Motion`, `Semantic`, `Components`                                            |
-| Modes                | The contexts of a modifier: `Theme` has `light`, `dark` and `high-contrast`                                                                        |
+| Variable collections | One per set and modifier: `Primitives`, `Theme`, `Scheme`, `Density`, `Motion`, `Semantic`, `Components`                                           |
+| Modes                | The contexts of a modifier: `Scheme` has `light`, `light-high`, `light-low`, `dark`…                                                               |
 | Variables            | Colors (sRGB), dimensions (px, `1rem = 16px`), numbers, durations (ms), font families and weights. An alias keeps the token it references directly |
 | Text styles          | `typography.*`, bound to their font family, size, weight and letter spacing variables (the line height stays a percentage)                         |
-| Effect styles        | `shadow.*`, with one color variable per layer in the `Theme` collection                                                                            |
+| Effect styles        | `shadow.*`, with one color variable per layer in the `Scheme` collection                                                                           |
 
 Easings (`cubicBezier`) have no Figma equivalent. A fluid font size uses its
 largest size.
 
 ## Theming
 
-Four orthogonal modifiers, each applied with a data attribute:
+A theme is an identity. It has a light and a dark mode, and each mode has three
+contrasts; density and motion combine with all of them. Each choice has its data
+attribute:
 
-| Modifier  | Contexts                         | Attribute      | System fallback                            |
-| --------- | -------------------------------- | -------------- | ------------------------------------------ |
-| `theme`   | `light`, `dark`, `high-contrast` | `data-theme`   | `prefers-color-scheme`, `prefers-contrast` |
-| `brand`   | `default`, `alt`                 | `data-brand`   | —                                          |
-| `density` | `comfortable`, `compact`         | `data-density` | —                                          |
-| `motion`  | `no-preference`, `reduced`       | `data-motion`  | `prefers-reduced-motion`                   |
+| Choice     | Contexts                    | Attribute       | Without the attribute            |
+| ---------- | --------------------------- | --------------- | -------------------------------- |
+| `theme`    | `bauhaus`, `cherry-blossom` | `data-theme`    | `bauhaus`                        |
+| `mode`     | `light`, `dark`             | `data-mode`     | follows `prefers-color-scheme`   |
+| `contrast` | `standard`, `high`, `low`   | `data-contrast` | follows `prefers-contrast`       |
+| `density`  | `comfortable`, `compact`    | `data-density`  | `comfortable`                    |
+| `motion`   | `no-preference`, `reduced`  | `data-motion`   | follows `prefers-reduced-motion` |
 
 ```html
-<html data-theme="dark" data-brand="alt" data-density="compact">
+<html data-theme="cherry-blossom" data-mode="dark" data-contrast="high">
 ```
 
-`prefers-contrast: more` selects the high-contrast theme for a light preference
-only: it is a light theme, so a dark preference keeps the dark theme.
+Each system preference is followed on its own: a page with `data-mode="dark"`
+still gets the high contrast of a system asking for it.
 
-Any element with `data-theme` is a theme root: themes can be nested. Put
-`data-brand`, `data-density` and `data-motion` on a theme root or one of its
-ancestors.
+| Contrast   | Promise                                                                                             |
+| ---------- | --------------------------------------------------------------------------------------------------- |
+| `standard` | WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI                                                             |
+| `high`     | 7:1 for text (AAA), borders in full ink, a wider focus ring                                         |
+| `low`      | Softer for the eyes: off-white or charcoal backgrounds, no pure black or white text. Still meets AA |
+
+Any element with `data-mode` is a mode root: modes can be nested. Put the other
+attributes on a mode root or one of its ancestors (`data-contrast` alone does
+nothing on an element inside the page).
+
+Mode and contrast both decide every color, and a token has a single owner. So the
+resolver holds them in one modifier, `scheme`: `light`, `light-high`,
+`light-low`, `dark`, `dark-high`, `dark-low`. The CSS and `resolverInput` keep them
+apart.
+
+### Adding a theme
+
+1. Copy `src/themes/cherry-blossom/` to `src/themes/<name>/`. `identity.tokens.json` holds the
+   neutral and accent ramps, the radii, the fonts, the tracking and the shadow of the cards; `light/` and `dark/` hold, one
+   file per contrast, the grounds (`palette.ground`: page, frame, surfaces, borders, main
+   text) and the action and accent inks.
+2. Add its context to the `theme` modifier of `tokens.resolver.json`.
+3. Run `bun run build`: it checks that no token is missing, and the contrast of
+   the theme in its six schemes.
+
+The status colors and the other roles (secondary text, hover, controls), read from
+the neutral ramp, are shared by every theme, in `src/schemes/<mode>/<contrast>.tokens.json`.
+
+## Action and accent
+
+The interface is mostly monochrome: about 80% ink on neutral surfaces.
+
+- `color.action.*` is what people click or where they are: buttons, navigation,
+  current page, selected rows. The scheme reads it from `palette.action.<scheme>.*`,
+  which every theme defines: a neutral ink in `bauhaus`, raspberry in `cherry-blossom`.
+- `color.accent.*` is the touch of color: checked, in progress, picked date,
+  unread, focus, logo. It never fills a button. Each theme maps it per scheme in
+  `palette.accent`: the green of `bauhaus` stays the same in all of them; `accent.edge` (an ink
+  outline in `bauhaus`) and `accent.track` keep it readable on white.
+
+## Frame, page and surfaces
+
+Each theme sets where its color goes, in `palette.ground`. `cherry-blossom` tints
+the frame (`color.bg.frame`, the sidebars, and `color.bg.bar`, the bottom bar),
+the titles (`color.fg.heading`) and the lone icons (`color.fg.icon`); its page
+stays near white, its cards white with a shadow (`surface.shadow`) and its text
+near black. In `bauhaus`, these roles are those of the page, the surfaces and the
+text, and the cards have no shadow.
 
 ## Source structure
 
 ```text
 src/
 ├── foundation/          # Primitives: palette, spacing, sizes, type scale, easing, z-index
-├── semantic/            # Theme-independent semantic tokens: typography styles, control and surface base
+├── semantic/            # Semantic tokens shared by every theme: typography styles, control and surface base
 ├── components/          # Component tokens, one file per family (aliases of semantic tokens)
-├── brand/               # brand modifier: brand ramp, radius scale, font families
+├── themes/<theme>/      # theme modifier, one folder per theme
+│   ├── identity         # Neutral and accent ramps, radius scale, font families, tracking, card shadow
+│   └── <mode>/<contrast> # Grounds, action and accent inks of a scheme
+├── schemes/<mode>/<contrast> # scheme modifier: semantic colors, shadows, focus ring width
 ├── density/             # density modifier: control sizes, surface insets
 ├── motion/              # motion modifier: durations
-├── theme/               # theme modifier: semantic colors, shadows, focus ring width
 ├── tailwind.template.css
 └── tokens.resolver.json # Composes the sets and modifiers
 ```
@@ -146,21 +201,21 @@ The three layers:
 
 1. **Primitives** (`foundation/`) — raw scales, never used by components.
 2. **Semantic** — roles: `color.fg.muted`, `color.danger.solid`,
-   `control.height.md`, `typography.label.md`. Every tone (`accent`, `neutral`,
-   `danger`, `warning`, `success`, `info`) has the same color roles.
+   `control.height.md`, `typography.label.md`. Every tone (`action`,
+   `accent`, `neutral`, `danger`, `warning`, `success`, `info`) has the same color roles.
 3. **Component** (`components/`) — `button.height.md → {control.height.md}`.
    Override one to restyle a component family only.
 
 ## Fluid typography
 
-A typography token with the `dev.first-commit.fluid` extension grows with the
+A typography token with the `dev.guillaumecatel.fluid` extension grows with the
 viewport, from its `min` font size at `breakpoint.sm` to its own font size at
 `breakpoint.xl`:
 
 ```json
 "display": {
   "$value": { "fontSize": "{font-size.6xl}", "…": "…" },
-  "$extensions": { "dev.first-commit.fluid": { "min": "{font-size.4xl}" } }
+  "$extensions": { "dev.guillaumecatel.fluid": { "min": "{font-size.4xl}" } }
 }
 ```
 
@@ -186,7 +241,8 @@ are fluid; the headings and the interface text keep fixed sizes.
   must alias; a component-specific dimension may be a literal with a
   `$description`;
 - every pair of `contrast.config.ts` meets **WCAG 2.2 AA** (4.5:1 for text, 3:1
-  for UI and large text) in every theme and brand.
+  for UI and large text) in every theme and scheme, and 7:1 for text (AAA) in high
+  contrast.
 
 ## Scripts
 
@@ -201,17 +257,17 @@ are fluid; the headings and the interface text keep fixed sizes.
 | `bun run clean`                                         | Removes generated artifacts.                                                            |
 
 Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
-`tokens.d.ts` (resolver of every theme × brand × density), `modifiers.js` /
+`tokens.d.ts` (resolver of every theme × scheme × density), `modifiers.js` /
 `modifiers.d.ts`.
 
 ## How it is built
 
-- `terrazzo.config.ts` — CSS permutations (one block per modifier context) and
-  plugins.
+- `terrazzo.config.ts` — CSS permutations (one block per modifier context; high and low
+  contrast only repeat the tokens they change) and plugins.
 - `lib/resolver.ts` — reads the resolver to know which tokens each set and
   modifier owns.
 - `plugins/tailwind-theme.ts` — maps the Tailwind theme to the `--ds-*`
-  variables in `@theme inline`, so utilities follow nested theme roots
+  variables in `@theme inline`, so utilities follow nested mode roots
   (`@terrazzo/plugin-tailwind` writes resolved values instead).
 - `plugins/modifiers.ts` — emits `modifiers.js`.
 - `plugins/figma.ts` — emits `figma.js`, the tokens as Figma variables and
@@ -225,4 +281,4 @@ Generated files in `dist/`: `tokens.css`, `tokens.tailwind.css`, `tokens.js` /
 
 ## License
 
-[MIT](./LICENSE) © First Commit
+[MIT](./LICENSE) © Guillaume Catel

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import * as Accordion from '@first-commit/svelte/components/accordion'
-  import * as Marquee from '@first-commit/svelte/components/marquee'
-  import * as NumberInput from '@first-commit/svelte/components/number-input'
-  import * as Tabs from '@first-commit/svelte/components/tabs'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
+  import * as Accordion from '@guillaumecatel/svelte/components/accordion'
+  import * as Marquee from '@guillaumecatel/svelte/components/marquee'
+  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
+  import * as Tabs from '@guillaumecatel/svelte/components/tabs'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import MinusIcon from '@lucide/svelte/icons/minus'
@@ -12,8 +12,8 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { date, price } from '../shared/format'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import NewsletterForm from '../shared/NewsletterForm.svelte'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import { DAYS, FAQ, FESTIVAL, PASSES } from './data'
 
   let day = $state('friday')
@@ -73,7 +73,7 @@
       </ul>
     </nav>
     <div class="flex items-center gap-xs">
-      <ThemeToggle />
+      <ModeToggle />
       <a
         href="#tickets"
         class={button({ size: 'sm' })}

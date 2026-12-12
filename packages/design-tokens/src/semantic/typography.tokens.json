@@ -13,7 +13,7 @@
       },
       "$description": "Poster headlines: one word or a short line across the page. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
       "$extensions": {
-        "dev.first-commit.fluid": {
+        "dev.guillaumecatel.fluid": {
           "min": "{font-size.6xl}"
         }
       }
@@ -28,7 +28,7 @@
       },
       "$description": "Hero headlines of editorial and marketing pages. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
       "$extensions": {
-        "dev.first-commit.fluid": {
+        "dev.guillaumecatel.fluid": {
           "min": "{font-size.5xl}"
         }
       }
@@ -43,7 +43,7 @@
       },
       "$description": "Hero and marketing headlines. Fluid: grows with the viewport from `breakpoint.sm` to `breakpoint.xl`.",
       "$extensions": {
-        "dev.first-commit.fluid": {
+        "dev.guillaumecatel.fluid": {
           "min": "{font-size.4xl}"
         }
       }
@@ -186,7 +186,7 @@
           "letterSpacing": "{letter-spacing.wider}",
           "textTransform": "uppercase"
         },
-        "$description": "Labels of fields, legends, badges and short metadata: uppercase mono with open letter spacing. Not for button text: use `action`."
+        "$description": "Labels of fields, legends, badges and short metadata: uppercase with open letter spacing. Not for button text: use `action`."
       },
       "sm": {
         "$value": {
@@ -229,7 +229,7 @@
           "lineHeight": "{line-height.tight}",
           "letterSpacing": "{letter-spacing.normal}"
         },
-        "$description": "Large figures that change in place: a timer, a counter."
+        "$description": "Large monospaced text: a code to copy, a reference."
       },
       "md": {
         "$value": {

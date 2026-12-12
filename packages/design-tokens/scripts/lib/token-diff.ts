@@ -17,7 +17,7 @@ export interface Resolver {
 export interface TokenDiff {
   added: Set<string>
   removed: Set<string>
-  /** Changed tokens: `before → after` per permutation (`theme=dark, …`). */
+  /** Changed tokens: `before → after` per permutation (`scheme=dark, …`). */
   changed: Map<string, Map<string, string>>
   /** Number of permutations of the head build. */
   permutations: number

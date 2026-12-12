@@ -19,7 +19,7 @@ export const styles = tv({
     itemGroup: 'flex min-w-0 flex-1 overflow-hidden scrollbar-none',
     nextTrigger: iconTrigger,
     prevTrigger: iconTrigger,
-    progressText: 'text-code-sm text-fg-muted tabular-nums',
+    progressText: 'text-caption text-fg-muted tabular-nums',
   },
   variants: {
     /**

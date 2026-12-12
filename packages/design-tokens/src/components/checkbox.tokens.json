@@ -31,6 +31,10 @@
     "fg-checked": {
       "$type": "color",
       "$value": "{color.accent.on-solid}"
+    },
+    "border-checked": {
+      "$type": "color",
+      "$value": "{color.accent.edge}"
     }
   }
 }

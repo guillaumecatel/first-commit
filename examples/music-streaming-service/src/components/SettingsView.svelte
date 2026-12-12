@@ -1,23 +1,24 @@
 <script lang="ts">
   /**
-   * The settings: the design system's modifiers (theme, density, brand,
-   * motion) and the language. A change shows at once (the attributes of
+   * The settings: the design system's choices (theme, mode, contrast,
+   * density, motion) and the language. A change shows at once (the attributes of
    * `<html>`) and is kept in the `preferences` cookie, which the server
    * reads to render the next page in it (see `#/lib/preferences`). The
    * language is the URL's: choosing one loads the page at its address.
    */
-  import * as Item from '@first-commit/svelte/components/item'
-  import * as Section from '@first-commit/svelte/components/section'
-  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
-  import * as Separator from '@first-commit/svelte/components/separator'
-  import * as Switch from '@first-commit/svelte/components/switch'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Item from '@guillaumecatel/svelte/components/item'
+  import * as Section from '@guillaumecatel/svelte/components/section'
+  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
+  import * as Separator from '@guillaumecatel/svelte/components/separator'
+  import * as Switch from '@guillaumecatel/svelte/components/switch'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
 
   import { setCookie } from '#/lib/cookies'
   import {
-    BRANDS,
+    CONTRASTS,
     DENSITIES,
     MAX_AGE,
+    MODES,
     PREFERENCES_COOKIE,
     type Preferences,
     preferenceAttributes,
@@ -47,20 +48,24 @@
 
   const labels = {
     theme: {
-      system: m['examples.music-streaming-app.settings.theme_system'],
-      light: m['examples.music-streaming-app.settings.theme_light'],
-      dark: m['examples.music-streaming-app.settings.theme_dark'],
-      'high-contrast':
-        m['examples.music-streaming-app.settings.theme_high_contrast'],
+      bauhaus: m['examples.music-streaming-app.settings.theme_bauhaus'],
+      'cherry-blossom':
+        m['examples.music-streaming-app.settings.theme_cherry_blossom'],
+    },
+    mode: {
+      system: m['examples.music-streaming-app.settings.mode_system'],
+      light: m['examples.music-streaming-app.settings.mode_light'],
+      dark: m['examples.music-streaming-app.settings.mode_dark'],
+    },
+    contrast: {
+      system: m['examples.music-streaming-app.settings.contrast_system'],
+      high: m['examples.music-streaming-app.settings.contrast_high'],
+      low: m['examples.music-streaming-app.settings.contrast_low'],
     },
     density: {
       comfortable:
         m['examples.music-streaming-app.settings.density_comfortable'],
       compact: m['examples.music-streaming-app.settings.density_compact'],
-    },
-    brand: {
-      default: m['examples.music-streaming-app.settings.brand_default'],
-      alt: m['examples.music-streaming-app.settings.brand_alt'],
     },
   } as const
 
@@ -167,6 +172,42 @@
       <Separator.Root />
       <Item.Root>
         {@render content(
+          'mode',
+          m['examples.music-streaming-app.settings.mode'](),
+          m['examples.music-streaming-app.settings.mode_hint'](),
+        )}
+        <Item.Actions>
+          {@render segments(
+            'mode',
+            MODES,
+            `${id}-mode`,
+            `${id}-mode-hint`,
+            (value) => choose('mode', value as Preferences['mode']),
+            preferences.mode,
+          )}
+        </Item.Actions>
+      </Item.Root>
+      <Separator.Root />
+      <Item.Root>
+        {@render content(
+          'contrast',
+          m['examples.music-streaming-app.settings.contrast'](),
+          m['examples.music-streaming-app.settings.contrast_hint'](),
+        )}
+        <Item.Actions>
+          {@render segments(
+            'contrast',
+            CONTRASTS,
+            `${id}-contrast`,
+            `${id}-contrast-hint`,
+            (value) => choose('contrast', value as Preferences['contrast']),
+            preferences.contrast,
+          )}
+        </Item.Actions>
+      </Item.Root>
+      <Separator.Root />
+      <Item.Root>
+        {@render content(
           'density',
           m['examples.music-streaming-app.settings.density'](),
           m['examples.music-streaming-app.settings.density_hint'](),
@@ -179,24 +220,6 @@
             `${id}-density-hint`,
             (value) => choose('density', value as Preferences['density']),
             preferences.density,
-          )}
-        </Item.Actions>
-      </Item.Root>
-      <Separator.Root />
-      <Item.Root>
-        {@render content(
-          'brand',
-          m['examples.music-streaming-app.settings.brand'](),
-          m['examples.music-streaming-app.settings.brand_hint'](),
-        )}
-        <Item.Actions>
-          {@render segments(
-            'brand',
-            BRANDS,
-            `${id}-brand`,
-            `${id}-brand-hint`,
-            (value) => choose('brand', value as Preferences['brand']),
-            preferences.brand,
           )}
         </Item.Actions>
       </Item.Root>

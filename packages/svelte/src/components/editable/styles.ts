@@ -17,7 +17,7 @@ export const styles = tv({
       'flex w-full cursor-text items-center rounded-(--ds-input-radius) border border-transparent text-fg',
       'transition-control hover:bg-neutral-subtle data-placeholder:text-control-placeholder',
     ],
-    submitTrigger: button({ variant: 'solid', tone: 'accent', size: 'sm' }),
+    submitTrigger: button({ variant: 'solid', tone: 'action', size: 'sm' }),
   },
   variants: {
     size: {

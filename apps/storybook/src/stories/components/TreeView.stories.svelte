@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as TreeView from '@first-commit/svelte/components/tree-view'
+  import * as TreeView from '@guillaumecatel/svelte/components/tree-view'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect, fn } from 'storybook/test'

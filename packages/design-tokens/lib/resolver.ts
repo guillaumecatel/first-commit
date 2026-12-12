@@ -9,6 +9,9 @@ export const VAR_PREFIX = 'ds'
 
 const SRC = new URL('../src/', import.meta.url)
 
+/** Modifiers of the resolver. The CSS splits `scheme` in a mode and a contrast. */
+export type ModifierName = 'theme' | 'density' | 'motion' | 'scheme'
+
 interface Ref {
   $ref: string
 }
@@ -28,13 +31,13 @@ export const resolverSource: ResolverSource = JSON.parse(
 
 type TokenTree = { [key: string]: TokenTree | unknown }
 
-/** Lists the token IDs declared in a DTCG file. */
-export function tokenIds(file: string): string[] {
+/** Values declared in a DTCG file, by token ID (aliases are not resolved). */
+export function tokenValues(file: string): Map<string, unknown> {
   const tree: TokenTree = JSON.parse(readFileSync(new URL(file, SRC), 'utf8'))
-  const ids: string[] = []
+  const values = new Map<string, unknown>()
   const walk = (node: TokenTree, path: string[]) => {
     if ('$value' in node) {
-      ids.push(path.join('.'))
+      values.set(path.join('.'), node.$value)
       return
     }
     for (const [key, child] of Object.entries(node)) {
@@ -44,8 +47,13 @@ export function tokenIds(file: string): string[] {
     }
   }
   walk(tree, [])
-  return ids
+  return values
 }
+
+/** Lists the token IDs declared in a DTCG file. */
+export const tokenIds = (file: string): string[] => [
+  ...tokenValues(file).keys(),
+]
 
 const idsOf = (refs: Ref[]) => [
   ...new Set(refs.flatMap((ref) => tokenIds(ref.$ref))),
@@ -60,14 +68,14 @@ export const modifiers = Object.fromEntries(
       ...Object.keys(modifier.contexts).filter((c) => c !== modifier.default),
     ],
   ]),
-) as Record<'brand' | 'density' | 'motion' | 'theme', string[]>
+) as Record<ModifierName, string[]>
 
 export const DEFAULT_INPUT = Object.fromEntries(
   Object.entries(resolverSource.modifiers).map(([name, m]) => [
     name,
     m.default,
   ]),
-) as Record<'brand' | 'density' | 'motion' | 'theme', string>
+) as Record<ModifierName, string>
 
 /** Token IDs owned by each set and modifier. */
 export const owners = {
@@ -83,16 +91,7 @@ export const owners = {
       idsOf(Object.values(m.contexts).flat()),
     ]),
   ),
-} as Record<
-  | 'foundation'
-  | 'semantic'
-  | 'components'
-  | 'brand'
-  | 'density'
-  | 'motion'
-  | 'theme',
-  string[]
->
+} as Record<'foundation' | 'semantic' | 'components' | ModifierName, string[]>
 
 /** Token IDs of each context of a modifier, to check they all define the same tokens. */
 export function contextIds(modifier: string): Record<string, string[]> {
@@ -110,3 +109,46 @@ export const referencedFiles = [
     Object.values(m.contexts).flat(),
   ),
 ].map((ref) => ref.$ref)
+
+export interface Scheme {
+  /** Context of the `scheme` modifier: `dark`, `dark-high`… */
+  name: string
+  /** `data-mode`: `light` or `dark`. */
+  mode: string
+  /** `data-contrast`: `standard`, `high` or `low`. */
+  contrast: string
+}
+
+export const STANDARD_CONTRAST = 'standard'
+
+/** `dark-high` is the dark mode in high contrast, `dark` its standard contrast. */
+export const parseScheme = (name: string): Scheme => {
+  const [mode = name, contrast = STANDARD_CONTRAST] = name.split('-')
+  return { name, mode, contrast }
+}
+
+export const schemes: Scheme[] = modifiers.scheme.map(parseScheme)
+
+/** Modes, then contrasts, default first. */
+export const modes = [...new Set(schemes.map((s) => s.mode))]
+export const contrasts = [...new Set(schemes.map((s) => s.contrast))]
+
+/**
+ * Tokens a scheme changes from the standard contrast of its mode: the only ones
+ * its CSS blocks repeat, on top of the complete block of the mode.
+ */
+export function contrastIds({ name, mode }: Scheme): string[] {
+  const valuesOf = (scheme: string) =>
+    new Map(
+      (resolverSource.modifiers.scheme?.contexts[scheme] ?? []).flatMap(
+        (ref) => [...tokenValues(ref.$ref)],
+      ),
+    )
+  const standard = valuesOf(mode)
+  return [...valuesOf(name)]
+    .filter(
+      ([id, value]) =>
+        JSON.stringify(value) !== JSON.stringify(standard.get(id)),
+    )
+    .map(([id]) => id)
+}

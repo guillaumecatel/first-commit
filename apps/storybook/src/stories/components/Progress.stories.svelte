@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Progress from '@first-commit/svelte/components/progress'
+  import * as Progress from '@guillaumecatel/svelte/components/progress'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

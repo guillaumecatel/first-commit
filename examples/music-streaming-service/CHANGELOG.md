@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The settings choose the theme (Bauhaus, Cherry Blossom), the mode (system, light,
+  dark) and the contrast (system, high, soft) separately; a high
+  contrast is available in dark, and follows the system
+- Covers follow the corners of the theme: square in Bauhaus, round in Cherry Blossom
+- The default theme of the settings is named Bauhaus, with an acid green
+  accent for the states; the logo is ink on acid green, the app icons acid
+  green on black
+
 ### Fixed
 
 - Restoring a shuffled player keeps its remaining queue when shuffle is disabled
@@ -92,8 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   first, eager and with a high priority, from the HTML; an item without a
   picture shows Deezer's default one the same way
 - A lighter first load on a phone: the fonts served by Astro's font API,
-  Satoshi preloaded from the HTML and a fallback font adjusted to its
-  metrics, Geist Mono only where it shows; a stylesheet a third smaller,
+  Instrument Sans preloaded from the HTML and a fallback font adjusted to
+  its metrics, no other family loaded; a stylesheet a third smaller,
   with the classes of the design system's modules the app imports alone (a
   test keeps the list); the notifications and the account menu hydrated
   once the page is idle; each island with its own messages only, named in

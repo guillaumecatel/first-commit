@@ -1,6 +1,6 @@
 /**
  * Compares two builds of the tokens and prints a Markdown report: added,
- * removed and changed tokens (per theme, brand and density), and the
+ * removed and changed tokens (per theme, scheme and density), and the
  * component styles that read them.
  *
  *   bun scripts/diff-tokens.ts <base dist dir> <head dist dir> [components src dir]

@@ -1,11 +1,11 @@
 <script lang="ts">
-  import * as Accordion from '@first-commit/svelte/components/accordion'
-  import * as Avatar from '@first-commit/svelte/components/avatar'
-  import * as Badge from '@first-commit/svelte/components/badge'
-  import * as Card from '@first-commit/svelte/components/card'
-  import * as Icon from '@first-commit/svelte/components/icon'
-  import * as Marquee from '@first-commit/svelte/components/marquee'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
+  import * as Accordion from '@guillaumecatel/svelte/components/accordion'
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Card from '@guillaumecatel/svelte/components/card'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
+  import * as Marquee from '@guillaumecatel/svelte/components/marquee'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
@@ -33,7 +33,8 @@
   /** Page width and gutters shared by every section. */
   const container = 'mx-auto w-full max-w-(--breakpoint-xl) px-md md:px-xl'
   const section = 'scroll-mt-5xl py-4xl md:py-5xl'
-  const sectionTitle = 'text-heading-2xl text-balance text-fg md:text-display'
+  const sectionTitle =
+    'text-heading-2xl text-balance text-fg-heading md:text-display'
   const sectionLead = 'text-body-lg text-fg-muted'
   const footerLink = `rounded-sm text-body-sm text-fg-muted transition-control hover:text-fg ${focusRing}`
 
@@ -106,7 +107,7 @@
           </a>
           <h1
             id="hero-title"
-            class="text-display text-balance text-fg lg:text-display-lg"
+            class="text-display text-balance text-fg-heading lg:text-display-lg"
           >
             {m.landing_hero_title()}
             <span class="text-fg-muted">{m.landing_hero_title_accent()}</span>
@@ -222,7 +223,7 @@
           >
             <Card.Header>
               <span
-                class="mb-sm inline-flex size-avatar-md items-center justify-center rounded-xl bg-accent-solid text-accent-on-solid"
+                class="mb-sm inline-flex size-avatar-md items-center justify-center rounded-xl bg-action-solid text-action-on-solid"
               >
                 <Icon.Root><featured.icon /></Icon.Root>
               </span>
@@ -260,7 +261,7 @@
               class="w-full transition-control hover:border-border-strong hover:shadow-md"
             >
               <span
-                class="inline-flex size-avatar-md items-center justify-center rounded-xl bg-accent-subtle text-accent-fg"
+                class="inline-flex size-avatar-md items-center justify-center rounded-xl bg-action-subtle text-action-fg"
               >
                 <Icon.Root><feature.icon /></Icon.Root>
               </span>
@@ -292,24 +293,24 @@
         {#each STEPS as step, index (step.title)}
           <li class="flex flex-col gap-sm border-t border-border-strong pt-lg">
             <span class="flex items-center gap-sm">
-              <span class="text-code-sm text-fg-subtle"
+              <span class="text-caption text-fg-subtle tabular-nums"
                 >{pad(index + 1, 2)}</span
               >
               <span class="text-fg"
                 ><Icon.Root><step.icon /></Icon.Root></span
               >
             </span>
-            <h3 class="text-heading-sm text-fg">{step.title()}</h3>
+            <h3 class="text-heading-sm text-fg-heading">{step.title()}</h3>
             <p class="text-body-md text-fg-muted">{step.description()}</p>
           </li>
         {/each}
       </ol>
     </section>
 
-    <!-- Results: a nested dark theme root -->
+    <!-- Results: a nested dark mode root -->
     <section
       aria-labelledby="results-title"
-      data-theme="dark"
+      data-mode="dark"
       class="bg-bg-canvas text-fg"
     >
       <div class="{container} {section} flex flex-col gap-2xl">
@@ -472,14 +473,14 @@
       </Accordion.Root>
     </section>
 
-    <!-- Call to action: a nested dark theme root -->
+    <!-- Call to action: a nested dark mode root -->
     <section
       id="get-started"
       aria-labelledby="cta-title"
       class="{container} pb-4xl md:pb-5xl"
     >
       <div
-        data-theme="dark"
+        data-mode="dark"
         class="bg-bg-canvas text-fg"
       >
         <div class="flex flex-col gap-lg px-md py-4xl md:px-3xl">

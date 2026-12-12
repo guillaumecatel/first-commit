@@ -1,6 +1,6 @@
 /**
  * Bundles the plugin into `dist/code.js`, the file the manifest loads. The
- * tokens of `@first-commit/design-tokens/figma` are inlined: the plugin has no
+ * tokens of `@guillaumecatel/design-tokens/figma` are inlined: the plugin has no
  * network access.
  */
 import { watch } from 'node:fs'

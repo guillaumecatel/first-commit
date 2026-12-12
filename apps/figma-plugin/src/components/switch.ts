@@ -1,5 +1,5 @@
 /**
- * Switch: `switch/styles.ts` of `@first-commit/svelte`. The track is twice
+ * Switch: `switch/styles.ts` of `@guillaumecatel/svelte`. The track is twice
  * the thumb plus its padding, as in the code: a spacer of the thumb size
  * stands where the thumb goes when it is checked.
  */
@@ -39,6 +39,13 @@ export const switchComponent: ComponentDefinition = {
         })
         draw.radius(track, 'radius.full')
         draw.fill(track, on ? 'switch.track-bg-checked' : 'switch.track-bg')
+        if (on) {
+          draw.stroke(
+            track,
+            'switch.track-border-checked',
+            'control.border-width',
+          )
+        }
         if (state === 'focus') draw.focusRing(track)
         if (state === 'disabled') draw.disabled(track)
 

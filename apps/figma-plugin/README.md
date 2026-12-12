@@ -1,6 +1,6 @@
-# @first-commit/figma-plugin
+# @guillaumecatel/figma-plugin
 
-Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/figma-plugin.svg)
+Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/figma-plugin.svg)
 
 This covers only code loaded by the tests, not the plugin's behavior in Figma.
 
@@ -20,13 +20,12 @@ desktop app.
 2. In Figma: **Plugins → Development → Import plugin from manifest…**, then
    pick `apps/figma-plugin/manifest.json`.
 3. Install the fonts of the tokens on your computer: the `.ttf` files of
-   `packages/fonts/files` (Satoshi, Geist Mono). A missing family is replaced
-   by Inter and reported. Satoshi's license forbids redistributing it: do not
-   share the files outside the team.
+   `packages/fonts/files` (Instrument Sans, Geist, Geist Mono). A missing family is
+   replaced by Inter and reported.
 
 ## Commands
 
-**Plugins → Development → First Commit**:
+**Plugins → Development → guillaumecatel**:
 
 | Command                 | What it does                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------ |
@@ -57,33 +56,37 @@ Show/Hide console**.
 
 One collection per set and modifier of the resolver, one mode per context:
 
-| Collection   | Modes                            | Tokens                                       |
-| ------------ | -------------------------------- | -------------------------------------------- |
-| `Primitives` | —                                | Palette, spacing and size scales, type scale |
-| `Theme`      | `light`, `dark`, `high-contrast` | Semantic colors, shadow colors               |
-| `Brand`      | `default`, `alt`                 | Brand ramp, radii, font families             |
-| `Density`    | `comfortable`, `compact`         | Control sizes, surface insets                |
-| `Motion`     | `no-preference`, `reduced`       | Durations                                    |
-| `Semantic`   | —                                | Control and surface base                     |
-| `Components` | —                                | Component tokens (`button.height.md`…)       |
+| Collection   | Modes                                                               | Tokens                                                                           |
+| ------------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `Primitives` | —                                                                   | Palette, spacing and size scales, type scale                                     |
+| `Theme`      | `bauhaus`, `cherry-blossom`                                         | Neutral and accent ramps, action and accent inks, radii, font families, tracking |
+| `Scheme`     | `light`, `light-high`, `light-low`, `dark`, `dark-high`, `dark-low` | Semantic colors, shadow colors                                                   |
+| `Density`    | `comfortable`, `compact`                                            | Control sizes, surface insets                                                    |
+| `Motion`     | `no-preference`, `reduced`                                          | Durations                                                                        |
+| `Semantic`   | —                                                                   | Control and surface base                                                         |
+| `Components` | —                                                                   | Component tokens (`button.height.md`…)                                           |
 
-To preview a theme, select a frame and change its `Theme` mode in the
-**Layer** section of the right panel: it is Figma's `data-theme="dark"`. The
-same goes for the brand and the density. The `Themes` page shows every
-component in each Theme × Density mode: if they all look the same, the modes
-are missing (see the end message).
+A theme is an identity; a scheme is its light or dark mode in one contrast
+(`dark-high`). To preview one, select a frame and change its `Scheme` mode in the
+**Layer** section of the right panel: it is Figma's `data-mode="dark"
+data-contrast="high"`. The same goes for the theme and the density. The `Themes`
+page shows every component in each Scheme × Density mode: if they all look the
+same, the modes are missing (see the end message).
+
+In a file made by an earlier version, the sync renames the `Theme` collection to
+`Scheme` and `Brand` to `Theme`: the layers keep their bindings.
 
 Each variable shows its CSS variable in Dev Mode (`var(--ds-color-accent-solid)`).
 The primitives are hidden from the pickers: designers use semantic and
 component tokens, as the components do. Several modes per collection need a
-paid Figma plan.
+paid Figma plan, and `Scheme` has six.
 
 ### Styles
 
 - Text styles `display`, `heading/*`, `body/*`, `action/*`, `label/*`… from
   `typography.*`, with the font family, size, weight and letter spacing bound
   to their variables.
-- Effect styles `shadow/*`, their colors bound to the `Theme` collection.
+- Effect styles `shadow/*`, their colors bound to the `Scheme` collection.
 
 ### Components
 
@@ -144,7 +147,7 @@ What Figma cannot express:
 
 - `manifest.json` — the plugin, its three commands, no network access.
 - `scripts/build.ts` — bundles `src/main.ts` with Bun; the tokens of
-  `@first-commit/design-tokens/figma` are inlined.
+  `@guillaumecatel/design-tokens/figma` are inlined.
 - `src/tokens.ts` — syncs the collections, variables and styles.
 - `src/draw.ts` — auto-layout frames, text and bindings; component sets laid
   out in a grid; component properties.

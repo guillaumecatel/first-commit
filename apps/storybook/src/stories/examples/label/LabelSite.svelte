@@ -1,7 +1,7 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as SegmentGroup from '@first-commit/svelte/components/segment-group'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as SegmentGroup from '@guillaumecatel/svelte/components/segment-group'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right'
   import PauseIcon from '@lucide/svelte/icons/pause'
   import PlayIcon from '@lucide/svelte/icons/play'
@@ -36,9 +36,9 @@
   const link = `rounded-sm text-label-sm transition-control hover:text-fg-muted ${focusRing}`
 </script>
 
-<!-- A label of the night: the page is a nested dark theme root. -->
+<!-- A label of the night: the page is a nested dark mode root. -->
 <div
-  data-theme="dark"
+  data-mode="dark"
   class="min-h-dvh bg-bg-canvas text-fg"
 >
   <header
@@ -109,7 +109,7 @@
             <li
               class="flex items-center gap-md border-b border-border py-xs text-body-sm"
             >
-              <span class="text-code-sm text-fg-subtle"
+              <span class="text-caption text-fg-subtle tabular-nums"
                 >{pad(index + 1, 2)}</span
               >
               <span class="flex-1">{track.title}</span>

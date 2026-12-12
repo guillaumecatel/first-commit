@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Pagination from '@first-commit/svelte/components/pagination'
-  import { focusRing } from '@first-commit/svelte/recipes'
+  import * as Pagination from '@guillaumecatel/svelte/components/pagination'
+  import { focusRing } from '@guillaumecatel/svelte/recipes'
   import ArrowUpRightIcon from '@lucide/svelte/icons/arrow-up-right'
   import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left'
   import ChevronRightIcon from '@lucide/svelte/icons/chevron-right'
@@ -9,8 +9,8 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { at, date, pad } from '../shared/format'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import NewsletterForm from '../shared/NewsletterForm.svelte'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
   import {
     BLOG,
     CATEGORIES,
@@ -98,7 +98,7 @@
           </li>
         </ul>
       </nav>
-      <ThemeToggle />
+      <ModeToggle />
     </div>
   </header>
 
@@ -281,7 +281,7 @@
                   href="#{post.id}"
                   class="group flex gap-md py-sm {focusRing}"
                 >
-                  <span class="text-code-sm text-fg-subtle"
+                  <span class="text-caption text-fg-subtle tabular-nums"
                     >{pad(index + 1, 2)}</span
                   >
                   <span

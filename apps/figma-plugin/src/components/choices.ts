@@ -77,7 +77,7 @@ export const radio: ComponentDefinition = {
         const border = disabled
           ? 'color.control.border'
           : on
-            ? undefined
+            ? 'radio.border-checked'
             : state === 'invalid'
               ? 'color.danger.solid'
               : state === 'hover'
@@ -86,7 +86,7 @@ export const radio: ComponentDefinition = {
         draw.stroke(control, border, 'control.border-width')
         if (state === 'focus') draw.focusRing(control)
 
-        // The dot is 40% of the control, as `after:size-[40%]`. Only shown
+        // The dot is 40% of the control, as `before:size-[40%]`. Only shown
         // when checked: an empty control has no child.
         if (on) {
           const dot = figma.createEllipse()
@@ -385,7 +385,7 @@ export const slider: ComponentDefinition = {
         header.appendChild(
           await draw.text('40', {
             name: 'Value',
-            style: 'typography.code.sm',
+            style: 'typography.caption',
             color: 'color.fg.muted',
           }),
         )

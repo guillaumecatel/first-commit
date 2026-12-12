@@ -1,30 +1,30 @@
-# @first-commit/tsconfigs
+# @guillaumecatel/tsconfigs
 
 Shared `tsconfig.json` bases for every package and app of the monorepo.
 
 This package is intentionally **not published**: it is consumed by other
 workspaces only through Bun's workspace protocol
-(`"@first-commit/tsconfigs": "workspace:*"`).
+(`"@guillaumecatel/tsconfigs": "workspace:*"`).
 
 ## Available configurations
 
 Each configuration is exposed as a package subpath export so it can be
 referenced directly from a workspace's `tsconfig.json`:
 
-| Export                                | File               | Use case                                               |
-| ------------------------------------- | ------------------ | ------------------------------------------------------ |
-| `@first-commit/tsconfigs/base`        | `base.json`        | Shared compiler options, extended by all other configs |
-| `@first-commit/tsconfigs/bun`         | `bun.json`         | Bun scripts and packages, not emitted (`bun` types)    |
-| `@first-commit/tsconfigs/bun-library` | `bun-library.json` | TypeScript packages built for the Bun runtime          |
-| `@first-commit/tsconfigs/node`        | `node.json`        | Node tooling (root configs, Vite config, generators)   |
-| `@first-commit/tsconfigs/svelte`      | `svelte.json`      | Svelte code checked by `svelte-check`, DOM types       |
+| Export                                  | File               | Use case                                               |
+| --------------------------------------- | ------------------ | ------------------------------------------------------ |
+| `@guillaumecatel/tsconfigs/base`        | `base.json`        | Shared compiler options, extended by all other configs |
+| `@guillaumecatel/tsconfigs/bun`         | `bun.json`         | Bun scripts and packages, not emitted (`bun` types)    |
+| `@guillaumecatel/tsconfigs/bun-library` | `bun-library.json` | TypeScript packages built for the Bun runtime          |
+| `@guillaumecatel/tsconfigs/node`        | `node.json`        | Node tooling (root configs, Vite config, generators)   |
+| `@guillaumecatel/tsconfigs/svelte`      | `svelte.json`      | Svelte code checked by `svelte-check`, DOM types       |
 
 ## Usage
 
 ```json
 // packages/my-package/tsconfig.json
 {
-  "extends": "@first-commit/tsconfigs/bun-library",
+  "extends": "@guillaumecatel/tsconfigs/bun-library",
   "compilerOptions": {
     "rootDir": "src",
     "outDir": "dist"

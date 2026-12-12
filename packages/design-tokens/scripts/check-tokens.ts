@@ -7,7 +7,7 @@
  * 4. Component tokens alias semantic tokens (never primitives); only
  *    component-specific dimensions may be documented literals.
  * 5. Every contrast pair of `contrast.config.ts` meets WCAG 2.2 AA in every
- *    theme and brand.
+ *    theme and scheme, AAA in high contrast.
  *
  * Run after `tz build`: it reads the generated `dist/tokens.js`. The rules
  * live in `lib/token-rules.ts`.
@@ -17,7 +17,13 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { contrastPairs } from '../contrast.config'
-import { contextIds, modifiers, owners, referencedFiles } from '../lib/resolver'
+import {
+  contextIds,
+  modifiers,
+  owners,
+  referencedFiles,
+  schemes,
+} from '../lib/resolver'
 import {
   componentTokenErrors,
   contrastErrors,
@@ -67,12 +73,13 @@ const { resolver } = (await import('../dist/tokens.js')) as unknown as {
 }
 let checked = 0
 for (const theme of modifiers.theme) {
-  for (const brand of modifiers.brand) {
+  for (const { name: scheme, contrast } of schemes) {
     errors.push(
       ...contrastErrors(
-        resolver.apply({ theme, brand }),
+        resolver.apply({ theme, scheme }),
         contrastPairs,
-        `theme=${theme}, brand=${brand}`,
+        `theme=${theme}, scheme=${scheme}`,
+        contrast === 'high' ? 'AAA' : 'AA',
       ),
     )
     checked += contrastPairs.length
@@ -85,5 +92,5 @@ if (errors.length) {
   process.exit(1)
 }
 console.log(
-  `✔ Tokens valid: ${ownerOf.size} tokens, ${checked} contrast checks (WCAG 2.2 AA) across ${modifiers.theme.length} themes × ${modifiers.brand.length} brands`,
+  `✔ Tokens valid: ${ownerOf.size} tokens, ${checked} contrast checks (WCAG 2.2 AA, AAA in high contrast) across ${modifiers.theme.length} themes × ${schemes.length} schemes`,
 )

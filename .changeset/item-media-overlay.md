@@ -1,5 +1,5 @@
 ---
-"@first-commit/svelte": minor
+"@guillaumecatel/svelte": minor
 ---
 
 Item: a `MediaOverlay` part, over the thumbnail of `Media` (a play button

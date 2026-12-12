@@ -15,7 +15,7 @@
       docs: {
         description: {
           component:
-            'Website of a fictional techno label, Strata, rendered as a nested dark theme root: the latest release with a playable tracklist (`Toggle`), a manifesto in `display`, the catalogue filtered by format with `SegmentGroup`, the artist roster and an events `table`.',
+            'Website of a fictional techno label, Strata, rendered as a nested dark mode root: the latest release with a playable tracklist (`Toggle`), a manifesto in `display`, the catalogue filtered by format with `SegmentGroup`, the artist roster and an events `table`.',
         },
         story: { inline: false, iframeHeight: 900 },
       },

@@ -1,5 +1,5 @@
 /**
- * Input: `input` recipe of `@first-commit/svelte` (`recipes/index.ts`).
+ * Input: `input` recipe of `@guillaumecatel/svelte` (`recipes/index.ts`).
  */
 import { property } from '../draw'
 import { iconInstance } from './icon'
@@ -22,7 +22,7 @@ export const INPUT_AXES = {
 export const input: ComponentDefinition = {
   name: 'Input',
   description:
-    'Text field. Code: `<Input size>` from @first-commit/svelte, inside a `Field` for its label and messages.',
+    'Text field. Code: `<Input size>` from @guillaumecatel/svelte, inside a `Field` for its label and messages.',
   dependencies: ['Icon'],
   async build(draw, built) {
     const icon = dependency<ComponentNode>(built, 'Icon')

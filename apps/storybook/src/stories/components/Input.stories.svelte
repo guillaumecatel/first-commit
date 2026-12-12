@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as Input from '@first-commit/svelte/components/input'
+  import * as Input from '@guillaumecatel/svelte/components/input'
   import SearchIcon from '@lucide/svelte/icons/search'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'

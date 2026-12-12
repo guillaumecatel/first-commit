@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Combobox from '@first-commit/svelte/components/combobox'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Combobox from '@guillaumecatel/svelte/components/combobox'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import XIcon from '@lucide/svelte/icons/x'

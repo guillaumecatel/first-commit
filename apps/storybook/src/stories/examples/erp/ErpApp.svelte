@@ -1,12 +1,12 @@
 <script lang="ts">
-  import * as Avatar from '@first-commit/svelte/components/avatar'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Card from '@first-commit/svelte/components/card'
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as Menu from '@first-commit/svelte/components/menu'
-  import * as Splitter from '@first-commit/svelte/components/splitter'
-  import * as Toast from '@first-commit/svelte/components/toast'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Card from '@guillaumecatel/svelte/components/card'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as Menu from '@guillaumecatel/svelte/components/menu'
+  import * as Splitter from '@guillaumecatel/svelte/components/splitter'
+  import * as Toast from '@guillaumecatel/svelte/components/toast'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import BellIcon from '@lucide/svelte/icons/bell'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
   import LogOutIcon from '@lucide/svelte/icons/log-out'
@@ -15,7 +15,7 @@
   import UserIcon from '@lucide/svelte/icons/user'
   import XIcon from '@lucide/svelte/icons/x'
   import { m } from '../../../translations/messages.js'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import { NAVIGATION, ORDERS, type Order, type PageId } from './data'
   import Navigation from './Navigation.svelte'
   import OrdersPage from './OrdersPage.svelte'
@@ -97,7 +97,7 @@
       Acme ERP <span aria-hidden="true">/</span>
       <span class="text-fg">{pageLabel}</span>
     </p>
-    <ThemeToggle />
+    <ModeToggle />
     <Button.Root
       variant="ghost"
       tone="neutral"

@@ -30,11 +30,11 @@
     },
     "bg": {
       "$type": "color",
-      "$value": "{color.accent.subtle-hover}"
+      "$value": "{color.neutral.subtle-hover}"
     },
     "fg": {
       "$type": "color",
-      "$value": "{color.accent.fg}"
+      "$value": "{color.neutral.fg}"
     }
   }
 }

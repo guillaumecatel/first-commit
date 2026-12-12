@@ -1,6 +1,6 @@
 <script lang="ts">
-  import * as Badge from '@first-commit/svelte/components/badge'
-  import * as Icon from '@first-commit/svelte/components/icon'
+  import * as Badge from '@guillaumecatel/svelte/components/badge'
+  import * as Icon from '@guillaumecatel/svelte/components/icon'
   import type { LucideIcon } from '@lucide/svelte'
   import CheckIcon from '@lucide/svelte/icons/check'
   import FileTextIcon from '@lucide/svelte/icons/file-text'
@@ -170,7 +170,7 @@
     <span class="text-body-sm text-fg-muted">{m.preview_design_invoice()}</span>
     <span class="flex gap-xs">
       <span
-        class="rounded-full bg-accent-solid px-sm py-3xs text-action-sm text-accent-on-solid"
+        class="rounded-full bg-action-solid px-sm py-3xs text-action-sm text-action-on-solid"
         >{m.preview_approve()}</span
       >
       <span

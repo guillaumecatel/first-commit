@@ -122,7 +122,7 @@ export default function generator(plop: PlopTypes.NodePlopAPI): void {
 
   plop.setGenerator('svelte-component', {
     description:
-      'Wrap an Ark UI component in @first-commit/svelte (parts, styles slots, context, index) with a Storybook story skeleton',
+      'Wrap an Ark UI component in @guillaumecatel/svelte (parts, styles slots, context, index) with a Storybook story skeleton',
     prompts: [
       {
         type: 'list',

@@ -2,8 +2,8 @@
   lang="ts"
   module
 >
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Card from '@first-commit/svelte/components/card'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Card from '@guillaumecatel/svelte/components/card'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

@@ -2,9 +2,9 @@
   lang="ts"
   module
 >
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import { defineMeta } from '@storybook/addon-svelte-csf'
   import { expect } from 'storybook/test'
   import type { ComponentProps } from 'svelte'

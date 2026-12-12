@@ -1,10 +1,10 @@
 <script lang="ts">
-  import * as Dialog from '@first-commit/svelte/components/dialog'
-  import * as NumberInput from '@first-commit/svelte/components/number-input'
-  import * as Select from '@first-commit/svelte/components/select'
-  import * as Tabs from '@first-commit/svelte/components/tabs'
-  import { button, focusRing } from '@first-commit/svelte/recipes'
-  import * as Portal from '@first-commit/svelte/utilities/portal'
+  import * as Dialog from '@guillaumecatel/svelte/components/dialog'
+  import * as NumberInput from '@guillaumecatel/svelte/components/number-input'
+  import * as Select from '@guillaumecatel/svelte/components/select'
+  import * as Tabs from '@guillaumecatel/svelte/components/tabs'
+  import { button, focusRing } from '@guillaumecatel/svelte/recipes'
+  import * as Portal from '@guillaumecatel/svelte/utilities/portal'
   import ArrowRightIcon from '@lucide/svelte/icons/arrow-right'
   import CheckIcon from '@lucide/svelte/icons/check'
   import ChevronDownIcon from '@lucide/svelte/icons/chevron-down'
@@ -15,7 +15,7 @@
   import { m } from '../../../translations/messages.js'
   import Artwork from '../shared/Artwork.svelte'
   import { date, pad, price } from '../shared/format'
-  import ThemeToggle from '../shared/ThemeToggle.svelte'
+  import ModeToggle from '../shared/ModeToggle.svelte'
   import {
     EXHIBITION,
     MEDIA,
@@ -80,7 +80,7 @@
       >{MUSEUM.name}</a
     >
     <p class="hidden {overline} md:block">{m.museum_open_today()}</p>
-    <ThemeToggle />
+    <ModeToggle />
   </header>
 
   <main class="flex-1">
@@ -168,7 +168,7 @@
               <li
                 class="grid gap-xs border-b border-border py-md md:grid-cols-[auto_1fr_auto] md:items-baseline md:gap-lg"
               >
-                <span class="text-code-sm text-fg-subtle"
+                <span class="text-caption text-fg-subtle tabular-nums"
                   >{pad(index + 2, 2)}</span
                 >
                 <h3 class="text-heading-xl md:text-heading-2xl">

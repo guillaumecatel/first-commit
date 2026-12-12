@@ -3,6 +3,7 @@
 // https://vite.dev/config/
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { schemes } from '@guillaumecatel/design-tokens/modifiers'
 import { paraglideVitePlugin } from '@inlang/paraglide-js'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
@@ -17,14 +18,18 @@ const dirname =
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 /**
- * Every story runs once per theme: the play functions and the accessibility
- * checks (contrast included) must pass in light, dark and high contrast.
+ * Every story runs once per scheme (mode and contrast): the play functions and
+ * the accessibility checks (contrast included) must pass in all of them.
  */
-const THEMES = ['light', 'dark', 'high-contrast']
+const SCHEMES = schemes.map(({ name }) => name)
+/** Low contrast only softens the standard one: no screenshots of its own. */
+const VISUAL_SCHEMES = schemes
+  .filter(({ contrast }) => contrast !== 'low')
+  .map(({ name }) => name)
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
-/** Storybook test project of one theme (`visual` also compares screenshots). */
-const storybookProject = (theme: string, visual = false) => ({
+/** Storybook test project of one scheme (`visual` also compares screenshots). */
+const storybookProject = (scheme: string, visual = false) => ({
   extends: true as const,
   plugins: [
     // The plugin will run tests for the stories defined in your Storybook config
@@ -36,11 +41,11 @@ const storybookProject = (theme: string, visual = false) => ({
     }),
   ],
   define: {
-    'import.meta.env.STORYBOOK_THEME': JSON.stringify(theme),
+    'import.meta.env.STORYBOOK_SCHEME': JSON.stringify(scheme),
     'import.meta.env.STORYBOOK_MOTION': JSON.stringify('reduced'),
   },
   test: {
-    name: [visual ? 'visual' : 'storybook', theme === 'light' ? '' : theme]
+    name: [visual ? 'visual' : 'storybook', scheme === 'light' ? '' : scheme]
       .filter(Boolean)
       .join(':'),
     setupFiles: visual ? ['./.storybook/vitest.visual-setup.ts'] : [],
@@ -86,9 +91,9 @@ export default defineConfig({
       thresholds: { lines: 80, statements: 80, functions: 78 },
     },
     projects: [
-      ...THEMES.map((theme) => storybookProject(theme)),
+      ...SCHEMES.map((scheme) => storybookProject(scheme)),
       // Visual regression: `bun run test:visual` (`-u` to update baselines).
-      ...THEMES.map((theme) => storybookProject(theme, true)),
+      ...VISUAL_SCHEMES.map((scheme) => storybookProject(scheme, true)),
     ],
   },
 })

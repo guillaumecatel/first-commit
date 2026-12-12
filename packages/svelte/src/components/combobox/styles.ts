@@ -19,7 +19,7 @@ export const styles = tv({
     control: '',
     empty: 'px-(--ds-list-item-padding-x) py-sm text-body-sm text-fg-muted',
     input: bareInput,
-    item: `${listItem} data-[state=checked]:text-accent-fg`,
+    item: `${listItem} data-[state=checked]:text-action-fg`,
     itemGroup: 'flex flex-col',
     itemGroupLabel: listItemGroupLabel,
     itemIndicator: listItemIndicator,

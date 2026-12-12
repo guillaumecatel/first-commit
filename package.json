@@ -1,5 +1,5 @@
 {
-  "name": "first-commit",
+  "name": "guillaumecatel",
   "version": "0.0.0",
   "type": "module",
   "private": true,
@@ -35,7 +35,7 @@
     "@changesets/cli": "3.1.0",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "@first-commit/tsconfigs": "workspace:*",
+    "@guillaumecatel/tsconfigs": "workspace:*",
     "@inlang/cli": "3.9.0",
     "@turbo/gen": "2.11.13",
     "@types/bun": "1.4.5",

@@ -42,7 +42,7 @@
     },
     "tag-bg-highlighted": {
       "$type": "color",
-      "$value": "{color.accent.subtle-hover}"
+      "$value": "{color.action.subtle-hover}"
     }
   }
 }

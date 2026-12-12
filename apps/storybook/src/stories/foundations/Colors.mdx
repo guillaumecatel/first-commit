@@ -6,16 +6,27 @@ import { Palette, SemanticColors } from '../../docs/blocks/Colors'
 
 # Colors
 
-Semantic colors of the current theme and brand: switch them in the toolbar, or
-pick **All themes side by side** to compare the themes. Components only use
+Semantic colors of the current theme, mode and contrast: switch them in the
+toolbar, or pick **All modes side by side** to compare them. Components only use
 these tokens; the primitive palette below is their source.
 
 ## Semantic colors
 
-Every color role exists for the six tones (`accent`, `neutral`, `danger`,
-`warning`, `success`, `info`). The contrast column is measured against
+The interface is mostly monochrome: about 80% of it is ink on neutral surfaces.
+
+- `action` is what people click or where they are: buttons, navigation, current
+  page, selected rows. Each theme sets its ink (`palette.action`): neutral in
+  `bauhaus`, raspberry in `cherry-blossom`.
+- `accent` is the touch of color: checked, in progress, picked date, unread,
+  focus, logo. It never fills a button. The acid green of `bauhaus` is the
+  same in every mode (`cherry-blossom` has pink); on white, an ink outline (`accent.edge`) or a darker
+  track (`accent.track`) keeps it readable.
+
+Every color role exists for the seven tones (`action`, `accent`, `neutral`,
+`danger`, `warning`, `success`, `info`). The contrast column is measured against
 `color.bg.canvas`: 4.5:1 is required for text, 3:1 for UI elements
-(WCAG 2.2 AA).
+(WCAG 2.2 AA). High contrast
+asks 7:1 for text (AAA).
 
 <SemanticColors />
 

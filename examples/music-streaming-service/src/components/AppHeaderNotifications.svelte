@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Avatar from '@first-commit/svelte/components/avatar'
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Item from '@first-commit/svelte/components/item'
-  import * as Popover from '@first-commit/svelte/components/popover'
-  import * as Swap from '@first-commit/svelte/components/swap'
-  import * as Text from '@first-commit/svelte/components/text'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Stack from '@first-commit/svelte/layout/stack'
-  import * as VisuallyHidden from '@first-commit/svelte/utilities/visually-hidden'
+  import * as Avatar from '@guillaumecatel/svelte/components/avatar'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Item from '@guillaumecatel/svelte/components/item'
+  import * as Popover from '@guillaumecatel/svelte/components/popover'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+  import * as Text from '@guillaumecatel/svelte/components/text'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
+  import * as VisuallyHidden from '@guillaumecatel/svelte/utilities/visually-hidden'
   import BellIcon from '@lucide/svelte/icons/bell'
   import BellDotIcon from '@lucide/svelte/icons/bell-dot'
   import DiscIcon from '@lucide/svelte/icons/disc-3'
@@ -198,7 +198,7 @@
                 <Item.Actions>
                   <!-- A dot, in the accent color; read as "unread". -->
                   <Box.Root
-                    style="inline-size: var(--ds-space-xs); block-size: var(--ds-space-xs); border-radius: 50%; background: var(--ds-color-accent-solid)"
+                    style="inline-size: var(--ds-space-xs); block-size: var(--ds-space-xs); border-radius: 50%; border: var(--ds-border-width-md) solid var(--ds-color-accent-edge); background: var(--ds-color-accent-solid)"
                   >
                     <VisuallyHidden.Root>
                       {m[

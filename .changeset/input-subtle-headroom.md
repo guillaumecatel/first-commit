@@ -1,6 +1,6 @@
 ---
-"@first-commit/design-tokens": minor
-"@first-commit/svelte": minor
+"@guillaumecatel/design-tokens": minor
+"@guillaumecatel/svelte": minor
 ---
 
 A quiet input and a header that scrolls away and comes back on scroll up.
@@ -10,7 +10,7 @@ A quiet input and a header that scrolls away and comes back on scroll up.
   their contrast pairs.
 - `input` recipe, `Input.Root` and `Input.Group`: `variant` (`outline`, the
   default, or `subtle`: a tinted box without a visible border).
-- `@first-commit/svelte/utilities/headroom`: a header that scrolls with the
+- `@guillaumecatel/svelte/utilities/headroom`: a header that scrolls with the
   page, then comes back as soon as it scrolls up and stays stuck to the top
   (sticky, with an offset that follows the scroll); it stays in view while
   the keyboard focus is inside or one of its popups is open.

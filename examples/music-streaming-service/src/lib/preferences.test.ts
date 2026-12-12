@@ -15,10 +15,10 @@ describe('preferences', () => {
   test('round trip, only what differs is written', () => {
     const preferences = {
       ...DEFAULT_PREFERENCES,
-      theme: 'dark',
+      mode: 'dark',
       density: 'compact',
     } as const
-    expect(serializePreferences(preferences)).toBe('theme:dark,density:compact')
+    expect(serializePreferences(preferences)).toBe('mode:dark,density:compact')
     expect(parsePreferences(serializePreferences(preferences))).toEqual(
       preferences,
     )
@@ -26,17 +26,20 @@ describe('preferences', () => {
   })
 
   test('drops unknown names and values', () => {
-    expect(parsePreferences('theme:pink,size:xl,brand:alt,motion')).toEqual({
+    expect(
+      parsePreferences('mode:pink,size:xl,theme:cherry-blossom,motion'),
+    ).toEqual({
       ...DEFAULT_PREFERENCES,
-      brand: 'alt',
+      theme: 'cherry-blossom',
     })
   })
 
   test('the defaults set no attribute', () => {
     expect(preferenceAttributes(DEFAULT_PREFERENCES)).toEqual({
       'data-theme': undefined,
+      'data-mode': undefined,
+      'data-contrast': undefined,
       'data-density': undefined,
-      'data-brand': undefined,
       'data-motion': undefined,
     })
     expect(
@@ -44,5 +47,11 @@ describe('preferences', () => {
         'data-motion'
       ],
     ).toBe('reduced')
+  })
+
+  test('mode and contrast are independent', () => {
+    expect(
+      preferenceAttributes({ ...DEFAULT_PREFERENCES, contrast: 'high' }),
+    ).toMatchObject({ 'data-mode': undefined, 'data-contrast': 'high' })
   })
 })

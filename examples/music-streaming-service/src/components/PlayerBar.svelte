@@ -1,13 +1,13 @@
 <script lang="ts">
-  import * as Button from '@first-commit/svelte/components/button'
-  import * as Drawer from '@first-commit/svelte/components/drawer'
-  import * as MediaPlayer from '@first-commit/svelte/components/media-player'
-  import * as Swap from '@first-commit/svelte/components/swap'
-  import * as Box from '@first-commit/svelte/layout/box'
-  import * as Grid from '@first-commit/svelte/layout/grid'
-  import * as Inline from '@first-commit/svelte/layout/inline'
-  import * as Show from '@first-commit/svelte/layout/show'
-  import * as Stack from '@first-commit/svelte/layout/stack'
+  import * as Button from '@guillaumecatel/svelte/components/button'
+  import * as Drawer from '@guillaumecatel/svelte/components/drawer'
+  import * as MediaPlayer from '@guillaumecatel/svelte/components/media-player'
+  import * as Swap from '@guillaumecatel/svelte/components/swap'
+  import * as Box from '@guillaumecatel/svelte/layout/box'
+  import * as Grid from '@guillaumecatel/svelte/layout/grid'
+  import * as Inline from '@guillaumecatel/svelte/layout/inline'
+  import * as Show from '@guillaumecatel/svelte/layout/show'
+  import * as Stack from '@guillaumecatel/svelte/layout/stack'
   import ListMusicIcon from '@lucide/svelte/icons/list-music'
   import Maximize2Icon from '@lucide/svelte/icons/maximize-2'
   import PauseIcon from '@lucide/svelte/icons/pause'
@@ -217,7 +217,6 @@
       <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions: the open button opens it from the keyboard. -->
       <Box.Root
         bind:ref={bar}
-        surface="default"
         border="top"
         paddingX="lg"
         paddingY="sm"

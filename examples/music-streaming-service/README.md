@@ -1,17 +1,17 @@
-# @first-commit/music-streaming-service-example
+# @guillaumecatel/music-streaming-service-example
 
-Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/first-commit/badges/coverage-badges/tonal.svg)
+Bun unit tests: ![Loaded code line coverage](https://raw.githubusercontent.com/guillaumecatel/guillaumecatel/badges/coverage-badges/tonal.svg)
 
 This covers only code loaded by Bun unit tests; it excludes Astro pages,
 browser journeys and unimported files. The badge weights all lines in the LCOV
 report; Bun's console summary averages the per-file percentages instead.
 
 Tonal, a music streaming app built with [Astro](https://astro.build) and the
-First Commit design system, on the catalog of the public
+design system, on the catalog of the public
 [Deezer API](https://developers.deezer.com/api): its charts, albums,
 playlists and artists, and the 30-second previews of their tracks.
 
-Pages are written with the components of `@first-commit/svelte` only: no
+Pages are written with the components of `@guillaumecatel/svelte` only: no
 HTML markup nor Tailwind classes, except in the document shell
 (`src/layouts/Document.astro`).
 
@@ -78,7 +78,7 @@ catalog; install Playwright's Chromium with `bunx playwright install chromium`.
 | `/artist/[id]`    | An artist: popular tracks, albums, singles, related artists                             |
 | `/radio/[id]`     | A mix: endless, more tracks drawn as it plays                                           |
 | `/track/[id]`     | The player opened on a track (see below)                                                |
-| `/settings`       | Theme, density, style, motion and language                                              |
+| `/settings`       | Theme, mode, contrast, density, motion and language                                     |
 | `/login`          | Log in: email and password, or Google, Apple, GitHub, Microsoft (simulated)             |
 | `/signup`         | Create the account: name, email, password and the terms, or a service                   |
 | `/reset-password` | The address to mail a link to, then the new password (`?token=`)                        |
@@ -119,8 +119,8 @@ player and the library.
 - The player's logic is pure and unit tested (`player.test.ts`).
 - The library, the liked tracks and the preferences live in cookies
   (`library`, `liked`, `preferences`), so the server renders them: the sidebar with its
-  library, the page in its theme with no flash (`data-theme`,
-  `data-density`, `data-brand` and `data-motion` on `<html>`).
+  library, the page in its theme and mode with no flash (`data-theme`,
+  `data-mode`, `data-contrast`, `data-density` and `data-motion` on `<html>`).
 
 ### Demo account
 
@@ -167,6 +167,6 @@ component, compound components) are composed in a Svelte island
 
 ## Fonts
 
-Satoshi is under the ITF Free Font License, which forbids redistribution: the
-repository and the app stay private. Check the license before deploying the
-app publicly.
+The typeface of each theme (Instrument Sans, Geist; SIL Open Font License), from
+`@guillaumecatel/fonts`, served by Astro's font API (`astro.config.ts`), which
+preloads the one of the theme shown.

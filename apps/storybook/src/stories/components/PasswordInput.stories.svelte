@@ -2,7 +2,7 @@
   lang="ts"
   module
 >
-  import * as PasswordInput from '@first-commit/svelte/components/password-input'
+  import * as PasswordInput from '@guillaumecatel/svelte/components/password-input'
   import EyeIcon from '@lucide/svelte/icons/eye'
   import EyeOffIcon from '@lucide/svelte/icons/eye-off'
   import { defineMeta } from '@storybook/addon-svelte-csf'
