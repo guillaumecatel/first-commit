@@ -14,9 +14,11 @@
   interface Props {
     /** Shows that Mira is typing. */
     typing?: boolean
+    /** When a message is sent: the current time by default. */
+    now?: () => Date
   }
 
-  let { typing = true }: Props = $props()
+  let { typing = true, now = () => new Date() }: Props = $props()
 
   /** A day separator, or the consecutive messages of one sender. */
   type Item =
@@ -71,8 +73,8 @@
     event.preventDefault()
     const text = draft.trim()
     if (!text) return
-    const now = new Date()
-    const time = now.toLocaleTimeString(undefined, {
+    const date = now()
+    const time = date.toLocaleTimeString(undefined, {
       hour: 'numeric',
       minute: '2-digit',
     })
@@ -87,7 +89,7 @@
         id: `new-${++created}`,
         side: 'outgoing',
         messages: [text],
-        datetime: now.toISOString(),
+        datetime: date.toISOString(),
         time,
         status: m.chat_sent(),
       })
